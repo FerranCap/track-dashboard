@@ -29,7 +29,7 @@ class DataCompletenessTests(unittest.TestCase):
         self.assertEqual(result['fields']['floatShares'], ['AMD', 'BENF', 'PAAI'])
         self.assertEqual(result['fields']['marketCap'], ['AMD'])
         self.assertEqual(result['fields']['quotedClassValue'], ['BENF'])
-        self.assertEqual(result['fields']['prices1m'], ['AKAN', 'AMD', 'BENF', 'BNAI', 'FRTT', 'NVDA', 'OMH', 'PAAI', 'QQQ', 'RETO', 'SEAT', 'WETO'])
+        self.assertEqual(result['fields']['prices1m'], ['AEHL', 'AKAN', 'AMD', 'AMIX', 'ANT', 'APUS', 'BENF', 'BNAI', 'BOXL', 'CHSN', 'CIGL', 'DCX', 'EDSA', 'FCHL', 'FCUV', 'FRTT', 'GMM', 'HCAI', 'KIDZ', 'LABT', 'LGHL', 'MI', 'MNDR', 'NIVF', 'NVDA', 'NWGL', 'OMH', 'PAAI', 'PLCE', 'POM', 'QQQ', 'QUCY', 'RAYA', 'RETO', 'SEAT', 'SLGB', 'SMX', 'TRUG', 'TWG', 'VIVK', 'WETO', 'XCUR', 'YRD'])
         self.assertEqual(result['fields']['prices1s'], ['NVDA'])
         reviewed = {entry['symbol'] for entry in self.news['trades'] if entry.get('reviewedOn')
                     and entry.get('reviewStatus') != 'not_reviewed'}

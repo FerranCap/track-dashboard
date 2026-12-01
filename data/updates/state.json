@@ -351,7 +351,7 @@
     },
     "news-b531dea4e81a453535a1": {
       "status": "partial_collection",
-      "collectedAt": "2026-12-01T13:59:22.179168+00:00",
+      "collectedAt": "2026-12-01T16:26:44.002123+00:00",
       "receipts": [
         {
           "url": "https://finviz.com/stock?t=RETO",
@@ -359,7 +359,7 @@
           "status": null,
           "failureType": "URLError",
           "retryAfter": "2026-12-02T13:59:21.630168+00:00",
-          "access": "failed",
+          "access": "deferred",
           "provider": "finviz",
           "coverage": "recent_listing_not_exhaustive_historical_search"
         },
@@ -369,7 +369,7 @@
           "status": null,
           "failureType": "URLError",
           "retryAfter": "2026-12-02T13:59:21.673169+00:00",
-          "access": "failed",
+          "access": "deferred",
           "provider": "yahoo",
           "coverage": "recent_listing_not_exhaustive_historical_search"
         },
@@ -388,7 +388,7 @@
     },
     "sec-42ad33ab6ba35d1a8e17": {
       "status": "partial_collection",
-      "collectedAt": "2026-12-01T13:59:23.518168+00:00",
+      "collectedAt": "2026-12-01T16:26:44.962120+00:00",
       "receipts": [
         {
           "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001687277.json",
@@ -396,7 +396,7 @@
           "status": null,
           "failureType": "URLError",
           "retryAfter": "2026-12-02T13:59:22.184168+00:00",
-          "access": "failed"
+          "access": "deferred"
         },
         {
           "url": "https://www.sec.gov/Archives/edgar/data/1687277/000121390026050658/ea0287277-20f_retoeco.htm",
@@ -410,6 +410,143 @@
       "candidateIds": [
         "sec-filing-20e726b243c266d8cdd3d198"
       ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-cd98d8f7cecd102aff38": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T16:26:45.531119+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=AEHL",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:44.969119+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AEHL&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:45.025119+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001470683.json",
+          "sha256": "9b1712e0e83a9f3efe5ac0efd912b81bc32011da6f0c77d2a0a5984c1ca52738",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-c8718805eb51f0aa21c7": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T16:26:47.138120+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001470683.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:45.536119+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+          "sha256": "02fa4b74bc02a451fa1ed2d0eb0625cd0603f036803d7e6fb65f2792e3af0600",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-dc91037eb114d91648bf18be"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-7c1244aee7752c12fc56": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T16:26:47.150119+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=AEHL",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:44.969119+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AEHL&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:45.025119+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001470683.json",
+          "sha256": "9b1712e0e83a9f3efe5ac0efd912b81bc32011da6f0c77d2a0a5984c1ca52738",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-a04df69d735e1455634f": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T16:26:47.160118+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=AEHL",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:44.969119+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AEHL&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:45.025119+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001470683.json",
+          "sha256": "9b1712e0e83a9f3efe5ac0efd912b81bc32011da6f0c77d2a0a5984c1ca52738",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }

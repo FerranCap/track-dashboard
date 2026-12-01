@@ -190,5 +190,42 @@
     "sourceAgeUnverified": true,
     "access": "legacy_cache",
     "attempts": 0
+  },
+  "cffbf8e69ebcccd3f57f821defea1b8d6a15b27260ee9ce9c9b36414bfa4338b": {
+    "url": "https://finviz.com/stock?t=AEHL",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T16:26:44.969119+00:00"
+  },
+  "d846a31f7a98e4d9f1c760d4429ab3562672fdf3008cad1b69f0e8fe5a953827": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AEHL&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T16:26:45.025119+00:00"
+  },
+  "86c07127ceff332c998515521fe5c974bfa5cc3a1b5f0fb33a3a744955426e31": {
+    "url": "https://data.sec.gov/submissions/CIK0001470683.json",
+    "sha256": "9b1712e0e83a9f3efe5ac0efd912b81bc32011da6f0c77d2a0a5984c1ca52738",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "91e5b199ada97ea7b09308abf7a8cce7c4e6f40387a2e8d7a09cf306fa0a5af0": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001470683.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T16:26:45.536119+00:00"
+  },
+  "82c949be75d13abbd8343066b18b929a4819e3b04ba74812b4aa3f1ccf1bfc08": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+    "sha256": "02fa4b74bc02a451fa1ed2d0eb0625cd0603f036803d7e6fb65f2792e3af0600",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
   }
 }

@@ -1,15 +1,16 @@
 {
-  "jobsProcessed": 2,
-  "newCandidates": 0,
+  "jobsProcessed": 6,
+  "newCandidates": 1,
   "requests": 3,
-  "cacheHits": 2,
+  "cacheHits": 6,
   "modelCalls": 0,
   "limitations": [],
   "sourceAccess": {
-    "failed": 3,
-    "legacy_cache": 2
+    "deferred": 7,
+    "legacy_cache": 6,
+    "failed": 3
   },
   "reviewPacket": "data/updates/review-packet.json",
-  "reviewItems": 0,
-  "pendingCandidates": 1
+  "reviewItems": 1,
+  "pendingCandidates": 2
 }

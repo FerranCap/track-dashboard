@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "reviewer": "",
   "reviewedOn": "2026-12-01",
-  "items": [],
+  "items": [
+    {
+      "candidateId": "sec-filing-dc91037eb114d91648bf18be",
+      "evidenceHash": "88ac215883e1899fd50c4ddf7c2d2fe4667183307ca74d2e82b2ed38a4027e42",
+      "action": "pending"
+    }
+  ],
   "jobReviews": []
 }

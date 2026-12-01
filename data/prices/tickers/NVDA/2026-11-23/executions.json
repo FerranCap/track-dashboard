@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"NVDA","date":"2026-11-23","trades":{"broker-2389e020c2c08bd5be59fb09":{"opened":"2026-11-23T09:08:35-05:00","closed":"2026-11-23T09:19:34-05:00","symbol":"NVDA","complete":true,"fills":[{"time":1795442915,"side":"BUY","price":"158.1","quantity":"1","role":"entry"},{"time":1795443574,"side":"SELL","price":"165.02","quantity":"1","role":"exit"}]}}}

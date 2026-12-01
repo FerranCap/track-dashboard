@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-20649de04e0171c1497e",
+  "estimatedCostUsd": 0.000388652086,
+  "recordCount": 621,
+  "maximumCostUsd": 0.001022387744,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "PLCE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-05T00:00:00-05:00",
+    "end": "2026-11-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

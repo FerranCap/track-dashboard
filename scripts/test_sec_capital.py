@@ -19,7 +19,7 @@ class SecCapitalTests(unittest.TestCase):
     def test_reviewed_coverage_preserves_pilot_and_akan(self):
         symbols = list(dict.fromkeys(t['symbol'] for t in sorted(self.dataset['trades'], key=lambda t: t['opened'], reverse=True) if t['date'] <= '2026-11-25' and t['symbol'] != 'QQQ'))
         self.assertTrue(set(symbols[:2]) <= set(self.history['issuers']))
-        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO'})
+        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO', 'AEHL'})
         akan = self.history['issuers']['AKAN']
         self.assertEqual([(x['shareClass'], x['value']) for x in akan['observations']],
                          [('Common Shares', 540841), ('Class B Special Shares', 244814)])
@@ -38,6 +38,12 @@ class SecCapitalTests(unittest.TestCase):
         self.assertEqual(reto['filings'][restated['filingId']]['filedOn'], '2026-11-18')
         september = [x for x in generated['trades'] if x['symbol'] == 'RETO' and x['entryAt'].startswith('2026-09-15')]
         self.assertTrue(all(x['sharesObservationId'] != restated['id'] and x['marketCapEstimate'] is None for x in september))
+        aehl = self.history['issuers']['AEHL']
+        class_a = next(x for x in aehl['observations'] if x['id'] == 'aehl-class-a-20260929')
+        self.assertEqual((class_a['value'], class_a['asOf'], class_a['shareBasisDate']), (16459359, '2026-09-29', '2026-08-07'))
+        self.assertTrue(any(event['type'] == 'at_the_market_offering' and event['affectsShareBasis'] for event in aehl['events']))
+        latest_aehl = next(x for x in generated['trades'] if x['symbol'] == 'AEHL' and x['entryAt'].startswith('2026-11-30'))
+        self.assertIsNone(latest_aehl['marketCapEstimate'])
 
     def test_independent_amounts_and_no_trade_mutations(self):
         baseline = copy.deepcopy(self.dataset)

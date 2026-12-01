@@ -91,7 +91,8 @@ def price_download(root, job, maximum_cost, execute=False, client=None, max_reco
     import re
     if not all(re.fullmatch(r'[A-Za-z0-9._-]+', symbol) for symbol in job['symbols']):
         raise ValueError('Unsafe price storage symbol.')
-    scope = '+'.join(sorted(job['symbols']))
+    # Keep multi-symbol batches within Windows' path-length limits.
+    scope = job['symbols'][0] if len(job['symbols']) == 1 else f"batch-{digest(job['id'])[:12]}"
     destination = folder / 'tickers' / scope / query['start'][:10] / 'databento' / job['dataset'] / job['schema']
     manifest_path = destination / f'{segment_id}.manifest.json'
     raw = destination / f'{segment_id}.dbn.zst'

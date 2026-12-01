@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex",
+  "reviewedOn": "2026-12-01",
+  "items": [
+    {
+      "candidateId": "sec-filing-fdbd845be2c5473544636f4a",
+      "evidenceHash": "2cb220d29eff0d4b644a7a7e12be752edcccd18b6414cd690c4500a1ae7f9271",
+      "action": "accept",
+      "issuerPatch": {
+        "symbol": "AEHL",
+        "cik": "1470683",
+        "securityType": "direct_equity",
+        "quotedShareClass": "Class A ordinary shares",
+        "marketCapMethod": "unreviewed",
+        "coverage": "partial",
+        "reviewedOn": "2026-12-01",
+        "scope": "Reviewed the October 1, 2026 SEC prospectus supplement for reported Class A and Class B share counts and subsequent capital events. Current issued shares after the active ATM are unreconciled; earlier entry windows remain unreviewed.",
+        "limitations": [
+          "Outstanding share classes must remain separate; no total issuer market capitalization estimate is made.",
+          "The October 1 ATM program can issue shares after the September 29 share observation; actual sales and current share count are not reconciled.",
+          "The $6 million convertible note and potential 12 million shares are not included as issued shares.",
+          "Public float is not established by this filing."
+        ],
+        "filings": {
+          "aehl-20261001-424b5": {
+            "accession": "0001493152-26-045257",
+            "form": "424B5",
+            "filedOn": "2026-10-01",
+            "acceptedAt": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/form424b5.htm",
+            "indexUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/0001493152-26-045257-index.htm"
+          }
+        },
+        "observations": [
+          {
+            "id": "aehl-class-a-20260929",
+            "metric": "sharesOutstanding",
+            "value": 16459359,
+            "unit": "shares",
+            "asOf": "2026-09-29",
+            "shareBasisDate": "2026-08-07",
+            "basis": "reported",
+            "filingId": "aehl-20261001-424b5",
+            "shareClass": "Class A ordinary shares",
+            "precision": "exact",
+            "evidence": "The October 1, 2026 Form 424B5 reports 16,459,359 Class A ordinary shares outstanding as of September 29, 2026. The count is on the post-August 7, 2026 1-for-16 reverse-split basis."
+          },
+          {
+            "id": "aehl-class-b-20261001",
+            "metric": "sharesOutstanding",
+            "value": 2555497,
+            "unit": "shares",
+            "asOf": "2026-10-01",
+            "basis": "reported",
+            "filingId": "aehl-20261001-424b5",
+            "shareClass": "Class B ordinary shares",
+            "precision": "exact",
+            "evidence": "The October 1, 2026 Form 424B5 reports 2,555,497 Class B ordinary shares outstanding as of the date of the prospectus supplement; the August 7 reverse split applied to Class A shares."
+          }
+        ],
+        "events": [
+          {
+            "asOf": "2026-08-07",
+            "type": "reverse_split",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "Class A ordinary shares underwent a 1-for-16 reverse split. The recorded September 29 Class A share count is on the post-split basis."
+          },
+          {
+            "asOf": "2026-09-03",
+            "type": "private_placement",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "The prospectus supplement reports completion of a private placement of 15,000,000 Class A ordinary shares at $1.266 per share, plus warrants. The September 29 reported share count is subsequent to this issuance."
+          },
+          {
+            "asOf": "2026-10-01",
+            "type": "at_the_market_offering",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "An ATM offering of up to $100 million in Class A ordinary shares began October 1. Whether shares were sold after the September 29 observation and the resulting current count are unverified."
+          },
+          {
+            "asOf": "2026-09-15",
+            "type": "conditional_conversion",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": false,
+            "description": "A $6 million convertible note closed September 15. The filing describes up to 12 million potential Class A shares upon conversion; these potential shares are not included in issued share counts."
+          }
+        ]
+      }
+    }
+  ],
+  "jobReviews": []
+}

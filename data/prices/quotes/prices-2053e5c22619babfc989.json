@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-2053e5c22619babfc989",
+  "estimatedCostUsd": 0.000354230404,
+  "recordCount": 566,
+  "maximumCostUsd": 0.001376618148,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "VIVK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-06T00:00:00-05:00",
+    "end": "2026-11-07T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

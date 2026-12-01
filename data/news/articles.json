@@ -11679,6 +11679,33 @@
       "sourceWarnings": [
         "Same-day publication before entry is not established; the displayed filing receipt time is audit metadata."
       ]
+    },
+    {
+      "id": "news-1e3d5f7b8ed534f00d68904e",
+      "eventId": "news-1e3d5f7b8ed534f00d68904e",
+      "symbol": "AEHL",
+      "issuerName": "Antelope Enterprise Holdings Ltd",
+      "issuerCik": "1470683",
+      "headline": "Antelope Enterprise Holdings L (NASDAQ:AEHL) Share Price Breaks Above 50-Day Moving Average - Here?s Why",
+      "publishedAt": null,
+      "publicationDate": "2026-11-28",
+      "timePrecision": "day",
+      "publisher": "American Banking News",
+      "kind": "media_report",
+      "category": "market_commentary",
+      "summary": "American Banking News reports that AEHL crossed its 50-day moving average on November 27 and lists a high of $13.97, a last-traded price of $13.4610, and volume of 5,121,749 shares. Yahoo Finance historical data list a November 27 close of $12.90 and volume of 5,121,700; the article figures do not reconcile, and the difference is unresolved.",
+      "url": "https://www.americanbankingnews.com/2026/11/28/antelope-enterprise-holdings-l-nasdaqaehl-share-price-breaks-above-50-day-moving-average-heres-why.html",
+      "sourceUrls": [
+        "https://www.americanbankingnews.com/2026/11/28/antelope-enterprise-holdings-l-nasdaqaehl-share-price-breaks-above-50-day-moving-average-heres-why.html"
+      ],
+      "timestampEvidence": "The article page states it was posted November 28, 2026; MarketBeat lists November 28 at 4:22 AM without a timezone. Kept date-only; exact publication time and whether it preceded entry are unconfirmed.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-01",
+      "sourceWarnings": [
+        "The article reports a last-traded price of $13.4610 and volume of 5,121,749; Yahoo Finance historical data show a November 27 close of $12.90 and volume 5,121,700. This discrepancy is unresolved; neither figure is substituted or used to infer a cause.",
+        "Publication is date-only for matching. Its reported clock has no confirmed timezone, so publication before the November 30 entry is not established."
+      ]
     }
   ]
 }

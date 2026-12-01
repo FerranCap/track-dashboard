@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex",
+  "reviewedOn": "2026-12-01",
+  "items": [
+    {
+      "candidateId": "news-1e3d5f7b8ed534f00d68904e",
+      "evidenceHash": "20c9580bad7070efab8525228944d0c9804dbfe1010557875efa9c47557d2e23",
+      "action": "accept",
+      "issuerCik": "1470683",
+      "identityEvidence": "The original American Banking News article names Antelope Enterprise Holdings and NASDAQ:AEHL; canonical issuer profile CIK is 1470683.",
+      "summary": "American Banking News reports that AEHL crossed its 50-day moving average on November 27 and lists a high of $13.97, a last-traded price of $13.4610, and volume of 5,121,749 shares. Yahoo Finance historical data list a November 27 close of $12.90 and volume of 5,121,700; the article figures do not reconcile, and the difference is unresolved.",
+      "publisher": "American Banking News",
+      "kind": "media_report",
+      "category": "market_commentary",
+      "timePrecision": "day",
+      "timestampEvidence": "The article page states it was posted November 28, 2026; MarketBeat lists November 28 at 4:22 AM without a timezone. Kept date-only; exact publication time and whether it preceded entry are unconfirmed.",
+      "sourceWarnings": [
+        "The article reports a last-traded price of $13.4610 and volume of 5,121,749; Yahoo Finance historical data show a November 27 close of $12.90 and volume 5,121,700. This discrepancy is unresolved; neither figure is substituted or used to infer a cause.",
+        "Publication is date-only for matching. Its reported clock has no confirmed timezone, so publication before the November 30 entry is not established."
+      ],
+      "publication": {
+        "publicationDate": "2026-11-28",
+        "publishedAt": null
+      }
+    }
+  ],
+  "jobReviews": [
+    {
+      "jobId": "news-cd98d8f7cecd102aff38",
+      "fingerprint": "cd98d8f7cecd102aff380a0e12dfc9188805232b732d35ea9bc6561e12200942",
+      "windowReviewed": true,
+      "scope": "Reviewed the exact November 30 AEHL entry window using the identified November 28 article and issuer news pages.",
+      "sources": [
+        {
+          "url": "https://www.americanbankingnews.com/2026/11/28/antelope-enterprise-holdings-l-nasdaqaehl-share-price-breaks-above-50-day-moving-average-heres-why.html",
+          "access": "reviewed",
+          "note": "Original article confirms date, headline and AEHL issuer identity; price and volume details conflict with Yahoo Finance historical data."
+        },
+        {
+          "url": "https://finviz.com/stock?t=AEHL",
+          "access": "reviewed",
+          "note": "Finviz page checked; its November 30 12:05 PM no-catalyst item is after the 09:48 New York entry and was excluded from this entry window."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/AEHL/history/",
+          "access": "reviewed",
+          "note": "Yahoo Finance historical prices list November 27 close and volume used to flag the article discrepancy."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/AEHL/news/",
+          "access": "failed",
+          "note": "Web retrieval returned HTTP 429; absence of other stories is not inferred."
+        }
+      ],
+      "limitations": [
+        "Historical review is partial and non-exhaustive. Yahoo Finance news retrieval was rate-limited; other publications may exist."
+      ]
+    }
+  ]
+}

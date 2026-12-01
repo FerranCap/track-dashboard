@@ -1034,5 +1034,354 @@
       "eventId": "bnai-20251229-ai-services-agreement"
     },
     "reviewedOn": "2026-11-28"
+  },
+  "sec-filing-dc91037eb114d91648bf18be": {
+    "id": "sec-filing-dc91037eb114d91648bf18be",
+    "domain": "sec",
+    "symbols": [
+      "AEHL"
+    ],
+    "cik": "1470683",
+    "entries": [
+      {
+        "id": "cmmdrwme106hkl3l31rh4itgn",
+        "symbol": "AEHL",
+        "opened": "2025-11-24T10:10:01-05:00"
+      },
+      {
+        "id": "cmmdrwme306jbl3l3ezvfml5v",
+        "symbol": "AEHL",
+        "opened": "2025-11-24T11:51:13-05:00"
+      },
+      {
+        "id": "cmmdrwmfe07ksl3l3kzjtqsik",
+        "symbol": "AEHL",
+        "opened": "2025-12-30T09:40:12-05:00"
+      },
+      {
+        "id": "cmmdrwmff07l7l3l3tbocp137",
+        "symbol": "AEHL",
+        "opened": "2025-12-30T10:03:51-05:00"
+      },
+      {
+        "id": "cmrxqfze60ms7okc2o0o8akzd",
+        "symbol": "AEHL",
+        "opened": "2026-07-23T11:46:38-04:00"
+      },
+      {
+        "id": "broker-099e22b0b860e99a8fa64725",
+        "symbol": "AEHL",
+        "opened": "2026-11-30T09:48:51-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-c8718805eb51f0aa21c7"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-01-29",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+      "filedOn": "2026-01-29",
+      "operations": [
+        "ced by the PCAOB on December 16, 2021, that it was unable to inspect or investigate completely registered public accounting firms headquartered in Hong Kong, a Special Administrative Region and dependency of the PRC, because of a position taken by one or more authorities in Hong Kong). The PCAOB made this determination pursuant to PCAOB Rule 6100, which provide",
+        "he “MOF”), and the PCAOB signed a Statement of Protocol (the “Protocol”), governing inspections and investigations of audit firms based in mainland China and Hong Kong, taking the first step toward opening access for the PCAOB to inspect and investigate registered public accounting firms headquartered in mainland China and Hong Kong. Pursuant to the fact s",
+        "ong Kong, taking the first step toward opening access for the PCAOB to inspect and investigate registered public accounting firms headquartered in mainland China and Hong Kong. Pursuant to the fact sheet with respect to the Protocol disclosed by the U.S. Securities and Exchange Commission (the “SEC”), the PCAOB shall have independent discretion to select any is",
+        " Board determined that the PCAOB was able to secure complete access to inspect and investigate registered public accounting firms headquartered in mainland China and Hong Kong and voted to vacate its previous determinations to the contrary. However, should PRC authorities obstruct or otherwise fail to facilitate the PCAOB’s access in the future, the PCAOB Board",
+        "transition report on Form 20-F for the period ended September 30, 2025, was issued by our auditors, AssentSure PAC, an audit firm headquartered in Singapore (“AssentSure”). The audit report included in our annual report on Form 20-F for the year ended December 31, 2024 was issued by AssentSure. AssentSure is not among those audit firms listed by the PCAOB Hong "
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Ordinary Shares AEHL The Nasdaq Stock Market Securities registered or to be registered pursuant to Section 12(g) of the Act: None. (Title of Class) Securities for whi"
+      ],
+      "capital": [
+        "12,535 ) Discontinued operations - - 10,233 Weighted average number of ordinary shares outstanding used in computing basic loss per share * 4,350,566 2,057,331 55,505 Weighted average number of ordinary shares outstanding used in computing diluted loss per share * 4,351,817 2,070,859 64,743 (Loss) income per share at",
+        "loss per share * 4,350,566 2,057,331 55,505 Weighted average number of ordinary shares outstanding used in computing diluted loss per share * 4,351,817 2,070,859 64,743 (Loss) income per share attributable to the equity holders of the Company Basic (USD) 9 — from continuing operations * ( 2.47 ) ( 5.13 ) ( 220.84 ) —",
+        " on April 3, 2025. ** earnings per share for basic and diluted weighted average shares outstanding from continuing operations are the same due to anti-dilutive feature resulting from the net loss from continuing operations for the year The accompanying notes are an integral part of these consolidated financial statem",
+        "n from discontinued operations - - - 10,233 Weighted average number of ordinary shares outstanding used in computing basic loss per share * 4,350,566 1,766,437 2,057,331 55,505 Weighted average number of ordinary shares outstanding used in computing diluted loss per share * 4,351,817 1,800,472 2,070,859 64,743 Loss p",
+        "hare * 4,350,566 1,766,437 2,057,331 55,505 Weighted average number of ordinary shares outstanding used in computing diluted loss per share * 4,351,817 1,800,472 2,070,859 64,743 Loss per share - basic (USD) - From continuing operations ( 2.47 ) ( 4.81 ) ( 5.13 ) ( 220.84 ) - From discontinued operations - - - 184.36"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "88ac215883e1899fd50c4ddf7c2d2fe4667183307ca74d2e82b2ed38a4027e42",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+      "sha256": "02fa4b74bc02a451fa1ed2d0eb0625cd0603f036803d7e6fb65f2792e3af0600",
+      "fetchedAt": null
+    }
+  },
+  "news-1e3d5f7b8ed534f00d68904e": {
+    "id": "news-1e3d5f7b8ed534f00d68904e",
+    "domain": "news",
+    "symbols": [
+      "AEHL"
+    ],
+    "cik": "1470683",
+    "jobIds": [
+      "news-cd98d8f7cecd102aff38"
+    ],
+    "entries": [
+      {
+        "id": "broker-099e22b0b860e99a8fa64725",
+        "symbol": "AEHL",
+        "opened": "2026-11-30T09:48:51-05:00"
+      }
+    ],
+    "headline": "Antelope Enterprise Holdings L (NASDAQ:AEHL) Share Price Breaks Above 50-Day Moving Average - Here?s Why",
+    "publicationDate": "2026-11-28",
+    "publishedAt": null,
+    "publisher": "American Banking News",
+    "sourceUrl": "https://www.americanbankingnews.com/2026/11/28/antelope-enterprise-holdings-l-nasdaqaehl-share-price-breaks-above-50-day-moving-average-heres-why.html",
+    "reportedClock": "November 28, 4:22 AM (timezone unconfirmed)",
+    "excerpt": "American Banking News reports that AEHL traded above its 50-day moving average on November 27 and gives a high, last-traded price, and volume.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "20c9580bad7070efab8525228944d0c9804dbfe1010557875efa9c47557d2e23",
+    "receipt": {
+      "url": "https://www.americanbankingnews.com/2026/11/28/antelope-enterprise-holdings-l-nasdaqaehl-share-price-breaks-above-50-day-moving-average-heres-why.html",
+      "sha256": null,
+      "fetchedAt": null
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-1e3d5f7b8ed534f00d68904e",
+      "evidenceHash": "20c9580bad7070efab8525228944d0c9804dbfe1010557875efa9c47557d2e23",
+      "action": "accept",
+      "issuerCik": "1470683",
+      "identityEvidence": "The original American Banking News article names Antelope Enterprise Holdings and NASDAQ:AEHL; canonical issuer profile CIK is 1470683.",
+      "summary": "American Banking News reports that AEHL crossed its 50-day moving average on November 27 and lists a high of $13.97, a last-traded price of $13.4610, and volume of 5,121,749 shares. Yahoo Finance historical data list a November 27 close of $12.90 and volume of 5,121,700; the article figures do not reconcile, and the difference is unresolved.",
+      "publisher": "American Banking News",
+      "kind": "media_report",
+      "category": "market_commentary",
+      "timePrecision": "day",
+      "timestampEvidence": "The article page states it was posted November 28, 2026; MarketBeat lists November 28 at 4:22 AM without a timezone. Kept date-only; exact publication time and whether it preceded entry are unconfirmed.",
+      "sourceWarnings": [
+        "The article reports a last-traded price of $13.4610 and volume of 5,121,749; Yahoo Finance historical data show a November 27 close of $12.90 and volume 5,121,700. This discrepancy is unresolved; neither figure is substituted or used to infer a cause.",
+        "Publication is date-only for matching. Its reported clock has no confirmed timezone, so publication before the November 30 entry is not established."
+      ],
+      "publication": {
+        "publicationDate": "2026-11-28",
+        "publishedAt": null
+      }
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "sec-filing-fdbd845be2c5473544636f4a": {
+    "id": "sec-filing-fdbd845be2c5473544636f4a",
+    "domain": "sec",
+    "symbols": [
+      "AEHL"
+    ],
+    "cik": "1470683",
+    "entries": [
+      {
+        "id": "cmmdrwme106hkl3l31rh4itgn",
+        "symbol": "AEHL",
+        "opened": "2025-11-24T10:10:01-05:00"
+      },
+      {
+        "id": "cmmdrwme306jbl3l3ezvfml5v",
+        "symbol": "AEHL",
+        "opened": "2025-11-24T11:51:13-05:00"
+      },
+      {
+        "id": "cmmdrwmfe07ksl3l3kzjtqsik",
+        "symbol": "AEHL",
+        "opened": "2025-12-30T09:40:12-05:00"
+      },
+      {
+        "id": "cmmdrwmff07l7l3l3tbocp137",
+        "symbol": "AEHL",
+        "opened": "2025-12-30T10:03:51-05:00"
+      },
+      {
+        "id": "cmrxqfze60ms7okc2o0o8akzd",
+        "symbol": "AEHL",
+        "opened": "2026-07-23T11:46:38-04:00"
+      },
+      {
+        "id": "broker-099e22b0b860e99a8fa64725",
+        "symbol": "AEHL",
+        "opened": "2026-11-30T09:48:51-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-c8718805eb51f0aa21c7"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/form424b5.htm",
+    "headline": "SEC 424B5 capital evidence",
+    "publicationDate": "2026-10-01",
+    "publishedAt": null,
+    "excerpt": "SEC prospectus supplement reports separate Class A and Class B counts, an August reverse split, a September private placement, an October ATM program, and a convertible note.",
+    "proposal": {
+      "accession": "0001493152-26-045257",
+      "form": "424B5",
+      "filedOn": "2026-10-01",
+      "observations": [
+        {
+          "metric": "sharesOutstanding",
+          "value": 16459359,
+          "unit": "shares",
+          "asOf": "2026-09-29",
+          "shareClass": "Class A ordinary shares",
+          "shareBasisDate": "2026-08-07",
+          "basis": "reported",
+          "precision": "exact"
+        },
+        {
+          "metric": "sharesOutstanding",
+          "value": 2555497,
+          "unit": "shares",
+          "asOf": "2026-10-01",
+          "shareClass": "Class B ordinary shares",
+          "basis": "reported",
+          "precision": "exact"
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-08-07",
+          "type": "reverse_split",
+          "ratio": "1-for-16",
+          "class": "Class A",
+          "affectsShareBasis": true
+        },
+        {
+          "asOf": "2026-09-03",
+          "type": "private_placement",
+          "sharesIssued": 15000000,
+          "class": "Class A",
+          "affectsShareBasis": true
+        },
+        {
+          "asOf": "2026-10-01",
+          "type": "at_the_market_offering",
+          "maximumAggregateOfferingUsd": 100000000,
+          "class": "Class A",
+          "affectsShareBasis": true
+        },
+        {
+          "asOf": "2026-09-15",
+          "type": "conditional_conversion",
+          "principalUsd": 6000000,
+          "potentialClassAShares": 12000000,
+          "affectsShareBasis": false
+        }
+      ],
+      "limitations": [
+        "Outstanding share classes must remain separate; no total issuer market capitalization estimate is made.",
+        "The October 1 ATM program can issue shares after the September 29 share observation; actual sales and current share count are not reconciled.",
+        "The $6 million convertible note and potential 12 million shares are not included as issued shares.",
+        "Public float is not established by this filing."
+      ]
+    },
+    "reasons": [
+      "review_filing_context_share_class_split_and_ads_basis"
+    ],
+    "evidenceHash": "2cb220d29eff0d4b644a7a7e12be752edcccd18b6414cd690c4500a1ae7f9271",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/form424b5.htm",
+      "sha256": null,
+      "fetchedAt": null
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "sec-filing-fdbd845be2c5473544636f4a",
+      "evidenceHash": "2cb220d29eff0d4b644a7a7e12be752edcccd18b6414cd690c4500a1ae7f9271",
+      "action": "accept",
+      "issuerPatch": {
+        "symbol": "AEHL",
+        "cik": "1470683",
+        "securityType": "direct_equity",
+        "quotedShareClass": "Class A ordinary shares",
+        "marketCapMethod": "unreviewed",
+        "coverage": "partial",
+        "reviewedOn": "2026-12-01",
+        "scope": "Reviewed the October 1, 2026 SEC prospectus supplement for reported Class A and Class B share counts and subsequent capital events. Current issued shares after the active ATM are unreconciled; earlier entry windows remain unreviewed.",
+        "limitations": [
+          "Outstanding share classes must remain separate; no total issuer market capitalization estimate is made.",
+          "The October 1 ATM program can issue shares after the September 29 share observation; actual sales and current share count are not reconciled.",
+          "The $6 million convertible note and potential 12 million shares are not included as issued shares.",
+          "Public float is not established by this filing."
+        ],
+        "filings": {
+          "aehl-20261001-424b5": {
+            "accession": "0001493152-26-045257",
+            "form": "424B5",
+            "filedOn": "2026-10-01",
+            "acceptedAt": null,
+            "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/form424b5.htm",
+            "indexUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226045257/0001493152-26-045257-index.htm"
+          }
+        },
+        "observations": [
+          {
+            "id": "aehl-class-a-20260929",
+            "metric": "sharesOutstanding",
+            "value": 16459359,
+            "unit": "shares",
+            "asOf": "2026-09-29",
+            "shareBasisDate": "2026-08-07",
+            "basis": "reported",
+            "filingId": "aehl-20261001-424b5",
+            "shareClass": "Class A ordinary shares",
+            "precision": "exact",
+            "evidence": "The October 1, 2026 Form 424B5 reports 16,459,359 Class A ordinary shares outstanding as of September 29, 2026. The count is on the post-August 7, 2026 1-for-16 reverse-split basis."
+          },
+          {
+            "id": "aehl-class-b-20261001",
+            "metric": "sharesOutstanding",
+            "value": 2555497,
+            "unit": "shares",
+            "asOf": "2026-10-01",
+            "basis": "reported",
+            "filingId": "aehl-20261001-424b5",
+            "shareClass": "Class B ordinary shares",
+            "precision": "exact",
+            "evidence": "The October 1, 2026 Form 424B5 reports 2,555,497 Class B ordinary shares outstanding as of the date of the prospectus supplement; the August 7 reverse split applied to Class A shares."
+          }
+        ],
+        "events": [
+          {
+            "asOf": "2026-08-07",
+            "type": "reverse_split",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "Class A ordinary shares underwent a 1-for-16 reverse split. The recorded September 29 Class A share count is on the post-split basis."
+          },
+          {
+            "asOf": "2026-09-03",
+            "type": "private_placement",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "The prospectus supplement reports completion of a private placement of 15,000,000 Class A ordinary shares at $1.266 per share, plus warrants. The September 29 reported share count is subsequent to this issuance."
+          },
+          {
+            "asOf": "2026-10-01",
+            "type": "at_the_market_offering",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": true,
+            "description": "An ATM offering of up to $100 million in Class A ordinary shares began October 1. Whether shares were sold after the September 29 observation and the resulting current count are unverified."
+          },
+          {
+            "asOf": "2026-09-15",
+            "type": "conditional_conversion",
+            "filingId": "aehl-20261001-424b5",
+            "affectsShareBasis": false,
+            "description": "A $6 million convertible note closed September 15. The filing describes up to 12 million potential Class A shares upon conversion; these potential shares are not included in issued share counts."
+          }
+        ]
+      }
+    },
+    "reviewedOn": "2026-12-01"
   }
 }
