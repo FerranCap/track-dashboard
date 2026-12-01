@@ -166,7 +166,8 @@ class NewsContextTests(unittest.TestCase):
         rebuilt = build_context(dataset, articles, reviews, symbols, 48)
         self.assertEqual(generated, rebuilt)
         links = [link for trade in generated['trades'] for link in trade['articles']]
-        self.assertEqual(generated['counts']['trades'], len(dataset['trades']))
+        scoped_symbols = set(generated['scopedSymbols'])
+        self.assertEqual(generated['counts']['trades'], sum(trade['symbol'] in scoped_symbols for trade in dataset['trades']))
         self.assertEqual(generated['counts']['articles'], len(generated['articles']))
         self.assertEqual(generated['counts']['events'], len({article['eventId'] for article in generated['articles']}))
         self.assertEqual(generated['counts']['tradeArticleLinks'], len(links))

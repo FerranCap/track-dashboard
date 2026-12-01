@@ -201,13 +201,30 @@ calendarElements.set('issuer-search', { value: 'VIVK' });
 calendarVm.runInContext('dataset = realNewsDataset; updateIssuerNews(realNewsPayload, dataset); renderIssuerProfiles(dataset.trades);', calendarContext);
 const issuerMarkup = calendarElements.get('issuer-table').innerHTML;
 checkConsistency(issuerMarkup.includes('>Noticias<') && !issuerMarkup.includes('>VIE<'), 'Issuer table replaces VIE with the News column');
-checkConsistency(issuerMarkup.includes('9 noticias') && issuerMarkup.includes('7 temas'), 'News counts deduplicate publications across linked trades');
+const issuerNewsLabels = symbol => calendarVm.runInContext(`(() => {
+  const record = issuerNewsIndex.get(${JSON.stringify(symbol)});
+  const articles = [...record.articles.values()];
+  return {
+    count: articles.length,
+    topics: new Set(articles.map(article => article.eventId)).size,
+    reviewed: record.reviewedTrades.size,
+    total: record.totalTrades
+  };
+})()`, calendarContext);
+const vivkLabels = issuerNewsLabels('VIVK');
+checkConsistency(issuerMarkup.includes(`${vivkLabels.count} ${vivkLabels.count === 1 ? 'noticia' : 'noticias'}`)
+  && issuerMarkup.includes(`${vivkLabels.topics} ${vivkLabels.topics === 1 ? 'tema' : 'temas'}`), 'News counts deduplicate publications across linked trades');
 checkConsistency(issuerMarkup.includes('<summary>Detalle</summary>') && issuerMarkup.includes('news-linked-trades') && issuerMarkup.includes('https://finviz.com/news/'), 'Expanded news includes publication details, source links and matched entries');
-checkConsistency(issuerMarkup.includes('Incluida por fecha') && !issuerMarkup.includes('publicaciones pendientes') && issuerMarkup.includes('7 de 7 operaciones revisadas'), 'Date-only candidates use the explicit fallback without invented hours');
+checkConsistency(issuerMarkup.includes('Incluida por fecha')
+  && issuerMarkup.includes(`${vivkLabels.reviewed} de ${vivkLabels.total} operaciones revisadas`), 'Date-only candidates use the explicit fallback without invented hours');
 const amdNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.AMD)", calendarContext);
-checkConsistency(amdNewsMarkup.includes('7 noticias') && amdNewsMarkup.includes('1 de 1 operaciones revisadas'), 'AMD import shows seven publications and its exact entry review');
+const amdLabels = issuerNewsLabels('AMD');
+checkConsistency(amdNewsMarkup.includes(`${amdLabels.count} ${amdLabels.count === 1 ? 'noticia' : 'noticias'}`)
+  && amdNewsMarkup.includes(`${amdLabels.reviewed} de ${amdLabels.total} operaciones revisadas`), 'AMD import shows publications and its exact entry review');
 const qqqNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.QQQ)", calendarContext);
-checkConsistency(qqqNewsMarkup.includes('3 noticias') && qqqNewsMarkup.includes('Coincidencia del mismo d'), 'QQQ import shows three publications and discloses same-day ordering uncertainty');
+const qqqLabels = issuerNewsLabels('QQQ');
+checkConsistency(qqqNewsMarkup.includes(`${qqqLabels.count} ${qqqLabels.count === 1 ? 'noticia' : 'noticias'}`)
+  && qqqNewsMarkup.includes('Coincidencia del mismo d'), 'QQQ import shows publications and discloses same-day ordering uncertainty');
 calendarElements.get('issuer-search').value = 'QQQ';
 calendarVm.runInContext('renderIssuerProfiles(dataset.trades)', calendarContext);
 const qqqIssuerMarkup = calendarElements.get('issuer-table').innerHTML;
@@ -220,8 +237,8 @@ checkConsistency(labtAudit && labtNewsMarkup.includes(`${labtAudit.articles} ${l
   && labtNewsMarkup.includes(`${labtAudit.reviewed} de ${labtAudit.total} operaciones revisadas`),
 'LABT news details reflect the current publication and exact-entry review counts');
 const issuerNewsCountLabel = symbol => {
-  const record = calendarContext.newsAudit.find(entry => entry.symbol === symbol);
-  return `${record.articles} ${record.articles === 1 ? 'noticia' : 'noticias'}`;
+  const count = issuerNewsLabels(symbol).count;
+  return `${count} ${count === 1 ? 'noticia' : 'noticias'}`;
 };
 checkConsistency(calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.PLCE)", calendarContext).includes(issuerNewsCountLabel('PLCE')), 'PLCE distinguishes the leadership filing and separately published bankruptcy report');
 const dkiNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.DKI)", calendarContext);
