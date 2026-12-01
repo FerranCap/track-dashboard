@@ -85,7 +85,7 @@ const legalProfile = { incorporation_country: 'Canada', incorporation_jurisdicti
 dataset = { tickerProfiles: { LEGAL: legalProfile, OPSONLY: { operating_country: 'United States' } } };
 checkConsistency(tradeCountry({ symbol: 'LEGAL', country: 'China' }) === 'Canada', 'Country studies use incorporation despite conflicting operating country');
 checkConsistency(tradeCountry({ symbol: 'OPSONLY', country: 'United States' }) === '', 'Operating country cannot replace missing incorporation');
-const legalAudit = auditIssuerData({ trades: [{ symbol: 'LEGAL', date: '2026-11-05' }, { symbol: 'OPSONLY', date: '2026-11-05' }, { symbol: 'NEW', date: '2026-11-05' }], tickerProfiles: dataset.tickerProfiles });
+const legalAudit = auditIssuerData({ trades: [{ symbol: 'LEGAL', date: '2026-11-05' }, { symbol: 'OPSONLY', date: '2026-11-05' }, { symbol: 'NEW', date: '2026-11-05' }], tickerProfiles: dataset.tickerProfiles }, { events: [] });
 checkConsistency(!legalAudit.find(row => row.symbol === 'LEGAL').country, 'Missing jurisdiction and VIE do not make a known country unidentified');
 checkConsistency(legalAudit.filter(row => row.country).length === 2, 'Only missing incorporation countries count as unidentified');
 checkConsistency(incorporationCountry({ incorporation_country: 'unknown' }) === '' && incorporationCountry({ incorporation_country: 123 }) === '', 'Placeholder or invalid countries remain unidentified');
@@ -183,13 +183,13 @@ checkConsistency(calendarVm.runInContext("renderedCalendarCharts.get('compare-ch
 calendarElements.set('data-pending-search', { value: '' });
 calendarElements.set('data-pending-kind', { value: 'country' });
 calendarVm.runInContext(`
-  issuerAudit = auditIssuerData({ trades: [{ symbol: 'KNOWN', date: '2026-11-06' }], tickerProfiles: { KNOWN: { incorporation_country: 'Canada' } } });
+  issuerAudit = auditIssuerData({ trades: [{ symbol: 'KNOWN', date: '2026-11-06' }], tickerProfiles: { KNOWN: { incorporation_country: 'Canada' } } }, { events: [] });
   renderPendingIssuers();
 `, calendarContext);
 checkConsistency(calendarElements.get('data-pending-panel').hidden && !calendarElements.get('data-audit-complete').hidden, 'Fully identified incorporation countries hide the pending panel and show the completion badge even with other fields unknown');
 calendarElements.get('data-pending-search').value = 'NO_MATCH';
 calendarVm.runInContext(`
-  issuerAudit = auditIssuerData({ trades: [{ symbol: 'UNKNOWN', date: '2026-11-06' }], tickerProfiles: {} });
+  issuerAudit = auditIssuerData({ trades: [{ symbol: 'UNKNOWN', date: '2026-11-06' }], tickerProfiles: {} }, { events: [] });
   renderPendingIssuers();
 `, calendarContext);
 checkConsistency(!calendarElements.get('data-pending-panel').hidden && calendarElements.get('data-audit-complete').hidden, 'Unidentified tickers restore the panel even when the search has no matches');

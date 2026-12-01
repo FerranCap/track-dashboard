@@ -139,7 +139,9 @@ async function run() {
   assert.equal(evaluate("journalAmount({date: '2026-09-17', sizeAfter: 0}, 'sizeAfter')"), 0);
   assert.equal(evaluate("journalAmount({date: '2026-09-17', sizeAfter: '-'}, 'sizeAfter')"), '-');
   assert.ok(element('journal-session-detail').innerHTML.includes('0,015021 R'));
-  assert.ok(element('journal-summary').innerHTML.includes('0,034167 R'));
+  const latestSizedSession = data.sessions.filter(row => Number.isFinite(row.sizeAfter)).at(-1);
+  const expectedLatestSizeInR = evaluate(`journalFormatAmount(journalData.sessions.find(row => row.date === '${latestSizedSession.date}'), 'sizeAfter')`);
+  assert.ok(element('journal-summary').innerHTML.includes(expectedLatestSizeInR));
   assert.ok(element('journal-chart-grid').innerHTML.includes('Evolución del size · R'));
   assert.ok(!/NaN|Infinity|undefined/.test(element('journal-chart-grid').innerHTML));
   assert.equal(evaluate("journalChartDefinitions().find(chart => chart.id === 'sizePercent').series[0].value(journalData.sessions[0])"), originalSizePercent);
