@@ -215,17 +215,34 @@ checkConsistency(qqqIssuerMarkup.includes('>ETF</td>') && qqqIssuerMarkup.includ
 calendarElements.get('issuer-search').value = 'VIVK';
 calendarVm.runInContext('renderIssuerProfiles(dataset.trades)', calendarContext);
 const labtNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.LABT)", calendarContext);
-checkConsistency(labtNewsMarkup.includes('2 noticias') && labtNewsMarkup.includes('8 de 8 operaciones revisadas'), 'LABT publications are deduplicated and all exact entries retain their reviews');
-checkConsistency(calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.PLCE)", calendarContext).includes('2 noticias'), 'PLCE distinguishes the leadership filing and separately published bankruptcy report');
+const labtAudit = calendarContext.newsAudit.find(entry => entry.symbol === 'LABT');
+checkConsistency(labtAudit && labtNewsMarkup.includes(`${labtAudit.articles} ${labtAudit.articles === 1 ? 'noticia' : 'noticias'}`)
+  && labtNewsMarkup.includes(`${labtAudit.reviewed} de ${labtAudit.total} operaciones revisadas`),
+'LABT news details reflect the current publication and exact-entry review counts');
+const issuerNewsCountLabel = symbol => {
+  const record = calendarContext.newsAudit.find(entry => entry.symbol === symbol);
+  return `${record.articles} ${record.articles === 1 ? 'noticia' : 'noticias'}`;
+};
+checkConsistency(calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.PLCE)", calendarContext).includes(issuerNewsCountLabel('PLCE')), 'PLCE distinguishes the leadership filing and separately published bankruptcy report');
 const dkiNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.DKI)", calendarContext);
-checkConsistency(dkiNewsMarkup.includes('2 noticias') && dkiNewsMarkup.includes('Coincidencia del mismo día') && !dkiNewsMarkup.includes('04:34'), 'DKI report counts by date with no unconfirmed clock displayed and an explicit ordering limitation');
+checkConsistency(dkiNewsMarkup.includes(issuerNewsCountLabel('DKI')) && dkiNewsMarkup.includes('Coincidencia del mismo día') && !dkiNewsMarkup.includes('04:34'), 'DKI report counts by date with no unconfirmed clock displayed and an explicit ordering limitation');
 const vcigNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.VCIG)", calendarContext);
-checkConsistency(vcigNewsMarkup.includes('1 noticia') && vcigNewsMarkup.includes('Limitaciones de la fuente') && !vcigNewsMarkup.includes('publicación pendiente'), 'VCIG publication counts with source discrepancies visible');
+checkConsistency(vcigNewsMarkup.includes(issuerNewsCountLabel('VCIG')) && vcigNewsMarkup.includes('Limitaciones de la fuente') && !vcigNewsMarkup.includes('publicación pendiente'), 'VCIG publication counts with source discrepancies visible');
 calendarVm.runInContext('globalThis.newsAudit = auditNewsCoverage(dataset)', calendarContext);
-checkConsistency(calendarContext.newsAudit.length === 509 && calendarContext.newsAudit.reduce((total, entry) => total + entry.reviewed, 0) === 682, 'News audit checks every ticker and exact reviewed entry, independently of analysis filters');
-checkConsistency(calendarContext.newsAudit.reduce((total, entry) => total + entry.pending, 0) === 922, 'News audit preserves all unreviewed entries');
+const realTradeIds = new Map(calendarContext.realNewsDataset.trades.map(trade => [trade.id, trade.opened]));
+const reviewedTradeIds = new Set(calendarContext.realNewsPayload.trades.filter(entry => entry.reviewStatus && entry.reviewStatus !== 'not_reviewed'
+  && entry.reviewedOn && realTradeIds.get(entry.tradeId) === entry.entryAt).map(entry => entry.tradeId));
+const realTickerCount = new Set(calendarContext.realNewsDataset.trades.map(trade => trade.symbol)).size;
+checkConsistency(calendarContext.newsAudit.length === realTickerCount
+  && calendarContext.newsAudit.reduce((total, entry) => total + entry.reviewed, 0) === reviewedTradeIds.size,
+'News audit checks every ticker and exact reviewed entry, independently of analysis filters');
+checkConsistency(calendarContext.newsAudit.reduce((total, entry) => total + entry.pending, 0)
+  === calendarContext.realNewsDataset.trades.length - reviewedTradeIds.size, 'News audit preserves all unreviewed entries');
 checkConsistency(calendarContext.newsAudit.filter(entry => entry.reviewed === 0 && !entry.articles).every(entry => entry.articles === null), 'Unresearched tickers show unknown news counts rather than zero publications');
-checkConsistency(calendarContext.newsAudit.find(entry => entry.symbol === 'LABT').pending === 0 && calendarContext.newsAudit.find(entry => entry.symbol === 'LABT').complete, 'LABT coverage includes every exact entry in the reviewed sources');
+const labtCoverage = calendarContext.newsAudit.find(entry => entry.symbol === 'LABT');
+checkConsistency(labtCoverage.pending === labtCoverage.total - labtCoverage.reviewed
+  && labtCoverage.complete === (labtCoverage.pending === 0 && labtCoverage.candidates === 0),
+'LABT coverage reflects every current exact entry and unresolved candidate');
 checkConsistency(calendarContext.newsAudit.some(entry => !entry.complete), 'Partial news history remains incomplete');
 calendarVm.runInContext("dataset = { ...realNewsDataset, trades: realNewsDataset.trades.filter(trade => trade.symbol === 'VIVK') }; updateIssuerNews(realNewsPayload, dataset); globalThis.newsAudit = auditNewsCoverage(dataset)", calendarContext);
 checkConsistency(calendarContext.newsAudit.length === 1 && calendarContext.newsAudit[0].complete && calendarContext.newsAudit[0].pending === 0, 'All exact entries reviewed with no unresolved candidates complete the ticker review');

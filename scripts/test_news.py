@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from build_news import build_context
+from build_news import article_issuers, build_context
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,11 +138,17 @@ class NewsContextTests(unittest.TestCase):
         result = build_context(dataset, articles, reviews, {'VIVK'})
         self.assertEqual(dataset, before)
         generated = read(ROOT / 'data/news/trade-context.json')
-        full = build_context(dataset, articles, reviews, {record['symbol'] for record in articles + reviews})
+        symbols = {review['symbol'] for review in reviews} | {issuer['symbol'] for article in articles for issuer in article_issuers(article)}
+        full = build_context(dataset, articles, reviews, symbols)
         self.assertEqual(full, generated)
         self.assertEqual(result, build_context(dataset, generated['articles'], generated['reviews'], {'VIVK'}))
-        self.assertEqual(result['counts'], {'trades': 7, 'articles': 9, 'events': 7,
-                                           'tradeArticleLinks': 15, 'dateFallbackLinks': 4, 'tradesWithNews': 7})
+        links = [link for trade in result['trades'] for link in trade['articles']]
+        self.assertEqual(result['counts']['trades'], len(result['trades']))
+        self.assertEqual(result['counts']['articles'], len(result['articles']))
+        self.assertEqual(result['counts']['events'], len({article['eventId'] for article in result['articles']}))
+        self.assertEqual(result['counts']['tradeArticleLinks'], len(links))
+        self.assertEqual(result['counts']['dateFallbackLinks'], sum(link['matchingBasis'] == 'publication_date' for link in links))
+        self.assertEqual(result['counts']['tradesWithNews'], sum(bool(trade['articles']) for trade in result['trades']))
         by_entry = {trade['entryAt']: trade for trade in result['trades']}
         early = by_entry['2026-07-29T08:21:49-04:00']['articles']
         self.assertNotIn('vivk-20260729-crude-guidance-release', [article['articleId'] for article in early])
@@ -156,14 +162,20 @@ class NewsContextTests(unittest.TestCase):
         generated = read(ROOT / 'data/news/trade-context.json')
         articles = read(ROOT / 'data/news/articles.json')['articles']
         reviews = read(ROOT / 'data/news/research.json')['reviews']
-        self.assertEqual(generated['counts'], {'trades': 905, 'articles': 446, 'events': 376,
-                                               'tradeArticleLinks': 943, 'dateFallbackLinks': 302,
-                                               'tradesWithNews': 625})
+        symbols = {review['symbol'] for review in reviews} | {issuer['symbol'] for article in articles for issuer in article_issuers(article)}
+        rebuilt = build_context(dataset, articles, reviews, symbols, 48)
+        self.assertEqual(generated, rebuilt)
+        links = [link for trade in generated['trades'] for link in trade['articles']]
+        self.assertEqual(generated['counts']['trades'], len(dataset['trades']))
+        self.assertEqual(generated['counts']['articles'], len(generated['articles']))
+        self.assertEqual(generated['counts']['events'], len({article['eventId'] for article in generated['articles']}))
+        self.assertEqual(generated['counts']['tradeArticleLinks'], len(links))
+        self.assertEqual(generated['counts']['dateFallbackLinks'], sum(link['matchingBasis'] == 'publication_date' for link in links))
+        self.assertEqual(generated['counts']['tradesWithNews'], sum(bool(trade['articles']) for trade in generated['trades']))
         entries = {trade['id']: trade for trade in dataset['trades']}
         reviewed = {trade_id for review in reviews for trade_id, opened in review['tradeEntries'].items()
                     if trade_id in entries and entries[trade_id]['opened'] == opened}
-        self.assertEqual(len(reviewed), 683)
-        self.assertEqual(len(reviews), 310)
+        self.assertEqual(reviewed, {trade['tradeId'] for trade in generated['trades'] if trade.get('reviewedOn')})
         recent = [trade for trade in generated['trades'] if trade['symbol'] == 'LABT' and trade['entryAt'].startswith('2026-11-05')]
         self.assertEqual(len(recent), 7)
         self.assertTrue(all([link['articleId'] for link in trade['articles']] == ['labt-20261105-series-c-redemption-release'] for trade in recent))

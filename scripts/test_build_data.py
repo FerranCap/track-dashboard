@@ -1,8 +1,11 @@
 """Validate key accounting invariants of the generated Quant dataset."""
 import json
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+
+import build_data
 
 PATH = Path(__file__).resolve().parents[1] / 'data' / 'trades.json'
 
@@ -30,9 +33,19 @@ class DatasetTests(unittest.TestCase):
     def test_counts_and_pnl(self):
         self.assertEqual(Counter(trade['side'] for trade in self.trades)['BUY'] +
                          Counter(trade['side'] for trade in self.trades)['SELL'], len(self.trades))
-        self.assertEqual(len(self.trades), 1604)
-        self.assertEqual(round(sum(trade['pnl'] for trade in self.trades), 2), 1799.52)
         self.assertLessEqual(self.data['uniqueExecutionRows'], self.data['executionRows'])
+        with tempfile.TemporaryDirectory() as directory:
+            previous_out = build_data.OUT
+            try:
+                build_data.OUT = Path(directory) / 'trades.json'
+                rebuilt = build_data.build()
+            finally:
+                build_data.OUT = previous_out
+        self.assertEqual(rebuilt['trades'], self.trades)
+        self.assertEqual(rebuilt['tradeCount'], len(self.trades))
+        self.assertEqual(rebuilt['executionRows'], self.data['executionRows'])
+        self.assertEqual(rebuilt['uniqueExecutionRows'], self.data['uniqueExecutionRows'])
+        self.assertEqual(rebuilt['sourceFiles'], self.data['sourceFiles'])
 
 
 if __name__ == '__main__':

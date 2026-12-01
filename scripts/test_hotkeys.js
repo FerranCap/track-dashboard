@@ -6,6 +6,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const original = fs.readFileSync(path.join(root, 'data/hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk'));
+const journal = JSON.parse(fs.readFileSync(path.join(root, 'data/journal.json'), 'utf8'));
+const latestSizedSession = journal.sessions.filter(session => session.status === 'evaluated' && Number.isFinite(session.sizeAfter))
+  .sort((left, right) => right.date.localeCompare(left.date))[0];
+const expectedRiskScale = latestSizedSession.sizeAfter.toFixed(3);
+const expectedRiskScaleDate = latestSizedSession.date.split('-').reverse().join('/');
 const elements = new Map();
 const storage = new Map();
 let downloads = [];
@@ -52,8 +57,8 @@ async function run() {
   assert.equal(evaluate('hotkeysSelectedId'), '');
   assert.equal(element('hotkeys-variables-panel').hidden, false);
   assert.equal(element('hotkeys-editor-panel').hidden, false);
-  assert.equal(element('hotkeys-risk-scale').value, '5.858');
-  assert.ok(element('hotkeys-risk-scale-note').textContent.includes('30/11/2026'));
+  assert.equal(element('hotkeys-risk-scale').value, expectedRiskScale);
+  assert.ok(element('hotkeys-risk-scale-note').textContent.includes(expectedRiskScaleDate));
   assert.equal(element('hotkeys-variable-risk-b').value, '12');
   assert.equal(element('hotkeys-variable-risk-c').value, '8');
   assert.equal(element('hotkeys-editor-content').hidden, true);
@@ -311,7 +316,7 @@ async function run() {
   await evaluate('hotkeysLoadJournalSize()');
   context.pnlDisplayUnit = 'r';
   evaluate('hotkeysRenderVariables()');
-  assert.equal(element('hotkeys-risk-scale').value, '5.858', 'RiskScale displays canonical USD with three decimals regardless of the display unit');
+  assert.equal(element('hotkeys-risk-scale').value, expectedRiskScale, 'RiskScale displays canonical USD with three decimals regardless of the display unit');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/update-dashboard.yml'), 'utf8');
   assert.ok(html.includes('href="#hotkeys" data-view="hotkeys"'));

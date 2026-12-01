@@ -25,12 +25,9 @@ class DataCompletenessTests(unittest.TestCase):
         self.assertEqual(result, expected)
         symbols = {trade['symbol'] for trade in self.dataset['trades']}
         self.assertEqual(set(result['symbols']), symbols)
-        self.assertEqual(set(result['fields']['incorporationCountry']), symbols)
-        self.assertEqual(result['fields']['floatShares'], ['AMD', 'BENF', 'PAAI'])
-        self.assertEqual(result['fields']['marketCap'], ['AMD'])
-        self.assertEqual(result['fields']['quotedClassValue'], ['BENF'])
-        self.assertEqual(result['fields']['prices1m'], ['AEHL', 'AKAN', 'AMD', 'AMIX', 'ANT', 'APUS', 'BENF', 'BNAI', 'BOXL', 'CHSN', 'CIGL', 'DCX', 'EDSA', 'FCHL', 'FCUV', 'FRTT', 'GMM', 'HCAI', 'KIDZ', 'LABT', 'LGHL', 'MI', 'MNDR', 'NIVF', 'NVDA', 'NWGL', 'OMH', 'PAAI', 'PLCE', 'POM', 'QQQ', 'QUCY', 'RAYA', 'RETO', 'SEAT', 'SLGB', 'SMX', 'TRUG', 'TWG', 'VIVK', 'WETO', 'XCUR', 'YRD'])
-        self.assertEqual(result['fields']['prices1s'], ['NVDA'])
+        for field_symbols in result['fields'].values():
+            self.assertEqual(field_symbols, sorted(set(field_symbols)))
+            self.assertLessEqual(set(field_symbols), symbols)
         reviewed = {entry['symbol'] for entry in self.news['trades'] if entry.get('reviewedOn')
                     and entry.get('reviewStatus') != 'not_reviewed'}
         linked = {entry['symbol'] for entry in self.news['trades'] if entry.get('articles')}

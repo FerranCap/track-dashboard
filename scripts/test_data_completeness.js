@@ -16,7 +16,12 @@ assert.equal((host.innerHTML.match(/<progress /g) || []).length, 16);
 assert.match(host.innerHTML, /Noticias/);
 assert.match(host.innerHTML, /Con datos/);
 assert.match(host.innerHTML, /Sin datos/);
-assert.match(host.innerHTML, /3 \/ 509 · 0,6 %/);
+const floatCount = payload.fields.floatShares.length;
+const tickerCount = payload.symbols.length;
+const floatPercent = tickerCount
+  ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(floatCount / tickerCount * 100)
+  : '0';
+assert.ok(host.innerHTML.includes(`${floatCount} / ${tickerCount} · ${floatPercent} %`));
 assert.match(host.innerHTML, /sin aplicar filtros/);
 assert.match(host.innerHTML, /sin noticias encontradas también cuenta/);
 run('updateDataCompleteness({...payload, sourceGeneratedAt:"stale"}, source); renderDataCompleteness()');
