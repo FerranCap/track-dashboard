@@ -12,7 +12,8 @@ const context = vm.createContext({ console, Intl, Set, Date, source, payload,
 vm.runInContext(fs.readFileSync(path.join(root, 'data-completeness.js'), 'utf8'), context);
 const run = code => vm.runInContext(code, context);
 run('updateDataCompleteness(payload, source); renderDataCompleteness()');
-assert.equal((host.innerHTML.match(/<progress /g) || []).length, 16);
+assert.equal((host.innerHTML.match(/<progress /g) || []).length, run('dataCompletenessFields.length'));
+assert.equal(run('dataCompletenessFields.some(([key]) => key === "prices1s")'), false);
 assert.match(host.innerHTML, /Noticias/);
 assert.match(host.innerHTML, /Con datos/);
 assert.match(host.innerHTML, /Sin datos/);

@@ -13,13 +13,22 @@ from build_price_charts import check, validate_series, executions
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def indexed_browser_files(index):
+    paths = {'data/prices/index.json'}
+    for sessions in index['tickers'].values():
+        for session in sessions.values():
+            paths.update(source['file'] for source in session['sources'])
+            paths.add(session['executionsFile'])
+    return paths
+
+
 class PriceChartTests(unittest.TestCase):
     def test_generated_sources_preserve_fixed_point_prices_and_counts(self):
         index = json.loads((ROOT / 'data/prices/index.json').read_text(encoding='utf-8'))
         session = index['tickers']['BENF']['2026-11-24']
         self.assertEqual({s['dataset']: s['barCount'] for s in session['sources']},
                          {'XNAS.ITCH': 703, 'XNAS.BASIC': 695, 'EQUS.MINI': 576})
-        self.assertEqual(check(), 355)
+        self.assertEqual(check(), len(indexed_browser_files(index)))
         for source in session['sources']:
             path = ROOT / source['file']
             self.assertTrue(path.is_relative_to(ROOT / 'data/prices/tickers/BENF/2026-11-24'))
@@ -53,12 +62,15 @@ class PriceChartTests(unittest.TestCase):
             validate_series(invalid)
 
     def test_website_package_contains_only_indexed_browser_files(self):
+        index = json.loads((ROOT / 'data/prices/index.json').read_text(encoding='utf-8'))
+        expected = indexed_browser_files(index)
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory)
-            self.assertEqual(check(destination=destination), 355)
-            self.assertEqual(check(destination), 355)
+            self.assertEqual(check(destination=destination), len(expected))
+            self.assertEqual(check(destination), len(expected))
             files = [path for path in destination.rglob('*') if path.is_file()]
-            self.assertEqual(len(files), 355)
+            actual = {path.relative_to(destination).as_posix() for path in files}
+            self.assertEqual(actual, expected)
             self.assertTrue(all(path.suffix == '.json' for path in files))
             self.assertFalse(any(path.name.endswith('.manifest.json') for path in files))
 
