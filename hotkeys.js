@@ -1,7 +1,7 @@
 'use strict';
 
 const HOTKEYS_SOURCE = 'data/hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk';
-const HOTKEYS_DAILY_STOP_MULTIPLIER = 30;
+const HOTKEYS_DAILY_STOP_MULTIPLIER = 17;
 const HOTKEYS_STORAGE = 'track-das-hotkeys-v12';
 const HOTKEYS_UPDATED_ON = '2026-11-23';
 const HOTKEYS_ROUTE_RULE = 'if(Last<1){Route=EDGAL;}else{Route=SAGEREB;}';

@@ -9,7 +9,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261201-watchlist-spikes-15">
+  <link rel="stylesheet" href="styles.css?v=20261201-storage-sizes-6">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -114,7 +114,7 @@
 </div>
 -->
 <div class="nav-group" role="group" aria-labelledby="nav-data">
-<div id="nav-data" class="nav-caption">DATOS</div>
+<a id="nav-data" class="nav-caption nav-caption-link" href="#data-home" data-view="data-home">DATOS</a>
 <a href="#data" data-view="data">
 <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
 <span>Tickers</span>
@@ -515,6 +515,76 @@
 </div>
 </section>
 </div>
+<div id="view-data-home" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel data-architecture-panel">
+<div class="panel-head"><div><h2>Cómo se procesa la base de datos</h2><small>Del dato de origen a las vistas que utiliza el dashboard.</small></div></div>
+<div class="architecture-flow" aria-label="Pipeline de procesamiento de datos">
+<article class="architecture-stage"><span class="architecture-step">01 · ORIGEN</span><h3>Fuentes revisadas</h3><ul><li><code>data/*.csv</code><span>Trades Quant y broker</span></li><li><code>data/reference/</code> · <code>data/sec/</code><span>Fichas de emisores y evidencia SEC</span></li><li><code>data/news/</code> · <code>data/spikes/</code><span>Noticias revisadas y eventos</span></li><li><code>data/prices/tickers/</code><span>Descargas DBN, Parquet y manifiestos</span></li><li><code>journal.json</code> · <code>session-risk.json</code><span>Diario y riesgo histórico</span></li></ul></article>
+<div class="architecture-connector" aria-hidden="true"><span>→</span></div>
+<article class="architecture-stage"><span class="architecture-step">02 · PROCESO</span><h3>Constructores</h3><ul><li><code>build_data.py</code><span>Consolida operaciones</span></li><li><code>build_news.py</code> · <code>build_sec_capital.py</code><span>Enlaza contexto y capital revisados</span></li><li><code>build_price_charts.py</code><span>Valida Parquet y prepara charts</span></li><li><code>build_data_completeness.py</code><span>Calcula presencia de datos</span></li></ul></article>
+<div class="architecture-connector" aria-hidden="true"><span>→</span></div>
+<article class="architecture-stage"><span class="architecture-step">03 · SALIDAS</span><h3>Datos consolidados</h3><ul><li><code>data/trades.json</code><span>Operaciones construidas desde CSV</span></li><li><code>data/news/trade-context.json</code><span>Noticias enlazadas a trades</span></li><li><code>data/sec/trade-capital.json</code><span>Referencias de capital para trades</span></li><li><code>data/prices/index.json</code><span>Índice de precios; charts por ticker y sesión</span></li><li><code>data/reference/data-completeness.json</code><span>Inventario de cobertura</span></li></ul></article>
+<div class="architecture-connector" aria-hidden="true"><span>→</span></div>
+<article class="architecture-stage architecture-query"><span class="architecture-step">04 · CONSULTAS</span><h3><code>build_query_data.py</code></h3><p>Combina trades, noticias, SEC, riesgo, precios y spikes.</p><ul><li><code>data/generated/manifest.json</code><span>Hashes y dependencias</span></li><li><code>trade-index.json</code> · <code>spike-index.json</code></li><li><code>tickers/</code> · <code>sessions/</code></li><li><code>news/</code> · <code>similarity-index.json</code></li></ul><small>Esta capa se puede reconstruir; no editar sus archivos a mano.</small></article>
+<div class="architecture-connector" aria-hidden="true"><span>→</span></div>
+<article class="architecture-stage architecture-web"><span class="architecture-step">05 · USO</span><h3>Dashboard</h3><p><code>index.html</code> y los scripts cargan los índices preparados y consultan los archivos detallados según la vista y el ticker.</p><p class="architecture-note">Los filtros pueden recalcular métricas cuando no encajan con un resumen preparado.</p></article>
+</div>
+<div class="architecture-routes" aria-label="Rutas concretas de procesamiento">
+<div class="architecture-route-head"><span>ENTRADA</span><span>PROCESO</span><span>SALIDA</span></div>
+<div class="architecture-route"><code>Quant y broker CSV</code><span>→ <code>build_data.py</code> →</span><code>data/trades.json</code></div>
+<div class="architecture-route"><code>capital-history.json + trades.json</code><span>→ <code>build_sec_capital.py</code> →</span><code>data/sec/trade-capital.json</code></div>
+<div class="architecture-route"><code>articles.json + research.json + trades.json</code><span>→ <code>build_news.py</code> →</span><code>data/news/trade-context.json</code></div>
+<div class="architecture-route"><code>Snapshot de Drive + spikes/events.csv</code><span>→ <code>import_spikes.py</code> →</span><code>spikes/events.csv</code> canónico</div>
+<div class="architecture-route"><code>spikes/events.csv</code><span>→ <code>build_query_data.py</code> →</span><code>data/generated/spike-index.json</code></div>
+<div class="architecture-route"><code>Databento + job explícito</code><span>→ <code>update_data.py prices</code> · preflight y descarga →</span><code>DBN + Parquet + manifest</code></div>
+<div class="architecture-route"><code>Parquet validado</code><span>→ <code>build_price_charts.py</code> →</span><code>data/prices/index.json + chart.json</code></div>
+<div class="architecture-route"><code>Trades + perfiles + news + SEC + precios</code><span>→ <code>build_data_completeness.py</code> →</span><code>data/reference/data-completeness.json</code></div>
+<div class="architecture-route"><code>Trades + news + SEC + riesgo + precios + spikes</code><span>→ <code>build_query_data.py</code> →</span><code>data/generated/</code></div>
+</div>
+</section>
+<section class="section panel data-architecture-panel">
+<div class="panel-head"><div><h2>Mapa de carpetas</h2><small>Qué se guarda en cada zona de <code>data/</code>.</small></div></div>
+<div class="architecture-folders">
+<div class="architecture-storage-map" id="architecture-storage-map" aria-label="Arbol de carpetas con contenido y peso en disco">
+<div class="storage-map-head"><span>ARBOL DE CARPETAS</span><span>CONTENIDO</span><span>PESO EN DISCO</span></div>
+<div class="storage-map-row storage-map-total" data-storage-row="totalBytes"><code class="storage-tree-root">data/</code><span>Tama&#241;o total del directorio de datos</span><div class="storage-map-weight"><strong data-storage-value="totalBytes">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row" data-storage-row="files.tradeExports"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">*.csv</span></code><span>Exportaciones originales de trades</span><div class="storage-map-weight"><strong data-storage-value="files.tradeExports">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row" data-storage-row="files.trades"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">trades.json</span></code><span>Trades consolidados; salida de build_data.py</span><div class="storage-map-weight"><strong data-storage-value="files.trades">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row" data-storage-row="files.journal"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">journal.json</span></code><span>Snapshot importado del diario</span><div class="storage-map-weight"><strong data-storage-value="files.journal">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row" data-storage-row="files.sessionRisk"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">session-risk.json</span></code><span>Historial de riesgo por sesi&#243;n</span><div class="storage-map-weight"><strong data-storage-value="files.sessionRisk">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.spikes"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">spikes/</span></code><span>Registro can&#243;nico de eventos spike</span><div class="storage-map-weight"><strong data-storage-value="directories.spikes">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.spikeEvents"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">events.csv</span></code><span>Eventos por fecha y ticker</span><div class="storage-map-weight"><strong data-storage-value="files.spikeEvents">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.source-imports"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">source-imports/</span></code><span>Archivos originales de importaci&#243;n</span><div class="storage-map-weight"><strong data-storage-value="directories.source-imports">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.reference"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">reference/</span></code><span>Perfiles de emisores e inventario de datos</span><div class="storage-map-weight"><strong data-storage-value="directories.reference">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.tickerProfiles"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">ticker-profiles.csv</span></code><span>Ficha can&#243;nica por ticker</span><div class="storage-map-weight"><strong data-storage-value="files.tickerProfiles">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.dataCompleteness"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">data-completeness.json</span></code><span>Presencia de campos; generado</span><div class="storage-map-weight"><strong data-storage-value="files.dataCompleteness">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.sec"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">sec/</span></code><span>Evidencia de capital y referencias SEC</span><div class="storage-map-weight"><strong data-storage-value="directories.sec">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.capitalHistory"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">capital-history.json</span></code><span>Historial revisado; fuente de verdad</span><div class="storage-map-weight"><strong data-storage-value="files.capitalHistory">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.tradeCapital"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">trade-capital.json</span></code><span>Referencias para trades; generado</span><div class="storage-map-weight"><strong data-storage-value="files.tradeCapital">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.news"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">news/</span></code><span>Publicaciones curadas y contexto de trades</span><div class="storage-map-weight"><strong data-storage-value="directories.news">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.newsArticles"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">articles.json</span></code><span>Publicaciones conservadas</span><div class="storage-map-weight"><strong data-storage-value="files.newsArticles">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.newsResearch"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">research.json</span></code><span>Revisiones y decisiones</span><div class="storage-map-weight"><strong data-storage-value="files.newsResearch">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.tradeContext"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">trade-context.json</span></code><span>Enlaces a trades; generado</span><div class="storage-map-weight"><strong data-storage-value="files.tradeContext">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.prices"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">prices/</span></code><span>Precios descargados, normalizados e indexados</span><div class="storage-map-weight"><strong data-storage-value="directories.prices">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.pricesTickers"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">tickers/</span></code><span>DBN, Parquet, manifiestos y charts por ticker o lote</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.pricesTickers">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.priceIndex"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">index.json</span></code><span>Indice de charts por ticker y sesion; generado</span><div class="storage-map-weight"><strong data-storage-value="files.priceIndex">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.generated"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">generated/</span></code><span>Capa reconstruible para consultas</span><div class="storage-map-weight"><strong data-storage-value="directories.generated">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.queryManifest"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">manifest.json</span></code><span>Hashes y dependencias de entradas y salidas</span><div class="storage-map-weight"><strong data-storage-value="files.queryManifest">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.tradeIndex"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">trade-index.json</span></code><span>Consultas de trades</span><div class="storage-map-weight"><strong data-storage-value="files.tradeIndex">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.spikeIndex"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">spike-index.json</span></code><span>Consultas de eventos spike</span><div class="storage-map-weight"><strong data-storage-value="files.spikeIndex">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.generatedTickers"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">tickers/</span></code><span>Resumenes preparados por ticker</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.generatedTickers">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.generatedSessions"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">sessions/</span></code><span>Resumenes preparados por sesion</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.generatedSessions">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.updates"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">updates/</span></code><span>Estado, paquetes y evidencia de actualizacion</span><div class="storage-map-weight"><strong data-storage-value="directories.updates">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.updatePacket"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">review-packet.json</span></code><span>Paquete de trabajo acotado</span><div class="storage-map-weight"><strong data-storage-value="files.updatePacket">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-row="directories.hotkeys"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">hotkeys/</span></code><span>Archivos fuente DAS</span><div class="storage-map-weight"><strong data-storage-value="directories.hotkeys">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.hotkeysV14"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">RRS_Setup_RiskScale_TradeSize_v14.htk</span></code><span>Version fuente activa</span><div class="storage-map-weight"><strong data-storage-value="files.hotkeysV14">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder storage-map-last-root" data-storage-row="directories.research"><code class="storage-tree-path"><span class="storage-tree-branch">&#9492;&#9472;&#9472;</span><span class="storage-tree-name">research/</span></code><span>Archivo historico; no carga en la web activa</span><div class="storage-map-weight"><strong data-storage-value="directories.research">Calculando&#8230;</strong></div></div>
+<p id="architecture-storage-status" class="architecture-storage-status" role="status">Midiendo el tama&#241;o en disco del repositorio&#8230;</p>
+</div>
+<div class="architecture-rules"><article><h3>Fuentes de verdad</h3><p>CSV de trades, perfiles revisados, evidencia SEC, noticias curadas, eventos de spikes, precios con manifiestos, diario y riesgo. Las decisiones revisadas se conservan junto a su evidencia.</p></article><article><h3>Resultados reconstruibles</h3><p><code>trades.json</code>, contextos vinculados, charts, índices de precios, inventario y <code>data/generated/</code> se regeneran con scripts. Si cambia una fuente, se ejecutan sus constructores y después el constructor de consultas.</p></article><article><h3>Actualizaciones</h3><p><code>scripts/update_data.py</code> coordina revisiones y lotes. Databento se solicita con el comando <code>prices</code>, preflight de coste y <code>--execute-download</code>. Los archivos de <code>data/updates/</code> guardan el progreso, no son la base que consulta la web.</p></article></div>
+</div>
+</section>
+</div>
 <div id="view-data" class="view" aria-labelledby="page-title" hidden>
 <section class="section panel">
 <div class="panel-head"><div><h2 class="data-audit-heading">Identificación de tickers <span id="data-audit-complete" class="data-audit-complete" role="status" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>100 % identificados</span></h2><small>Comprobación de los tickers en trades y spikes, sin aplicar los filtros de análisis.</small></div><button id="data-check-pending" type="button" disabled>Actualizar comprobación</button></div>
@@ -788,6 +858,7 @@
 <script src="filters.js?v=20261115-european-dates-14" defer></script>
 <script src="sec-capital.js?v=20261127-1" defer></script>
 <script src="data-completeness.js?v=20261127-1" defer></script>
+<script src="data-architecture.js?v=20261201-storage-sizes-1" defer></script>
 <script src="news.js?v=20261128-query-1" defer></script>
 <script src="swing.js?v=20261110-historical-r-66" defer></script>
 <script src="projection.js?v=20261117-average-size-2" defer></script>
@@ -795,9 +866,9 @@
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
 <script src="watchlist.js?v=20261201-watchlist-spikes-10" defer></script>
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
-<script src="hotkeys.js?v=20261123-4" defer></script>
+<script src="hotkeys.js?v=20261201-daily-stop-17" defer></script>
 <script src="spikes.js?v=20261201-2" defer></script>
-<script src="workspace.js?v=20261201-spikes-3" defer>
+<script src="workspace.js?v=20261201-data-tab-1" defer>
 </script>
 <script src="dashboard.js?v=20261201-spikes-1" defer>
 </script>

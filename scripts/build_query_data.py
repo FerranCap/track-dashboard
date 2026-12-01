@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from query_freshness import marker, sync_source_marker, version_path
+from build_storage_sizes import build as build_storage_sizes
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
@@ -291,6 +292,8 @@ def build(root=ROOT, check=False):
             changed.append(name)
             if not check: path.unlink()
     if check and changed: raise ValueError(f'Generated artifacts stale: {len(changed)} file(s)')
+    if not check:
+        build_storage_sizes(root)
     return {'files': len(expected), 'changed': len(changed)}
 
 

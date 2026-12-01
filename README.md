@@ -153,7 +153,7 @@ The Hotkeys status shows the source update date (November 23, 2026), including a
 
 Browser configuration remains under `track-das-hotkeys-v12` to preserve edits. Saved v12 trading scripts using EDGAL migrate once to the conditional routing rule, preserving sizing, shortcuts, labels, prices, and custom routes. The saved `routingVersion` marker prevents repeat migration. Older v11 storage remains untouched. Generating or updating this project does not install the file in DAS or publish the website.
 
-The v14 defaults use `$RiskMultiplier=8` for C and Entry C, and `12` for B and Entry B. Shares equal `$RiskScale * $RiskMultiplier / ABS($StopPrice - $EntryPrice)`, using Bid for long entries and Ask for short entries. Saved browser settings adopt these four multipliers once, marked by `riskDefaultsVersion`, preserving other parameters and later multiplier edits. The read-only daily stop reference displays `30 * RiskScale` for the next session.
+The v14 defaults use `$RiskMultiplier=8` for C and Entry C, and `12` for B and Entry B. Shares equal `$RiskScale * $RiskMultiplier / ABS($StopPrice - $EntryPrice)`, using Bid for long entries and Ask for short entries. Saved browser settings adopt these four multipliers once, marked by `riskDefaultsVersion`, preserving other parameters and later multiplier edits. The read-only daily stop reference displays `17 * RiskScale` for the next session.
 
 Entry B and Entry C always use an entry factor of 1 for long and short positions. The factor controls are removed; loading saved settings and saving scripts removes legacy numeric entry factors without changing the B/C risk multipliers.
 

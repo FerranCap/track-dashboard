@@ -138,7 +138,7 @@ When the user submits a completed Entrada screenshot for recording:
 
 ## Journal-driven session risk
 
-The user has authorized ongoing updates of the daily stop (R) from the journal: `R = 30 * RiskScale`, in USD. `RiskScale` is the evaluated journal `sizeAfter` used as the Hotkeys reference, not the execution `sizing` score or the previous R. After recording or correcting an evaluated journal session, reconcile its size calculation and update `data/session-risk.json` as part of the same workflow; no new permission is required for each update.
+The user has authorized ongoing updates of the daily stop (R) from the journal: `R = 17 * RiskScale`, in USD, effective from 2026-12-02. `RiskScale` is the evaluated journal `sizeAfter` used as the Hotkeys reference, not the execution `sizing` score or the previous R. Preserve earlier effective risk values and their historical USD/R conversions. After recording or correcting an evaluated journal session, reconcile its size calculation and update `data/session-risk.json` as part of the same workflow; no new permission is required for each update.
 
 - Use the full-precision `sizeAfter` to calculate R; round only display amounts. For example, the 2026-11-20 `sizeAfter` of `5.148524522850525` gives R of `154.45573568551575` USD, displayed as 154.46 USD.
 - The resulting R applies to the next trading session, not retroactively to the session that generated the journal score. Preserve the R actually effective for earlier sessions and their historical USD/R conversions. The initial transition is effective 2026-11-23, using the evaluated journal sizeAfter from 2026-11-20.

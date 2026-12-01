@@ -1309,6 +1309,38 @@
       "sizeBefore": 5.8582407327294135,
       "sizeAfter": 5.8582407327294135,
       "sizeAdded": 0
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-01"
+      },
+      "status": "evaluated",
+      "date": "2026-12-01",
+      "rest": 0,
+      "energy": 0,
+      "stress": 0,
+      "wellbeing": 0,
+      "expectations": 0,
+      "confidence": 0,
+      "fundamentalAnalysis": 0,
+      "fundamentalTracking": 0,
+      "volume": 0,
+      "managementLevels": 0,
+      "riskReward": 0,
+      "technicalTracking": 0,
+      "exitDiscipline": 0,
+      "entryDiscipline": 0,
+      "sizing": 0,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 0,
+      "comment": "Falta de disciplina al longear chinas y, además, en malas horas.",
+      "errorScore": 10,
+      "sizeBefore": 5.8582407327294135,
+      "sizeAfter": 5.8582407327294135,
+      "sizeAdded": 0
     }
   ]
 }
