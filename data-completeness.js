@@ -16,7 +16,6 @@ const dataCompletenessFields = [
   ['capitalEvents', 'Eventos de capital y dilución', 'Existe al menos un evento documentado: emisión, split, warrants u otra dilución potencial.'],
   ['news', 'Noticias', 'Al menos una entrada con contexto investigado o una noticia curada vinculada. Una revisión sin noticias encontradas también cuenta como dato.'],
   ['prices1m', 'Histórico de precios · 1 minuto', 'Existe al menos una sesión con velas de un minuto en el proyecto.'],
-  ['prices1s', 'Histórico de precios · 1 segundo', 'Existe al menos una sesión con velas de un segundo en el proyecto.']
 ];
 let dataCompleteness = null;
 

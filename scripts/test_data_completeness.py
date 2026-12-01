@@ -63,7 +63,7 @@ class DataCompletenessTests(unittest.TestCase):
                                  ('GOOD', [{'time': 1, 'open': '1', 'high': '2', 'low': '1', 'close': '2'}])]:
                 (prices / f'{symbol}.json').write_text(json.dumps({'symbol': symbol, 'interval': '1m', 'bars': bars}))
             (prices / 'manifest.json').write_text(json.dumps({'symbol': 'MANIFEST', 'interval': '1m', 'file': 'missing.json'}))
-            self.assertEqual(price_inventory(root), {'1m': {'GOOD'}, '1s': set()})
+            self.assertEqual(price_inventory(root), {'1m': {'GOOD'}})
 
     @unittest.skipUnless(shutil.which('node'), 'Node is required for completeness rendering checks')
     def test_completeness_rendering(self):

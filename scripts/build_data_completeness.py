@@ -15,7 +15,7 @@ CAPITAL_FIELDS = {
     'sharesOutstanding': 'sharesOutstanding', 'floatShares': 'floatShares',
     'publicFloatValue': 'publicFloatValue', 'marketCap': 'marketCap',
 }
-FIELDS = [*PROFILE_FIELDS, *CAPITAL_FIELDS, 'quotedClassValue', 'capitalEvents', 'news', 'prices1m', 'prices1s']
+FIELDS = [*PROFILE_FIELDS, *CAPITAL_FIELDS, 'quotedClassValue', 'capitalEvents', 'news', 'prices1m']
 UNKNOWN = {'', 'unknown', 'unverified', 'n/a', 'n/d', 'sin confirmar', 'sin clasificar', '—', '-'}
 
 
@@ -32,7 +32,7 @@ def load(path):
 
 
 def price_inventory(root):
-    available = {'1m': set(), '1s': set()}
+    available = {'1m': set()}
     for directory in (root / 'data/research', root / 'data/prices'):
         if not directory.exists():
             continue
@@ -106,7 +106,7 @@ def build_inventory(dataset, capital, news, prices):
         if ((context.get('reviewStatus') not in (None, '', 'not_reviewed') and context.get('reviewedOn'))
                 or context.get('articles')):
             present['news'].add(trade['symbol'])
-    for interval, field in (('1m', 'prices1m'), ('1s', 'prices1s')):
+    for interval, field in (('1m', 'prices1m'),):
         present[field].update(set(symbols) & prices.get(interval, set()))
     return {
         'schemaVersion': 1,
