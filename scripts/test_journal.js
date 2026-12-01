@@ -33,12 +33,12 @@ const evaluate = source => vm.runInContext(source, context);
 async function run() {
   evaluate("pnlDisplayUnit = 'usd'");
   await evaluate('initializeJournal()');
-  assert.equal(data.sessions.length, 41);
-  assert.equal(data.sessions.filter(row => row.status === 'evaluated').length, 29);
+  assert.equal(data.sessions.length, 42);
+  assert.equal(data.sessions.filter(row => row.status === 'evaluated').length, 30);
   assert.equal(data.sessions.filter(row => row.status === 'paused').length, 5);
   assert.equal(data.sessions.filter(row => row.status === 'incomplete').length, 6);
-  assert.equal(new Set(data.sessions.map(row => row.date)).size, 41);
-  assert.ok(element('journal-status').textContent.includes('29 con nota'));
+  assert.equal(new Set(data.sessions.map(row => row.date)).size, 42);
+  assert.ok(element('journal-status').textContent.includes('30 con nota'));
   assert.equal(evaluate('journalMonth'), evaluate('journalCurrentMonth()'));
   evaluate("journalMonth = '2026-11'; renderJournal()");
   assert.ok(element('journal-calendar').innerHTML.includes('26/11/2026'));
