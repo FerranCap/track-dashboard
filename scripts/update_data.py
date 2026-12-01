@@ -25,6 +25,9 @@ from update_sources import canonical_url, collect_news, collect_sec, matching_en
 from update_prices import price_download, uncovered_price_windows
 from query_freshness import write_versioned_json
 
+MAX_NORMAL_ATTEMPTS = 2
+SUCCESSFUL_COLLECTION_STATES = {'collected', 'awaiting_price_download'}
+
 
 def current_day():
     return utcnow().astimezone(NY).date().isoformat()
@@ -261,7 +264,7 @@ def apply_decisions(root, decisions):
     return updates
 
 
-def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_requests=None, closed_symbols=None):
+def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_requests=None, closed_symbols=None, deep=False):
     folder = root / 'data/updates'
     state = read_json(folder / 'state.json', {'schemaVersion': 1, 'jobs': {}})
     candidates = read_json(folder / 'candidates.json', {})
@@ -269,8 +272,17 @@ def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_request
     if max_requests is not None:
         config['maxRequests'] = max_requests
     cache = SourceCache(root, config, refresh)
-    buckets = {domain: [job for job in plan['jobs'] if job['domain'] == domain
-                       and (refresh or state['jobs'].get(job['id'], {}).get('status') not in ('collected', 'source_limited'))]
+    def eligible(job):
+        previous = state['jobs'].get(job['id'], {})
+        status = previous.get('status')
+        attempts = int(previous.get('attempts', 1 if status else 0))
+        if refresh:
+            return True
+        if deep:
+            return status == 'deep_pending'
+        return status not in SUCCESSFUL_COLLECTION_STATES | {'deep_pending'} and attempts < MAX_NORMAL_ATTEMPTS
+
+    buckets = {domain: [job for job in plan['jobs'] if job['domain'] == domain and eligible(job)]
                for domain in sorted(domains)}
     selected = []
     while len(selected) < limit and any(buckets.values()):
@@ -279,8 +291,11 @@ def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_request
                 selected.append(buckets[domain].pop(0))
     report = {'jobsProcessed': 0, 'newCandidates': 0, 'requests': 0, 'cacheHits': 0, 'modelCalls': 0, 'limitations': []}
     for job in selected:
+        previous = state['jobs'].get(job['id'], {})
+        attempts = int(previous.get('attempts', 1 if previous else 0)) + 1
         if job['domain'] == 'prices':
-            state['jobs'][job['id']] = {'status': 'awaiting_price_download', 'reason': 'Use the explicit price-download command with credentials and a cost ceiling.'}
+            state['jobs'][job['id']] = {'status': 'awaiting_price_download', 'attempts': attempts,
+                                        'reason': 'Use the explicit price-download command with credentials and a cost ceiling.'}
             continue
         try:
             found, receipts = collect_news(job, cache, inputs['config']['news']) if job['domain'] == 'news' else collect_sec(job, cache, inputs['config']['sec'])
@@ -290,13 +305,16 @@ def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_request
             access = [receipt['access'] for receipt in receipts]
             usable = any(value in ('cache', 'downloaded', 'legacy_cache') for value in access)
             partial = any(value in ('request_budget_exhausted', 'needs_SEC_USER_AGENT', 'deferred', 'failed', 'source_adapter_required') for value in access)
-            status = 'partial_collection' if usable and partial else 'collected' if usable and found and job['domain'] == 'sec' else 'source_limited' if usable else 'deferred'
-            state['jobs'][job['id']] = {'status': status,
+            status = 'partial_collection' if partial else 'collected' if found else 'source_limited' if usable else 'deferred'
+            if (partial or not found) and attempts >= MAX_NORMAL_ATTEMPTS:
+                status = 'deep_pending'
+            state['jobs'][job['id']] = {'status': status, 'attempts': attempts,
                                       'collectedAt': utcnow().isoformat(), 'receipts': receipts,
                                       'candidateIds': sorted({candidate['id'] for candidate in found}),
                                       'limitation': 'Discovery does not establish exhaustive historical news coverage or a no-news review.'}
         except (ValueError, KeyError) as error:
-            state['jobs'][job['id']] = {'status': 'needs_review', 'failureType': type(error).__name__}
+            status = 'deep_pending' if attempts >= MAX_NORMAL_ATTEMPTS else 'needs_review'
+            state['jobs'][job['id']] = {'status': status, 'attempts': attempts, 'failureType': type(error).__name__}
         report['jobsProcessed'] += 1
         write_json(folder / 'candidates.json', candidates)
         write_json(folder / 'state.json', state)
@@ -307,6 +325,7 @@ def collect_batch(root, plan, inputs, domains, limit, refresh=False, max_request
                          if not set(item.get('symbols', [])) <= (closed_symbols or set())}
     report['reviewItems'] = write_review_packet(root, plan, state, packet_candidates, inputs['config']['review'])
     report['pendingCandidates'] = sum(candidate.get('decision') not in ('accepted', 'rejected') for candidate in candidates.values())
+    report['deepPendingJobs'] = sum(item.get('status') == 'deep_pending' for item in state['jobs'].values())
     write_json(folder / 'last-run.json', report)
     write_json(folder / 'state.json', state)
     return report
@@ -320,6 +339,7 @@ def main():
     parser.add_argument('--limit', type=int, default=3)
     parser.add_argument('--max-requests', type=int)
     parser.add_argument('--refresh', action='store_true', help='Explicitly retry collection; successful cached evidence is normally reused.')
+    parser.add_argument('--deep', action='store_true', help='Retry jobs parked after two unsuccessful normal attempts.')
     parser.add_argument('--decisions', type=Path)
     parser.add_argument('--job', help='Exact price job ID from queue.json.')
     parser.add_argument('--max-cost-usd', type=float, default=0)
@@ -366,7 +386,7 @@ def main():
         if symbols:
             report['symbols'] = sorted(symbols)
         if args.command == 'run':
-            report.update(collect_batch(ROOT, plan, inputs, domains, args.limit, args.refresh, args.max_requests, closed))
+            report.update(collect_batch(ROOT, plan, inputs, domains, args.limit, args.refresh, args.max_requests, closed, args.deep))
             if args.apply_ready_sec_news:
                 candidates = read_json(folder / 'candidates.json', {})
                 items = [{'candidateId': candidate['id'], 'evidenceHash': candidate['evidenceHash'], 'action': 'accept'}
@@ -399,6 +419,8 @@ def main():
                 report['rebuilt'] = rebuild()
         elif args.command == 'status':
             report['lastRun'] = read_json(folder / 'last-run.json', {})
+            collection_state = read_json(folder / 'state.json', {'jobs': {}})
+            report['collectionStates'] = dict(Counter(item.get('status', 'unknown') for item in collection_state.get('jobs', {}).values()))
             selected = [item for item in ticker_statuses if not symbols or item['symbol'] in symbols]
             report['tickerReviewCounts'] = dict(Counter(item['status'] for item in selected))
             report['tickers'] = selected if symbols else [item for item in selected if item['status'] in ('pending', 'trade_changed')][:10]

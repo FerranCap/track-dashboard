@@ -308,7 +308,7 @@ def write_review_packet(root, plan, state, candidates, config):
     packet['omittedCandidates'] = omitted
     for job in plan['jobs']:
         saved = state.get('jobs', {}).get(job['id'], {})
-        if saved.get('status') not in ('source_limited', 'deferred', 'partial_collection'):
+        if saved.get('status') not in ('source_limited', 'deferred', 'partial_collection', 'deep_pending'):
             continue
         task = {key: job.get(key) for key in ('id', 'fingerprint', 'cik', 'symbols', 'issuerNames', 'start', 'end')}
         task['sourceAccess'] = [{'provider': receipt.get('provider'), 'access': receipt.get('access')} for receipt in saved.get('receipts', [])]
@@ -317,7 +317,7 @@ def write_review_packet(root, plan, state, candidates, config):
                                if job['domain'] == 'news' else 'Review only the missing issuer fields. Inspect the job for filing evidence; do not infer operations from headquarters or share-class/split bases from a fact alone.')
         if len(packet['researchTasks']) < config['maxItems'] and len(json.dumps({**packet, 'researchTasks': [*packet['researchTasks'], task]}, ensure_ascii=False, indent=2)) <= budget:
             packet['researchTasks'].append(task)
-    packet['sourceLimitedJobs'] = sum(state.get('jobs', {}).get(job['id'], {}).get('status') == 'source_limited' for job in plan['jobs'])
+    packet['sourceLimitedJobs'] = sum(state.get('jobs', {}).get(job['id'], {}).get('status') in ('source_limited', 'deep_pending') for job in plan['jobs'])
     packet['readySecPublications'] = sum(bool(candidate.get('proposal', {}).get('ready')) and candidate.get('decision') not in ('accepted', 'rejected') for candidate in candidates.values())
     write_json(root / 'data/updates/review-packet.json', packet)
     write_json(root / 'data/updates/decision-template.json', {

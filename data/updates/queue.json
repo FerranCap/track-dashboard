@@ -1,8 +1,462 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "d8294d22556ae842efaa1e8749d4b5ffff243fb50691f0f21cf180bd6d176466",
+  "tradeFingerprint": "4b6a2d3514d394114bd6160e5c9060efc537ca8e590376a96c17e21c4599e30b",
   "jobs": [
+    {
+      "id": "sec-6710e33942dfc96c2af6",
+      "fingerprint": "6710e33942dfc96c2af64c30b930d1805ea4f9e57b941da3a8ee85657f53fa44",
+      "domain": "sec",
+      "cik": "1944902",
+      "issuerNames": [
+        "Ohmyswift Limited"
+      ],
+      "symbols": [
+        "OMH"
+      ],
+      "entries": [
+        {
+          "id": "cmruxa2nj406u1hiqu78xcjny",
+          "symbol": "OMH",
+          "opened": "2026-07-21T13:09:33-04:00"
+        },
+        {
+          "id": "cmw2bm12u06qvkgnoogb98l6d",
+          "symbol": "OMH",
+          "opened": "2026-11-04T10:02:04-05:00"
+        },
+        {
+          "id": "cmw2bm12u06qwkgnomc0fzjr8",
+          "symbol": "OMH",
+          "opened": "2026-11-04T10:06:08-05:00"
+        },
+        {
+          "id": "cmw2bm12u06qxkgno3b4enmbx",
+          "symbol": "OMH",
+          "opened": "2026-11-04T10:19:39-05:00"
+        },
+        {
+          "id": "cmw2bm12u06qykgno490s5ydb",
+          "symbol": "OMH",
+          "opened": "2026-11-04T10:25:14-05:00"
+        },
+        {
+          "id": "broker-2c66ae3ee449b4e6278ecbdc",
+          "symbol": "OMH",
+          "opened": "2026-11-17T11:41:33-05:00"
+        },
+        {
+          "id": "broker-93afcba7c69fc11f4e8cac14",
+          "symbol": "OMH",
+          "opened": "2026-11-17T11:50:14-05:00"
+        },
+        {
+          "id": "broker-53ff4402da819ffea162b9cf",
+          "symbol": "OMH",
+          "opened": "2026-12-01T11:40:21-05:00"
+        },
+        {
+          "id": "broker-54fdf5a4786ecf4ca5230a16",
+          "symbol": "OMH",
+          "opened": "2026-12-01T12:44:06-05:00"
+        },
+        {
+          "id": "broker-2b88dba5e70dfdcabd0f79de",
+          "symbol": "OMH",
+          "opened": "2026-12-01T13:11:31-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "OMH",
+          "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
+          "filedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "prices-017c82e97d060de0b671",
+      "fingerprint": "017c82e97d060de0b671d845cbe9d60d35d8da3dd75b5a132f0590e9c4cef99b",
+      "domain": "prices",
+      "cik": "1944902",
+      "issuerNames": [
+        "Ohmyswift Limited"
+      ],
+      "symbols": [
+        "OMH"
+      ],
+      "entries": [
+        {
+          "id": "broker-53ff4402da819ffea162b9cf",
+          "symbol": "OMH",
+          "opened": "2026-12-01T11:40:21-05:00"
+        },
+        {
+          "id": "broker-54fdf5a4786ecf4ca5230a16",
+          "symbol": "OMH",
+          "opened": "2026-12-01T12:44:06-05:00"
+        },
+        {
+          "id": "broker-2b88dba5e70dfdcabd0f79de",
+          "symbol": "OMH",
+          "opened": "2026-12-01T13:11:31-05:00"
+        }
+      ],
+      "start": "2026-12-01T00:00:00-05:00",
+      "end": "2026-12-02T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-a232e7fece2109c391cd",
+      "fingerprint": "a232e7fece2109c391cd5315899f2e11f8bb621c2f87fbfc5b474b13d9e0e7e4",
+      "domain": "news",
+      "cik": "1944902",
+      "issuerNames": [
+        "Ohmyswift Limited"
+      ],
+      "symbols": [
+        "OMH"
+      ],
+      "entries": [
+        {
+          "id": "broker-53ff4402da819ffea162b9cf",
+          "symbol": "OMH",
+          "opened": "2026-12-01T11:40:21-05:00"
+        },
+        {
+          "id": "broker-54fdf5a4786ecf4ca5230a16",
+          "symbol": "OMH",
+          "opened": "2026-12-01T12:44:06-05:00"
+        },
+        {
+          "id": "broker-2b88dba5e70dfdcabd0f79de",
+          "symbol": "OMH",
+          "opened": "2026-12-01T13:11:31-05:00"
+        }
+      ],
+      "start": "2026-11-29T11:40:21-05:00",
+      "end": "2026-12-01T13:11:31-05:00"
+    },
+    {
+      "id": "sec-67048e6ab6a1507fce33",
+      "fingerprint": "67048e6ab6a1507fce330627011ed3d7ef1f61625f5df826df48c60bdac36594",
+      "domain": "sec",
+      "cik": null,
+      "issuerNames": [
+        "TPST"
+      ],
+      "symbols": [
+        "TPST"
+      ],
+      "entries": [
+        {
+          "id": "broker-1f0a6f90a7689f00fb150113",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:44:12-05:00"
+        },
+        {
+          "id": "broker-df43d65d2eaafec4498cbff1",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:50:13-05:00"
+        },
+        {
+          "id": "broker-c224918ffaf1aa15045e8774",
+          "symbol": "TPST",
+          "opened": "2026-12-01T12:09:58-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "incorporation_country",
+        "incorporation_jurisdiction",
+        "issuer_name",
+        "operating_country",
+        "publicFloatValue",
+        "security_type",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": []
+    },
+    {
+      "id": "prices-8f1b6a71b9060a415683",
+      "fingerprint": "8f1b6a71b9060a415683e6b3fda64f46c91208e837ec071bb89d93aa1c2065ea",
+      "domain": "prices",
+      "cik": null,
+      "issuerNames": [
+        "TPST"
+      ],
+      "symbols": [
+        "TPST"
+      ],
+      "entries": [
+        {
+          "id": "broker-1f0a6f90a7689f00fb150113",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:44:12-05:00"
+        },
+        {
+          "id": "broker-df43d65d2eaafec4498cbff1",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:50:13-05:00"
+        },
+        {
+          "id": "broker-c224918ffaf1aa15045e8774",
+          "symbol": "TPST",
+          "opened": "2026-12-01T12:09:58-05:00"
+        }
+      ],
+      "start": "2026-12-01T00:00:00-05:00",
+      "end": "2026-12-02T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-0e1518fa0969342efad2",
+      "fingerprint": "0e1518fa0969342efad22b85d1fe4c46cc45ebdaf3d9c332454fe1c2ae25e7aa",
+      "domain": "news",
+      "cik": null,
+      "issuerNames": [
+        "TPST"
+      ],
+      "symbols": [
+        "TPST"
+      ],
+      "entries": [
+        {
+          "id": "broker-1f0a6f90a7689f00fb150113",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:44:12-05:00"
+        },
+        {
+          "id": "broker-df43d65d2eaafec4498cbff1",
+          "symbol": "TPST",
+          "opened": "2026-12-01T08:50:13-05:00"
+        },
+        {
+          "id": "broker-c224918ffaf1aa15045e8774",
+          "symbol": "TPST",
+          "opened": "2026-12-01T12:09:58-05:00"
+        }
+      ],
+      "start": "2026-11-29T08:44:12-05:00",
+      "end": "2026-12-01T12:09:58-05:00"
+    },
+    {
+      "id": "sec-56f13a15135c5cd25e98",
+      "fingerprint": "56f13a15135c5cd25e9891e7b6d6f02194938b219a3be19b7c073a252d2e74d3",
+      "domain": "sec",
+      "cik": "1712762",
+      "issuerNames": [
+        "bioAffinity Technologies, Inc."
+      ],
+      "symbols": [
+        "BIAF"
+      ],
+      "entries": [
+        {
+          "id": "cmmq3ou0614ptd4lwp0l5txc8",
+          "symbol": "BIAF",
+          "opened": "2026-03-13T09:59:56-04:00"
+        },
+        {
+          "id": "cmmq3ou0614pud4lwfymobfj8",
+          "symbol": "BIAF",
+          "opened": "2026-03-13T10:16:13-04:00"
+        },
+        {
+          "id": "cmmq3ou0614pvd4lwca88wr5s",
+          "symbol": "BIAF",
+          "opened": "2026-03-13T10:25:16-04:00"
+        },
+        {
+          "id": "cmmq3ou0614pwd4lw0i7t8n38",
+          "symbol": "BIAF",
+          "opened": "2026-03-13T10:57:37-04:00"
+        },
+        {
+          "id": "broker-9a7a55103bd55945af6e1634",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:30:38-05:00"
+        },
+        {
+          "id": "broker-f0d35acb4049903fca11e9cb",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:44:52-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "BIAF",
+          "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+          "filedOn": "2026-03-16"
+        }
+      ]
+    },
+    {
+      "id": "prices-26edbb39dcb879ac0434",
+      "fingerprint": "26edbb39dcb879ac04343bc88bb11d7196951ea90bbf9cce9dd6faf76c815656",
+      "domain": "prices",
+      "cik": "1712762",
+      "issuerNames": [
+        "bioAffinity Technologies, Inc."
+      ],
+      "symbols": [
+        "BIAF"
+      ],
+      "entries": [
+        {
+          "id": "broker-9a7a55103bd55945af6e1634",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:30:38-05:00"
+        },
+        {
+          "id": "broker-f0d35acb4049903fca11e9cb",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:44:52-05:00"
+        }
+      ],
+      "start": "2026-12-01T00:00:00-05:00",
+      "end": "2026-12-02T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-fc01e13d0d0dd1d2a98a",
+      "fingerprint": "fc01e13d0d0dd1d2a98a1a9d2180a1b95c56001ef6ddba078af1234284c0f666",
+      "domain": "news",
+      "cik": "1712762",
+      "issuerNames": [
+        "bioAffinity Technologies, Inc."
+      ],
+      "symbols": [
+        "BIAF"
+      ],
+      "entries": [
+        {
+          "id": "broker-9a7a55103bd55945af6e1634",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:30:38-05:00"
+        },
+        {
+          "id": "broker-f0d35acb4049903fca11e9cb",
+          "symbol": "BIAF",
+          "opened": "2026-12-01T10:44:52-05:00"
+        }
+      ],
+      "start": "2026-11-29T10:30:38-05:00",
+      "end": "2026-12-01T10:44:52-05:00"
+    },
+    {
+      "id": "sec-d9bfeb99bee6b143b34d",
+      "fingerprint": "d9bfeb99bee6b143b34d4f0694386c012726f86fc25009c112245e53f480e18f",
+      "domain": "sec",
+      "cik": "1857086",
+      "issuerNames": [
+        "TruGolf Holdings, Inc."
+      ],
+      "symbols": [
+        "TRUG"
+      ],
+      "entries": [
+        {
+          "id": "cmtxgin4d0i2t12m9ut930x57",
+          "symbol": "TRUG",
+          "opened": "2026-09-11T08:21:12-04:00"
+        },
+        {
+          "id": "cmtxgin4d0i2u12m9o69o934y",
+          "symbol": "TRUG",
+          "opened": "2026-09-11T09:48:11-04:00"
+        },
+        {
+          "id": "cmtxgin4d0i2v12m9h4mu0cb1",
+          "symbol": "TRUG",
+          "opened": "2026-09-11T09:50:44-04:00"
+        },
+        {
+          "id": "cmtxgin4d0i2w12m9apadrp9t",
+          "symbol": "TRUG",
+          "opened": "2026-09-11T10:25:06-04:00"
+        },
+        {
+          "id": "broker-94961c503b54161ea2775c22",
+          "symbol": "TRUG",
+          "opened": "2026-12-01T09:14:07-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "TRUG",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+          "filedOn": "2026-04-15"
+        }
+      ]
+    },
+    {
+      "id": "prices-416e415eb1e78cc6f71d",
+      "fingerprint": "416e415eb1e78cc6f71d80392537c915b58a558f2790032caf637a961a444366",
+      "domain": "prices",
+      "cik": "1857086",
+      "issuerNames": [
+        "TruGolf Holdings, Inc."
+      ],
+      "symbols": [
+        "TRUG"
+      ],
+      "entries": [
+        {
+          "id": "broker-94961c503b54161ea2775c22",
+          "symbol": "TRUG",
+          "opened": "2026-12-01T09:14:07-05:00"
+        }
+      ],
+      "start": "2026-12-01T00:00:00-05:00",
+      "end": "2026-12-02T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-eb2c61ad8c6d0bd22c53",
+      "fingerprint": "eb2c61ad8c6d0bd22c531a75d9e0123d13bd545be1171f4842c5cff6a5cffac6",
+      "domain": "news",
+      "cik": "1857086",
+      "issuerNames": [
+        "TruGolf Holdings, Inc."
+      ],
+      "symbols": [
+        "TRUG"
+      ],
+      "entries": [
+        {
+          "id": "broker-94961c503b54161ea2775c22",
+          "symbol": "TRUG",
+          "opened": "2026-12-01T09:14:07-05:00"
+        }
+      ],
+      "start": "2026-11-29T09:14:07-05:00",
+      "end": "2026-12-01T09:14:07-05:00"
+    },
     {
       "id": "sec-42ad33ab6ba35d1a8e17",
       "fingerprint": "42ad33ab6ba35d1a8e17dea1b14345d605f2176d289e0b1a1452d0a73b374570",
@@ -129,8 +583,8 @@
       "end": "2026-11-30T11:21:31-05:00"
     },
     {
-      "id": "sec-c8718805eb51f0aa21c7",
-      "fingerprint": "c8718805eb51f0aa21c7ec3a99c2374aea0f11ed59cdc8f1ddaac2f53e38b8ca",
+      "id": "sec-17bdc6d7d3d33a92447f",
+      "fingerprint": "17bdc6d7d3d33a92447f9d655fb44666c788321b52ba7f095ed28d6ec12b2aa0",
       "domain": "sec",
       "cik": "1470683",
       "issuerNames": [
@@ -174,8 +628,7 @@
       "missingFields": [
         "floatShares",
         "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
@@ -814,68 +1267,6 @@
       "dataset": "XNAS.ITCH",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-283f9ff59a97053db879",
-      "fingerprint": "283f9ff59a97053db87968e508066af1889773b797ef91160c22729a0a3fa07e",
-      "domain": "sec",
-      "cik": "1944902",
-      "issuerNames": [
-        "Ohmyswift Limited"
-      ],
-      "symbols": [
-        "OMH"
-      ],
-      "entries": [
-        {
-          "id": "cmruxa2nj406u1hiqu78xcjny",
-          "symbol": "OMH",
-          "opened": "2026-07-21T13:09:33-04:00"
-        },
-        {
-          "id": "cmw2bm12u06qvkgnoogb98l6d",
-          "symbol": "OMH",
-          "opened": "2026-11-04T10:02:04-05:00"
-        },
-        {
-          "id": "cmw2bm12u06qwkgnomc0fzjr8",
-          "symbol": "OMH",
-          "opened": "2026-11-04T10:06:08-05:00"
-        },
-        {
-          "id": "cmw2bm12u06qxkgno3b4enmbx",
-          "symbol": "OMH",
-          "opened": "2026-11-04T10:19:39-05:00"
-        },
-        {
-          "id": "cmw2bm12u06qykgno490s5ydb",
-          "symbol": "OMH",
-          "opened": "2026-11-04T10:25:14-05:00"
-        },
-        {
-          "id": "broker-2c66ae3ee449b4e6278ecbdc",
-          "symbol": "OMH",
-          "opened": "2026-11-17T11:41:33-05:00"
-        },
-        {
-          "id": "broker-93afcba7c69fc11f4e8cac14",
-          "symbol": "OMH",
-          "opened": "2026-11-17T11:50:14-05:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "OMH",
-          "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
-          "filedOn": "2026-11-16"
-        }
-      ]
     },
     {
       "id": "prices-ac144aef59ade2294b0c",
@@ -7094,52 +7485,6 @@
       "dataset": "XNAS.ITCH",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-4f624fdcd31ca9739e15",
-      "fingerprint": "4f624fdcd31ca9739e15e211b86bd54d4efb4a765cd3f244fb2964494e8b813e",
-      "domain": "sec",
-      "cik": "1857086",
-      "issuerNames": [
-        "TruGolf Holdings, Inc."
-      ],
-      "symbols": [
-        "TRUG"
-      ],
-      "entries": [
-        {
-          "id": "cmtxgin4d0i2t12m9ut930x57",
-          "symbol": "TRUG",
-          "opened": "2026-09-11T08:21:12-04:00"
-        },
-        {
-          "id": "cmtxgin4d0i2u12m9o69o934y",
-          "symbol": "TRUG",
-          "opened": "2026-09-11T09:48:11-04:00"
-        },
-        {
-          "id": "cmtxgin4d0i2v12m9h4mu0cb1",
-          "symbol": "TRUG",
-          "opened": "2026-09-11T09:50:44-04:00"
-        },
-        {
-          "id": "cmtxgin4d0i2w12m9apadrp9t",
-          "symbol": "TRUG",
-          "opened": "2026-09-11T10:25:06-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "TRUG",
-          "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
-          "filedOn": "2026-04-15"
-        }
-      ]
     },
     {
       "id": "prices-d6e1ea61a743635e0756",
@@ -22494,52 +22839,6 @@
       ],
       "start": "2026-03-14T10:20:06-04:00",
       "end": "2026-03-16T10:20:06-04:00"
-    },
-    {
-      "id": "sec-d2595f39c5171bd72530",
-      "fingerprint": "d2595f39c5171bd72530674b820695b60101e1e7ffc7d1bf334608bdda586092",
-      "domain": "sec",
-      "cik": "1712762",
-      "issuerNames": [
-        "bioAffinity Technologies, Inc."
-      ],
-      "symbols": [
-        "BIAF"
-      ],
-      "entries": [
-        {
-          "id": "cmmq3ou0614ptd4lwp0l5txc8",
-          "symbol": "BIAF",
-          "opened": "2026-03-13T09:59:56-04:00"
-        },
-        {
-          "id": "cmmq3ou0614pud4lwfymobfj8",
-          "symbol": "BIAF",
-          "opened": "2026-03-13T10:16:13-04:00"
-        },
-        {
-          "id": "cmmq3ou0614pvd4lwca88wr5s",
-          "symbol": "BIAF",
-          "opened": "2026-03-13T10:25:16-04:00"
-        },
-        {
-          "id": "cmmq3ou0614pwd4lw0i7t8n38",
-          "symbol": "BIAF",
-          "opened": "2026-03-13T10:57:37-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "BIAF",
-          "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
-          "filedOn": "2026-03-16"
-        }
-      ]
     },
     {
       "id": "prices-975d0f8b2e3d38ea77ce",
@@ -55374,8 +55673,8 @@
     }
   ],
   "counts": {
-    "news": 437,
-    "sec": 497,
-    "prices": 768
+    "news": 441,
+    "sec": 498,
+    "prices": 772
   }
 }

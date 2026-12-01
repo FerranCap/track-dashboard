@@ -186,14 +186,26 @@ class UpdatePipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError): apply_decisions(self.root, decisions)
         self.assertEqual(read_json(self.root / 'data/news/research.json')['reviews'], [])
 
-    def test_collection_skips_processed_jobs_and_never_marks_no_news(self):
+    def test_two_empty_attempts_park_job_until_deep_mode(self):
         plan = plan_updates(self.inputs)
-        state = {'schemaVersion': 1, 'jobs': {job['id']: {'status': 'source_limited'} for job in plan['jobs']}}
+        job = next(item for item in plan['jobs'] if item['domain'] == 'news')
+        state = {'schemaVersion': 1, 'jobs': {job['id']: {'status': 'source_limited', 'attempts': 1}}}
         write_json(self.root / 'data/updates/state.json', state)
-        result = collect_batch(self.root, plan, self.inputs, {'news'}, 3, max_requests=0)
-        self.assertEqual(result['jobsProcessed'], 0)
-        self.assertEqual(result['requests'], 0)
+        with patch('update_data.collect_news', return_value=([], [{'access': 'failed', 'provider': 'finviz'}])):
+            result = collect_batch(self.root, plan, self.inputs, {'news'}, 3, max_requests=0)
+        self.assertEqual(result['jobsProcessed'], 1)
+        saved = read_json(self.root / 'data/updates/state.json')['jobs'][job['id']]
+        self.assertEqual(saved['status'], 'deep_pending')
+        self.assertEqual(saved['attempts'], 2)
         self.assertEqual(read_json(self.root / 'data/news/research.json')['reviews'], [])
+        with patch('update_data.collect_news') as collector:
+            normal = collect_batch(self.root, plan, self.inputs, {'news'}, 3, max_requests=0)
+            self.assertEqual(normal['jobsProcessed'], 0)
+            collector.assert_not_called()
+            deep = collect_batch(self.root, plan, self.inputs, {'news'}, 3, max_requests=0, deep=True)
+            self.assertEqual(deep['jobsProcessed'], 1)
+            collector.assert_called_once()
+        self.assertEqual(read_json(self.root / 'data/updates/state.json')['jobs'][job['id']]['attempts'], 3)
 
     def test_window_reviews_are_repeatable_and_preserve_exact_entries(self):
         job = self.job()

@@ -21,9 +21,23 @@ selector restricts collection, packet generation and ready-publication promotion
 
 `run` alternates news and SEC jobs so one domain cannot starve the other. It
 resumes from persistent checkpoints, reuses successful source responses and
-defers failed sources instead of immediately retrying them. `--domains news`
-or `--domains sec` restricts work. `--refresh` explicitly retries collection and
-refreshes sources, rather than repeating all historical research by default.
+defers failed sources instead of immediately retrying them. A collection job
+with no discovery or usable result gets at most two normal attempts; after the
+second unsuccessful attempt its state becomes `deep_pending`. Normal runs skip
+it while keeping it visible in the review packet. Use `--deep` to retry parked
+jobs explicitly:
+
+```powershell
+python scripts/update_data.py run --deep --limit 5 --max-requests 12
+```
+
+Each deep retry updates its attempt count and keeps the job parked if it still
+produces no result. A returned candidate is staged for review and collection
+stops for that job; this does not mean the candidate or historical window has
+been validated. New or corrected trades create new job fingerprints and return
+as normal work. `--domains news` or `--domains sec` restricts work. `--refresh`
+explicitly retries collection and refreshes sources, rather than repeating all
+historical research by default.
 
 ## Ticker review registry
 
