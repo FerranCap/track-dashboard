@@ -76,6 +76,7 @@ function loadSpikeIndex() {
     spikeLoadRequest = null;
     renderSpikeCompleteness();
     renderSpikeView();
+    if (dataset === source && typeof renderDataAudit === 'function') renderDataAudit();
   });
 }
 

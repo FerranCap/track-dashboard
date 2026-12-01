@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-31976be163f89b1389b5",
+  "estimatedCostUsd": 0.000444352627,
+  "recordCount": 710,
+  "maximumCostUsd": 0.01,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "AEHL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-30T00:00:00-05:00",
+    "end": "2026-12-01T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

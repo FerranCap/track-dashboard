@@ -61,17 +61,17 @@
   },
   "8963da2f5c4aacc6134ac3561fb9137c0c4654c2dbf531db73d3a2df17c9c809": {
     "url": "https://finviz.com/stock?t=RETO",
-    "attempts": 1,
+    "attempts": 2,
     "status": null,
     "failureType": "URLError",
-    "retryAfter": "2026-11-28T21:56:34.078079+00:00"
+    "retryAfter": "2026-12-02T13:59:21.630168+00:00"
   },
   "7b6a64b59b15e6ffec40cdb85f65056c056ddd95ff86cd7b82bfe4efc2158cca": {
     "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RETO&region=US&lang=en-US",
-    "attempts": 1,
+    "attempts": 2,
     "status": null,
     "failureType": "URLError",
-    "retryAfter": "2026-11-28T21:56:34.123085+00:00"
+    "retryAfter": "2026-12-02T13:59:21.673169+00:00"
   },
   "33d48dfa8a517a689d0f7e9bd868605caae920364ebc6a99215ad48eb5b1a40a": {
     "url": "https://data.sec.gov/submissions/CIK0001687277.json",
@@ -83,10 +83,10 @@
   },
   "b7d63dae864c8fdfd93b035ac8864925ab0fc81013c0108f3bcb1a877be224aa": {
     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001687277.json",
-    "attempts": 1,
+    "attempts": 2,
     "status": null,
     "failureType": "URLError",
-    "retryAfter": "2026-11-29T10:06:05.355256+00:00"
+    "retryAfter": "2026-12-02T13:59:22.184168+00:00"
   },
   "d2b4fca1a8e01b3fccda17a7e8accaebb04a692e86bb8c8c68ec2ad6ce6f3ae0": {
     "url": "https://www.sec.gov/Archives/edgar/data/1687277/000121390026050658/ea0287277-20f_retoeco.htm",

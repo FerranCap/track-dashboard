@@ -348,6 +348,69 @@
         "sec-filing-3e3f3d7d936e2e483b215629"
       ],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-b531dea4e81a453535a1": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T13:59:22.179168+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=RETO",
+          "attempts": 2,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T13:59:21.630168+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RETO&region=US&lang=en-US",
+          "attempts": 2,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T13:59:21.673169+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001687277.json",
+          "sha256": "ac8c57f7d5fda4f276d8cdb0bf1509c92e36db1625a7d21b1be5613ff114067c",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-42ad33ab6ba35d1a8e17": {
+      "status": "partial_collection",
+      "collectedAt": "2026-12-01T13:59:23.518168+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001687277.json",
+          "attempts": 2,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T13:59:22.184168+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1687277/000121390026050658/ea0287277-20f_retoeco.htm",
+          "sha256": "9b2d8c1402466c8665be486b76437153c1ea787e3966dbc210bbd99e00a9f3cc",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-20e726b243c266d8cdd3d198"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }
 }

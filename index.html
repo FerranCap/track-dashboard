@@ -517,8 +517,8 @@
 </div>
 <div id="view-data" class="view" aria-labelledby="page-title" hidden>
 <section class="section panel">
-<div class="panel-head"><div><h2 class="data-audit-heading">Identificación de tickers <span id="data-audit-complete" class="data-audit-complete" role="status" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>100 % identificados</span></h2><small>Comprobación de todos los tickers del historial, sin aplicar los filtros de análisis.</small></div><button id="data-check-pending" type="button" disabled>Actualizar comprobación</button></div>
-<p>Se contrasta el historial publicado con la base de emisores. Solo se cuentan como sin identificar los tickers que no tienen país de constitución. Los demás campos son informativos y no afectan a los resultados por país.</p>
+<div class="panel-head"><div><h2 class="data-audit-heading">Identificación de tickers <span id="data-audit-complete" class="data-audit-complete" role="status" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>100 % identificados</span></h2><small>Comprobación de los tickers en trades y spikes, sin aplicar los filtros de análisis.</small></div><button id="data-check-pending" type="button" disabled>Actualizar comprobación</button></div>
+<p>Se contrasta el universo de tickers en trades y spikes con la base de emisores. Solo se cuentan como sin identificar los tickers que no tienen país de constitución.</p>
 <div id="data-audit-stats" class="metrics four"></div>
 <p id="data-audit-status" role="status" class="mini-caption">Esperando a que se carguen los datos.</p>
 </section>
@@ -797,7 +797,7 @@
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
 <script src="hotkeys.js?v=20261123-4" defer></script>
 <script src="spikes.js?v=20261201-2" defer></script>
-<script src="workspace.js?v=20261201-spikes-1" defer>
+<script src="workspace.js?v=20261201-spikes-3" defer>
 </script>
 <script src="dashboard.js?v=20261201-spikes-1" defer>
 </script>

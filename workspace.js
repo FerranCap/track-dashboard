@@ -263,6 +263,7 @@ function renderIssuerProfiles(rows) {
   renderDataCompleteness();
   if (typeof ensureSpikeCompleteness === 'function') ensureSpikeCompleteness();
   const symbols = new Set(rows.map(trade => trade.symbol));
+  for (const ticker of querySpikeIndex?.tickers || []) symbols.add(ticker);
   const query = $('issuer-search').value.toLowerCase().trim();
   const profiles = Object.values(dataset?.tickerProfiles || {}).filter(profile => symbols.has(profile.symbol) && (!query || `${profile.symbol} ${profile.issuer_name}`.toLowerCase().includes(query))).sort((a, b) => a.symbol.localeCompare(b.symbol));
   const known = profiles.filter(profile => incorporationCountry(profile)).length;
@@ -274,17 +275,26 @@ function renderIssuerProfiles(rows) {
   $('issuer-table').innerHTML = profiles.length ? `<table><thead><tr>${['Ticker', 'Emisor', 'Constitución', 'País de operación', 'Valor cotizado', 'Capital SEC', 'Noticias', 'Fuentes'].map(label => `<th tabindex="0" ${helpAttributes(helpText(label))}>${esc(label)}<span class="help-mark" aria-hidden="true">&#9432;</span></th>`).join('')}</tr></thead><tbody>${profiles.map(profile => `<tr><td><strong>${esc(profile.symbol)}</strong></td><td class="issuer-name">${esc(profile.issuer_name)}<small>CIK ${esc(profile.cik || 'Pendiente')}</small></td><td>${esc(profile.incorporation_country || 'Sin confirmar')}<small>${esc(profile.incorporation_jurisdiction)}</small></td><td>${esc(profile.operating_country || 'Sin confirmar')}<small class="${profile.operations_status === 'facilities_inference' ? 'warning' : 'muted'}">${esc(status[profile.operations_status] || 'Pendiente')}</small><details><summary>Detalle</summary><p>Sede declarada: ${esc(profile.headquarters_country || 'Sin confirmar')}. ${esc(profile.operations_basis || 'No se ha establecido un país principal de operación.')} ${esc(profile.historical_note)}</p></details></td><td ${helpAttributes(profile.security_basis || 'Tipo de valor pendiente de confirmar.')}>${esc(security[profile.security_type] || 'Sin confirmar')}</td>${issuerSecCapitalCell(profile, rows)}${issuerNewsCell(profile)}<td>${sourceLink(profile.source_profile_url, 'Ficha SEC')}<br>${sourceLink(profile.source_filing_url, `Documento ${profile.source_filing_date || ''}`)}<small>Consulta ${esc(profile.checked_on)}</small></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No hay emisores para estos filtros.</p>';
 }
 
-function auditIssuerData(source) {
+function auditIssuerData(source, spikeIndex = querySpikeIndex) {
   const symbols = new Map();
   const assigned = value => typeof value === 'string' && value.trim() && !['unknown', 'unverified', 'n/a', 'n/d', 'sin confirmar', 'sin clasificar', '—', '-'].includes(value.trim().toLowerCase());
   for (const trade of source.trades) {
     const symbol = String(trade.symbol || '').trim().toUpperCase();
     if (!symbol) continue;
-    if (!symbols.has(symbol)) symbols.set(symbol, { symbol, count: 0, first: trade.date, last: trade.date });
+    if (!symbols.has(symbol)) symbols.set(symbol, { symbol, tradeCount: 0, spikeCount: 0, first: trade.date, last: trade.date });
     const entry = symbols.get(symbol);
-    entry.count++;
+    entry.tradeCount++;
     if (trade.date < entry.first) entry.first = trade.date;
     if (trade.date > entry.last) entry.last = trade.date;
+  }
+  for (const event of spikeIndex?.events || []) {
+    const symbol = String(event.ticker || '').trim().toUpperCase();
+    if (!symbol) continue;
+    if (!symbols.has(symbol)) symbols.set(symbol, { symbol, tradeCount: 0, spikeCount: 0, first: event.date, last: event.date });
+    const entry = symbols.get(symbol);
+    entry.spikeCount++;
+    if (event.date < entry.first) entry.first = event.date;
+    if (event.date > entry.last) entry.last = event.date;
   }
   return [...symbols.values()].sort((a, b) => a.symbol.localeCompare(b.symbol)).map(entry => {
     const profile = source.tickerProfiles?.[entry.symbol];
@@ -307,16 +317,16 @@ function auditIssuerData(source) {
 
 function renderDataAudit() {
   if (!dataset) return;
-  issuerAudit = auditIssuerData(dataset);
+  issuerAudit = auditIssuerData(dataset, querySpikeIndex);
   $('data-audit-stats').innerHTML = [
-    ['Tickers del historial', issuerAudit.length],
+    ['Tickers en trades y spikes', issuerAudit.length],
     ['Tickers identificados', issuerAudit.filter(entry => !entry.country).length],
     ['Tickers sin identificar', issuerAudit.filter(entry => entry.country).length],
     ['Tickers sin ficha', issuerAudit.filter(entry => entry.missingProfile).length],
   ].map(item => metric(...item)).join('');
   const checked = new Date().toLocaleString('es-ES', { timeZone: 'America/New_York' });
   const generated = new Date(dataset.generatedAt).toLocaleString('es-ES', { timeZone: 'America/New_York' });
-  $('data-audit-status').textContent = `Comprobado: ${checked} (Nueva York). Datos publicados: ${generated}. Un ticker está identificado si tiene país de constitución. La jurisdicción detallada, operación, sede, tipo de valor y VIE se conservan como información adicional y no afectan a esa identificación.`;
+  $('data-audit-status').textContent = `Comprobado: ${checked} (Nueva York). Trades generados: ${generated}. La lista combina los tickers tradeados con todos los tickers de spikes importados. Un ticker está identificado si tiene país de constitución. La jurisdicción detallada, operación, sede, tipo de valor y VIE se conservan como información adicional.`;
   $('data-check-pending').disabled = false;
   renderPendingIssuers();
   renderIssuerProfiles(dataset.trades);
@@ -332,9 +342,9 @@ function renderPendingIssuers() {
   const matches = pending.filter(entry => {
     const typeMatch = kind === 'new' ? entry.missingProfile : entry.country;
     return typeMatch && (!query || `${entry.symbol} ${entry.profile?.issuer_name || ''}`.toLowerCase().includes(query));
-  }).sort((a, b) => Number(b.missingProfile) - Number(a.missingProfile) || a.symbol.localeCompare(b.symbol));
-  $('data-pending-count').textContent = `${matches.length} mostrados · ${pending.length} sin país de constitución · ${issuerAudit.length} en el historial`;
-  $('data-pending-table').innerHTML = matches.length ? `<table><thead><tr><th>Ticker</th><th>Emisor</th><th>País de constitución</th><th>Estado</th><th>Datos pendientes</th><th>Operaciones</th><th>Primera operación</th><th>Última operación</th></tr></thead><tbody>${matches.map(entry => `<tr><td><strong>${esc(entry.symbol)}</strong></td><td class="issuer-name">${esc(entry.profile?.issuer_name || 'Sin ficha en la base')}</td><td>${esc(entry.profile?.incorporation_country || 'Sin confirmar')}<small>${esc(entry.profile?.incorporation_jurisdiction || '')}</small></td><td class="warning">${entry.missingProfile ? 'Ticker nuevo / sin ficha' : 'País de constitución sin identificar'}</td><td class="pending-fields"><span>País de constitución</span></td><td>${entry.count}</td><td>${esc(entry.first)}</td><td>${esc(entry.last)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted">${pending.length ? 'No hay tickers pendientes que coincidan con esta búsqueda y tipo de pendiente.' : 'Todos los tickers del historial tienen su país de constitución identificado.'}</p>`;
+  }).sort((a, b) => b.tradeCount - a.tradeCount || b.spikeCount - a.spikeCount || Number(b.missingProfile) - Number(a.missingProfile) || a.symbol.localeCompare(b.symbol));
+  $('data-pending-count').textContent = `${matches.length} mostrados · ${pending.length} sin país de constitución · ${issuerAudit.length} tickers entre trades y spikes`;
+  $('data-pending-table').innerHTML = matches.length ? `<table><thead><tr><th>Ticker</th><th>Emisor</th><th>País de constitución</th><th>Estado</th><th>Datos pendientes</th><th>Trades</th><th>Spikes</th><th>Primera actividad</th><th>Última actividad</th></tr></thead><tbody>${matches.map(entry => `<tr><td><strong>${esc(entry.symbol)}</strong></td><td class="issuer-name">${esc(entry.profile?.issuer_name || 'Sin ficha en la base')}</td><td>${esc(entry.profile?.incorporation_country || 'Sin confirmar')}<small>${esc(entry.profile?.incorporation_jurisdiction || '')}</small></td><td class="warning">${entry.missingProfile ? 'Ticker nuevo / sin ficha' : 'País de constitución sin identificar'}</td><td class="pending-fields"><span>${esc(entry.fields.join(' · ') || 'Revisar ficha')}</span></td><td>${entry.tradeCount}</td><td>${entry.spikeCount}</td><td>${esc(entry.first)}</td><td>${esc(entry.last)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted">${pending.length ? 'No hay tickers pendientes que coincidan con esta búsqueda y tipo de pendiente.' : 'Todos los tickers de trades y spikes tienen su país de constitución identificado.'}</p>`;
 }
 
 async function checkPendingIssuers() {
