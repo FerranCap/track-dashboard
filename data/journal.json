@@ -1277,6 +1277,38 @@
       "sizeBefore": 5.715356812418941,
       "sizeAfter": 5.8582407327294135,
       "sizeAdded": 0.1428839203104726
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-01"
+      },
+      "status": "evaluated",
+      "date": "2026-11-30",
+      "rest": 5,
+      "energy": 5,
+      "stress": 5,
+      "wellbeing": 5,
+      "expectations": 5,
+      "confidence": 5,
+      "fundamentalAnalysis": 0,
+      "fundamentalTracking": 0,
+      "volume": 0,
+      "managementLevels": 0,
+      "riskReward": 0,
+      "technicalTracking": 0,
+      "exitDiscipline": 0,
+      "entryDiscipline": 0,
+      "sizing": 0,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 0,
+      "comment": "Día complicado seguido de un razonamiento poco profesional. Creo que ponerme el stop en 20 puntos tiene más sentido que en 30. Así que este siguiente mes estamos en 20 a ver si consigo mover bien el R.",
+      "errorScore": 10,
+      "sizeBefore": 5.8582407327294135,
+      "sizeAfter": 5.8582407327294135,
+      "sizeAdded": 0
     }
   ]
 }

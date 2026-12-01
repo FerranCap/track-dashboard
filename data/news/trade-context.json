@@ -260,7 +260,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "e6ebf73109e0a8ff3e2c02f42e985b6d29640ac3f69283afe1c05b4d6c85d851",
+  "tradeAccountingSha256": "8f0134c39705b872864dda0ff58c8727b69a91efb17ec64fc72bbd70c3f368dc",
   "articles": [
     {
       "id": "news-25801357337c50da0781f541",
@@ -32394,6 +32394,48 @@
       "eventCount": 0,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-099e22b0b860e99a8fa64725",
+      "symbol": "AEHL",
+      "entryAt": "2026-11-30T09:48:51-05:00",
+      "windowStartAt": "2026-11-28T14:48:51+00:00",
+      "windowEndAt": "2026-11-30T14:48:51+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-4a2ff53efc48c0636d6055ec",
+      "symbol": "RETO",
+      "entryAt": "2026-11-30T10:37:16-05:00",
+      "windowStartAt": "2026-11-28T15:37:16+00:00",
+      "windowEndAt": "2026-11-30T15:37:16+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-093dc049d56db54f9c0b40c0",
+      "symbol": "RETO",
+      "entryAt": "2026-11-30T11:21:31-05:00",
+      "windowStartAt": "2026-11-28T16:21:31+00:00",
+      "windowEndAt": "2026-11-30T16:21:31+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -45725,7 +45767,7 @@
     }
   ],
   "counts": {
-    "trades": 902,
+    "trades": 905,
     "articles": 445,
     "events": 375,
     "tradeArticleLinks": 942,

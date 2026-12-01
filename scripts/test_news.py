@@ -156,7 +156,7 @@ class NewsContextTests(unittest.TestCase):
         generated = read(ROOT / 'data/news/trade-context.json')
         articles = read(ROOT / 'data/news/articles.json')['articles']
         reviews = read(ROOT / 'data/news/research.json')['reviews']
-        self.assertEqual(generated['counts'], {'trades': 902, 'articles': 445, 'events': 375,
+        self.assertEqual(generated['counts'], {'trades': 905, 'articles': 445, 'events': 375,
                                               'tradeArticleLinks': 942, 'dateFallbackLinks': 301,
                                               'tradesWithNews': 624})
         entries = {trade['id']: trade for trade in dataset['trades']}

@@ -741,6 +741,22 @@
       "sharesObservationId": "reto-class-a-20260630-restated-20261102",
       "marketCapEstimate": null,
       "unavailableReason": "security_class_or_ads_basis_not_reconciled"
+    },
+    {
+      "tradeId": "broker-4a2ff53efc48c0636d6055ec",
+      "symbol": "RETO",
+      "entryAt": "2026-11-30T10:37:16-05:00",
+      "sharesObservationId": "reto-class-a-20260630-restated-20261102",
+      "marketCapEstimate": null,
+      "unavailableReason": "security_class_or_ads_basis_not_reconciled"
+    },
+    {
+      "tradeId": "broker-093dc049d56db54f9c0b40c0",
+      "symbol": "RETO",
+      "entryAt": "2026-11-30T11:21:31-05:00",
+      "sharesObservationId": "reto-class-a-20260630-restated-20261102",
+      "marketCapEstimate": null,
+      "unavailableReason": "security_class_or_ads_basis_not_reconciled"
     }
   ]
 }

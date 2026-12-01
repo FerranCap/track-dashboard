@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "67f8cbbbfa7ad83f29efd0de6bb353f9e29b7e40bbb2a42980a1af014c0ef3a8",
+  "tradeFingerprint": "d8294d22556ae842efaa1e8749d4b5ffff243fb50691f0f21cf180bd6d176466",
   "jobs": [
     {
-      "id": "sec-1d58ab973484b24a2d2c",
-      "fingerprint": "1d58ab973484b24a2d2c3b2b42ac44867834033832f645de42ab2ed3fca73de4",
+      "id": "sec-42ad33ab6ba35d1a8e17",
+      "fingerprint": "42ad33ab6ba35d1a8e17dea1b14345d605f2176d289e0b1a1452d0a73b374570",
       "domain": "sec",
       "cik": "1687277",
       "issuerNames": [
@@ -49,6 +49,16 @@
           "id": "broker-ff87c4b52efab78e09402721",
           "symbol": "RETO",
           "opened": "2026-11-27T12:17:41-05:00"
+        },
+        {
+          "id": "broker-4a2ff53efc48c0636d6055ec",
+          "symbol": "RETO",
+          "opened": "2026-11-30T10:37:16-05:00"
+        },
+        {
+          "id": "broker-093dc049d56db54f9c0b40c0",
+          "symbol": "RETO",
+          "opened": "2026-11-30T11:21:31-05:00"
         }
       ],
       "missingFields": [
@@ -62,6 +72,163 @@
           "filedOn": "2026-05-01"
         }
       ]
+    },
+    {
+      "id": "prices-56fc2c2b587586dc44dd",
+      "fingerprint": "56fc2c2b587586dc44dd5e8df09a4f53da78c3a6a088d8471a8ca423e7a0b955",
+      "domain": "prices",
+      "cik": "1687277",
+      "issuerNames": [
+        "ReTo Eco-Solutions, Inc."
+      ],
+      "symbols": [
+        "RETO"
+      ],
+      "entries": [
+        {
+          "id": "broker-4a2ff53efc48c0636d6055ec",
+          "symbol": "RETO",
+          "opened": "2026-11-30T10:37:16-05:00"
+        },
+        {
+          "id": "broker-093dc049d56db54f9c0b40c0",
+          "symbol": "RETO",
+          "opened": "2026-11-30T11:21:31-05:00"
+        }
+      ],
+      "start": "2026-11-30T00:00:00-05:00",
+      "end": "2026-12-01T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-b531dea4e81a453535a1",
+      "fingerprint": "b531dea4e81a453535a15d90f71121dfee335f265bf87e3df3a52c9711ca131b",
+      "domain": "news",
+      "cik": "1687277",
+      "issuerNames": [
+        "ReTo Eco-Solutions, Inc."
+      ],
+      "symbols": [
+        "RETO"
+      ],
+      "entries": [
+        {
+          "id": "broker-4a2ff53efc48c0636d6055ec",
+          "symbol": "RETO",
+          "opened": "2026-11-30T10:37:16-05:00"
+        },
+        {
+          "id": "broker-093dc049d56db54f9c0b40c0",
+          "symbol": "RETO",
+          "opened": "2026-11-30T11:21:31-05:00"
+        }
+      ],
+      "start": "2026-11-28T10:37:16-05:00",
+      "end": "2026-11-30T11:21:31-05:00"
+    },
+    {
+      "id": "sec-c8718805eb51f0aa21c7",
+      "fingerprint": "c8718805eb51f0aa21c7ec3a99c2374aea0f11ed59cdc8f1ddaac2f53e38b8ca",
+      "domain": "sec",
+      "cik": "1470683",
+      "issuerNames": [
+        "Antelope Enterprise Holdings Ltd"
+      ],
+      "symbols": [
+        "AEHL"
+      ],
+      "entries": [
+        {
+          "id": "cmmdrwme106hkl3l31rh4itgn",
+          "symbol": "AEHL",
+          "opened": "2025-11-24T10:10:01-05:00"
+        },
+        {
+          "id": "cmmdrwme306jbl3l3ezvfml5v",
+          "symbol": "AEHL",
+          "opened": "2025-11-24T11:51:13-05:00"
+        },
+        {
+          "id": "cmmdrwmfe07ksl3l3kzjtqsik",
+          "symbol": "AEHL",
+          "opened": "2025-12-30T09:40:12-05:00"
+        },
+        {
+          "id": "cmmdrwmff07l7l3l3tbocp137",
+          "symbol": "AEHL",
+          "opened": "2025-12-30T10:03:51-05:00"
+        },
+        {
+          "id": "cmrxqfze60ms7okc2o0o8akzd",
+          "symbol": "AEHL",
+          "opened": "2026-07-23T11:46:38-04:00"
+        },
+        {
+          "id": "broker-099e22b0b860e99a8fa64725",
+          "symbol": "AEHL",
+          "opened": "2026-11-30T09:48:51-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "AEHL",
+          "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+          "filedOn": "2026-01-29"
+        }
+      ]
+    },
+    {
+      "id": "prices-31976be163f89b1389b5",
+      "fingerprint": "31976be163f89b1389b5f596cd76c593f043016a15fc02907a5ada83a0a99ba4",
+      "domain": "prices",
+      "cik": "1470683",
+      "issuerNames": [
+        "Antelope Enterprise Holdings Ltd"
+      ],
+      "symbols": [
+        "AEHL"
+      ],
+      "entries": [
+        {
+          "id": "broker-099e22b0b860e99a8fa64725",
+          "symbol": "AEHL",
+          "opened": "2026-11-30T09:48:51-05:00"
+        }
+      ],
+      "start": "2026-11-30T00:00:00-05:00",
+      "end": "2026-12-01T00:00:00-05:00",
+      "dataset": "XNAS.ITCH",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-cd98d8f7cecd102aff38",
+      "fingerprint": "cd98d8f7cecd102aff380a0e12dfc9188805232b732d35ea9bc6561e12200942",
+      "domain": "news",
+      "cik": "1470683",
+      "issuerNames": [
+        "Antelope Enterprise Holdings Ltd"
+      ],
+      "symbols": [
+        "AEHL"
+      ],
+      "entries": [
+        {
+          "id": "broker-099e22b0b860e99a8fa64725",
+          "symbol": "AEHL",
+          "opened": "2026-11-30T09:48:51-05:00"
+        }
+      ],
+      "start": "2026-11-28T09:48:51-05:00",
+      "end": "2026-11-30T09:48:51-05:00"
     },
     {
       "id": "prices-085353a6fcb5f6261541",
@@ -10734,58 +10901,6 @@
       "dataset": "XNAS.ITCH",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-de1a33130e1149cf0a00",
-      "fingerprint": "de1a33130e1149cf0a00093d3fb0a110b69544932b6e59b8909855d56ee186e6",
-      "domain": "sec",
-      "cik": "1470683",
-      "issuerNames": [
-        "Antelope Enterprise Holdings Ltd"
-      ],
-      "symbols": [
-        "AEHL"
-      ],
-      "entries": [
-        {
-          "id": "cmmdrwme106hkl3l31rh4itgn",
-          "symbol": "AEHL",
-          "opened": "2025-11-24T10:10:01-05:00"
-        },
-        {
-          "id": "cmmdrwme306jbl3l3ezvfml5v",
-          "symbol": "AEHL",
-          "opened": "2025-11-24T11:51:13-05:00"
-        },
-        {
-          "id": "cmmdrwmfe07ksl3l3kzjtqsik",
-          "symbol": "AEHL",
-          "opened": "2025-12-30T09:40:12-05:00"
-        },
-        {
-          "id": "cmmdrwmff07l7l3l3tbocp137",
-          "symbol": "AEHL",
-          "opened": "2025-12-30T10:03:51-05:00"
-        },
-        {
-          "id": "cmrxqfze60ms7okc2o0o8akzd",
-          "symbol": "AEHL",
-          "opened": "2026-07-23T11:46:38-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "AEHL",
-          "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
-          "filedOn": "2026-01-29"
-        }
-      ]
     },
     {
       "id": "prices-a4b7928e48af1d46bfde",
@@ -55280,8 +55395,8 @@
     }
   ],
   "counts": {
-    "news": 436,
+    "news": 438,
     "sec": 497,
-    "prices": 766
+    "prices": 768
   }
 }
