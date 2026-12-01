@@ -200,6 +200,7 @@ calendarContext.realNewsDataset = JSON.parse(calendarFs.readFileSync(calendarPat
 calendarContext.realNewsPayload = JSON.parse(calendarFs.readFileSync(calendarPath.join(__dirname, '..', 'data', 'news', 'trade-context.json'), 'utf8'));
 calendarElements.set('issuer-search', { value: 'VIVK' });
 calendarVm.runInContext('dataset = realNewsDataset; updateIssuerNews(realNewsPayload, dataset); renderIssuerProfiles(dataset.trades);', calendarContext);
+calendarVm.runInContext('globalThis.newsAudit = auditNewsCoverage(dataset)', calendarContext);
 const issuerMarkup = calendarElements.get('issuer-table').innerHTML;
 checkConsistency(issuerMarkup.includes('>Noticias<') && !issuerMarkup.includes('>VIE<'), 'Issuer table replaces VIE with the News column');
 const issuerNewsLabels = symbol => calendarVm.runInContext(`(() => {
@@ -246,7 +247,6 @@ const dkiNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProf
 checkConsistency(dkiNewsMarkup.includes(issuerNewsCountLabel('DKI')) && dkiNewsMarkup.includes('Coincidencia del mismo día') && !dkiNewsMarkup.includes('04:34'), 'DKI report counts by date with no unconfirmed clock displayed and an explicit ordering limitation');
 const vcigNewsMarkup = calendarVm.runInContext("issuerNewsCell(dataset.tickerProfiles.VCIG)", calendarContext);
 checkConsistency(vcigNewsMarkup.includes(issuerNewsCountLabel('VCIG')) && vcigNewsMarkup.includes('Limitaciones de la fuente') && !vcigNewsMarkup.includes('publicación pendiente'), 'VCIG publication counts with source discrepancies visible');
-calendarVm.runInContext('globalThis.newsAudit = auditNewsCoverage(dataset)', calendarContext);
 const realTradeIds = new Map(calendarContext.realNewsDataset.trades.map(trade => [trade.id, trade.opened]));
 const reviewedTradeIds = new Set(calendarContext.realNewsPayload.trades.filter(entry => entry.reviewStatus && entry.reviewStatus !== 'not_reviewed'
   && entry.reviewedOn && realTradeIds.get(entry.tradeId) === entry.entryAt).map(entry => entry.tradeId));

@@ -31,6 +31,7 @@ on:
       - 'data-completeness.js'
       - 'filters.js'
       - 'date-fields.js'
+      - 'data-architecture.js'
       - 'help.js'
       - 'table-sort.js'
       - 'consistency.js'
@@ -64,6 +65,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Generate consolidated data
         run: python scripts/build_data.py
       - name: Generate trade news context
