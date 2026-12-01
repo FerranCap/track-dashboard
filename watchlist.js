@@ -13,11 +13,11 @@ function initializeWatchlist() {
     ['institutionalOwnership', 'IO (%)', 'number'],
     ['dilutionHistory', 'Dilution Hist', 'select'],
     ['dilutiveShares', 'Dilutive Shares', 'text'],
-    ['overheadVolume', 'OH Volume (TView)', 'textarea'],
-    ['underheadVolume', 'UH Volume (TView)', 'textarea'],
+    ['overheadVolume', 'OH Volume', 'textarea'],
+    ['underheadVolume', 'UH Volume', 'textarea'],
     ['zeroZone', 'Zero Zone', 'select'],
     ['extension', 'Ext (%)', 'number'],
-    ['previousRuns', 'Prev Runs (Quant)', 'textarea']
+    ['previousRuns', 'Prev Runs', 'textarea']
   ];
   const body = document.getElementById('watchlist-rows');
   const form = document.getElementById('watchlist-add-form');
@@ -30,6 +30,12 @@ function initializeWatchlist() {
   const tradeDetails = new Map();
   const countryControls = [];
   const similarityPanels = new Map();
+  let watchlistSpikeSource = null;
+  let watchlistSpikeEvents = [];
+  let watchlistSpikeRequest = null;
+  let watchlistPriceIndex = null;
+  let watchlistPriceIndexRequest = null;
+  let watchlistPriceIndexLoaded = false;
   const similaritySettingsKey = 'track-watchlist-similarity-v1';
   const defaultSimilaritySettings = { country: true, float: { enabled: true, below: 30, above: 30 }, marketCap: { enabled: true, below: 30, above: 30 } };
   let similaritySettings = structuredClone(defaultSimilaritySettings);
@@ -460,27 +466,39 @@ function initializeWatchlist() {
   }
 
   updateWatchlistTradeStats = () => {
+    if (dataset && watchlistSpikeSource !== dataset && !watchlistSpikeRequest && typeof fetchSpikeIndex === 'function') {
+      const source = dataset;
+      watchlistSpikeSource = source;
+      watchlistSpikeEvents = [];
+      watchlistSpikeRequest = fetchSpikeIndex(source).then(index => {
+        if (dataset === source && index) watchlistSpikeEvents = index.events;
+      }).catch(() => {}).finally(() => {
+        watchlistSpikeRequest = null;
+        if (dataset === source) updateWatchlistTradeStats();
+      });
+    }
+    if (!watchlistPriceIndexLoaded && !watchlistPriceIndexRequest) {
+      watchlistPriceIndexRequest = fetchPriceFile('data/prices/index.json').then(index => {
+        watchlistPriceIndex = index;
+      }).catch(() => {}).finally(() => {
+        watchlistPriceIndexRequest = null;
+        watchlistPriceIndexLoaded = true;
+        updateWatchlistTradeStats();
+      });
+    }
     const options = countryOptions();
     for (const { control, entry } of countryControls) populateOptions(control, options, entry.country);
     for (const item of similarityPanels.values()) item.refresh();
     for (const [ticker, item] of tradeDetails) {
       const history = dataset && typeof indexedTickerTrades === 'function' ? indexedTickerTrades(ticker, dataset) : (dataset?.trades || []).filter(trade => trade.symbol.toUpperCase() === ticker.toUpperCase());
+      const tickerSpikes = watchlistSpikeSource === dataset ? watchlistSpikeEvents.filter(event => event.ticker === ticker) : [];
       item.button.hidden = false;
       if (item.preparedDataset !== dataset) {
         item.preparedDataset = dataset;
         item.preparedRequested = false;
         item.prepared = null;
       }
-      if (!history.length) {
-        const html = '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p><div class="watchlist-similar-host"></div>';
-        if (item.signature !== html) {
-          item.cell.innerHTML = html;
-          item.cell.querySelector('.watchlist-similar-host').append(similarityPanels.get(ticker).disclosure);
-          item.signature = html;
-        }
-        continue;
-      }
-      if (!item.row.hidden && !item.preparedRequested && typeof fetchGenerated === 'function') {
+      if (history.length && !item.row.hidden && !item.preparedRequested && typeof fetchGenerated === 'function') {
         item.preparedRequested = true;
         const originalDataset = dataset;
         fetchGenerated(`tickers/${ticker}.json`).then(prepared => {
@@ -493,32 +511,53 @@ function initializeWatchlist() {
       const preparedStats = typeof queryTradeIndex !== 'undefined' && queryTradeIndex && item.prepared
         ? (pnlDisplayUnit === 'r' ? item.prepared.statisticsR : item.prepared.statistics) : null;
       const usePrepared = preparedStats && preparedStats.trades === rows.length && item.prepared.tradeIds.length === history.length;
-      const stats = usePrepared ? null : statistics(rows);
+      const stats = usePrepared || !rows.length ? null : statistics(rows);
       const values = [
         ['Trades', String(history.length)],
-        ['PnL', signed(usePrepared ? preparedStats.pnl : stats.pnl)],
-        ['Win rate', pct(usePrepared ? preparedStats.wins : stats.wins.length, rows.length)],
-        ['Profit factor', usePrepared ? preparedStats.profitFactorUnbounded ? '\u221e' : num(preparedStats.profitFactor) : stats.pf === Infinity ? '\u221e' : num(stats.pf)],
-        ['PnL medio', money(usePrepared ? preparedStats.meanPnl ?? 0 : stats.expectancy)],
+        ['PnL', signed(usePrepared ? preparedStats.pnl : stats?.pnl ?? 0)],
+        ['Win rate', pct(usePrepared ? preparedStats.wins : stats?.wins.length ?? 0, rows.length)],
+        ['Profit factor', usePrepared ? preparedStats.profitFactorUnbounded ? '\u221e' : num(preparedStats.profitFactor) : stats?.pf === Infinity ? '\u221e' : num(stats?.pf ?? 0)],
+        ['PnL medio', money(usePrepared ? preparedStats.meanPnl ?? 0 : stats?.expectancy ?? 0)],
         ['Mejor trade', rows.length ? signed(usePrepared ? preparedStats.bestPnl : Math.max(...stats.values)) : '\u2014'],
         ['Peor trade', rows.length ? signed(usePrepared ? preparedStats.worstPnl : Math.min(...stats.values)) : '\u2014']
       ];
       const missing = history.length - rows.length;
 
-      const latestDate = history.map(trade => tradePriceDate(trade)).sort().at(-1);
+      const latestDate = history.length ? history.map(trade => tradePriceDate(trade)).sort().at(-1) : null;
       const latest = history.filter(trade => tradePriceDate(trade) === latestDate).sort((a, b) => Date.parse(a.opened) - Date.parse(b.opened));
-      const latestRows = displayPnlRows(latest);
-      const lastRecord = getSimilarityRecords().find(record => record.trade.id === latest.at(-1).id);
+      const lastRecord = latest.length ? getSimilarityRecords().find(record => record.trade.id === latest.at(-1).id) : null;
       const country = incorporationCountry(dataset?.tickerProfiles?.[ticker]) || 'Sin confirmar';
       const historicalFloat = lastRecord?.float;
       const marketCap = lastRecord?.marketCap;
       const formatMillions = value => Number.isFinite(value) ? `${num(value / 1e6, 2)} M` : 'Sin dato revisado';
       const referenceValues = [['País de incorporación', country], ['Float histórico', formatMillions(historicalFloat?.value)], ['Capitalización estimada', formatMillions(marketCap?.value)]];
-      const dates = [...new Set(history.map(tradePriceDate))].sort().reverse();
-      const sessions = dates.map((date, index) => `<details class="watchlist-last-session"><summary>${esc(date.split('-').reverse().join('/'))}</summary>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</details>`).join('');
+      const tradeDates = [...new Set(history.map(tradePriceDate))].sort().reverse();
+      const spikeDates = [...new Set(tickerSpikes.map(event => event.date))].sort().reverse();
       const markupValues = entries => entries.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('');
+      const spikeValue = (value, formatter) => Number.isFinite(value) ? formatter(value) : '—';
+      const spikeHeaders = ['Fecha', 'Sesión', 'Spike %', 'Gap %', 'Cambio cierre %', 'Cierre previo', 'Open', 'High', 'Close', 'Volumen', 'Capitalización', 'Public float · USD', 'Acciones en circulación'];
+      const spikeRows = tickerSpikes.slice().sort((a, b) => b.date.localeCompare(a.date)).map(event => {
+        const dateLabel = event.date.split('-').reverse().join('/') + (event.tradeIds.length ? '' : ' S');
+        const values = [
+          dateLabel, event.session,
+          spikeValue(event.spikePercentage, value => `${num(value, 2)}%`),
+          spikeValue(event.gapPercentage, value => `${num(value, 2)}%`),
+          spikeValue(event.closePercentage, value => `${num(value, 2)}%`),
+          spikeValue(event.previousClose, usdMoney), spikeValue(event.open, usdMoney),
+          spikeValue(event.high, usdMoney), spikeValue(event.close, usdMoney),
+          Number.isFinite(event.volume) ? integerFormat.format(event.volume) : '—',
+          spikeValue(event.marketCapSourceUsd, usdMoney), spikeValue(event.publicFloatUsd, usdMoney),
+          spikeValue(event.sharesOutstanding, value => integerFormat.format(value))
+        ];
+        return `<tr>${values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`;
+      }).join('');
+      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table"><thead><tr>${spikeHeaders.map(header => `<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
+      const sessionDates = [...new Set([...tradeDates, ...spikeDates])];
+      const sessions = sessionDates.map(date => ({ date, spike: spikeDates.includes(date) && !tradeDates.includes(date) }))
+        .sort((a, b) => b.date.localeCompare(a.date)).map((session, index) => `<details class="watchlist-last-session"><summary>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</summary>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</details>`).join('');
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
-      const html = `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}<div class="watchlist-similar-host"></div>${sessions}`;
+      const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
+      const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessions}`;
       if (item.signature !== html) {
         item.cell.innerHTML = html;
         item.cell.querySelector('.watchlist-similar-host').append(similarityPanels.get(ticker).disclosure);
@@ -529,18 +568,21 @@ function initializeWatchlist() {
         if (session.availabilityRequested) return;
         session.availabilityRequested = true;
         const summary = session.querySelector('summary');
-        const sessionTrades = history.filter(trade => tradePriceDate(trade) === dates[index]);
+        const isSpikeOnly = summary.textContent.endsWith(' S');
+        const sessionDate = summary.textContent.replace(/ S$/, '').split('/').reverse().join('-');
+        const sessionTrades = history.filter(trade => tradePriceDate(trade) === sessionDate);
+        const spikeEvent = isSpikeOnly ? tickerSpikes.find(event => event.date === sessionDate) : null;
         const converted = new Map(displayPnlRows(sessionTrades).map(trade => [trade.id, trade]));
         const chartTrades = sessionTrades.map(trade => converted.get(trade.id) || { ...trade, pnl: NaN });
         let availability = 'loading';
         summary.setAttribute('aria-disabled', 'true');
         summary.addEventListener('click', event => { if (availability !== 'available' && availability !== 'unknown') event.preventDefault(); });
         session.addEventListener('toggle', () => {
-          if (session.open && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades);
+          if (session.open && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades, spikeEvent);
         });
         fetchPriceFile('data/prices/index.json').then(indexData => {
           if (!session.isConnected) return;
-          const sources = indexData.tickers?.[ticker]?.[dates[index]]?.sources || [];
+          const sources = indexData.tickers?.[ticker]?.[sessionDate]?.sources || [];
           availability = sources.some(source => source.barCount === undefined || source.barCount > 0) ? 'available' : 'unavailable';
           summary.setAttribute('aria-disabled', String(availability !== 'available'));
           if (availability === 'unavailable') summary.title = 'Sin datos de precios para esta sesi\u00f3n';

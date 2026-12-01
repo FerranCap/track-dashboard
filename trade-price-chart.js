@@ -60,6 +60,21 @@ function tradePriceBars(payload, input, fullSession = false) {
   return { bars: bars.filter(bar => bar.time >= window.start && bar.time < window.end), window };
 }
 
+function spikePriceBars(payload, symbol, date) {
+  if (payload.schemaVersion !== 1 || payload.interval !== '1m' || payload.symbol !== symbol || payload.date !== date || !Array.isArray(payload.bars)) {
+    throw new Error('Price series does not match the spike event');
+  }
+  let previous = -Infinity;
+  const bars = payload.bars.map(bar => {
+    const value = { time: bar.time, volume: bar.volume, ...Object.fromEntries(['open', 'high', 'low', 'close'].map(key => [key, Number(bar[key])])) };
+    if (!Number.isInteger(value.time) || value.time % 60 || value.time <= previous || !Number.isSafeInteger(value.volume) || value.volume < 0 || !['open', 'high', 'low', 'close'].every(key => Number.isFinite(value[key]) && value[key] > 0) || value.low > Math.min(value.open, value.close) || value.high < Math.max(value.open, value.close)) throw new Error('Invalid chart bar');
+    previous = value.time;
+    return value;
+  });
+  if (!bars.length) throw new Error('Spike session has no one-minute bars');
+  return { bars, window: { start: bars[0].time, end: bars.at(-1).time + 60, opened: bars[0].time, closed: bars.at(-1).time + 60, intervals: [] } };
+}
+
 function tradePriceFills(payload, trade) {
   const entry = payload?.trades?.[trade.id];
   if (!entry || entry.opened !== trade.opened || entry.closed !== trade.closed || entry.symbol !== trade.symbol) return { complete: false, fills: [] };
@@ -133,17 +148,17 @@ function calendarPriceMarkup(index) {
   return `<section id="calendar-ticker-price-${index}" class="calendar-ticker-price" aria-label="Velas y ejecuciones del ticker"><div class="trade-price-chart" tabindex="0" role="region" aria-label="Velas de un minuto y todas las ejecuciones del ticker"></div><p class="trade-price-status mini-caption" role="status"></p>${settings}</section>`;
 }
 
-async function renderWatchlistPriceChart(panel, trades) {
-  if (!panel || !trades.length) return;
+async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
+  if (!panel || (!trades.length && !spikeEvent)) return;
   const select = panel.querySelector('.trade-price-source');
   const status = panel.querySelector('.trade-price-status');
   const host = panel.querySelector('.trade-price-chart');
-  const symbol = trades[0].symbol, date = tradePriceDate(trades[0]);
-  panel.refreshWatchlistPrice = () => renderWatchlistPriceChart(panel, trades);
+  const symbol = spikeEvent?.ticker || trades[0].symbol, date = spikeEvent?.date || tradePriceDate(trades[0]);
+  panel.refreshWatchlistPrice = () => renderWatchlistPriceChart(panel, trades, spikeEvent);
   const token = Symbol('watchlist chart');
   panel.priceRequest = token;
   const current = () => panel.isConnected && panel.priceRequest === token;
-  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); renderWatchlistPriceChart(panel, trades); };
+  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); renderWatchlistPriceChart(panel, trades, spikeEvent); };
   status.textContent = 'Cargando datos de precios…';
   host.replaceChildren();
   host.ondblclick = null;
@@ -165,7 +180,7 @@ async function renderWatchlistPriceChart(panel, trades) {
     if (!sources.some(source => source.id === sourceId)) sourceId = sources[0].id;
     select.innerHTML = sources.map(source => `<option value="${esc(source.id)}"${source.id === sourceId ? ' selected' : ''}>${esc(source.label)} · ${esc(source.dataset)}</option>`).join('');
     select.disabled = sources.length === 1;
-    select.onchange = () => { panel.priceSourceOverride = select.value; return renderWatchlistPriceChart(panel, trades); };
+    select.onchange = () => { panel.priceSourceOverride = select.value; return renderWatchlistPriceChart(panel, trades, spikeEvent); };
     host.ondblclick = () => {
       if (select.disabled) return;
       select.value = sources[(sources.findIndex(item => item.id === sourceId) + 1) % sources.length].id;
@@ -173,11 +188,11 @@ async function renderWatchlistPriceChart(panel, trades) {
     };
     host.title = sources.length > 1 ? 'Doble clic para cambiar de fuente' : '';
     const source = sources.find(item => item.id === sourceId);
-    const [payload, executionPayload] = await Promise.all([fetchPriceFile(source.file), fetchPriceFile(session.executionsFile).catch(() => null)]);
+    const [payload, executionPayload] = await Promise.all([fetchPriceFile(source.file), spikeEvent ? Promise.resolve(null) : fetchPriceFile(session.executionsFile).catch(() => null)]);
     if (!current()) return;
     if (payload.dataset !== source.dataset || payload.provider !== source.provider) throw new Error('Price source mismatch');
-    const { bars, window } = tradePriceBars(payload, trades, true);
-    const executions = trades.map(trade => tradePriceFills(executionPayload, trade));
+    const { bars, window } = spikeEvent ? spikePriceBars(payload, symbol, date) : tradePriceBars(payload, trades, true);
+    const executions = spikeEvent ? [] : trades.map(trade => tradePriceFills(executionPayload, trade));
     if (!bars.length) { status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
     let range = panel.querySelector('.watchlist-chart-range');
     if (!range) {

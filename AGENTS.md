@@ -27,14 +27,18 @@ precomputed summary.
 ## Token-efficient incremental updates
 
 When the user requests a database update, including one limited to a specific
-duration, work ticker by ticker. Prioritize the ticker with the most recent
-traded entry that still has pending work. Consult `data/updates/ticker-reviews.json`
+duration, work ticker by ticker. Cover the nearest New York session dates with
+trades first, prioritizing the most recent traded entry with pending work; then
+cover spike date/ticker pairs for which the trade pass has no applicable data.
+Consult `data/updates/ticker-reviews.json`
 and the computed ticker status first. Skip a ticker whose recorded trade fingerprint
 is unchanged and whose status is complete or reviewed with documented limitations;
 new or corrected trades reactivate it. Do not automatically treat collection or
 an inaccessible source as a complete review. For each ticker, review missing issuer
 profile fields, SEC capital evidence, news for its traded entries and prices for
-traded days, within the authorized scope and cost ceiling. Reuse existing
+traded days, within the authorized scope and cost ceiling. For uncovered traded
+or spike sessions, obtain applicable one-minute price data and build the session
+chart when it is absent. Reuse existing
 evidence and decisions, and keep unavailable or unverified items explicitly
 pending. Once all trade windows have been reviewed and traded-day prices verified,
 record the reviewed ticker using `update_data.py ticker-review`, with explicit
@@ -61,23 +65,28 @@ test once after a batch, not after each publication. Never automatically rewrite
 dated regression expectations to conceal a mismatch.
 
 Keep update state/cache in the repository, credentials in environment variables,
-and reports concise. The tools make no model calls. Databento downloads require
-the explicit price command, provider cost preflight and execution flag; the
-default cost ceiling is zero. Do not publish, commit or push collection output
-unless requested or already authorized.
+and reports concise. The tools make no model calls. A database-update request
+authorizes running the explicit Databento price command for missing trade days,
+then missing spike days, with provider cost preflight and execution flag. The
+default maximum cost is USD 0.02 per update batch; never download a job whose
+preflight estimate exceeds that ceiling. Reuse validated coverage and do not
+download surrounding days. Build charts only for covered trade/spike sessions
+that lack them. Do not publish, commit or push collection output unless requested
+or already authorized.
 
 ## Databento update scope
 
 Download historical prices only for the New York calendar day on which the
-ticker was traded, without surrounding days unless the user explicitly requests
-them. Preserve the configured zero-cost ceiling and provider preflight.
+ticker was traded, or for a spike session/ticker pair not already covered by the
+trade pass, without surrounding days. Preserve provider preflight and the USD
+0.02 maximum cost per update batch.
 
-Do not download or refresh Databento data when recording or importing a session,
-including journal entries and daily trade files. Session uploads may happen
-during the trading day. Defer Databento updates until the user explicitly asks
-to update trades or tickers for previous days. That historical-update request
-does not waive the price-command, provider cost preflight, execution-flag or
-cost-ceiling requirements above.
+Do not download or refresh Databento data when recording a journal entry or
+importing a daily trade file. Session uploads may happen during the trading day.
+When the user asks to update the database, automatically run the historical
+price workflow above after the trade and spike coverage review. The explicit
+price command, provider cost preflight, execution flag and cost ceiling still
+apply.
 
 ## Ticker data completeness
 
