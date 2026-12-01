@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "4b6a2d3514d394114bd6160e5c9060efc537ca8e590376a96c17e21c4599e30b",
+  "tradeFingerprint": "2a81068c3afdd22c7c13ee4352ba8ba26d7724f2fdf1adff98891098ee00cc01",
   "jobs": [
     {
       "id": "sec-6710e33942dfc96c2af6",
@@ -1007,8 +1007,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-941c2d419184b0d7e2a6",
-      "fingerprint": "941c2d419184b0d7e2a6a483509dcefb12a200d939f9b18acbc4543b81267064",
+      "id": "sec-4a48544ef5117e0b89ba",
+      "fingerprint": "4a48544ef5117e0b89ba9794d9632fb72834bfb113beafb425790231ffd84dd7",
       "domain": "sec",
       "cik": "1941158",
       "issuerNames": [
@@ -1041,14 +1041,13 @@
       ],
       "missingFields": [
         "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
           "symbol": "WETO",
-          "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
-          "filedOn": "2026-11-05"
+          "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026124296/ea0313697-6k_wetour.htm",
+          "filedOn": "2026-11-27"
         }
       ]
     },

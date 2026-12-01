@@ -11706,6 +11706,114 @@
         "The article reports a last-traded price of $13.4610 and volume of 5,121,749; Yahoo Finance historical data show a November 27 close of $12.90 and volume 5,121,700. This discrepancy is unresolved; neither figure is substituted or used to infer a cause.",
         "Publication is date-only for matching. Its reported clock has no confirmed timezone, so publication before the November 30 entry is not established."
       ]
+    },
+    {
+      "id": "news-866b17ab5a5516cc32fee7a1",
+      "eventId": "news-866b17ab5a5516cc32fee7a1",
+      "symbol": "WETO",
+      "issuerName": "Wetour Robotics Ltd",
+      "issuerCik": "1941158",
+      "headline": "SEC 6-K filed on 2026-03-19",
+      "publishedAt": null,
+      "publicationDate": "2026-03-19",
+      "timePrecision": "day",
+      "publisher": "SEC EDGAR",
+      "kind": "issuer_filing",
+      "category": "unclassified",
+      "summary": "Official SEC submissions metadata records this issuer filing. The filing date and existence are established; its contents have not been interpreted.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026031816/ea0282677-6k_wetour.htm",
+      "sourceUrls": [
+        "https://data.sec.gov/submissions/CIK0001941158.json",
+        "https://www.sec.gov/Archives/edgar/data/1941158/000121390026031816/ea0282677-6k_wetour.htm"
+      ],
+      "timestampEvidence": "SEC submissions filingDate; no publication hour assigned. EDGAR acceptance clock retained only in collection audit metadata.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-01",
+      "sourceWarnings": [
+        "Filing contents have not been reviewed; this publication does not establish a completed transaction or a price cause."
+      ]
+    },
+    {
+      "id": "news-bd4591ce90ba3d54c75430d2",
+      "eventId": "news-bd4591ce90ba3d54c75430d2",
+      "symbol": "SMX",
+      "issuerName": "SMX (Security Matters) Public Ltd Co",
+      "issuerCik": "1940674",
+      "headline": "SEC 6-K filed on 2025-11-04",
+      "publishedAt": null,
+      "publicationDate": "2025-11-04",
+      "timePrecision": "day",
+      "publisher": "SEC EDGAR",
+      "kind": "issuer_filing",
+      "category": "unclassified",
+      "summary": "Official SEC submissions metadata records this issuer filing. The filing date and existence are established; its contents have not been interpreted.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315225020704/form6-k.htm",
+      "sourceUrls": [
+        "https://data.sec.gov/submissions/CIK0001940674.json",
+        "https://www.sec.gov/Archives/edgar/data/1940674/000149315225020704/form6-k.htm"
+      ],
+      "timestampEvidence": "SEC submissions filingDate; no publication hour assigned. EDGAR acceptance clock retained only in collection audit metadata.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-01",
+      "sourceWarnings": [
+        "Filing contents have not been reviewed; this publication does not establish a completed transaction or a price cause."
+      ]
+    },
+    {
+      "id": "news-df7eb42c2c4888e3f7797bff",
+      "eventId": "news-df7eb42c2c4888e3f7797bff",
+      "symbol": "SMX",
+      "issuerName": "SMX (Security Matters) Public Ltd Co",
+      "issuerCik": "1940674",
+      "headline": "SEC 6-K filed on 2025-09-02",
+      "publishedAt": null,
+      "publicationDate": "2025-09-02",
+      "timePrecision": "day",
+      "publisher": "SEC EDGAR",
+      "kind": "issuer_filing",
+      "category": "unclassified",
+      "summary": "Official SEC submissions metadata records this issuer filing. The filing date and existence are established; its contents have not been interpreted.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1940674/000164117225026115/form6-k.htm",
+      "sourceUrls": [
+        "https://data.sec.gov/submissions/CIK0001940674.json",
+        "https://www.sec.gov/Archives/edgar/data/1940674/000164117225026115/form6-k.htm"
+      ],
+      "timestampEvidence": "SEC submissions filingDate; no publication hour assigned. EDGAR acceptance clock retained only in collection audit metadata.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-01",
+      "sourceWarnings": [
+        "Filing contents have not been reviewed; this publication does not establish a completed transaction or a price cause."
+      ]
+    },
+    {
+      "id": "news-a85f5b8016cb2564b2caf707",
+      "eventId": "news-a85f5b8016cb2564b2caf707",
+      "symbol": "SMX",
+      "issuerName": "SMX (Security Matters) Public Ltd Co",
+      "issuerCik": "1940674",
+      "headline": "SEC 6-K filed on 2025-08-29",
+      "publishedAt": null,
+      "publicationDate": "2025-08-29",
+      "timePrecision": "day",
+      "publisher": "SEC EDGAR",
+      "kind": "issuer_filing",
+      "category": "unclassified",
+      "summary": "Official SEC submissions metadata records this issuer filing. The filing date and existence are established; its contents have not been interpreted.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1940674/000164117225025997/form6-k.htm",
+      "sourceUrls": [
+        "https://data.sec.gov/submissions/CIK0001940674.json",
+        "https://www.sec.gov/Archives/edgar/data/1940674/000164117225025997/form6-k.htm"
+      ],
+      "timestampEvidence": "SEC submissions filingDate; no publication hour assigned. EDGAR acceptance clock retained only in collection audit metadata.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-01",
+      "sourceWarnings": [
+        "Filing contents have not been reviewed; this publication does not establish a completed transaction or a price cause."
+      ]
     }
   ]
 }

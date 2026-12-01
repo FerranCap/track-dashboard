@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"POM","date":"2026-10-28","trades":{"cmvt8pkxc1svgss7x0rj4veye":{"opened":"2026-10-28T09:30:00-04:00","closed":"2026-10-28T16:00:00-04:00","symbol":"POM","complete":true,"fills":[{"time":1793194200,"side":"SELL","price":"2.043294","quantity":"170","role":"entry"},{"time":1793217600,"side":"BUY","price":"2.042647","quantity":"170","role":"exit"}]}}}

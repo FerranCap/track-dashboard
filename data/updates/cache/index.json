@@ -227,5 +227,270 @@
     "sourceAgeUnverified": true,
     "access": "legacy_cache",
     "attempts": 0
+  },
+  "0bfd9d16faa697164dd6c00a7fdde4abeb3d7290327724c52b6c4f954b9f17c6": {
+    "url": "https://finviz.com/stock?t=WETO",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T19:49:16.359941+00:00"
+  },
+  "10202ff00f660cf376af0bcb8ce349481a12038dff754e802d4535f19ef67654": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WETO&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T19:49:16.393942+00:00"
+  },
+  "5edc0b9c215c48ec567da76465f37fb8c5122ef961ec9e49fa6456784a029bc4": {
+    "url": "https://data.sec.gov/submissions/CIK0001941158.json",
+    "sha256": "822a742c7807f891d71a9c5a5b22b836d1ea9c9a1787eb1c7ab2a83bcdb10c6f",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "d9154a13c374a076507c40a8e15dff5805487e250bfc526455de95f5eb51da6a": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001941158.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T19:49:16.899943+00:00"
+  },
+  "5f8da36fb711300f13f0d23cb402d9b2364d2a5681acc2ec2c0419003836cff4": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+    "sha256": "1cde89b16821eeecc22455882da3439ce02a11e7ea7dfcf971a3897c4d216e5c",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "e689d9458cc3971b9e6222c048ac2d9ab8202ed039e48942306f628a8ffe34d0": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T19:59:46.533530+00:00"
+  },
+  "a8c20d196a1a1f7d13ec9c4f83e7913dab29e7daaacc4e4f0f6280c6b8b0ad58": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T19:59:46.586533+00:00"
+  },
+  "fbb394b1cadafd6223f51480a001b0bfce2d419f858394109b7118eeef923771": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002130357.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:01:14.735297+00:00"
+  },
+  "1e0093624210223c5f6405462491b273b55e6f168af7b832eda072a417f2d3fb": {
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:01:14.777298+00:00"
+  },
+  "2f27caf754930a2ccd20934e8557a7e35ee3b191708eb349cfd897a43984174f": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001856031.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:01:23.498301+00:00"
+  },
+  "7d4644950118d2cf7f0122cbd63d5a186794571d96f54f3a04f0413f57f8bf35": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1856031/000114036126044808/ef20085996_8-k.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:01:23.549297+00:00"
+  },
+  "caeb879bba72b692adc285c2455653ee601de9c11514df3d1a827a57b4c702d5": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001913749.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:04:39.552772+00:00"
+  },
+  "f8f8d4ed46d6946d33b48e17cfad580bb5668f606abb62f03446802962370041": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026002984/ea0271653-20f_global.htm",
+    "sha256": "aa4909f674f458a8c9cd37a07887e1bf6b68b61346a6a3e5586a8cd18b1d9f8e",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "ff96c1eee941c1ff8c023ee6e029751bf332b47e00c16c18a51ea0603b72b2b3": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001590418.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:04:47.797768+00:00"
+  },
+  "6a7669b69cfa46dd1451f9760318886e578e9c1aa4b67041ca6567b729c2b00c": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826002503/focus_i10k-123125.htm",
+    "sha256": "67a3f87bfce1c0861a71d9f7c6b5fc680ca1ae2f19573b2192114a0472e9b163",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "8fc85481ffd9782b5d279307c93f01217592dd4a773192e6b1520a4ac1b8228a": {
+    "url": "https://finviz.com/stock?t=SMX",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:05:49.710426+00:00"
+  },
+  "0e453d381270fe8f7696d774c034b5c288c1719fd7b49e46d68fe81afab64a1b": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SMX&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:05:49.746427+00:00"
+  },
+  "80b0ac1051f64dcd32ae68fddfc23deea27074f7fbaaaf715b8595236635501f": {
+    "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+    "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "5e5083b0dbbef8b346942721acb017fefe0f48dbfef10b0489ceba1cb6f6c0c1": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001940674.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:05:50.359427+00:00"
+  },
+  "9494c417eb6671a20eaa8383cd30126a2a8d0d881c19a7e576542e253f623cc3": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/form20-f.htm",
+    "sha256": "27f7b0df4b3e4d0abc433cb7f4c95ebeb6bd67fe3b3f142f7ffc17fb24e55e52",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "e519af652f7b9d5c1b98c20e1fa4ded919d8b1477103a2f857c4e507460e2eda": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001958713.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:06:00.760425+00:00"
+  },
+  "2a4a7e49302d93195df6a3dc66d9dc053b785811f2b48436f7a341b1c40ab3eb": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026050939/ea0285153-20f_nftltd.htm",
+    "sha256": "bda51267d4adb5bcf4fb46ccde1eadcc25a7ae9e9bbb8254e59e66ba27e1c9b4",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "fcaf8ea3e93ae30c3bd69028b5033f801ae484456e1fcd2aa53c28290e583fff": {
+    "url": "https://finviz.com/stock?t=AMIX",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:06:09.134426+00:00"
+  },
+  "d9bd4fcc36a1ce3953cd7963a3b803c581a9824ccbc8ad571a7d40bcd5ff17bb": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AMIX&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:06:09.212429+00:00"
+  },
+  "846a6dcd09494ccbd376f38e4eb2001aa0e7bb37877d8dbf7268c17217e51c2c": {
+    "url": "https://data.sec.gov/submissions/CIK0001617867.json",
+    "sha256": "3f84b2e694d7fbe99cfea886dd8b316773d2a849c2e85b8241b2051c8c91b2d9",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "e04b6176dd5315027cf7abfbb8ea752c192e5a079192dd85afbb1511221376ed": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001617867.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:06:09.723428+00:00"
+  },
+  "6c538d3d312a49c7496a7128b139af221ea69145da1dcf547f347f708ff66117": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm",
+    "sha256": "e1d05e07aaaf24d7720102529426dc125e42ffe82fb5b0082fd787b8b45f17dc",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "465a4504596867dc0169e1fc11442eca274b317be4fd43d37844e2a564d8a072": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001825349.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:07:55.514630+00:00"
+  },
+  "ff9f7497784aac32c7cdcf1ecc21dff48d8a405319c55dd223d6f4e08b55245b": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1825349/000121390026045625/ea0286626-20f_chansoninter.htm",
+    "sha256": "607254ae59b1c9b3afcedc451d1e21e3019bc3357104d5401370e40d5456d937",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "5483b4eca8ccb3242906545d43192b8b0a1518bdc4a99a43529c8aa56ccaa03b": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001699.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:08:03.992633+00:00"
+  },
+  "f4e93347e60c21717d2a340ed34a88264f84cbf093a43b344207b4e40f4feb70": {
+    "url": "https://www.sec.gov/Archives/edgar/data/2001699/000121390025111531/ea0265214-20f_helport.htm",
+    "sha256": "eefe96a65bb02fb53540edb3f33109d7d61feaab1ddadbef2d5cb9587654a0de",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "975b3101c42506b518693e9d00214eb8bde9cfae16348c5d58ddb3dcd68e213b": {
+    "url": "https://finviz.com/stock?t=DKI",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:08:12.872630+00:00"
+  },
+  "13c8c0b5a9ba448b670aa54cf421062beef49a785bb24fcfc6898d5d39a4ad2c": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DKI&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:08:12.917634+00:00"
+  },
+  "65b7adacbbfa62b9cfcd3481285fd63577b1c37d80309f8b9940c3e5fffe3e5d": {
+    "url": "https://data.sec.gov/submissions/CIK0002058584.json",
+    "sha256": "e2304b96367cc3502ed2055f8a163f082a987e1ac92a5954ad64a0d7e2984660",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "f721ea74b6092df961709929bdc69ce22b178d8a389f32d73880d640ff5703be": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002058584.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-02T20:08:13.456632+00:00"
+  },
+  "a8c3f5849bb1d3cd80be826b8073f4f704aa0f4620a6783ed7d7a71fc92c4b03": {
+    "url": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226004488/form20-f.htm",
+    "sha256": "f171ecb77c0f4b528861fd7282e7bbc67e95b9d52009c7c8388cf40ed19c06b4",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
   }
 }

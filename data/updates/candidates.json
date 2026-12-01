@@ -1075,6 +1075,7 @@
       }
     ],
     "jobIds": [
+      "sec-17bdc6d7d3d33a92447f",
       "sec-c8718805eb51f0aa21c7"
     ],
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
@@ -1383,5 +1384,929 @@
       }
     },
     "reviewedOn": "2026-12-01"
+  },
+  "news-866b17ab5a5516cc32fee7a1": {
+    "id": "news-866b17ab5a5516cc32fee7a1",
+    "domain": "news",
+    "symbols": [
+      "WETO"
+    ],
+    "cik": "1941158",
+    "jobIds": [
+      "news-5a06013ddef08c2af9ad"
+    ],
+    "entries": [
+      {
+        "id": "cmmyuwxy1000d1riss0yop1ng",
+        "symbol": "WETO",
+        "opened": "2026-03-19T11:23:31-04:00"
+      },
+      {
+        "id": "cmmyuwxy1000e1risgpvitm1t",
+        "symbol": "WETO",
+        "opened": "2026-03-19T11:52:01-04:00"
+      },
+      {
+        "id": "cmmyuwxy1000g1ris1i7rr4lb",
+        "symbol": "WETO",
+        "opened": "2026-03-19T13:39:58-04:00"
+      }
+    ],
+    "headline": "SEC 6-K filed on 2026-03-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026031816/ea0282677-6k_wetour.htm",
+    "publicationDate": "2026-03-19",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2026-03-19T20:00:41.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "3b391ee24a24e8013f463112daad46bbdd69699cef44321ce65c2916fad34734",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001941158.json",
+      "sha256": "822a742c7807f891d71a9c5a5b22b836d1ea9c9a1787eb1c7ab2a83bcdb10c6f",
+      "fetchedAt": null
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-866b17ab5a5516cc32fee7a1",
+      "evidenceHash": "3b391ee24a24e8013f463112daad46bbdd69699cef44321ce65c2916fad34734",
+      "action": "accept"
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "sec-filing-1c0a0b76c3bf93e757144245": {
+    "id": "sec-filing-1c0a0b76c3bf93e757144245",
+    "domain": "sec",
+    "symbols": [
+      "WETO"
+    ],
+    "cik": "1941158",
+    "entries": [
+      {
+        "id": "cmmyuwxy1000d1riss0yop1ng",
+        "symbol": "WETO",
+        "opened": "2026-03-19T11:23:31-04:00"
+      },
+      {
+        "id": "cmmyuwxy1000e1risgpvitm1t",
+        "symbol": "WETO",
+        "opened": "2026-03-19T11:52:01-04:00"
+      },
+      {
+        "id": "cmmyuwxy1000g1ris1i7rr4lb",
+        "symbol": "WETO",
+        "opened": "2026-03-19T13:39:58-04:00"
+      },
+      {
+        "id": "broker-8cef81064e81e5a41814a6e4",
+        "symbol": "WETO",
+        "opened": "2026-11-23T09:36:42-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-941c2d419184b0d7e2a6"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-11-05",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+      "filedOn": "2026-11-05",
+      "operations": [
+        "utive offices are located in Austin, Texas, and our platform research, development and commercialization activities are conducted primarily through our United States operations. We are developing Orchestra, a hardware-software integrated operating system designed to translate human gestures and visual recognition signals into real-time command signals for connected physical devices. Orchestra ",
+        "to our reputation or our brands may materially adversely affect our business, financial condition and results of operations. ● We operate in a highly competitive industry and may lose market share or experience margin erosion if we are unable to compete effectively. ● Our operations in China are concentrated in one geographic area, which increases our exposu",
+        "ted to corporate structure include, but are not limited to, the following: ● Wetour Robotics is a Cayman Islands exempted company operating in the United States and in China partially through its subsidiaries and partially through contractual arrangements with the VIE. Investors thus are not purchasing, and may never directly hold, 50% VIE Interests in the VIE",
+        "cation of current and future PRC laws, regulations, and rules relating to the agreements that establish the VIE structure for the majority of our and the VIE’s operations in China, including potential future actions by the PRC government, which could affect the enforceability of our contractual arrangements with the VIE and, consequently, significantly affect the financial condition and ",
+        "ly affect our and the VIE’s business. ● The investors may face significant liquidity risks because of the VIE structure and being based in and having the majority of the Company’s operations in China. ● If we exercise the option to acquire equity ownership and assets of the VIE, the ownership or asset transfer may subject us to certain limitations and subs"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of Each Class Trading symbol Name of Each Exchange On Which Registered Ordinary Shares, par value US$0.01 per share WETO The Nasdaq Stock Market LLC Securities registered or to be registered pursuant to Section 12(g) of the Act: None (Title of Clas",
+        "l public offering. None of the warrants have been exercised as of the date of this Report. C. Other Securities Not Applicable. D. American Depositary Shares Not Applicable. 120 PART II ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES None. ITEM 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS AND USE OF PROCEEDS Not Applicable. ITEM 15. CONTROLS AND PROC"
+      ],
+      "capital": [
+        "iluted* (20.28 ) (60.40 ) (79.55 ) (11.73 ) Weighted average number of ordinary shares outstanding Basic and diluted* 200,000 206,685 391,015 391,015 * The shares and per share data are presented on a retroactive basis to reflect the Company’s recapitalization and reverse share splits. 5 The following table presents ",
+        " accelerated filer, which means the market value of our Ordinary Shares that is held by non-affiliates exceeds $700 million as of the prior June 30th, and (2) the date on which we have issued more than $1.0 billion in non-convertible debt during the prior three-year period. An emerging growth company may take advantage o",
+        "ly paid up, (b) if such redemption or repurchase would result in there being no shares outstanding and (c) unless the manner of purchase (if not so authorized under the articles of association) has first been authorized by a resolution of our shareholders. In addition, under the Companies Act, our Company may accept ",
+        "ess, as a result of the surrender, the surrender would result in there being no shares outstanding (other than shares held as treasury shares). No Preemptive Rights Holders of Ordinary Shares will have no pre-emptive or preferential right to purchase any securities of our company. 109 Variation of Rights Attaching to",
+        "ed* ( 20.28 ) ( 60.40 ) ( 79.55 ) ( 11.73 ) Weighted average number of ordinary shares outstanding Basic and diluted* 200,000 206,685 391,015 391,015 * The shares and per share data are presented on a retroactive basis to reflect the Company’s recapitalization and reverse share splits. (Note 13) The diluted loss per "
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "7dfcb9f84963da106841f6e58af592b96a6b6e428bf26f1bb9abbbb3d08d3306",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+      "sha256": "1cde89b16821eeecc22455882da3439ce02a11e7ea7dfcf971a3897c4d216e5c",
+      "fetchedAt": null
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "sec-filing-1c0a0b76c3bf93e757144245",
+      "evidenceHash": "7dfcb9f84963da106841f6e58af592b96a6b6e428bf26f1bb9abbbb3d08d3306",
+      "action": "accept",
+      "previousProfileHash": "55dec8961691ede81fecc1fa07fc2e9569a767aa479c41a315a0bd81f05a1fa4",
+      "profilePatch": {
+        "symbol": "WETO",
+        "fields": {
+          "operating_country": "United States",
+          "operations_status": "explicit_filing",
+          "operations_basis": "The November 5, 2026 Form 20-F states that product development and commercialization are conducted primarily through U.S. operations. The November 27, 2026 Form 6-K states that primary business focus, research and development, and commercial activities shifted to the United States and other overseas markets; the remaining domestic PRC operations ceased after November 26, 2026.",
+          "source_filing_url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026124296/ea0313697-6k_wetour.htm",
+          "source_filing_date": "2026-11-27",
+          "checked_on": "2026-12-01",
+          "historical_note": "Snapshot checked on 2026-12-01. The primary operating focus shifted to the United States; remaining PRC domestic operations ceased on 2026-11-26. This current classification is not a point-in-time conclusion for earlier trades; the issuer retains contractual VIE arrangements related to its China structure."
+        }
+      },
+      "issuerPatch": {
+        "symbol": "WETO",
+        "cik": "1941158",
+        "securityType": "direct_equity",
+        "quotedShareClass": "Ordinary Shares",
+        "marketCapMethod": "single_common_class",
+        "coverage": "partial",
+        "reviewedOn": "2026-12-01",
+        "scope": "Reviewed the November 5, 2026 Form 20-F and the October 22 ATM pause filing. The 20-F reports 14,897,999 ordinary shares outstanding as of its report date. The ATM program was paused from October 15, with no new sales initiated during the pause. The public float and post-report resumption or issuance remain unverified.",
+        "limitations": [
+          "Public float is not quantified in the reviewed filings.",
+          "The reported 14,897,999 share count is as of November 5, 2026. No newer issued-share count was established; a later ATM resumption or issuance after the report date is not verified.",
+          "Entry market-cap references use the last published share count and trade average entry price. They are estimates, not exact contemporaneous market capitalization."
+        ],
+        "filings": {
+          "weto-20261022-6k": {
+            "accession": "0001213900-26-111491",
+            "form": "6-K",
+            "filedOn": "2026-10-22",
+            "acceptedAt": "2026-10-22T08:00:01-04:00",
+            "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026111491/ea0309380-6k_wetour.htm",
+            "indexUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026111491/0001213900-26-111491-index.html"
+          },
+          "weto-20261105-20f": {
+            "accession": "0001213900-26-116149",
+            "form": "20-F",
+            "filedOn": "2026-11-05",
+            "acceptedAt": "2026-11-05T09:01:19-05:00",
+            "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+            "indexUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/0001213900-26-116149-index.html"
+          }
+        },
+        "observations": [
+          {
+            "id": "weto-shares-outstanding-2026-11-05",
+            "metric": "sharesOutstanding",
+            "value": 14897999,
+            "unit": "shares",
+            "asOf": "2026-11-05",
+            "shareBasisDate": "2026-08-03",
+            "basis": "reported",
+            "filingId": "weto-20261105-20f",
+            "shareClass": "Ordinary Shares",
+            "precision": "exact",
+            "evidence": "The November 5, 2026 Form 20-F reports 14,897,999 Ordinary Shares issued and outstanding as of the report date, after giving retroactive effect to the 1-for-100 reverse share split effective August 3, 2026."
+          }
+        ],
+        "events": [
+          {
+            "asOf": "2026-08-03",
+            "type": "reverse_split",
+            "filingId": "weto-20261105-20f",
+            "affectsShareBasis": true,
+            "description": "The company effected a 1-for-100 reverse share split. The November 5 reported share count is on the post-split basis."
+          },
+          {
+            "asOf": "2026-08-26",
+            "type": "at_the_market_offering",
+            "filingId": "weto-20261105-20f",
+            "affectsShareBasis": true,
+            "description": "The company entered an at-the-market sales agreement of up to USD 75 million. From August 27 through September 30, it sold 13,820,198 Ordinary Shares; those issuances predate the November 5 share-count observation."
+          },
+          {
+            "asOf": "2026-10-15",
+            "type": "at_the_market_sales_paused",
+            "filingId": "weto-20261022-6k",
+            "affectsShareBasis": true,
+            "description": "The company paused further ATM sales. No new sales were to be initiated during the pause, but the agreement remained active and could resume. The November 5 share-count observation follows this event."
+          }
+        ]
+      }
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "sec-filing-c1229654520f0186ea8bb8f5": {
+    "id": "sec-filing-c1229654520f0186ea8bb8f5",
+    "domain": "sec",
+    "symbols": [
+      "GMM"
+    ],
+    "cik": "1913749",
+    "entries": [
+      {
+        "id": "cmrf769zy0hq15zfumkyrdkrk",
+        "symbol": "GMM",
+        "opened": "2026-07-10T08:45:35-04:00"
+      },
+      {
+        "id": "cmrtnxgms3i6s1hiqrr5fb7kt",
+        "symbol": "GMM",
+        "opened": "2026-07-20T12:54:50-04:00"
+      },
+      {
+        "id": "cms6b3gfd0rf88bs6cwnrd6dn",
+        "symbol": "GMM",
+        "opened": "2026-07-29T09:50:12-04:00"
+      },
+      {
+        "id": "broker-26c901fab16b08162f6be46e",
+        "symbol": "GMM",
+        "opened": "2026-11-16T08:43:50-05:00"
+      },
+      {
+        "id": "broker-7ddff2027cab445b43ec23e3",
+        "symbol": "GMM",
+        "opened": "2026-11-16T08:51:15-05:00"
+      },
+      {
+        "id": "broker-ae4433fc38d88d1146ecd788",
+        "symbol": "GMM",
+        "opened": "2026-11-16T09:01:04-05:00"
+      },
+      {
+        "id": "broker-2f72941d78d48aaae3ae023d",
+        "symbol": "GMM",
+        "opened": "2026-11-16T09:13:31-05:00"
+      },
+      {
+        "id": "broker-d4594c4d783f784f11c45f1f",
+        "symbol": "GMM",
+        "opened": "2026-11-16T09:21:23-05:00"
+      },
+      {
+        "id": "broker-d179123719ad8eff078c1550",
+        "symbol": "GMM",
+        "opened": "2026-11-16T09:40:28-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-52a02e3e32297ec62ae5"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026002984/ea0271653-20f_global.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-01-09",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026002984/ea0271653-20f_global.htm",
+      "filedOn": "2026-01-09",
+      "operations": [
+        "t is one of the operating subsidiaries. 2 Xi’an Mofy was incorporated on June 8, 2018, under the laws of the PRC. Xi’an Mofy is a majority owned subsidiary of Global Mofy China. It is currently not engaging in any active business. Beijing Mofy was incorporated on February 7, 2018, under the laws of the PRC. Beijing Mofy is a majority owned subsidiary of Global Mofy China. It is currently not engaging in any active business. Global Mofy Californi",
+        " engaging in any active business. Beijing Mofy was incorporated on February 7, 2018, under the laws of the PRC. Beijing Mofy is a majority owned subsidiary of Global Mofy China. It is currently not engaging in any active business. Global Mofy California was incorporated on December 14, 2023, under the laws of the State of California. Global Mofy California is a wholly owned subsidiary of Global Mofy China. It is currently not engaging in any act",
+        " active business. Eaglepoint AI was incorporated on October 29, 2025, under the laws of the State of Delaware. Eaglepoint AI is a majority owned subsidiary of Global Mofy China. It is currently not engaging in any active business. Mofy Xiaoxi was incorporated on July 22, 2025, under the laws of the PRC. Mofy Xiaoxi is a wholly owned subsidiary of Global Mofy China. It is currently not engaging in any active business. Global Mofy Lianyungang was ",
+        "nited States. Additionally, Cayman Islands companies may not have standing to sue before the Federal courts of the United States. Substantially all of our assets are located in the PRC. In addition, all of our directors and officers are nationals or residents of the PRC and all or a substantial portion of their assets are located outside the United States. As a result, it may be",
+        "ss.” 4 As a holding company, we may rely on dividends and other distributions on equity paid by our subsidiaries, including those based in the PRC, for our cash and financing requirements. If any of our PRC subsidiaries incurs debt on its own behalf in the future, the instruments governing such debt may restrict their ability to pay dividends to us. Global"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Ordinary Shares, par value $0.00003 per share GMM The Nasdaq Stock Market LLC (Nasdaq Capital Market) Securities registered or to be registered pursuant to Section 12",
+        "ties 12.A. Debt Securities Not applicable. 12.B. Warrants and Rights Not applicable. 12.C. Other Securities Not applicable. 12.D. American Depositary Shares Not applicable. 133 PART II Item 13. Defaults, Dividend Arrearages and Delinquencies We do not have any material defaults in the payment of principal, interest, or any installments under a sinking or purchase fund. Item"
+      ],
+      "capital": [
+        ", which would occur if the market value of our Class A Ordinary Shares that are held by non-affiliates exceeds $700 million as of the last business day of our most recently completed second fiscal quarter, (c) the date on which we have issued more than $1.0 billion in nonconvertible debt during the preceding three-year p",
+        "lying a fraction of which the numerator shall be the number of Class A Ordinary Shares outstanding immediately before such event and of which the denominator shall be the number of Class A Ordinary Shares outstanding immediately after such event), then, at the close of trading on the last day of the Share Combination",
+        "such event and of which the denominator shall be the number of Class A Ordinary Shares outstanding immediately after such event), then, at the close of trading on the last day of the Share Combination Adjustment Period, the exercise price then in effect on such 5th trading day shall be reduced (but in no event increa",
+        "ng a fraction of which the numerator shall be the number of April 2025 Ordinary Shares outstanding immediately before such event and of which the denominator shall be the number of April 2025 Ordinary Shares outstanding immediately after such event), then, at the close of trading on the last day of the Share Combinat",
+        "h event and of which the denominator shall be the number of April 2025 Ordinary Shares outstanding immediately after such event), then, at the close of trading on the last day of the Share Combination Adjustment Period, the exercise price then in effect on such fourth (4th) trading day shall be reduced (but in no eve"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "0f44169fda79c2d1a9af5be189078fbfbfbd0cc022cf11b3c4d6912056bb4834",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026002984/ea0271653-20f_global.htm",
+      "sha256": "aa4909f674f458a8c9cd37a07887e1bf6b68b61346a6a3e5586a8cd18b1d9f8e",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-e0b46b09ab13f7ac7fa627f2": {
+    "id": "sec-filing-e0b46b09ab13f7ac7fa627f2",
+    "domain": "sec",
+    "symbols": [
+      "FCUV"
+    ],
+    "cik": "1590418",
+    "entries": [
+      {
+        "id": "cms92qnlq0cx49ddi41f2h3ss",
+        "symbol": "FCUV",
+        "opened": "2026-07-31T10:08:09-04:00"
+      },
+      {
+        "id": "broker-d598e03ef6368492daea073d",
+        "symbol": "FCUV",
+        "opened": "2026-11-13T08:47:38-05:00"
+      },
+      {
+        "id": "broker-06ed5790cdd87b128f02a0d2",
+        "symbol": "FCUV",
+        "opened": "2026-11-13T09:59:30-05:00"
+      },
+      {
+        "id": "broker-f771d56f4c4278d6bfb499bd",
+        "symbol": "FCUV",
+        "opened": "2026-11-13T10:32:18-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-9a75f72cdcd880d52817"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826002503/focus_i10k-123125.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-03-31",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826002503/focus_i10k-123125.htm",
+      "filedOn": "2026-03-31",
+      "operations": [
+        "SINESS Company History and Background. Focus Universal Inc. (the “Company,” “we,” “us,” or “our”) is a Nevada corporation. We are based in the city of Ontario, California, and were incorporated in Nevada in 2012. In December of 2013, we filed an S-1 registration statement that went effective on March 14, 2014. From March 14, 2014, through August 30, 2021, ",
+        "enzhen) Technology Company LTD (“Focus Shenzhen”), and Lusher, Inc. (“Lusher”). Perfecular Inc. was founded in September 2009, is headquartered in Ontario, California, and is engaged in designing certain digital sensor products, and sells a broad selection of horticultural sensors and filters in North America and Europe. AVX, incorporated on June 16, 2000, in t",
+        "y. Accordingly, a 5G+ provider would realize significant savings from not having to bid for costly higher spectrum band licenses. Operating in relatively lower frequency spectrum bands, when compared to 5G, also means that 5G+ would have a more extensive coverage area than that of 5G, in many cases three to ten times larger. It would also mean that we could re",
+        "ing combination of our existing products and services, new key personnel, and strategic partnerships through M&A will allow us to operate in new markets and provide new offerings to our existing market. Acquiring key competitors may allow the addition of key personnel to our team. These additions may include people with vast industry knowledge, which can act",
+        "tual property rights, we may lose these rights and our business may suffer materially. Moreover, the complexities that arise from operating in a different tax jurisdiction inevitably led to an increased exposure to international taxation. Should review of our tax filings result in unfavorable adjustments, our operating results, cash flows, and financial positi"
+      ],
+      "security": [
+        " CA 91790 (Address of principal executive offices) (Zip Code) Registrant’s telephone number, including area code ( 626 ) 272-3883 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $0.001 par value FCUV The Nasdaq Stock Market LLC (Nasdaq Capital Market) Securities registered pursuant to Secti",
+        "hone number, including area code ( 626 ) 272-3883 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $0.001 par value FCUV The Nasdaq Stock Market LLC (Nasdaq Capital Market) Securities registered pursuant to Section 12(g) of the Act: Title of each class None I",
+        "apital Market was $4.58 per share. On September 23, 2014, our common stock was verified for trading on the OTCQB Market under the trading symbol “FCUV.” Prior to that time, there was no public market for our stock. The following table sets forth for the indicated periods the high and low intra-day sales price per share for our common stock on the Nasdaq Global M"
+      ],
+      "capital": [
+        "pany (as defined in Rule 12b-2 of the Act). Yes ☐ No ☒ As of June 30, 2025, the aggregate market value of shares held by non-affiliates of the registrant (based upon the closing price of such shares on the Nasdaq Capital Market on June 30, 2025) was $ 14,396,268 . For purposes of calculating the aggregate market value of",
+        " the Act). Yes ☐ No ☒ As of June 30, 2025, the aggregate market value of shares held by non-affiliates of the registrant (based upon the closing price of such shares on the Nasdaq Capital Market on June 30, 2025) was $ 14,396,268 . For purposes of calculating the aggregate market value of shares held by non-affiliates, w",
+        "tal Market on June 30, 2025) was $ 14,396,268 . For purposes of calculating the aggregate market value of shares held by non-affiliates, we have assumed that all outstanding shares are held by non-affiliates, except for shares held by each of our executive officers, directors and 5% or greater stockholders. In the case o",
+        "$ 14,396,268 . For purposes of calculating the aggregate market value of shares held by non-affiliates, we have assumed that all outstanding shares are held by non-affiliates, except for shares held by each of our executive officers, directors and 5% or greater stockholders. In the case of 5% or greater stockholders, we ",
+        " shares held by non-affiliates, we have assumed that all outstanding shares are held by non-affiliates, except for shares held by each of our executive officers, directors and 5% or greater stockholders. In the case of 5% or greater stockholders, we have not deemed such stockholders to be affiliates unless there are fact"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "1591e3c0618eadd2cefb097a528e30c37adf9983ac9ab5d4d01d3439e312cbfa",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826002503/focus_i10k-123125.htm",
+      "sha256": "67a3f87bfce1c0861a71d9f7c6b5fc680ca1ae2f19573b2192114a0472e9b163",
+      "fetchedAt": null
+    }
+  },
+  "news-bd4591ce90ba3d54c75430d2": {
+    "id": "news-bd4591ce90ba3d54c75430d2",
+    "domain": "news",
+    "symbols": [
+      "SMX"
+    ],
+    "cik": "1940674",
+    "jobIds": [
+      "news-bddff58362d1fab9bff5"
+    ],
+    "entries": [
+      {
+        "id": "cmmdrwmcy05krl3l3k1z834yo",
+        "symbol": "SMX",
+        "opened": "2025-11-05T10:03:44-05:00"
+      }
+    ],
+    "headline": "SEC 6-K filed on 2025-11-04",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1940674/000149315225020704/form6-k.htm",
+    "publicationDate": "2025-11-04",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2025-11-04T18:39:57.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "d2e64f0b84fc7491df8331e8d19f93566785816e8e31cf506a8eab1bbc512754",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+      "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+      "fetchedAt": null
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-bd4591ce90ba3d54c75430d2",
+      "evidenceHash": "d2e64f0b84fc7491df8331e8d19f93566785816e8e31cf506a8eab1bbc512754",
+      "action": "accept"
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "sec-filing-9f9de2cbac3618c8cc1b7ed2": {
+    "id": "sec-filing-9f9de2cbac3618c8cc1b7ed2",
+    "domain": "sec",
+    "symbols": [
+      "SMX"
+    ],
+    "cik": "1940674",
+    "entries": [
+      {
+        "id": "cmmdrwm7r01ewl3l3wyj71q4q",
+        "symbol": "SMX",
+        "opened": "2025-07-28T11:09:22-04:00"
+      },
+      {
+        "id": "cmmdrwm9a02lvl3l37bjrekej",
+        "symbol": "SMX",
+        "opened": "2025-08-29T08:01:18-04:00"
+      },
+      {
+        "id": "cmmdrwm9s030bl3l3z2ucnp8j",
+        "symbol": "SMX",
+        "opened": "2025-09-04T12:09:41-04:00"
+      },
+      {
+        "id": "cmmdrwmcy05krl3l3k1z834yo",
+        "symbol": "SMX",
+        "opened": "2025-11-05T10:03:44-05:00"
+      },
+      {
+        "id": "cmnq4yjbo03zbve9k3wm1ndxm",
+        "symbol": "SMX",
+        "opened": "2026-04-06T11:20:02-04:00"
+      },
+      {
+        "id": "cmnq4yjbo03zcve9kdmjmhxlw",
+        "symbol": "SMX",
+        "opened": "2026-04-06T11:38:25-04:00"
+      },
+      {
+        "id": "broker-37f987e08b9b02d3c455b776",
+        "symbol": "SMX",
+        "opened": "2026-11-10T09:36:42-05:00"
+      },
+      {
+        "id": "broker-fbac231ea6f78e9796ef0dda",
+        "symbol": "SMX",
+        "opened": "2026-11-10T12:04:39-05:00"
+      },
+      {
+        "id": "broker-cd62cbd926459f9d2db7d01d",
+        "symbol": "SMX",
+        "opened": "2026-11-10T12:34:04-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-a37ea783c3891d659a21"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/form20-f.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-03-20",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/form20-f.htm",
+      "filedOn": "2026-03-20",
+      "operations": [
+        "ation or organization) Mespil Business Centre Mespil House , Sussex Road Dublin 4, Ireland , D04 T4A6 +353-1-920-1000 (Address of principal executive offices) Haggai Alon haggai@securitymattersltd.com Mespil Business Centre Mespil House , Sussex Road Dublin 4 , Ireland , D04 T4A6 Tel: +353-1 - 920-1000 (Name, Telephone, Email and/or Facsimile number and Address of Company Contact Person) Securities registered or to be registered pur",
+        "d ● effectively manage, scale and expand the capabilities of our teams, outsourcing relationships, third-party service providers, operating infrastructure and other business operations. 5 If we are not able to timely and effectively address these risks and difficulties as well as those described elsewhere in this “ Risk Factors ” section, our business, financi",
+        "sublicensees). Upon the occurrence of an M&A event (as such event is defined in such agreement to include mergers, sale of all or substantially all the assets of Yahaloma and similar event), Isorad is entitled to a fee equal to 1% of the total consideration paid to, received by, or distributed to, Yahaloma and/or its shareholders and/or its affiliates in connection with the e",
+        "ks described in this Annual Report on Form 20-F. Our operations in foreign jurisdictions will subject us to risks associated with operating in those jurisdictions and may adversely affect our business, cash flows, financial condition and results of operations. As we operate in foreign jurisdictions (such as Ireland, Israel, Australia, Singapore, Dubai, France ",
+        "ng in those jurisdictions and may adversely affect our business, cash flows, financial condition and results of operations. As we operate in foreign jurisdictions (such as Ireland, Israel, Australia, Singapore, Dubai, France and Canada), we will be subject to those risks associated with operating in foreign jurisdictions. Such risks may include economic, soc"
+      ],
+      "security": [
+        "s of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act : Title of each class Trading Symbol(s) Name of each exchange on which registered Ordinary Shares, with a nominal value of $0. 00000000012219451015625 per share SMX Nasdaq Stock Market LLC Warrants, each exercisable for a fraction of one Ordinary Share at ",
+        "PTION OF SECURITIES OTHER THAN EQUITY SECURITIES 104 A. Debt Securities 104 B. Warrants and Rights 104 C. Other Securities 104 D. American Depositary Shares 104 PART II 104 ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES 104 ITEM 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS AND USE OF PROCEEDS 104 ITEM 15. CONTROLS AND PROCEDURES 104 A. Disclosure C",
+        "QUITY SECURITIES A. Debt Securities Not applicable. B. Warrants and Rights Not applicable. C. Other Securities Not applicable. D. American Depositary Shares Not applicable. PART II ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES All amounts due under the PMB Definitive Agreements, amounting to $1,360 thousand as of December 31, 2024, were due and owing and required"
+      ],
+      "capital": [
+        "dinary Shares beneficially owned is computed on the basis of 2,895,063 Ordinary Shares outstanding on March 18, 2026. Name and Address of Beneficial Owners Number of Ordinary Shares Percentage of Total Voting Power Haggai Alon 224,501 7.75 % Ophir Sternberg (1) 68,059 2.35 % Amir Bader 108,846 3.76 % Zeren Browne (2)",
+        "ubject to a beneficial ownership limitation of 4.99 % of the number of Ordinary Shares outstanding immediately after giving effect to such exercise. The July Warrants were classified as a derivative financial liability measured at fair value through profit or loss. After initial recognition, at each cut-off, the July"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "8f1eaecd06ad9869f91727646d6617435f796eb2f1c33fec569eb8e165fd4fde",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/form20-f.htm",
+      "sha256": "27f7b0df4b3e4d0abc433cb7f4c95ebeb6bd67fe3b3f142f7ffc17fb24e55e52",
+      "fetchedAt": null
+    }
+  },
+  "news-df7eb42c2c4888e3f7797bff": {
+    "id": "news-df7eb42c2c4888e3f7797bff",
+    "domain": "news",
+    "symbols": [
+      "SMX"
+    ],
+    "cik": "1940674",
+    "jobIds": [
+      "news-78e56db2a39245857e9a"
+    ],
+    "entries": [
+      {
+        "id": "cmmdrwm9s030bl3l3z2ucnp8j",
+        "symbol": "SMX",
+        "opened": "2025-09-04T12:09:41-04:00"
+      }
+    ],
+    "headline": "SEC 6-K filed on 2025-09-02",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1940674/000164117225026115/form6-k.htm",
+    "publicationDate": "2025-09-02",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2025-09-02T10:04:21.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "5d71f0c4af4094a094c8cd38c8e9f17fc50a42d70f8fc767a173f1e881499d46",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+      "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+      "fetchedAt": null
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-df7eb42c2c4888e3f7797bff",
+      "evidenceHash": "5d71f0c4af4094a094c8cd38c8e9f17fc50a42d70f8fc767a173f1e881499d46",
+      "action": "accept"
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "news-a85f5b8016cb2564b2caf707": {
+    "id": "news-a85f5b8016cb2564b2caf707",
+    "domain": "news",
+    "symbols": [
+      "SMX"
+    ],
+    "cik": "1940674",
+    "jobIds": [
+      "news-f1a53a5b82d11e6873cb"
+    ],
+    "entries": [
+      {
+        "id": "cmmdrwm9a02lvl3l37bjrekej",
+        "symbol": "SMX",
+        "opened": "2025-08-29T08:01:18-04:00"
+      }
+    ],
+    "headline": "SEC 6-K filed on 2025-08-29",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1940674/000164117225025997/form6-k.htm",
+    "publicationDate": "2025-08-29",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2025-08-29T20:30:19.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "d12a217bb5dd6dac61ac065950707373653bc97d69e6cebf766042f2e9df04b2",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+      "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+      "fetchedAt": null
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-a85f5b8016cb2564b2caf707",
+      "evidenceHash": "d12a217bb5dd6dac61ac065950707373653bc97d69e6cebf766042f2e9df04b2",
+      "action": "accept"
+    },
+    "reviewedOn": "2026-12-01"
+  },
+  "sec-filing-ed7dd2f441752477490bfe63": {
+    "id": "sec-filing-ed7dd2f441752477490bfe63",
+    "domain": "sec",
+    "symbols": [
+      "MI"
+    ],
+    "cik": "1958713",
+    "entries": [
+      {
+        "id": "cmuvfh02u16k32bivr9pj4zy5",
+        "symbol": "MI",
+        "opened": "2026-10-05T10:26:07-04:00"
+      },
+      {
+        "id": "cmuvfh02u16k42bivm862t19f",
+        "symbol": "MI",
+        "opened": "2026-10-05T10:31:10-04:00"
+      },
+      {
+        "id": "broker-755517465bd2f45c5cc46338",
+        "symbol": "MI",
+        "opened": "2026-11-10T08:44:48-05:00"
+      },
+      {
+        "id": "broker-dd08858095ddf9312799d4b1",
+        "symbol": "MI",
+        "opened": "2026-11-10T11:05:07-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-94885b4f572e0799ab03"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026050939/ea0285153-20f_nftltd.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-05-01",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026050939/ea0285153-20f_nftltd.htm",
+      "filedOn": "2026-05-01",
+      "operations": [
+        "hinese regulatory framework of internet payment and related financial system which may cause obstacles for our service of clients based in mainland China. As of December 31, 2025, $4,386,659 of our cash was categorized as restricted cash as it is from client advance payments held at the bank which are not company-owned but held in trust for clients. The re",
+        "ents with our customers. It will be difficult to acquire jurisdiction and enforce liabilities against our officers, directors and assets based in Hong Kong. Substantially all of our assets will be located in Hong Kong and United States, and our officers and our present directors reside outside of the United States. As a result, it may not be possible for United States investors to enforce th",
+        "uld make it difficult for you to sell any ordinary shares that you may own or acquire. 9 Although we and our subsidiaries are not based in mainland China and we have no operations in mainland China, the PRC government may intervene or influence our current and future operations in Hong Kong at any time, or may exert more control over overseas offerings and",
+        "cantly decline or become worthless, which would materially affect the interests of the investors. We and our subsidiaries are not based in mainland China and do not have operations in mainland China. We currently do not have or intend to set up any subsidiary in mainland China, or do not foresee the need to enter into any contractual arrangements with a VI",
+        "the PRC government or authorities in Hong Kong, and it is possible that all the legal and operational risks associated with being based in and having operations in the PRC may also apply to operations in Hong Kong in the future. There is no assurance that there will not be any changes in the economic, political and legal environment in Hong Kong. The PRC g"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Ordinary Share par value $0.0005 per share MI NYSE American Securities registered or to be registered pursuant to Section 12(g) of the Act: None (Title of Class) Secu",
+        "QUITY SECURITIES A. Debt Securities Not applicable. B. Warrants and Rights Not applicable. C. Other Securities Not applicable. D. American Depositary Shares Not applicable. 69 PART II ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES None. ITEM 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS AND USE OF PROCEEDS Material Modifications to the Rights of Sec"
+      ],
+      "capital": [
+        "ly paid up, (b) if such redemption or repurchase would result in there being no shares outstanding, or (c) if the company has commenced liquidation. In addition, our company may accept the surrender of any fully paid share for no consideration. 56 Variations of Rights of Shares . If at any time, our share capital is ",
+        "mputed by dividing net income (loss) by the weighted-average number of ordinary shares outstanding during the year. Diluted income (loss) per share is computed by dividing net income (loss) available to common stockholders by the weighted-average number of ordinary shares outstanding during the period adjusted to inc",
+        "ss) available to common stockholders by the weighted-average number of ordinary shares outstanding during the period adjusted to include the effect of potentially dilutive securities. Potentially dilutive securities are excluded from the computation of dilutive EPS in periods in which the effect would be antidilutive",
+        "t (loss)/profit ( 1,362,270 ) 6,296,515 5,203,564 Denominator: Weighted-average shares outstanding-Basic 8,665,047 4,104,283 654,419 Stock options and restricted shares - - 588,767 Weighted-average shares outstanding-Diluted 8,665,047 4,104,283 1,243,186 (Loss)/Earnings per share-continuing operations -Basic $ ( 0.16",
+        "04,283 654,419 Stock options and restricted shares - - 588,767 Weighted-average shares outstanding-Diluted 8,665,047 4,104,283 1,243,186 (Loss)/Earnings per share-continuing operations -Basic $ ( 0.16 ) $ 1.53 $ ( 2.61 ) -Diluted $ ( 0.16 ) $ 1.53 $ ( 1.37 ) Earnings per share-discontinued operations -Basic $ - $ - $"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "e36b09f8ac2a75ad1ab9a671e60732f0246f0e9b43787536657ea95a28de320b",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026050939/ea0285153-20f_nftltd.htm",
+      "sha256": "bda51267d4adb5bcf4fb46ccde1eadcc25a7ae9e9bbb8254e59e66ba27e1c9b4",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-ebf2fdec1bf4e7faeb4fb8e1": {
+    "id": "sec-filing-ebf2fdec1bf4e7faeb4fb8e1",
+    "domain": "sec",
+    "symbols": [
+      "AMIX"
+    ],
+    "cik": "1617867",
+    "entries": [
+      {
+        "id": "cmmdrwmdr068ol3l3pwlopyzi",
+        "symbol": "AMIX",
+        "opened": "2025-11-17T08:17:06-05:00"
+      },
+      {
+        "id": "cmmdrwmdr0693l3l3xp6jbv3k",
+        "symbol": "AMIX",
+        "opened": "2025-11-17T08:37:25-05:00"
+      },
+      {
+        "id": "cmmdrwmds06a2l3l3gkm9biun",
+        "symbol": "AMIX",
+        "opened": "2025-11-17T09:46:19-05:00"
+      },
+      {
+        "id": "cmmdrwmdt06aql3l3iznbvppo",
+        "symbol": "AMIX",
+        "opened": "2025-11-17T10:10:54-05:00"
+      },
+      {
+        "id": "cmmdrwmfe07kcl3l3h971zc5t",
+        "symbol": "AMIX",
+        "opened": "2025-12-30T08:56:22-05:00"
+      },
+      {
+        "id": "cmsexplzt1r7zwvwgp4k49pez",
+        "symbol": "AMIX",
+        "opened": "2026-08-04T11:41:42-04:00"
+      },
+      {
+        "id": "broker-08c8d15f8798bc34c504313b",
+        "symbol": "AMIX",
+        "opened": "2026-11-10T10:03:01-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-8767a02e48d3f7f01f3b"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-05-27",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm",
+      "filedOn": "2026-05-27",
+      "operations": [
+        "ort on Form 10-K may describe additional factors that could adversely impact our business and financial performance. Moreover, we operate in a very competitive and rapidly changing environment. New risks and uncertainties emerge from time to time, and it is not possible to predict all risks and uncertainties, nor can we assess the impact of all factors on ou",
+        "ans. These studies were designed to generate clinical learnings and procedural knowledge to inform the design of our planned U.S.-based Investigational Device Exemption (\"IDE\") clinical trials, which will incorporate our proprietary devices. 6 Table of Contents Focus on Pancreatic Cancer Patients We believe our technology has the potential to meaningfully ",
+        "nal radiologists and cardiologists. We believe this compatibility may reduce training requirements and support clinical adoption. Revenue Model We envision a procedure-based revenue model primarily driven by the recurring income of single-use disposable catheters used in hospital catheter labs with revenue volume expected to closely track procedural volume. Our system is expected to consist of four primary compone",
+        "the continued use of the trademarks in the applicable jurisdictions in connection with certain goods and services. Competition We operate in highly competitive, innovation-driven markets: electrophysiology and interventional pain management, both dominated by large medtech players with sophisticated portfolios, substantially greater resources and challenged ",
+        "ance of our products, if approved, and reduce our revenues. Assuming we receive approval of our products, we expect that the vast majority of our revenues will come from third-party payers, either directly to us in markets where we plan to provide our device candidates to patients, or indirectly via payments made to hospitals or other entities, which may in the future pro"
+      ],
+      "security": [
+        " 77380 (Address of Principal Executive Offices) (Zip Code) Registrant ’ s Telephone Number, including Area Code: ( 713 ) 588-6150 Securities Registered Pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $0.001 par value AMIX The Nasdaq Stock Market Securities Registered Pursuant to Section 12(g) of the Act: None (T",
+        "one Number, including Area Code: ( 713 ) 588-6150 Securities Registered Pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, $0.001 par value AMIX The Nasdaq Stock Market Securities Registered Pursuant to Section 12(g) of the Act: None (Title of Class) Indicate by check mark if the re"
+      ],
+      "capital": [
+        "strant is a shell company (as defined in Rule 12b-2 of the Act). Yes ☐ No ☒ The aggregate market value of the registrant’s voting equity held by non-affiliates of the registrant, computed by reference to the price at which the common stock was last sold as of the last business day of the registrant’s most recently comple",
+        "e Act). Yes ☐ No ☒ The aggregate market value of the registrant’s voting equity held by non-affiliates of the registrant, computed by reference to the price at which the common stock was last sold as of the last business day of the registrant’s most recently completed second fiscal quarter, was $ 6,307,279 . In determini",
+        "quarter, was $ 6,307,279 . In determining the market value of the voting equity held by non-affiliates, securities of the registrant beneficially owned by directors, officers and 10% or greater shareholders of the registrant have been excluded. This determination of affiliate status is not necessarily a conclusive determ",
+        "410 ) Loss per share - basic and diluted $ ( 2.32 ) $ ( 6.46 ) Weighted average shares outstanding - basic and diluted 7,216,757 1,766,425 See accompanying notes to the financial statements 45 Table of Contents Autonomix Medical, Inc. Statements of Changes in Stockholders' Equity Additional Total Common Stock Paid-in",
+        "share is computed by dividing net loss by the weighted-average number of common shares outstanding during the period, which includes shares issuable for little to no consideration upon the exercise of certain equity-classified warrants. Diluted loss per common share is determined using the weighted-average number of "
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "a4424bcdae3c71494555385b6da047ffc0267a830cb52914aa9b388dc2eec62b",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm",
+      "sha256": "e1d05e07aaaf24d7720102529426dc125e42ffe82fb5b0082fd787b8b45f17dc",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-a7eb9f3f6b694810cb7edbb6": {
+    "id": "sec-filing-a7eb9f3f6b694810cb7edbb6",
+    "domain": "sec",
+    "symbols": [
+      "CHSN"
+    ],
+    "cik": "1825349",
+    "entries": [
+      {
+        "id": "cmw2bm12u06qukgnoxtn5wg22",
+        "symbol": "CHSN",
+        "opened": "2026-11-04T09:43:54-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-cd38bf522ea41f141624"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1825349/000121390026045625/ea0286626-20f_chansoninter.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-04-20",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1825349/000121390026045625/ea0286626-20f_chansoninter.htm",
+      "filedOn": "2026-04-20",
+      "operations": [
+        "l of legal protection we enjoy in the PRC legal system than in more developed legal systems. Furthermore, the PRC legal system is based in part on government policies, internal rules, and regulations that may have retroactive effect and may change quickly with little advance notice. As a result, we may not be aware of our violation of these policies and ru",
+        "rtually every sector of the Chinese economy through regulation and state ownership. The ability of our subsidiary and the VIEs to operate in China may be impaired by changes in its laws and regulations, including those relating to taxation, environmental regulations, land use rights, foreign investment limitations, and other matters. The central or local gov",
+        "ed a report on its determinations that it is unable to inspect or investigate completely PCAOB-registered public accounting firms headquartered in mainland China and in Hong Kong because of positions taken by PRC and Hong Kong authorities in those jurisdictions. On August 26, 2022, the CSRC, the MOF, and the PCAOB signed the Protocol governing inspections and i",
+        " On August 26, 2022, the CSRC, the MOF, and the PCAOB signed the Protocol governing inspections and investigations of audit firms based in mainland China and Hong Kong, taking the first step toward opening access for the PCAOB to inspect and investigate registered public accounting firms headquartered in mainland China and Hong Kong. Pursuant to the fact s",
+        "ong Kong, taking the first step toward opening access for the PCAOB to inspect and investigate registered public accounting firms headquartered in mainland China and Hong Kong. Pursuant to the fact sheet with respect to the Protocol disclosed by the SEC, the PCAOB shall have independent discretion to select any issuer audits for inspection or investigation and "
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act. Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Ordinary Shares CHSN The Nasdaq Stock Market LLC Securities registered or to be registered pursuant to Section 12(g) of the Act. None (Title of Class) Securities for ",
+        "QUITY SECURITIES A. Debt Securities Not applicable. B. Warrants and Rights Not applicable. C. Other Securities Not applicable. D. American Depositary Shares Not applicable. 143 Part II Item 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES None. Item 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS AND USE OF PROCEEDS Material Modifications to the Rights of Se"
+      ],
+      "capital": [
+        "rson is based on 58,957,905 Class A Ordinary Shares and 70,875 Class B Ordinary Shares outstanding as of the date of this annual report. Information with respect to beneficial ownership has been furnished by each director, officer, or beneficial owner of 5% or more of our Class A Ordinary Shares or Class B Ordinary S",
+        "S. Basic EPS is measured as net income divided by the weighted average ordinary shares outstanding for the period. Diluted presents the dilutive effect on a per share basis of potential ordinary shares (e.g., convertible securities, options, and warrants) as if they had been converted at the beginning of the periods ",
+        ". As a result of the Reverse Share Split, each of the eighty pre-split ordinary shares outstanding automatically combined and converted to one issued and outstanding ordinary share without any action on the part of the shareholders. No fractional shares were issued to any shareholders in connection with the Reverse S"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "79785045d8f243f43fad7942d4268053fa7311f89d76f76a896ada2e3382f416",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1825349/000121390026045625/ea0286626-20f_chansoninter.htm",
+      "sha256": "607254ae59b1c9b3afcedc451d1e21e3019bc3357104d5401370e40d5456d937",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-b35e8bd491e75ca5ed84961c": {
+    "id": "sec-filing-b35e8bd491e75ca5ed84961c",
+    "domain": "sec",
+    "symbols": [
+      "HPAI"
+    ],
+    "cik": "2001699",
+    "entries": [
+      {
+        "id": "cmw2bm12u06qtkgno9mzzi6ly",
+        "symbol": "HPAI",
+        "opened": "2026-11-04T09:32:36-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-967f866ef2c78f8ac62c"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2001699/000121390025111531/ea0265214-20f_helport.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2025-11-17",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2001699/000121390025111531/ea0265214-20f_helport.htm",
+      "filedOn": "2025-11-17",
+      "operations": [
+        "the British Virgin Islands, we conduct our operations through our subsidiary in Singapore, but are reliant upon customers who are based in China. In addition, three out of Helport AI’s five directors and officers, namely Guanghai Li, Di Shen, and Xinyue (Jasmine) Geffner, reside in the PRC. All or a substantial portion of the assets of Helport AI’s directo",
+        " part of our global expansion strategy, we have engaged customers located in countries other than the PRC, which began generating revenue in the fiscal year 2024. However, for the fiscal years ended June 30, 2025 and 2024, substantially all of our revenue was still generated from customers located in the PRC, even though we have no operating entity in the PRC. Our products do not collect personal data from contact center activities, nor do we store any dat",
+        " we and our subsidiaries enjoy in the PRC legal system than in more developed legal systems. Furthermore, the PRC legal system is based in part on government policies, internal rules, and regulations (some of which are not published in a timely manner or at all) that may have retroactive effect and may change quickly with little advance notice. As a result",
+        "alue of your investment. During the fiscal years ended June 30, 2025, 2024, and 2023, our sales to the China market accounted for substantially all of our revenue. Our sales to customers located in the PRC are denominated in the U.S. dollar, with the actual settlement amount converted to an amount denominated in Renminbi (“RMB”) at the time of payment. Our Singapore operating ent",
+        "rsecurity review by the relevant Cyberspace Administration of the PRC. Although we have no operating entity in the PRC, currently substantially all of our revenue is generated from customers located in the PRC. Our products do not collect personal data from contact center activities, nor do we store any data from such activities. As of the date of this annual report, neither Help"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act. Title of each class Trading Symbol(s) Name of each exchange on which registered Ordinary Shares HPAI The Nasdaq Stock Market LLC Warrants to purchase Ordinary Shares HPAIW The Nasdaq Stock Market LLC Securities registered or to be registered pursuant to ",
+        "al report. For details of the Warrants, please refer to Exhibit 2.2 to this annual report. C. Other Securities Not applicable. D. American Depositary Shares Not applicable. 80 Part II ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES None. ITEM 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS AND USE OF PROCEEDS See “ITEM 10. Additional Information” for a"
+      ],
+      "capital": [
+        " a large accelerated filer, which means the market value of our Ordinary Shares held by non-affiliates exceeds $700 million as of the last business day of Helport AI’s prior second fiscal quarter, and (ii) the date on which Helport AI issued more than $1.0 billion in non-convertible debt during the prior three-year perio",
+        "Basic 0.05 0.24 0.16 Diluted 0.05 0.24 0.16 Weighted average number of ordinary shares outstanding* Basic 37,430,968 30,280,768 30,280,768 Diluted 37,430,968 30,280,768 30,280,768 * Share data have been retroactively restated to give effect to the reverse recapitalization that is discussed in Note 1. The accompanying",
+        "trospectively restated using the historical weighted-average number of ordinary shares outstanding multiplied by the exchange ratio. The par value of ordinary shares changed from $ 1 to $ 0.0001 , and the par value of ordinary shares, additional paid-in capital, and share data were adjusted retrospectively as of June",
+        "trospectively to reflect these changes. The weighted average number of ordinary shares outstanding used in computing net loss per ordinary share - basic and diluted was adjusted retrospectively from 156 to 30,280,768 and 30,280,768 for the fiscal years ended June 30, 2024 and 2023. The net income per ordinary share b",
+        "vailable to ordinary shareholders of the Group by the weighted average ordinary shares outstanding during the period. Diluted EPS takes into account the potential dilution that could occur if securities or other contracts to issue ordinary shares were exercised and converted into ordinary shares. For the fiscal years"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "1e9b417f698b83d884246ae9ed8f0677c0d3f24c239fe167f51c12b7afe21200",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2001699/000121390025111531/ea0265214-20f_helport.htm",
+      "sha256": "eefe96a65bb02fb53540edb3f33109d7d61feaab1ddadbef2d5cb9587654a0de",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-4feb121108027128099703e8": {
+    "id": "sec-filing-4feb121108027128099703e8",
+    "domain": "sec",
+    "symbols": [
+      "DKI"
+    ],
+    "cik": "2058584",
+    "entries": [
+      {
+        "id": "cmmdufgeq08wfspyb3ejh6wiz",
+        "symbol": "DKI",
+        "opened": "2026-02-02T08:06:47-05:00"
+      },
+      {
+        "id": "cmmdufges08ybspybnujsy2t0",
+        "symbol": "DKI",
+        "opened": "2026-02-02T09:57:09-05:00"
+      },
+      {
+        "id": "cmw2bm12u06qskgnoiyuzos6j",
+        "symbol": "DKI",
+        "opened": "2026-11-04T08:09:58-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-3a891ea354aad0e583b9"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226004488/form20-f.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-01-30",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226004488/form20-f.htm",
+      "filedOn": "2026-01-30",
+      "operations": [
+        "iable, but do not guarantee the accuracy and completeness of such information. ii INTRODUCTION We are a holding company primarily operating in China through our subsidiaries,. Unless otherwise stated or unless the context otherwise requires, the terms “Company,” “the registrant,” “our company,” “the company,” “we,” “us,” “our,” “ours” and “Darkiris” refer to D",
+        "erate our games. Any loss or deterioration of our relationship with publishing channels may result in the loss of gameplayers and revenues. We publish our games primarily on third-party publishing channels, including Apple App Store, Google Play Store, My1737 and Let’s Play Art Planet. Further, we do not have any long term contracts with Apple App Store, Google Play Store or the distribu",
+        "gameplayers. We compete directly with other mobile game developers and publishers, as well as large PRC-based game companies that operate in the mobile and online gaming industry, such as Shanghai Junmeng Network Technology Co., Ltd (referred to as Junmeng Games) and SPGame Co., Limited (referred to as SPGame). Our games offered internationally are also subj",
+        "es or recommend our games to other potential gameplayers, and may decide to play games offered by our competitors. Some Hong Kong-based internet companies have experienced group complaints, sometimes organized by their competitors or people attempting to profit from such complaints. If we experience similar group complaints, we may not be able to effective",
+        " revenue growth. All of our games are free to download, and gameplayers can play with basic functions for free. We have generated substantially all of our revenues from the sale of virtual in-game items. Some of our gameplayers may sell or purchase such virtual items through unauthorized third-party sellers in exchange for real currency. These unauthorized transactions are usually"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol Name of each exchange on which registered Class A Ordinary shares, par value $0.0001 per share DKI The Nasdaq Stock Market LLC Securities registered or to be registered pursuant to Section 12(g) of the Act: None Securit"
+      ],
+      "capital": [
+        " 450,000,000 Class A Ordinary Shares authorized and 14,675,400 Class A Ordinary Shares outstanding as of the date of this annual report; ● “Class B Ordinary Shares” refers to the Company’s Class B ordinary shares, par value US$0.0001 per share, with 50,000,000 Class B Ordinary Shares authorized and 5,449,600 Class B ",
+        "th 50,000,000 Class B Ordinary Shares authorized and 5,449,600 Class B Ordinary Shares outstanding as of the date of this annual report; ● “China” or the “PRC” refers to the People’s Republic of China, including the special administrative regions of Hong Kong and Macau. For reference to specific laws and regulations ",
+        "ass A Ordinary Shares to decline. We currently have 14,675,400 Class A Ordinary Shares outstanding. All Class A Ordinary Shares sold in the initial public offering will be freely transferable without restriction or additional registration under the Securities Act of 1933, as amended, or the Securities Act. Class A Or",
+        "p is based on 14,675,400 Class A Ordinary Shares and 5,449,600 Class B Ordinary Shares outstanding as of the date of this annual report. Each Class A Ordinary Share shall, on a poll, be entitled to one (1) vote per share, and each Class B Ordinary Share shall, on a poll, be entitled to twenty (20) votes per share. (2",
+        " there being no issued shares of our company other than shares held as treasury shares outstanding, or (c) if the company has commenced liquidation. In addition, our company may accept the surrender of any fully paid share for no consideration. Variations of Rights of Shares. If at any time our share capital is divid"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "960f8ff62ad960edfd0fece6ee16370645d6a4c29a862931df454dc5614c8ae4",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226004488/form20-f.htm",
+      "sha256": "f171ecb77c0f4b528861fd7282e7bbc67e95b9d52009c7c8388cf40ed19c06b4",
+      "fetchedAt": null
+    }
   }
 }

@@ -350,8 +350,9 @@
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     },
     "news-b531dea4e81a453535a1": {
-      "status": "partial_collection",
-      "collectedAt": "2026-12-01T16:26:44.002123+00:00",
+      "status": "deep_pending",
+      "attempts": 2,
+      "collectedAt": "2026-12-01T19:44:28.045934+00:00",
       "receipts": [
         {
           "url": "https://finviz.com/stock?t=RETO",
@@ -387,8 +388,9 @@
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     },
     "sec-42ad33ab6ba35d1a8e17": {
-      "status": "partial_collection",
-      "collectedAt": "2026-12-01T16:26:44.962120+00:00",
+      "status": "deep_pending",
+      "attempts": 2,
+      "collectedAt": "2026-12-01T19:44:28.776935+00:00",
       "receipts": [
         {
           "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001687277.json",
@@ -476,8 +478,9 @@
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     },
     "news-7c1244aee7752c12fc56": {
-      "status": "partial_collection",
-      "collectedAt": "2026-12-01T16:26:47.150119+00:00",
+      "status": "deep_pending",
+      "attempts": 2,
+      "collectedAt": "2026-12-01T19:46:38.554725+00:00",
       "receipts": [
         {
           "url": "https://finviz.com/stock?t=AEHL",
@@ -513,8 +516,9 @@
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     },
     "news-a04df69d735e1455634f": {
-      "status": "partial_collection",
-      "collectedAt": "2026-12-01T16:26:47.160118+00:00",
+      "status": "deep_pending",
+      "attempts": 2,
+      "collectedAt": "2026-12-01T19:46:39.313729+00:00",
       "receipts": [
         {
           "url": "https://finviz.com/stock?t=AEHL",
@@ -547,6 +551,663 @@
         }
       ],
       "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-17bdc6d7d3d33a92447f": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T19:46:39.301726+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001470683.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T16:26:45.536119+00:00",
+          "access": "deferred"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1470683/000149315226004260/form20-f.htm",
+          "sha256": "02fa4b74bc02a451fa1ed2d0eb0625cd0603f036803d7e6fb65f2792e3af0600",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-dc91037eb114d91648bf18be"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-5a06013ddef08c2af9ad": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T19:49:16.891942+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=WETO",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T19:49:16.359941+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WETO&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T19:49:16.393942+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001941158.json",
+          "sha256": "822a742c7807f891d71a9c5a5b22b836d1ea9c9a1787eb1c7ab2a83bcdb10c6f",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-866b17ab5a5516cc32fee7a1"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-941c2d419184b0d7e2a6": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T19:49:18.550941+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001941158.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T19:49:16.899943+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+          "sha256": "1cde89b16821eeecc22455882da3439ce02a11e7ea7dfcf971a3897c4d216e5c",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-1c0a0b76c3bf93e757144245"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-f0893f5a40a63dcbd33e": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T19:59:47.075051+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T19:59:46.533530+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T19:59:46.586533+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-9e42f03ac188d439838a": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:01:15.267300+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002130357.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:01:14.735297+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:01:14.777298+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-9cb044ff2ca1afbd3241": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:01:24.025298+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001856031.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:01:23.498301+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1856031/000114036126044808/ef20085996_8-k.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:01:23.549297+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-52a02e3e32297ec62ae5": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:04:41.121768+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001913749.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:04:39.552772+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1913749/000121390026002984/ea0271653-20f_global.htm",
+          "sha256": "aa4909f674f458a8c9cd37a07887e1bf6b68b61346a6a3e5586a8cd18b1d9f8e",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-c1229654520f0186ea8bb8f5"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-9a75f72cdcd880d52817": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:04:48.627771+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001590418.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:04:47.797768+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316826002503/focus_i10k-123125.htm",
+          "sha256": "67a3f87bfce1c0861a71d9f7c6b5fc680ca1ae2f19573b2192114a0472e9b163",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-e0b46b09ab13f7ac7fa627f2"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-bddff58362d1fab9bff5": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:05:50.346426+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=SMX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.710426+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SMX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.746427+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+          "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-bd4591ce90ba3d54c75430d2"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-a37ea783c3891d659a21": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:05:52.515426+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001940674.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:50.359427+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/form20-f.htm",
+          "sha256": "27f7b0df4b3e4d0abc433cb7f4c95ebeb6bd67fe3b3f142f7ffc17fb24e55e52",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-9f9de2cbac3618c8cc1b7ed2"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-78e56db2a39245857e9a": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:05:52.544425+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=SMX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.710426+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SMX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.746427+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+          "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-df7eb42c2c4888e3f7797bff"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-f1a53a5b82d11e6873cb": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:05:52.574427+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=SMX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.710426+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SMX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.746427+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+          "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-a85f5b8016cb2564b2caf707"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-6f8ff1ac982952c2d63a": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:05:52.605429+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=SMX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.710426+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SMX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:05:49.746427+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001940674.json",
+          "sha256": "5f6fe6c82816579584bc2b00ed54ffb781b6a35b0230db90dd44ef412449c631",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-94885b4f572e0799ab03": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:06:01.784424+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001958713.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:00.760425+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1958713/000121390026050939/ea0285153-20f_nftltd.htm",
+          "sha256": "bda51267d4adb5bcf4fb46ccde1eadcc25a7ae9e9bbb8254e59e66ba27e1c9b4",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-ed7dd2f441752477490bfe63"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-91ff13c42473f183a411": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:06:09.708428+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=AMIX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:09.134426+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AMIX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:09.212429+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001617867.json",
+          "sha256": "3f84b2e694d7fbe99cfea886dd8b316773d2a849c2e85b8241b2051c8c91b2d9",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-8767a02e48d3f7f01f3b": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:06:10.851425+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001617867.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:09.723428+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm",
+          "sha256": "e1d05e07aaaf24d7720102529426dc125e42ffe82fb5b0082fd787b8b45f17dc",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-ebf2fdec1bf4e7faeb4fb8e1"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-335e72f672241ef23426": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:06:10.874429+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=AMIX",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:09.134426+00:00",
+          "access": "deferred",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AMIX&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:06:09.212429+00:00",
+          "access": "deferred",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001617867.json",
+          "sha256": "3f84b2e694d7fbe99cfea886dd8b316773d2a849c2e85b8241b2051c8c91b2d9",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-cd38bf522ea41f141624": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:07:57.157629+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001825349.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:07:55.514630+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1825349/000121390026045625/ea0286626-20f_chansoninter.htm",
+          "sha256": "607254ae59b1c9b3afcedc451d1e21e3019bc3357104d5401370e40d5456d937",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-a7eb9f3f6b694810cb7edbb6"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-967f866ef2c78f8ac62c": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:08:05.315631+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002001699.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:08:03.992633+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2001699/000121390025111531/ea0265214-20f_helport.htm",
+          "sha256": "eefe96a65bb02fb53540edb3f33109d7d61feaab1ddadbef2d5cb9587654a0de",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-b35e8bd491e75ca5ed84961c"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-f5fc33c9fd553caa35bb": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:08:13.438631+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=DKI",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:08:12.872630+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DKI&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:08:12.917634+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0002058584.json",
+          "sha256": "e2304b96367cc3502ed2055f8a163f082a987e1ac92a5954ad64a0d7e2984660",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-3a891ea354aad0e583b9": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-01T20:08:14.793630+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002058584.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-02T20:08:13.456632+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226004488/form20-f.htm",
+          "sha256": "f171ecb77c0f4b528861fd7282e7bbc67e95b9d52009c7c8388cf40ed19c06b4",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-4feb121108027128099703e8"
+      ],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-1b44a7b7a9f0989de223",
+  "estimatedCostUsd": 0.000260978937,
+  "recordCount": 417,
+  "maximumCostUsd": 0.2,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "GENK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-14T00:00:00-04:00",
+    "end": "2026-10-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

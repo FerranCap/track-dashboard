@@ -562,6 +562,76 @@
           "description": "A $6 million convertible note closed September 15. The filing describes up to 12 million potential Class A shares upon conversion; these potential shares are not included in issued share counts."
         }
       ]
+    },
+    "WETO": {
+      "cik": "1941158",
+      "securityType": "direct_equity",
+      "quotedShareClass": "Ordinary Shares",
+      "marketCapMethod": "single_common_class",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-01",
+      "scope": "Reviewed the November 5, 2026 Form 20-F and the October 22 ATM pause filing. The 20-F reports 14,897,999 ordinary shares outstanding as of its report date. The ATM program was paused from October 15, with no new sales initiated during the pause. The public float and post-report resumption or issuance remain unverified.",
+      "limitations": [
+        "Public float is not quantified in the reviewed filings.",
+        "The reported 14,897,999 share count is as of November 5, 2026. No newer issued-share count was established; a later ATM resumption or issuance after the report date is not verified.",
+        "Entry market-cap references use the last published share count and trade average entry price. They are estimates, not exact contemporaneous market capitalization."
+      ],
+      "filings": {
+        "weto-20261022-6k": {
+          "accession": "0001213900-26-111491",
+          "form": "6-K",
+          "filedOn": "2026-10-22",
+          "acceptedAt": "2026-10-22T08:00:01-04:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026111491/ea0309380-6k_wetour.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026111491/0001213900-26-111491-index.html"
+        },
+        "weto-20261105-20f": {
+          "accession": "0001213900-26-116149",
+          "form": "20-F",
+          "filedOn": "2026-11-05",
+          "acceptedAt": "2026-11-05T09:01:19-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/ea0308910-20f_wetour.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026116149/0001213900-26-116149-index.html"
+        }
+      },
+      "observations": [
+        {
+          "id": "weto-shares-outstanding-2026-11-05",
+          "metric": "sharesOutstanding",
+          "value": 14897999,
+          "unit": "shares",
+          "asOf": "2026-11-05",
+          "shareBasisDate": "2026-08-03",
+          "basis": "reported",
+          "filingId": "weto-20261105-20f",
+          "shareClass": "Ordinary Shares",
+          "precision": "exact",
+          "evidence": "The November 5, 2026 Form 20-F reports 14,897,999 Ordinary Shares issued and outstanding as of the report date, after giving retroactive effect to the 1-for-100 reverse share split effective August 3, 2026."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-08-03",
+          "type": "reverse_split",
+          "filingId": "weto-20261105-20f",
+          "affectsShareBasis": true,
+          "description": "The company effected a 1-for-100 reverse share split. The November 5 reported share count is on the post-split basis."
+        },
+        {
+          "asOf": "2026-08-26",
+          "type": "at_the_market_offering",
+          "filingId": "weto-20261105-20f",
+          "affectsShareBasis": true,
+          "description": "The company entered an at-the-market sales agreement of up to USD 75 million. From August 27 through September 30, it sold 13,820,198 Ordinary Shares; those issuances predate the November 5 share-count observation."
+        },
+        {
+          "asOf": "2026-10-15",
+          "type": "at_the_market_sales_paused",
+          "filingId": "weto-20261022-6k",
+          "affectsShareBasis": true,
+          "description": "The company paused further ATM sales. No new sales were to be initiated during the pause, but the agreement remained active and could resume. The November 5 share-count observation follows this event."
+        }
+      ]
     }
   }
 }

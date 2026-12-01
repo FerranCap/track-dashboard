@@ -189,7 +189,29 @@ class NewsContextTests(unittest.TestCase):
         self.assertIn('omh-20260721-agm-report-date', {article['id'] for article in articles})
         november_inlf = [trade for trade in generated['trades'] if trade['symbol'] == 'INLF' and trade['entryAt'].startswith('2026-11')]
         self.assertTrue(all(not trade['articles'] for trade in november_inlf))
-        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 302)
+        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 308)
+        weto_filing = next(article for article in articles if article['id'] == 'news-866b17ab5a5516cc32fee7a1')
+        self.assertEqual(weto_filing['publicationDate'], '2026-03-19')
+        weto_entries = [trade for trade in generated['trades'] if trade['symbol'] == 'WETO' and trade['entryAt'].startswith('2026-03-19')]
+        self.assertEqual(len(weto_entries), 3)
+        self.assertTrue(all(len(trade['articles']) == 1 and trade['articles'][0]['articleId'] == weto_filing['id']
+                            and trade['articles'][0]['matchingBasis'] == 'publication_date'
+                            and trade['articles'][0]['publicationBeforeEntryUnconfirmed'] for trade in weto_entries))
+        smx_filing_dates = {
+            'news-a85f5b8016cb2564b2caf707': ('2025-08-29', '2025-08-29'),
+            'news-df7eb42c2c4888e3f7797bff': ('2025-09-02', '2025-09-04'),
+            'news-bd4591ce90ba3d54c75430d2': ('2025-11-04', '2025-11-05'),
+        }
+        for article_id, (publication_date, trade_date) in smx_filing_dates.items():
+            article = next(article for article in articles if article['id'] == article_id)
+            self.assertEqual(article['publicationDate'], publication_date)
+            self.assertIsNone(article['publishedAt'])
+            self.assertTrue(article['sourceWarnings'])
+            entry = next(trade for trade in generated['trades']
+                         if trade['symbol'] == 'SMX' and trade['entryAt'].startswith(trade_date))
+            self.assertTrue(any(link['articleId'] == article_id and link['matchingBasis'] == 'publication_date'
+                                for link in entry['articles']))
+            self.assertEqual(entry['reviewStatus'], 'not_reviewed')
         dki = next(article for article in articles if article['id'] == 'dki-20261104-charter-report-date')
         self.assertIsNone(dki['publishedAt'])
         self.assertEqual(dki['timePrecision'], 'day')

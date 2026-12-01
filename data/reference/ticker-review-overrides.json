@@ -1426,5 +1426,14 @@
     "checked_on": "2026-11-27",
     "operations_basis": "2025 Form 20-F: operations primarily in Canada and Mexico; 2025 revenue from First Towers operations in Mexico. https://www.sec.gov/Archives/edgar/data/1888014/000121390026066800/ea0288681-20f_akanda.htm",
     "historical_note": "Snapshot checked on 2026-11-05; not a point-in-time legal opinion for every trade. Review corporate reorganizations and ticker changes before historical attribution. June 2026 annual report describes Canada and Mexico operations after First Towers transaction; historical attribution requires review."
+  },
+  "WETO": {
+    "operating_country": "United States",
+    "operations_status": "explicit_filing",
+    "operations_basis": "The November 5, 2026 Form 20-F states that product development and commercialization are conducted primarily through U.S. operations. The November 27, 2026 Form 6-K states that primary business focus, research and development, and commercial activities shifted to the United States and other overseas markets; the remaining domestic PRC operations ceased after November 26, 2026.",
+    "source_filing_url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026124296/ea0313697-6k_wetour.htm",
+    "source_filing_date": "2026-11-27",
+    "checked_on": "2026-12-01",
+    "historical_note": "Snapshot checked on 2026-12-01. The primary operating focus shifted to the United States; remaining PRC domestic operations ceased on 2026-11-26. This current classification is not a point-in-time conclusion for earlier trades; the issuer retains contractual VIE arrangements related to its China structure."
   }
 }

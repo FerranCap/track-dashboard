@@ -2,7 +2,7 @@
   "jobId": "prices-65c2c94c7f79859a2ddf",
   "estimatedCostUsd": 0.000366121531,
   "recordCount": 585,
-  "maximumCostUsd": 0.000193763973,
+  "maximumCostUsd": 0.2,
   "status": "quote_only",
   "query": {
     "dataset": "XNAS.ITCH",

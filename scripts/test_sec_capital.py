@@ -19,7 +19,7 @@ class SecCapitalTests(unittest.TestCase):
     def test_reviewed_coverage_preserves_pilot_and_akan(self):
         symbols = list(dict.fromkeys(t['symbol'] for t in sorted(self.dataset['trades'], key=lambda t: t['opened'], reverse=True) if t['date'] <= '2026-11-25' and t['symbol'] != 'QQQ'))
         self.assertTrue(set(symbols[:2]) <= set(self.history['issuers']))
-        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO', 'AEHL'})
+        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO', 'AEHL', 'WETO'})
         akan = self.history['issuers']['AKAN']
         self.assertEqual([(x['shareClass'], x['value']) for x in akan['observations']],
                          [('Common Shares', 540841), ('Class B Special Shares', 244814)])
@@ -44,6 +44,16 @@ class SecCapitalTests(unittest.TestCase):
         self.assertTrue(any(event['type'] == 'at_the_market_offering' and event['affectsShareBasis'] for event in aehl['events']))
         latest_aehl = next(x for x in generated['trades'] if x['symbol'] == 'AEHL' and x['entryAt'].startswith('2026-11-30'))
         self.assertIsNone(latest_aehl['marketCapEstimate'])
+        weto = self.history['issuers']['WETO']
+        weto_shares = next(x for x in weto['observations'] if x['id'] == 'weto-shares-outstanding-2026-11-05')
+        self.assertEqual((weto_shares['value'], weto_shares['asOf'], weto_shares['shareBasisDate']),
+                         (14897999, '2026-11-05', '2026-08-03'))
+        self.assertTrue(any(event['type'] == 'at_the_market_sales_paused' for event in weto['events']))
+        weto_entry = next(x for x in generated['trades'] if x['symbol'] == 'WETO' and x['entryAt'].startswith('2026-11-23'))
+        self.assertEqual(weto_entry['marketCapEstimate']['shares'], 14897999)
+        self.assertEqual(weto_entry['marketCapEstimate']['shareCountAgeDays'], 18)
+        self.assertEqual(weto_entry['marketCapEstimate']['value'], 14897999 * 0.6842)
+        self.assertEqual(weto['marketCapMethod'], 'single_common_class')
 
     def test_independent_amounts_and_no_trade_mutations(self):
         baseline = copy.deepcopy(self.dataset)

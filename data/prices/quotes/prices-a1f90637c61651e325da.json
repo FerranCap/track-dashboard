@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-a1f90637c61651e325da",
+  "estimatedCostUsd": 0.000511944294,
+  "recordCount": 818,
+  "maximumCostUsd": 0.2,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "MERC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-03T00:00:00-05:00",
+    "end": "2026-11-04T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}
