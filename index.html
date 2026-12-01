@@ -9,7 +9,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261128-similarity-settings-17">
+  <link rel="stylesheet" href="styles.css?v=20261201-spikes-1">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -125,6 +125,10 @@
 </svg>
 <span>Operaciones</span>
 </a>
+<a href="#spikes" data-view="spikes">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 16l4-5 3 2 6-8m-5 0h5v5"/></svg>
+<span>Spikes</span>
+</a>
 </div>
 </nav>
 <div class="sidebar-note"><small>Horario de Nueva York · <span data-pnl-unit-label>R</span></small>
@@ -220,6 +224,25 @@
 </div>
 </div>
 </section>
+</div>
+<div id="view-spikes" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel">
+<div class="panel-head"><div><h2>Eventos spike</h2><small>Un evento por ticker y fecha. Los datos de mercado y capitalización proceden del registro fuente.</small></div><span id="spike-count" class="muted"></span></div>
+<div class="spike-filters">
+<label>Ticker<input id="spike-filter-ticker" type="search" placeholder="Ej. RETO"></label>
+<label>Desde<input id="spike-filter-from" type="date"></label>
+<label>Hasta<input id="spike-filter-to" type="date"></label>
+<label>Sesión<select id="spike-filter-session"><option value="">Todas</option><option>Premarket</option><option>Regular</option><option>After-hours</option><option>Indeterminate</option></select></label>
+<label>Spike mínimo (%)<input id="spike-filter-min" type="number" step="any" placeholder="Sin mínimo"></label>
+<label>Volumen mínimo<input id="spike-filter-volume" type="number" min="0" step="1" placeholder="Sin mínimo"></label>
+<label>Día tradeado<select id="spike-filter-traded"><option value="all">Todos</option><option value="yes">Con trade</option><option value="no">Sin trade</option></select></label>
+<label>Orden<select id="spike-filter-sort"><option value="date-desc">Fecha reciente</option><option value="spike-desc">Spike mayor</option><option value="volume-desc">Volumen mayor</option><option value="ticker-asc">Ticker A-Z</option></select></label>
+</div>
+<div id="spike-summary" class="metrics four spike-summary"></div>
+<div class="table-wrap spike-table-wrap"><table id="spike-table"><thead><tr><th>Fecha</th><th>Ticker</th><th>Sesión</th><th class="number">Spike %</th><th class="number">Gap %</th><th class="number">Cierre %</th><th class="number">Volumen</th><th class="number">Cap. fuente</th><th>Trade</th></tr></thead><tbody id="spike-rows"></tbody></table></div>
+<div class="table-footer"><span id="spike-pagination-info"></span><div><button id="spike-prev" class="secondary" type="button">Anterior</button><button id="spike-next" class="secondary" type="button">Siguiente</button></div></div>
+</section>
+<section id="spike-detail" class="section panel" hidden><div class="panel-head"><h2 id="spike-detail-title">Detalle del evento</h2><button id="spike-detail-close" class="secondary" type="button">Cerrar</button></div><div id="spike-detail-content"></div></section>
 </div>
 <div id="view-calendar" class="view" aria-labelledby="page-title" hidden>
 <div class="calendar-layout section">
@@ -509,6 +532,10 @@
 <div id="data-completeness"><p class="muted">Esperando al inventario de datos.</p></div>
 </section>
 <section class="section panel">
+<div class="panel-head"><div><h2>Datos de spikes completados</h2><small>Porcentaje de eventos con cada dato disponible, sobre todos los eventos importados.</small></div><span id="spike-completeness-count" class="mini-caption"></span></div>
+<div id="spike-completeness"><p class="muted">Esperando al índice de spikes.</p></div>
+</section>
+<section class="section panel">
 <div class="panel-head"><div><h2>Base de datos de emisores</h2><small id="issuer-count"></small></div><a class="download-link" href="data/reference/ticker-profiles.csv" download>Descargar CSV</a></div>
 <p>El país de constitución es el único dato usado para agrupar resultados e identificar tickers. La jurisdicción detallada, país de operación, sede y tipo de valor son informativos. Noticias usa las 48 horas exactas antes de cada entrada; si falta hora o zona confirmada, cuenta por fecha el mismo día o los dos anteriores. Una coincidencia del mismo día no confirma que la publicación precediera a la entrada. Las discrepancias se describen en cada noticia. Sin revisar indica que aún no se ha investigado.</p>
 <label class="issuer-search">Buscar ticker o empresa<input id="issuer-search" type="search" placeholder="Símbolo o empresa"></label>
@@ -749,7 +776,7 @@
 </main>
 </div>
 <div id="data-tooltip" class="data-tooltip" role="tooltip" hidden></div>
-<script src="query-data.js?v=20261128-2" defer></script>
+<script src="query-data.js?v=20261201-spikes-1" defer></script>
 <script src="trade-price-chart.js?v=20261128-source-cycle-2" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
 <script src="consistency.js?v=20261115-pnl-colors-68" defer></script>
@@ -769,9 +796,10 @@
 <script src="watchlist.js?v=20261128-source-cycle-1" defer></script>
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
 <script src="hotkeys.js?v=20261123-4" defer></script>
-<script src="workspace.js?v=20261128-query-1" defer>
+<script src="spikes.js?v=20261201-2" defer></script>
+<script src="workspace.js?v=20261201-spikes-1" defer>
 </script>
-<script src="dashboard.js?v=20261128-query-1" defer>
+<script src="dashboard.js?v=20261201-spikes-1" defer>
 </script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 ﻿"""Build deterministic, independently verifiable website query artifacts."""
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -12,8 +13,16 @@ from query_freshness import marker, sync_source_marker, version_path
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
-INPUTS = ['data/trades.json', 'data/news/trade-context.json', 'data/sec/trade-capital.json',
-          'data/session-risk.json', 'data/prices/index.json']
+CORE_INPUTS = ['data/trades.json', 'data/news/trade-context.json', 'data/sec/trade-capital.json',
+               'data/session-risk.json', 'data/prices/index.json']
+SPIKE_INPUT = 'data/spikes/events.csv'
+INPUTS = [*CORE_INPUTS, SPIKE_INPUT]
+SPIKE_FIELDS = {
+    'Previous_Close': 'previousClose', 'Open': 'open', 'High': 'high', 'Low': 'low', 'Close': 'close',
+    'Volume': 'volume', 'Spike_Percentage': 'spikePercentage', 'Gap_Percentage': 'gapPercentage',
+    'Close_Percentage': 'closePercentage', 'Shares_Outstanding': 'sharesOutstanding',
+    'Market_Cap': 'marketCapSourceUsd', 'Public_Float': 'publicFloatUsd'
+}
 
 
 def read(root, name):
@@ -22,6 +31,78 @@ def read(root, name):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def spike_index(root, trades, news):
+    path = root / SPIKE_INPUT
+    if not path.is_file():
+        return {'schemaVersion': 1, 'sourceHash': None, 'tradeGeneratedAt': None, 'events': [],
+                'byDate': {}, 'byTicker': {}, 'days': [], 'tickers': [],
+                'counts': {'events': 0, 'tickers': 0, 'days': 0, 'tradedEvents': 0}}
+    trade_ids = defaultdict(list)
+    news_by_trade = {row['tradeId']: row for row in news.get('trades', [])}
+    generated_at = None
+    for trade in trades['trades']:
+        trade_ids[(trade['date'], trade['symbol'])].append(trade['id'])
+    generated_at = trades.get('generatedAt')
+    events, seen = [], set()
+    with path.open(newline='', encoding='utf-8-sig') as source:
+        reader = csv.DictReader(source)
+        required = {'Date', 'Ticker', 'Spike_Session', *SPIKE_FIELDS}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError('Spike source has missing or invalid headers')
+        for line_number, row in enumerate(reader, 2):
+            day = (row.get('Date') or '').strip()
+            ticker = (row.get('Ticker') or '').strip().upper()
+            try:
+                parsed_day = datetime.strptime(day, '%Y-%m-%d')
+                if parsed_day.strftime('%Y-%m-%d') != day:
+                    raise ValueError
+            except ValueError as exc:
+                raise ValueError(f'Invalid spike date on source line {line_number}') from exc
+            if not re.fullmatch(r'[A-Za-z0-9._-]+', ticker) or ticker in ('.', '..'):
+                raise ValueError(f'Invalid spike ticker on source line {line_number}')
+            event_id = f'{day}:{ticker}'
+            if event_id in seen:
+                raise ValueError(f'Duplicate spike event {event_id}')
+            seen.add(event_id)
+            session = (row.get('Spike_Session') or '').strip()
+            if session not in {'Premarket', 'Regular', 'After-hours', 'Indeterminate'}:
+                raise ValueError(f'Invalid spike session for {event_id}')
+            event = {'id': event_id, 'date': day, 'ticker': ticker, 'session': session}
+            for source_field, target_field in SPIKE_FIELDS.items():
+                raw = (row.get(source_field) or '').strip()
+                if not raw:
+                    event[target_field] = None
+                    continue
+                try:
+                    value = float(raw)
+                except ValueError as exc:
+                    raise ValueError(f'Invalid {source_field} for {event_id}') from exc
+                if not math.isfinite(value):
+                    raise ValueError(f'Non-finite {source_field} for {event_id}')
+                event[target_field] = value
+            event['tradeIds'] = sorted(trade_ids.get((day, ticker), []))
+            related_reviews = [news_by_trade[trade_id] for trade_id in event['tradeIds'] if trade_id in news_by_trade]
+            article_ids = sorted({link['articleId'] for review in related_reviews for link in review.get('articles', [])})
+            reviewed = sum(review.get('reviewStatus') not in (None, '', 'not_reviewed') and bool(review.get('reviewedOn'))
+                           for review in related_reviews)
+            event['profileAvailable'] = ticker in trades.get('tickerProfiles', {})
+            event['dayContext'] = {'tradeCount': len(event['tradeIds']), 'reviewedTrades': reviewed,
+                                   'newsArticleIds': article_ids,
+                                   'newsStatus': 'not_reviewed' if not event['tradeIds'] or reviewed < len(event['tradeIds'])
+                                   else 'reviewed_for_related_trades'}
+            events.append(event)
+    events.sort(key=lambda item: (item['date'], item['ticker']))
+    by_date, by_ticker = defaultdict(list), defaultdict(list)
+    for event in events:
+        by_date[event['date']].append(event['id'])
+        by_ticker[event['ticker']].append(event['id'])
+    days, tickers = sorted(by_date), sorted(by_ticker)
+    return {'schemaVersion': 1, 'sourceHash': digest(path.read_bytes()), 'tradeGeneratedAt': generated_at,
+            'events': events, 'byDate': dict(by_date), 'byTicker': dict(by_ticker), 'days': days, 'tickers': tickers,
+            'counts': {'events': len(events), 'tickers': len(tickers), 'days': len(days),
+                       'tradedEvents': sum(bool(event['tradeIds']) for event in events)}}
 
 
 def encode(value):
@@ -57,7 +138,7 @@ def stats(trades, unit='USD'):
 
 
 def artifacts(root, cached_manifest=None):
-    data, news, capital, risk, prices = [read(root, name) for name in INPUTS]
+    data, news, capital, risk, prices = [read(root, name) for name in CORE_INPUTS]
     cached_manifest = cached_manifest or {}
     dependencies = {}
     algorithm = digest(Path(__file__).read_bytes())
@@ -168,13 +249,15 @@ def artifacts(root, cached_manifest=None):
     trade_order = {trade['id']: position for position, trade in enumerate(trades)}
     similarity.sort(key=lambda item: trade_order[item['tradeId']])
     generated['similarity-index.json'] = {'schemaVersion': 1, 'sourceGeneratedAt': data.get('generatedAt'), 'records': similarity}
+    spikes = spike_index(root, data, news)
+    generated['spike-index.json'] = cached('spike-index.json', [spikes]) or spikes
     for day, ids in sorted(by_day.items()):
         subset = [by_id[i] for i in ids]; symbols = sorted({t['symbol'] for t in subset})
         name = f'sessions/{day}.json'
         generated[name] = cached(name, subset) or {'schemaVersion': 1, 'date': day, 'tradeIds': ids, 'statistics': stats(subset),
             'tickers': {symbol: {'tradeIds': [t['id'] for t in subset if t['symbol'] == symbol], 'statistics': stats([t for t in subset if t['symbol'] == symbol])} for symbol in symbols}}
     payloads = {name: encode(value) for name, value in generated.items()}
-    manifest = {'schemaVersion': 1, 'inputs': {name: digest((root / name).read_bytes()) for name in INPUTS}, 'dependencies': dependencies,
+    manifest = {'schemaVersion': 1, 'inputs': {name: digest((root / name).read_bytes()) for name in INPUTS if (root / name).is_file()}, 'dependencies': dependencies,
                 'files': {name: digest(value) for name, value in sorted(payloads.items())}}
     payloads['manifest.json'] = encode(manifest)
     return payloads

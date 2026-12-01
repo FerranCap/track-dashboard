@@ -4,11 +4,14 @@ let queryManifestRequest = null;
 let queryVersionsRequest = null;
 let queryTradeIndex = null;
 let querySimilarityIndex = null;
+let querySpikeIndex = null;
 let queryTradesById = new Map();
 
 function resetQueryManifest() {
   queryManifestRequest = null;
   queryVersionsRequest = null;
+  querySpikeIndex = null;
+  if (typeof resetSpikeIndexLoad === 'function') resetSpikeIndexLoad();
 }
 
 function queryManifest() {
@@ -55,9 +58,20 @@ async function fetchQueryIndexes() {
   return { trades, similarity };
 }
 
+async function fetchSpikeIndex(source) {
+  const [spikes, manifest] = await Promise.all([fetchGenerated('spike-index.json'), queryManifest()]);
+  if (spikes?.schemaVersion !== 1 || spikes.tradeGeneratedAt !== source?.generatedAt
+      || spikes.sourceHash !== manifest?.inputs?.['data/spikes/events.csv']
+      || !Array.isArray(spikes.events) || spikes.counts?.events !== spikes.events.length
+      || !spikes.events.every(event => event.id === `${event.date}:${event.ticker}` && Array.isArray(event.tradeIds))) return null;
+  return spikes;
+}
+
 function updateQueryIndexes(payload, source, history) {
   queryTradeIndex = null;
   querySimilarityIndex = null;
+  querySpikeIndex = null;
+  if (typeof resetSpikeIndexLoad === 'function') resetSpikeIndexLoad();
   queryTradesById = new Map(source.trades.map(trade => [trade.id, trade]));
   const index = payload?.trades;
   if (index?.schemaVersion !== 1 || index.sourceGeneratedAt !== source.generatedAt || !index.byTicker || !index.byDate || !index.trades || JSON.stringify(index.riskHistory) !== JSON.stringify(history)) return;

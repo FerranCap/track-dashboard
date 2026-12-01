@@ -260,6 +260,7 @@ function renderActiveView(){
   if(!dataset)return;
   const active = location.hash.slice(1);
   if (active === 'trades') renderTable();
+  if (active === 'spikes' && typeof renderSpikeView === 'function') renderSpikeView();
   if (active === 'journal' && typeof renderJournal === 'function') renderJournal();
   renderWorkspace(filtered);
 }
@@ -329,6 +330,7 @@ $('prev').addEventListener('click',()=>{page--;renderTable();});
 $('next').addEventListener('click',()=>{page++;renderTable();});
 $('refresh').addEventListener('click',()=>loadData({preserveFilters:true}));
 initializeTradeFilters();
+initializeSpikes();
 initializePnlUnits();
 initializeHelp();
 initializeWorkspace();

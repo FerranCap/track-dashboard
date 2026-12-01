@@ -16,7 +16,8 @@ const VIEW_DETAILS = {
   risk: ['Consistencia', 'Caídas de capital, rachas y estabilidad de los resultados.'],
   country: ['Localidad', 'Estudia tu operativa por país de la empresa emisora.'],
   data: ['Tickers', 'Detecta tickers nuevos y datos pendientes en la base de emisores.'],
-  trades: ['Operaciones', 'Consulta y estudia tus operaciones individuales.']
+  trades: ['Operaciones', 'Consulta y estudia tus operaciones individuales.'],
+  spikes: ['Spikes', 'Busca eventos por fecha, ticker, sesión y métricas del movimiento.']
 };
 let selectedCalendarDay = '';
 let issuerAudit = null;
@@ -113,7 +114,7 @@ function activateView() {
   $('page-description').textContent = VIEW_DETAILS[active][1];
   document.title = `${VIEW_DETAILS[active][0]} | Track`;
   document.body.classList.toggle('watchlist-active', active === 'watchlist');
-  $('data-selection').hidden = ['data', 'compare', 'watchlist', 'hotkeys'].includes(active);
+  $('data-selection').hidden = ['data', 'compare', 'watchlist', 'hotkeys', 'spikes'].includes(active);
   if (dataset && typeof renderActiveView === 'function') renderActiveView();
   refreshCharts();
 }
@@ -260,6 +261,7 @@ function renderCountries(rows) {
 
 function renderIssuerProfiles(rows) {
   renderDataCompleteness();
+  if (typeof ensureSpikeCompleteness === 'function') ensureSpikeCompleteness();
   const symbols = new Set(rows.map(trade => trade.symbol));
   const query = $('issuer-search').value.toLowerCase().trim();
   const profiles = Object.values(dataset?.tickerProfiles || {}).filter(profile => symbols.has(profile.symbol) && (!query || `${profile.symbol} ${profile.issuer_name}`.toLowerCase().includes(query))).sort((a, b) => a.symbol.localeCompare(b.symbol));

@@ -120,6 +120,23 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
   #risk-stats>.metric:last-child:nth-child(odd){grid-column:1/-1}
 }
 
+.spike-filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:18px 0}
+.spike-filters label{display:grid;gap:6px;color:#a6b9ce;font-size:11px}
+.spike-filters input,.spike-filters select{min-width:0;width:100%;font-size:12px}
+.spike-summary{margin:18px 0}
+.spike-table-wrap{max-height:680px;overflow:auto}
+.spike-table-wrap th{position:sticky;top:0;background:#192333;z-index:1}
+.spike-row{cursor:pointer}
+.spike-row.selected{outline:2px solid #6fa7ff;outline-offset:-2px}
+.spike-ticker-button{padding:0;background:transparent;border:0;color:#8bbaff;font-weight:700}
+.spike-ticker-button:hover{background:transparent;color:#c4ddff;text-decoration:underline}
+.spike-detail-metrics{margin:16px 0}
+.spike-context{margin-top:20px;padding:14px;background:#111b2a;border:1px solid #2b3c53;border-radius:9px}
+.spike-context h3{margin:0 0 10px;font-size:13px}
+.spike-context li{margin:7px 0;line-height:1.55}
+@media(max-width:900px){.spike-filters{grid-template-columns:repeat(2,minmax(140px,1fr))}}
+@media(max-width:520px){.spike-filters{grid-template-columns:1fr}}
+
 /* Shared trade filters. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .trade-filter-panel{display:grid;gap:18px;width:100%;min-width:0}
