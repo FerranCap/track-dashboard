@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-48ce30d3131d85db94e8",
+  "estimatedCostUsd": 0.000296026468,
+  "recordCount": 473,
+  "maximumCostUsd": 0.019048084021,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "SPHL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-24T00:00:00-04:00",
+    "end": "2026-09-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

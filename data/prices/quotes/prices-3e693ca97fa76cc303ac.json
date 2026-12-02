@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3e693ca97fa76cc303ac",
+  "estimatedCostUsd": 0.000347971916,
+  "recordCount": 556,
+  "maximumCostUsd": 0.01792343378,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "IPDN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-06T00:00:00-04:00",
+    "end": "2026-10-07T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

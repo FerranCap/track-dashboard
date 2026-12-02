@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-71bcafbf102de70dd812",
+  "estimatedCostUsd": 0.000277251005,
+  "recordCount": 443,
+  "maximumCostUsd": 0.014364231826,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "BURU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-29T00:00:00-04:00",
+    "end": "2026-10-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

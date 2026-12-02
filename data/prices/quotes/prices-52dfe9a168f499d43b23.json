@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-52dfe9a168f499d43b23",
+  "estimatedCostUsd": 0.000332325697,
+  "recordCount": 531,
+  "maximumCostUsd": 0.007801581622,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "LABT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-05T00:00:00-05:00",
+    "end": "2026-11-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

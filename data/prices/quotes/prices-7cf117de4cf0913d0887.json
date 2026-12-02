@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-7cf117de4cf0913d0887",
+  "estimatedCostUsd": 0.000353604555,
+  "recordCount": 565,
+  "maximumCostUsd": 0.006419707539,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "GIPR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-18T00:00:00-04:00",
+    "end": "2026-09-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

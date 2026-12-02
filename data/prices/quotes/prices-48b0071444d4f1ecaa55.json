@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-48b0071444d4f1ecaa55",
+  "estimatedCostUsd": 0.000413060188,
+  "recordCount": 660,
+  "maximumCostUsd": 0.004487712389,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GENK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-14T00:00:00-04:00",
+    "end": "2026-10-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

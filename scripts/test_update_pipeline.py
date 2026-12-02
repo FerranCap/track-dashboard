@@ -38,9 +38,12 @@ class UpdatePipelineTests(unittest.TestCase):
         return next(job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'news')
 
     def test_price_job_covers_only_the_traded_new_york_day(self):
-        job = next(job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'prices')
-        self.assertEqual(job['start'], '2026-11-24T00:00:00-05:00')
-        self.assertEqual(job['end'], '2026-11-25T00:00:00-05:00')
+        jobs = [job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'prices']
+        self.assertEqual({job['dataset'] for job in jobs}, {'XNAS.ITCH', 'XNAS.BASIC', 'EQUS.MINI'})
+        self.assertEqual(len(jobs), 3)
+        for job in jobs:
+            self.assertEqual(job['start'], '2026-11-24T00:00:00-05:00')
+            self.assertEqual(job['end'], '2026-11-25T00:00:00-05:00')
 
     def test_reviewed_ticker_reopens_for_new_or_corrected_trades(self):
         record = {'status': 'reviewed_limited', 'tradeFingerprint': ticker_trade_fingerprint(self.dataset, 'TEST'),

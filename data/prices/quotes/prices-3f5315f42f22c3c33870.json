@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3f5315f42f22c3c33870",
+  "estimatedCostUsd": 0.000505059958,
+  "recordCount": 807,
+  "maximumCostUsd": 0.010391969679,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "BKYI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-29T00:00:00-04:00",
+    "end": "2026-09-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

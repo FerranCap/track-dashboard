@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-20d693c9aafc3292350f",
+  "estimatedCostUsd": 0.000287890434,
+  "recordCount": 460,
+  "maximumCostUsd": 0.010277439355,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "HKPD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-01T00:00:00-04:00",
+    "end": "2026-09-02T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

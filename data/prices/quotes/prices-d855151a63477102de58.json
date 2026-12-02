@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-d855151a63477102de58",
+  "estimatedCostUsd": 0.000550121069,
+  "recordCount": 879,
+  "maximumCostUsd": 0.00844996095,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "IMCC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-18T00:00:00-04:00",
+    "end": "2026-09-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

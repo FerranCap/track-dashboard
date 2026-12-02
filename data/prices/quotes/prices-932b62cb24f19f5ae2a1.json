@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-932b62cb24f19f5ae2a1",
+  "estimatedCostUsd": 0.000409305096,
+  "recordCount": 654,
+  "maximumCostUsd": 0.02,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CELU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-27T00:00:00-04:00",
+    "end": "2026-08-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

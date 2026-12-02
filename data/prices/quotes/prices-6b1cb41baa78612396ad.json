@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-6b1cb41baa78612396ad",
+  "estimatedCostUsd": 0.000448107719,
+  "recordCount": 716,
+  "maximumCostUsd": 0.011094172002,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "NWGL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-09T00:00:00-05:00",
+    "end": "2026-11-10T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

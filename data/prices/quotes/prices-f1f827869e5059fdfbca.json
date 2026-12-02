@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-f1f827869e5059fdfbca",
+  "estimatedCostUsd": 0.000560134649,
+  "recordCount": 895,
+  "maximumCostUsd": 0.013506193161,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "FTFT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-14T00:00:00-04:00",
+    "end": "2026-09-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

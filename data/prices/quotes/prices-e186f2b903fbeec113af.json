@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-e186f2b903fbeec113af",
+  "estimatedCostUsd": 0.000283509493,
+  "recordCount": 453,
+  "maximumCostUsd": 0.019422341585,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "FTFT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-16T00:00:00-04:00",
+    "end": "2026-09-17T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

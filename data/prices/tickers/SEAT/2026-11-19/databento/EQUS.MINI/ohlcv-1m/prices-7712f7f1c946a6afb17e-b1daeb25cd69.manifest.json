@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-7712f7f1c946a6afb17e",
+  "jobFingerprint": "7712f7f1c946a6afb17e8a1fe3098a7777e73768fd82ec0e7d467294a6fb3a44",
+  "provider": "databento",
+  "dataset": "EQUS.MINI",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "SEAT"
+  ],
+  "requestedSymbols": [
+    "SEAT"
+  ],
+  "start": "2026-11-19T00:00:00-05:00",
+  "end": "2026-11-20T00:00:00-05:00",
+  "downloadedAt": "2026-12-02T18:04:09.067147+00:00",
+  "rowCount": 552,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/SEAT/2026-11-19/databento/EQUS.MINI/ohlcv-1m/prices-7712f7f1c946a6afb17e-b1daeb25cd69.dbn.zst",
+  "normalizedFile": "data/prices/tickers/SEAT/2026-11-19/databento/EQUS.MINI/ohlcv-1m/prices-7712f7f1c946a6afb17e-b1daeb25cd69.parquet",
+  "checksums": {
+    "raw": "4fd91cda5c28933e1a2e6e314c96fedfd9024740878157316ee509f10ef5e06d",
+    "normalized": "b1dbe4e13a1e425238c94a51d4e4d38a62d90c94ddcb3e85121f3ed9d5a3cc60"
+  },
+  "normalizedBytes": 18872,
+  "estimatedCostUsd": 0.000345468521,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

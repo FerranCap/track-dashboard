@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-c3955dae449c607a798d",
+  "estimatedCostUsd": 0.000281631947,
+  "recordCount": 450,
+  "maximumCostUsd": 0.013965566157,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "OFAL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-04T00:00:00-04:00",
+    "end": "2026-09-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

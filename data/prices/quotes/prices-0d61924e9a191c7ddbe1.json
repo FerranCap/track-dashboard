@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-0d61924e9a191c7ddbe1",
+  "estimatedCostUsd": 0.000431209803,
+  "recordCount": 689,
+  "maximumCostUsd": 0.008232791425,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "LABT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-05T00:00:00-05:00",
+    "end": "2026-11-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

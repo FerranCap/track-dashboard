@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-4287683853295dae6ae1",
+  "estimatedCostUsd": 0.00029540062,
+  "recordCount": 472,
+  "maximumCostUsd": 0.014739741089,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "DEFT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

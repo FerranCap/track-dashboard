@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-5509cd94350d5c8ee33b",
+  "estimatedCostUsd": 0.000454992056,
+  "recordCount": 727,
+  "maximumCostUsd": 0.005995382069,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "CLRO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-28T00:00:00-04:00",
+    "end": "2026-09-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

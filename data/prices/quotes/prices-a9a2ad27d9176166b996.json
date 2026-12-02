@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-a9a2ad27d9176166b996",
+  "estimatedCostUsd": 0.000538855791,
+  "recordCount": 861,
+  "maximumCostUsd": 0.02,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CDTG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-20T00:00:00-04:00",
+    "end": "2026-08-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

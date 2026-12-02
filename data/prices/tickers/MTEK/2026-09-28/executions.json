@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"MTEK","date":"2026-09-28","trades":{"cmumuk7d30clvot2zvdbdxyop":{"opened":"2026-09-28T13:24:00-04:00","closed":"2026-09-28T14:42:00-04:00","symbol":"MTEK","complete":true,"fills":[{"time":1790616240,"side":"SELL","price":"1.77","quantity":"1","role":"entry"},{"time":1790620920,"side":"BUY","price":"1.79","quantity":"1","role":"exit"}]}}}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-10c6a5649fcb78d536c5",
+  "estimatedCostUsd": 0.000309795141,
+  "recordCount": 495,
+  "maximumCostUsd": 0.008372355704,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "ZTG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-16T00:00:00-04:00",
+    "end": "2026-10-17T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

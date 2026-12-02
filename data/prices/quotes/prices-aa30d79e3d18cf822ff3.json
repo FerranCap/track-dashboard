@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-aa30d79e3d18cf822ff3",
+  "estimatedCostUsd": 0.00014269352,
+  "recordCount": 228,
+  "maximumCostUsd": 0.016120989324,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GIPR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3f62d72e717a7e0de6c2",
+  "estimatedCostUsd": 0.000489413738,
+  "recordCount": 782,
+  "maximumCostUsd": 0.01800541997,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "FNGR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-28T00:00:00-04:00",
+    "end": "2026-08-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

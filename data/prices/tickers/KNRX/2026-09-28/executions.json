@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"KNRX","date":"2026-09-28","trades":{"cmumuk7d30cltot2zcwwjxfli":{"opened":"2026-09-28T10:09:00-04:00","closed":"2026-09-28T11:27:00-04:00","symbol":"KNRX","complete":true,"fills":[{"time":1790604540,"side":"BUY","price":"1.016317","quantity":"372","role":"entry"},{"time":1790609220,"side":"SELL","price":"1.000833","quantity":"372","role":"exit"}]}}}

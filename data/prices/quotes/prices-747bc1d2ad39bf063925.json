@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-747bc1d2ad39bf063925",
+  "estimatedCostUsd": 0.000579535961,
+  "recordCount": 926,
+  "maximumCostUsd": 0.017575461864,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SDEV"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-05T00:00:00-04:00",
+    "end": "2026-10-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

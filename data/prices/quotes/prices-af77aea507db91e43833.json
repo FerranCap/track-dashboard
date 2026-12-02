@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-af77aea507db91e43833",
+  "estimatedCostUsd": 0.000403046608,
+  "recordCount": 644,
+  "maximumCostUsd": 0.010155398847,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "EDSA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-09T00:00:00-05:00",
+    "end": "2026-11-10T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

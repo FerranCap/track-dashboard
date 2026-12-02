@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-610808289ae0a407712f",
+  "estimatedCostUsd": 0.000505059958,
+  "recordCount": 807,
+  "maximumCostUsd": 0.015006978513,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "NVDA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-12T00:00:00-05:00",
+    "end": "2026-11-13T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

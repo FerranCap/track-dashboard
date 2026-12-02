@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-1e55639f2af8aeaf7359",
+  "estimatedCostUsd": 0.000588923693,
+  "recordCount": 941,
+  "maximumCostUsd": 0.016594756842,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PCLA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-29T00:00:00-04:00",
+    "end": "2026-10-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

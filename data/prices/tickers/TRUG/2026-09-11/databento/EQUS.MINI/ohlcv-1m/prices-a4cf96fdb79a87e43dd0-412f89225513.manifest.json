@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-a4cf96fdb79a87e43dd0",
+  "jobFingerprint": "a4cf96fdb79a87e43dd0c04c1bda91aa74f8bb5baf9262f39f790390448c8a0d",
+  "provider": "databento",
+  "dataset": "EQUS.MINI",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "TRUG"
+  ],
+  "requestedSymbols": [
+    "TRUG"
+  ],
+  "start": "2026-09-11T00:00:00-04:00",
+  "end": "2026-09-12T00:00:00-04:00",
+  "downloadedAt": "2026-12-02T19:49:02.379180+00:00",
+  "rowCount": 576,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/TRUG/2026-09-11/databento/EQUS.MINI/ohlcv-1m/prices-a4cf96fdb79a87e43dd0-412f89225513.dbn.zst",
+  "normalizedFile": "data/prices/tickers/TRUG/2026-09-11/databento/EQUS.MINI/ohlcv-1m/prices-a4cf96fdb79a87e43dd0-412f89225513.parquet",
+  "checksums": {
+    "raw": "ad434aa3f4a43f6cfc5b941bed2a9eea8afeb4965e277228b75476be4a2aef4b",
+    "normalized": "88e667530a96bde8a1baf92a6913a94fa0066b69af56ca4a5dc905c1776a393d"
+  },
+  "normalizedBytes": 27473,
+  "estimatedCostUsd": 0.000360488892,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

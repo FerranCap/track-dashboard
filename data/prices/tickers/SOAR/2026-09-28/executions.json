@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"SOAR","date":"2026-09-28","trades":{"cmumuk7d30clxot2zb5fm8if6":{"opened":"2026-09-28T10:48:00-04:00","closed":"2026-09-28T16:00:00-04:00","symbol":"SOAR","complete":true,"fills":[{"time":1790606880,"side":"SELL","price":"0.421214","quantity":"2247","role":"entry"},{"time":1790625600,"side":"BUY","price":"0.420796","quantity":"2247","role":"exit"}]}}}

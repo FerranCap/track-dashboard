@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-aafb3473e0d1de5c0676",
+  "estimatedCostUsd": 0.000106394291,
+  "recordCount": 170,
+  "maximumCostUsd": 0.005087901355,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "BYAH"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

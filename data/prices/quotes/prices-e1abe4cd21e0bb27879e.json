@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-e1abe4cd21e0bb27879e",
+  "estimatedCostUsd": 0.000286638737,
+  "recordCount": 458,
+  "maximumCostUsd": 0.010132868292,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "TNMG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-18T00:00:00-04:00",
+    "end": "2026-09-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

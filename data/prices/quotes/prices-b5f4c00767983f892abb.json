@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-b5f4c00767983f892abb",
+  "estimatedCostUsd": 0.000329196453,
+  "recordCount": 526,
+  "maximumCostUsd": 0.016923953295,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "CHOW"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-30T00:00:00-04:00",
+    "end": "2026-10-31T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

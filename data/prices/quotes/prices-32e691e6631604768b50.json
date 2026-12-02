@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-32e691e6631604768b50",
+  "estimatedCostUsd": 0.000178992748,
+  "recordCount": 286,
+  "maximumCostUsd": 0.007995594737,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "MTEK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-28T00:00:00-04:00",
+    "end": "2026-09-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

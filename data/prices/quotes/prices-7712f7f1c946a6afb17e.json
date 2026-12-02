@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-7712f7f1c946a6afb17e",
+  "estimatedCostUsd": 0.000345468521,
+  "recordCount": 552,
+  "maximumCostUsd": 0.019533116817,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "SEAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-19T00:00:00-05:00",
+    "end": "2026-11-20T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

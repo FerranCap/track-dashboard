@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-da12724d9f10f8061f50",
+  "estimatedCostUsd": 0.000511318445,
+  "recordCount": 817,
+  "maximumCostUsd": 0.001062442066,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CRMT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

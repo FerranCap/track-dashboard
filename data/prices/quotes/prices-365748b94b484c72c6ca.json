@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-365748b94b484c72c6ca",
+  "estimatedCostUsd": 0.000567018986,
+  "recordCount": 906,
+  "maximumCostUsd": 0.018312711715,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "VEEA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-15T00:00:00-04:00",
+    "end": "2026-09-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"ARAY","date":"2026-09-28","trades":{"cmumuk7d30cluot2z1edpun35":{"opened":"2026-09-28T12:06:00-04:00","closed":"2026-09-28T14:03:00-04:00","symbol":"ARAY","complete":true,"fills":[{"time":1790611560,"side":"SELL","price":"0.365007","quantity":"645","role":"entry"},{"time":1790618580,"side":"BUY","price":"0.365302","quantity":"645","role":"exit"}]}}}

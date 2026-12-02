@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3d4609f5d21d71029010",
+  "estimatedCostUsd": 0.000497549772,
+  "recordCount": 795,
+  "maximumCostUsd": 0.002854247099,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TCRT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-13T00:00:00-04:00",
+    "end": "2026-10-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

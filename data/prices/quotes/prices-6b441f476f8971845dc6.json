@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-6b441f476f8971845dc6",
+  "estimatedCostUsd": 0.000541985035,
+  "recordCount": 866,
+  "maximumCostUsd": 0.003873754746,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "WFF"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-13T00:00:00-04:00",
+    "end": "2026-10-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

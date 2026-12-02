@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-c375885c0ddf4d94be31",
+  "estimatedCostUsd": 0.000399917364,
+  "recordCount": 639,
+  "maximumCostUsd": 0.018405337334,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.ITCH",
+    "symbols": [
+      "FNGR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-28T00:00:00-04:00",
+    "end": "2026-08-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

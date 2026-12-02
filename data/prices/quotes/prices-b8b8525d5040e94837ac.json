@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-b8b8525d5040e94837ac",
+  "estimatedCostUsd": 0.000371754169,
+  "recordCount": 594,
+  "maximumCostUsd": 0.02,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TRUG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

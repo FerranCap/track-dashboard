@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-6b7c740f42a04cf62198",
+  "estimatedCostUsd": 0.000418066978,
+  "recordCount": 668,
+  "maximumCostUsd": 0.015470106602,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CETX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-29T00:00:00-04:00",
+    "end": "2026-10-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

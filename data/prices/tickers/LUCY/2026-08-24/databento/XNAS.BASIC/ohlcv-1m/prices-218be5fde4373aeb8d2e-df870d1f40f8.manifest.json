@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-218be5fde4373aeb8d2e",
+  "jobFingerprint": "218be5fde4373aeb8d2e5ca37ec73987c21bf7552f8720d83691a96d817199a7",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "LUCY"
+  ],
+  "requestedSymbols": [
+    "LUCY"
+  ],
+  "start": "2026-08-24T00:00:00-04:00",
+  "end": "2026-08-25T00:00:00-04:00",
+  "downloadedAt": "2026-12-02T21:13:40.358698+00:00",
+  "rowCount": 766,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/LUCY/2026-08-24/databento/XNAS.BASIC/ohlcv-1m/prices-218be5fde4373aeb8d2e-df870d1f40f8.dbn.zst",
+  "normalizedFile": "data/prices/tickers/LUCY/2026-08-24/databento/XNAS.BASIC/ohlcv-1m/prices-218be5fde4373aeb8d2e-df870d1f40f8.parquet",
+  "checksums": {
+    "raw": "7e894f2bd2d4c154218a464627871d49da8af958a53e472b8f826527f7b27813",
+    "normalized": "bb834cdf3bc04ea65e60c07a186eefa9e0d6ea5671a4d0c5fa94fa3804e30c97"
+  },
+  "normalizedBytes": 26866,
+  "estimatedCostUsd": 0.000479400158,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

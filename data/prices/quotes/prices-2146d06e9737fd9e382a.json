@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-2146d06e9737fd9e382a",
+  "estimatedCostUsd": 0.000290393829,
+  "recordCount": 464,
+  "maximumCostUsd": 0.01578616023,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "SUGP"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-15T00:00:00-04:00",
+    "end": "2026-09-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

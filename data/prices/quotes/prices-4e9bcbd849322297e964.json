@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-4e9bcbd849322297e964",
+  "estimatedCostUsd": 0.000540733337,
+  "recordCount": 864,
+  "maximumCostUsd": 0.02,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BNAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

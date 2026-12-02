@@ -219,7 +219,7 @@ reconciliation; they are not automated guesses.
 
 ## Databento prices
 
-Price jobs default to one-minute XNAS.ITCH bars for the traded New York calendar
+Price jobs cover one-minute XNAS.ITCH, XNAS.BASIC and EQUS.MINI bars for the traded New York calendar
 day only, from local midnight to the following local midnight. No additional days
 are downloaded unless explicitly requested.
 Dataset and window settings are configurable. Existing research chart snippets
@@ -238,6 +238,18 @@ To execute, supply `--execute-download` and an explicit acceptable ceiling. The
 default ceiling is zero; there are no background paid downloads. The estimate
 is a preflight guard, not a guarantee of the final provider bill. Windows not
 fully available yet remain pending. A maximum record count bounds batch size.
+
+For an untraded spike date and ticker, the explicit command validates the pair
+against the canonical spike register and uses the same cost and coverage guards:
+
+```powershell
+python scripts/update_spike_prices.py --date YYYY-MM-DD --ticker SYMBOL --dataset XNAS.BASIC --max-cost-usd 0.02
+```
+
+Add `--execute-download` only after preflight and track the cumulative batch
+cost. After downloads, run `python scripts/build_price_charts.py`,
+`python scripts/build_data_completeness.py`, and `python scripts/build_query_data.py`
+once, followed by their applicable checks.
 
 Original DBN and fixed-point Parquet preserve source values and instrument
 mapping. Manifests record actual coverage, checksums, row counts and provenance.

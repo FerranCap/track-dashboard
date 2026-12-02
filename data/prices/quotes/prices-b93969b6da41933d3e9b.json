@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-b93969b6da41933d3e9b",
+  "estimatedCostUsd": 0.000200897455,
+  "recordCount": 321,
+  "maximumCostUsd": 0.004074652201,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "GENK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-14T00:00:00-04:00",
+    "end": "2026-10-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

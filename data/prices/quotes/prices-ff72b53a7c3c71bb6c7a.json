@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-ff72b53a7c3c71bb6c7a",
+  "estimatedCostUsd": 0.000563263893,
+  "recordCount": 900,
+  "maximumCostUsd": 0.015570242406,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "NVDA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-12T00:00:00-05:00",
+    "end": "2026-11-13T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

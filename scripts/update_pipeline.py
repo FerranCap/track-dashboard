@@ -162,8 +162,9 @@ def plan_updates(inputs):
                 price_windows.append({'start': (local - timedelta(days=config['prices']['beforeCalendarDays'])).isoformat(),
                                       'end': (local + timedelta(days=config['prices']['afterCalendarDays'] + 1)).isoformat(), 'entries': [trade]})
             for window in merge_windows(price_windows):
-                add_job('prices', cik, window['entries'], start=window['start'], end=window['end'],
-                        dataset=config['prices']['dataset'], schema=schema, windowBasis='calendar_days')
+                for price_dataset in config['prices']['datasets']:
+                    add_job('prices', cik, window['entries'], start=window['start'], end=window['end'],
+                            dataset=price_dataset, schema=schema, windowBasis='calendar_days')
     jobs.sort(key=lambda job: (job['entries'][-1]['opened'], job['domain'], job['id']), reverse=True)
     active_ids = {trade['id'] for trade in dataset['trades']}
     return {'schemaVersion': 1, 'policyVersion': config['policyVersion'],

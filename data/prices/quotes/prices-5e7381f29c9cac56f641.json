@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-5e7381f29c9cac56f641",
+  "estimatedCostUsd": 8.8244677e-05,
+  "recordCount": 141,
+  "maximumCostUsd": 0.018124957085,
+  "status": "quote_only",
+  "query": {
+    "dataset": "EQUS.MINI",
+    "symbols": [
+      "VGAS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

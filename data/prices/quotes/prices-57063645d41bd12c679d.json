@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-57063645d41bd12c679d",
+  "estimatedCostUsd": 0.000455617905,
+  "recordCount": 728,
+  "maximumCostUsd": 0.006060470344,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TWG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-01T00:00:00-05:00",
+    "end": "2026-12-02T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}
