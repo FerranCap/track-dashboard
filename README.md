@@ -7,14 +7,14 @@ review packets, reviewed promotion, SEC facts and cost-checked Databento jobs.
 
 [Abrir la web de Track Dashboard](https://FerranCap.github.io/track-dashboard/)
 
-Dashboard de trading para GitHub Pages. Construye `data/trades.json` desde los CSV de `data/` en cada publicación.
+Dashboard de trading para GitHub Pages. Construye `data/trades.json` desde los CSV de `data/trades/` en cada publicación.
 
 ## Instalación con GitHub Desktop
 
 1. Descarga el ZIP y descomprímelo.
 2. En GitHub Desktop, abre el repositorio `track-dashboard`: **Repository > Show in Explorer**.
 3. Copia **el contenido** de esta carpeta descomprimida en la carpeta del repositorio (la que ya contiene `.git`). No copies ni borres `.git`.
-4. Confirma que aparecen `.github/workflows/update-dashboard.yml`, `data/*.csv`, `scripts/*.py`, `index.html`, `dashboard.js`, `styles.css`.
+4. Confirma que aparecen `.github/workflows/update-dashboard.yml`, `data/trades/*.csv`, `scripts/*.py`, `index.html`, `dashboard.js`, `styles.css`.
 5. En GitHub Desktop, revisa los cambios, escribe `Restore complete dashboard` y pulsa **Commit to main** y **Push origin**.
 6. En GitHub.com, abre **Settings > Pages > Build and deployment**, selecciona **Source: GitHub Actions**. Este proyecto despliega mediante Actions; **no uses Deploy from a branch**.
 7. En la pestaña **Actions**, comprueba la ejecución **Build and deploy Track Dashboard**. Si es la primera vez, puedes abrirla y pulsar **Run workflow**.
@@ -22,7 +22,7 @@ Dashboard de trading para GitHub Pages. Construye `data/trades.json` desde los C
 
 ## Actualización diaria
 
-Copia los nuevos exportes CSV a `data/`, confirma los cambios con GitHub Desktop y pulsa **Push origin**. La acción leerá los CSV y desplegará la web con el JSON generado. No edites `data/trades.json` a mano. También puedes ejecutar `python scripts/build_data.py` para regenerarlo localmente.
+Copia los nuevos exportes CSV a `data/trades/`, confirma los cambios con GitHub Desktop y pulsa **Push origin**. La acción leerá los CSV y desplegará la web con el JSON generado. No edites `data/trades.json` a mano. También puedes ejecutar `python scripts/build_data.py` para regenerarlo localmente.
 
 ## Formatos y precisión
 
@@ -32,7 +32,7 @@ Si aparecen tickers nuevos, se investigan y se completa su ficha con fuentes ofi
 
 País, Análisis, Ratios y concentración de resultados usan exclusivamente el país de constitución. Un ticker solo cuenta como sin identificar si falta ese país. La jurisdicción detallada, país de operación, sede, tipo de valor y VIE se conservan en las fichas de Tickers como información adicional, sin afectar a los análisis ni a la identificación. No se usan sustituciones por sede, operación ni Soft data.
 
-El `Trades.csv` del broker del 2026-11-05 se ha convertido a `data/quant-trades-broker-2026-11-05.csv`: 129 ejecuciones agrupadas en 8 ciclos de posición cerrados, con horarios de Nueva York. `TradePnL` suma el `P / L` reportado y el `ECNFee` firmado; `Commission` contiene el coste ECN con signo de gasto. Solo se incluyen los costes disponibles en ese archivo, sin inventar otras comisiones. Los campos `ReportedExecutionPnL`, `ECNFee` y `PnLBasis` permiten auditar la conversión. No se copia la cuenta del broker. El Excel de marzo no se ha añadido.
+El `Trades.csv` del broker del 2026-11-05 se ha convertido a `data/trades/quant-trades-broker-2026-11-05.csv`: 129 ejecuciones agrupadas en 8 ciclos de posición cerrados, con horarios de Nueva York. `TradePnL` suma el `P / L` reportado y el `ECNFee` firmado; `Commission` contiene el coste ECN con signo de gasto. Solo se incluyen los costes disponibles en ese archivo, sin inventar otras comisiones. Los campos `ReportedExecutionPnL`, `ECNFee` y `PnLBasis` permiten auditar la conversión. No se copia la cuenta del broker. El Excel de marzo no se ha añadido.
 
 `scripts/import_broker_trades.py` permite repetir la conversión con fecha y criterio de PnL explícitos; rechaza posiciones incompletas, reversiones sin desglosar y solapamientos con operaciones Quant existentes.
 

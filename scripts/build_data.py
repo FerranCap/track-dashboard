@@ -62,7 +62,7 @@ def build():
     inconsistencies = set()
     total_rows = 0
 
-    for path in sorted(DATA.glob('*.csv')):
+    for path in sorted([*DATA.glob('*.csv'), *(DATA / 'trades').glob('*.csv')]):
         with path.open('r', encoding='utf-8-sig', newline='') as stream:
             reader = csv.DictReader(stream)
             if not reader.fieldnames or not REQUIRED.issubset(set(reader.fieldnames)):

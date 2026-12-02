@@ -102,7 +102,8 @@ def main():
         for trade in json.loads(current.read_text(encoding='utf-8'))['trades']:
             if trade['date'] == args.date and trade['symbol'] in symbols and not trade['id'].startswith('broker-'):
                 raise ValueError('Overlapping Quant trades require reconciliation before broker import')
-    target = ROOT / 'data' / f'quant-trades-broker-{args.date}.csv'
+    target = ROOT / 'data' / 'trades' / f'quant-trades-broker-{args.date}.csv'
+    target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS)
         writer.writeheader()

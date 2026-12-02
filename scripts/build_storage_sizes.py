@@ -35,7 +35,7 @@ def build(root=ROOT):
         'generatedSessions': directory_size(data / 'generated' / 'sessions', root),
     }
     files = {
-        'tradeExports': sum(path.stat().st_size for path in data.glob('*.csv') if path.is_file()),
+        'tradeExports': sum(path.stat().st_size for path in [*data.glob('*.csv'), *(data / 'trades').glob('*.csv')] if path.is_file()),
         'trades': (data / 'trades.json').stat().st_size if (data / 'trades.json').is_file() else 0,
         'journal': (data / 'journal.json').stat().st_size if (data / 'journal.json').is_file() else 0,
         'sessionRisk': (data / 'session-risk.json').stat().st_size if (data / 'session-risk.json').is_file() else 0,

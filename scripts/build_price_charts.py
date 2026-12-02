@@ -35,7 +35,8 @@ def safe_path(root, relative):
 def executions(root, trades):
     from build_data import REQUIRED, parse_datetime, stable_execution
     found = defaultdict(dict)
-    for path in sorted((root / 'data').glob('*.csv')):
+    data = root / 'data'
+    for path in sorted([*data.glob('*.csv'), *(data / 'trades').glob('*.csv')]):
         with path.open(encoding='utf-8-sig', newline='') as stream:
             reader = csv.DictReader(stream)
             if not REQUIRED.issubset(reader.fieldnames or []):

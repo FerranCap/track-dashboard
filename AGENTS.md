@@ -159,7 +159,7 @@ When the user attaches a daily CSV or Excel workbook and requests a trade update
 ### Recognized Quant exports
 
 - Required fields include `QuantTradeId`, `TradeOpen`, `TradeClose`, `TradePnL`, `Symbol`, `TradeSide` and `TradeStatus`.
-- Add the source CSV to `data/` under a descriptive, collision-free name. Preserve the original trade identifiers.
+- Add the source CSV to `data/trades/` under a descriptive, collision-free name. Preserve the original trade identifiers.
 - Use `TradePnL` as recorded. `Commission` is already separate metadata and must not be subtracted again by the builder.
 - Overlapping exports are deduplicated by `scripts/build_data.py`. Reconcile conflicting trade records before accepting the update.
 
@@ -175,7 +175,7 @@ When the user attaches a daily CSV or Excel workbook and requests a trade update
 
 - Preserve this source's established signed-cash-flow convention: `TradePnL = sum(P / L) + sum(ECNFee)` for each completed position cycle; each fill's `Commission = -ECNFee`. The resulting `TradePnL` already includes those costs, so do not subtract `Commission` again. Do not transfer this sign convention to a different broker format without verification.
 - Group executions from a flat position until it returns to flat, including partial entries/exits and short positions. Preserve repeated fills that are genuinely present. The importer handles `B`, `S` and `SS`; stop on incomplete positions, unsupported reversals or ambiguous cycle identities rather than inventing trades.
-- The canonical output is `data/quant-trades-broker-YYYY-MM-DD.csv`. Keep its source audit columns `ReportedExecutionPnL`, `ECNFee` and `PnLBasis`.
+- The canonical output is `data/trades/quant-trades-broker-YYYY-MM-DD.csv`. Keep its source audit columns `ReportedExecutionPnL`, `ECNFee` and `PnLBasis`.
 - Before replacing an existing daily file, compare the candidate with the current file and history. An identical reimport must be a no-op for trade accounting. A partial or truncated export must not remove previously imported executions or trades. Reconcile substantive differences before overwriting.
 - Only costs actually present in the source can be accumulated. Do not invent missing commissions. Avoid copying account identifiers or unrelated personal fields into published sources.
 
