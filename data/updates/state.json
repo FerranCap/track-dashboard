@@ -1209,6 +1209,273 @@
         "sec-filing-4feb121108027128099703e8"
       ],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-a232e7fece2109c391cd": {
+      "status": "collected",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:23:46.974343+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=OMH",
+          "finalUrl": "https://finviz.com/stock?t=OMH",
+          "sha256": "6efa331320883b283d0c01b65aa451a276010c47e4dee96872c9c487d3bea8ce",
+          "fetchedAt": "2026-12-02T13:23:45.911405+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OMH&region=US&lang=en-US",
+          "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OMH&region=US&lang=en-US",
+          "sha256": "c4a1dde00bc32b52834a18d401f2adde7388a08047e69300828dbb08c9821890",
+          "fetchedAt": "2026-12-02T13:23:46.221674+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001944902.json",
+          "sha256": "eb29ce10134549c30aeb42b93d8d873ecc61c17aa538c1513b23847098def5d2",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-f0cc7e26a295a371128b9af7",
+        "news-f0cf696c21e75be9307f9d85"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-6710e33942dfc96c2af6": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:23:47.587400+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001944902.json",
+          "attempts": 1,
+          "status": 403,
+          "failureType": "HTTPError",
+          "retryAfter": "2026-12-03T13:23:46.983317+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
+          "attempts": 1,
+          "status": 403,
+          "failureType": "HTTPError",
+          "retryAfter": "2026-12-03T13:23:47.137186+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-0e1518fa0969342efad2": {
+      "status": "collected",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:24:26.769329+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=TPST",
+          "finalUrl": "https://finviz.com/stock?t=TPST",
+          "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+          "fetchedAt": "2026-12-02T13:24:25.611740+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+          "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+          "sha256": "76d22a3f64dfcea4fef5bb71660c115b8ebfa6ba88479aaab1c5a3707723d9e7",
+          "fetchedAt": "2026-12-02T13:24:25.959573+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [
+        "news-1a75e24fc849ce64d7e58527",
+        "news-488f1c0c2508867841c7291e",
+        "news-50b9abf46870c6756a921a6e",
+        "news-7736bf319f761ad784ad0389",
+        "news-7db41169290af8166b94d8d9",
+        "news-e5ec8b27077606d585695b50",
+        "news-f1d0f2fbfbf9198678294acf"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-67048e6ab6a1507fce33": {
+      "status": "deep_pending",
+      "attempts": 2,
+      "collectedAt": "2026-12-02T13:24:46.255257+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-fc01e13d0d0dd1d2a98a": {
+      "status": "collected",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:25:21.743660+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=BIAF",
+          "finalUrl": "https://finviz.com/stock?t=BIAF",
+          "sha256": "da3a70fe784f6314434516603117c90414bcbe5ccc78ee7f7310fc3d699d8da4",
+          "fetchedAt": "2026-12-02T13:25:20.543512+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+          "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+          "sha256": "ce5caceeab3981a00609d1daca09ad9313ff59a4ef2bc9c156e1b76c63eea701",
+          "fetchedAt": "2026-12-02T13:25:20.889423+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001712762.json",
+          "sha256": "e384528d233921c3b9f5a27e8af8897018d766d8c568732c1c19aeaf6e18baad",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-a09d5a340bcdb10f5e508d07",
+        "news-aad27dddae2bf98c9ffc60cc",
+        "news-ae5cdaf8de5fbe2bd853c36f",
+        "news-af225dee341bb290f71a7b22"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-56f13a15135c5cd25e98": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:25:22.330450+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001712762.json",
+          "attempts": 1,
+          "status": 403,
+          "failureType": "HTTPError",
+          "retryAfter": "2026-12-03T13:25:21.753660+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+          "sha256": "8a071896f26c60b12b60e3afbb47cd62c9e0b80e1323830acfb65f5b2797c4af",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-66b05957a6ada030e72cca0b"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-eb2c61ad8c6d0bd22c53": {
+      "status": "collected",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:25:56.500531+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=TRUG",
+          "finalUrl": "https://finviz.com/stock?t=TRUG",
+          "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+          "fetchedAt": "2026-12-02T13:25:55.293507+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+          "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+          "sha256": "644132eaf9202f9fda77ed21cac949bcc9d12bd7ca3a1a49da1b22130e8a74d8",
+          "fetchedAt": "2026-12-02T13:25:55.627167+00:00",
+          "status": 200,
+          "attempts": 0,
+          "access": "downloaded",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001857086.json",
+          "sha256": "4d728e566214cad766e4e3597d267888308ab51ede277b2a92f900ab4a682845",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0,
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [
+        "news-234017a4646c7c24a6d0388b",
+        "news-329bf9a862a34ffd8bc36796",
+        "news-683b8a40a006a53e00f591f6",
+        "news-7fe6858127e90cf6948bd1c1",
+        "news-8620f3e566a2eba837aeb592",
+        "news-9eeb65792272c1c2155621fc",
+        "news-a0b3ff44d2614778ddcd5d8e",
+        "news-fe73cbd578031d6d05dfcedc"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-d9bfeb99bee6b143b34d": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-02T13:25:57.034499+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001857086.json",
+          "attempts": 1,
+          "status": 403,
+          "failureType": "HTTPError",
+          "retryAfter": "2026-12-03T13:25:56.514548+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+          "sha256": "6f5cf2cd3a5acacfa24bd6bee99d73b773216c151da955bb4ae8fdcf6390c37f",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-d575531a2682c8ef52d22e76"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }
 }

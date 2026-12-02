@@ -492,5 +492,137 @@
     "sourceAgeUnverified": true,
     "access": "legacy_cache",
     "attempts": 0
+  },
+  "d70389bcb5163252e89d98156b682152794beadf680fcf8e846229d567ea44ca": {
+    "url": "https://finviz.com/stock?t=OMH",
+    "finalUrl": "https://finviz.com/stock?t=OMH",
+    "sha256": "6efa331320883b283d0c01b65aa451a276010c47e4dee96872c9c487d3bea8ce",
+    "fetchedAt": "2026-12-02T13:23:45.911405+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "17b04a905bd5a26266da1fcbd000611c8d735532001fdb85e19b32f97522478e": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OMH&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OMH&region=US&lang=en-US",
+    "sha256": "c4a1dde00bc32b52834a18d401f2adde7388a08047e69300828dbb08c9821890",
+    "fetchedAt": "2026-12-02T13:23:46.221674+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "11e8a342fbf61e1440b3d4a96f082ffba69aa975de1472a4fc4be28bf5299a25": {
+    "url": "https://data.sec.gov/submissions/CIK0001944902.json",
+    "sha256": "eb29ce10134549c30aeb42b93d8d873ecc61c17aa538c1513b23847098def5d2",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "dee23f362107336d44c8b15ec0bd52ef62bc9ac307b94bb34896c34e9964653c": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001944902.json",
+    "attempts": 1,
+    "status": 403,
+    "failureType": "HTTPError",
+    "retryAfter": "2026-12-03T13:23:46.983317+00:00"
+  },
+  "5931e14a067bb9f66f984495ff697d788abafdac0063939893708b345b870983": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
+    "attempts": 1,
+    "status": 403,
+    "failureType": "HTTPError",
+    "retryAfter": "2026-12-03T13:23:47.137186+00:00"
+  },
+  "b8103012af09a4c4f72b4eeea041be01a7c3481b8b2c639662e03d5c6ea12363": {
+    "url": "https://finviz.com/stock?t=TPST",
+    "finalUrl": "https://finviz.com/stock?t=TPST",
+    "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+    "fetchedAt": "2026-12-02T13:24:25.611740+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "c2401d69d5a4f41c784819793179bb8e303ba6b89cc36978a44f17d186566869": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+    "sha256": "76d22a3f64dfcea4fef5bb71660c115b8ebfa6ba88479aaab1c5a3707723d9e7",
+    "fetchedAt": "2026-12-02T13:24:25.959573+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "6197525b598de427a828dd5cc87cc953144ab0121eaefaca5f7df791caa192e1": {
+    "url": "https://finviz.com/stock?t=BIAF",
+    "finalUrl": "https://finviz.com/stock?t=BIAF",
+    "sha256": "da3a70fe784f6314434516603117c90414bcbe5ccc78ee7f7310fc3d699d8da4",
+    "fetchedAt": "2026-12-02T13:25:20.543512+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "366ec6ae5285d65e45b0100ec1456174bfa7369e43ba34492f9c63fdfca644f3": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+    "sha256": "ce5caceeab3981a00609d1daca09ad9313ff59a4ef2bc9c156e1b76c63eea701",
+    "fetchedAt": "2026-12-02T13:25:20.889423+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "fb31f378795c525d8ba783ef88e0a22fc066e3ef5b08572e2c35970d31a738c0": {
+    "url": "https://data.sec.gov/submissions/CIK0001712762.json",
+    "sha256": "e384528d233921c3b9f5a27e8af8897018d766d8c568732c1c19aeaf6e18baad",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "664ab5148af14dc893caa1e2dc906c3716ed5a5d82dce8bfbf67b5b2776c073f": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001712762.json",
+    "attempts": 1,
+    "status": 403,
+    "failureType": "HTTPError",
+    "retryAfter": "2026-12-03T13:25:21.753660+00:00"
+  },
+  "fd5a58e13613874fda5b4a5f8534a36cd5bd8903a38b18f29dc8058f105542b9": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+    "sha256": "8a071896f26c60b12b60e3afbb47cd62c9e0b80e1323830acfb65f5b2797c4af",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "126123eeb17cac014ca4f7e012848ed9e1a38a5bbf532b6db4058e6e4a7c5ea6": {
+    "url": "https://finviz.com/stock?t=TRUG",
+    "finalUrl": "https://finviz.com/stock?t=TRUG",
+    "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+    "fetchedAt": "2026-12-02T13:25:55.293507+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "11c3c3a98442c9c874c3be13187b0e27ba7520c9ea93ee0a690e53a13e68fe01": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+    "sha256": "644132eaf9202f9fda77ed21cac949bcc9d12bd7ca3a1a49da1b22130e8a74d8",
+    "fetchedAt": "2026-12-02T13:25:55.627167+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "6fa30c222d726fff68557fdb423d1b4a352fa0f4d21195defc16d0c55e0178dd": {
+    "url": "https://data.sec.gov/submissions/CIK0001857086.json",
+    "sha256": "4d728e566214cad766e4e3597d267888308ab51ede277b2a92f900ab4a682845",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "c6dac18bee4737e3f80c7c5e7bc1e0c23839c15e0013b7201ae1e5f0715f4c2e": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001857086.json",
+    "attempts": 1,
+    "status": 403,
+    "failureType": "HTTPError",
+    "retryAfter": "2026-12-03T13:25:56.514548+00:00"
+  },
+  "9a015668e273909e8d359c1c5d7bf09ff3517d27447db090ec1fd374ca85b768": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+    "sha256": "6f5cf2cd3a5acacfa24bd6bee99d73b773216c151da955bb4ae8fdcf6390c37f",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
   }
 }

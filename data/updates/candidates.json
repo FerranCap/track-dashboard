@@ -2308,5 +2308,1071 @@
       "sha256": "f171ecb77c0f4b528861fd7282e7bbc67e95b9d52009c7c8388cf40ed19c06b4",
       "fetchedAt": null
     }
+  },
+  "news-f0cc7e26a295a371128b9af7": {
+    "id": "news-f0cc7e26a295a371128b9af7",
+    "domain": "news",
+    "symbols": [
+      "OMH"
+    ],
+    "cik": "1944902",
+    "jobIds": [
+      "news-a232e7fece2109c391cd"
+    ],
+    "entries": [
+      {
+        "id": "broker-53ff4402da819ffea162b9cf",
+        "symbol": "OMH",
+        "opened": "2026-12-01T11:40:21-05:00"
+      },
+      {
+        "id": "broker-54fdf5a4786ecf4ca5230a16",
+        "symbol": "OMH",
+        "opened": "2026-12-01T12:44:06-05:00"
+      },
+      {
+        "id": "broker-2b88dba5e70dfdcabd0f79de",
+        "symbol": "OMH",
+        "opened": "2026-12-01T13:11:31-05:00"
+      }
+    ],
+    "headline": "Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Monday",
+    "sourceUrl": "https://investorplace.com/2024/05/todays-biggest-pre-market-stock-movers-10-top-gainers-and-losers-on-monday-may-6th/",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:28AM Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Monday (InvestorPlace)",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "73f23293c883085578d2207969af23ae2a0baa9f65dd6a43164e86c6f6e056f4",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OMH",
+      "sha256": "6efa331320883b283d0c01b65aa451a276010c47e4dee96872c9c487d3bea8ce",
+      "fetchedAt": "2026-12-02T13:23:45.911405+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-f0cf696c21e75be9307f9d85": {
+    "id": "news-f0cf696c21e75be9307f9d85",
+    "domain": "news",
+    "symbols": [
+      "OMH"
+    ],
+    "cik": "1944902",
+    "jobIds": [
+      "news-a232e7fece2109c391cd"
+    ],
+    "entries": [
+      {
+        "id": "broker-53ff4402da819ffea162b9cf",
+        "symbol": "OMH",
+        "opened": "2026-12-01T11:40:21-05:00"
+      },
+      {
+        "id": "broker-54fdf5a4786ecf4ca5230a16",
+        "symbol": "OMH",
+        "opened": "2026-12-01T12:44:06-05:00"
+      },
+      {
+        "id": "broker-2b88dba5e70dfdcabd0f79de",
+        "symbol": "OMH",
+        "opened": "2026-12-01T13:11:31-05:00"
+      }
+    ],
+    "headline": "Why Is Ohmyhome (OMH) Stock Up 366% Today?",
+    "sourceUrl": "https://investorplace.com/2024/02/why-is-ohmyhome-omh-stock-up-366-today/",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:59AM Why Is Ohmyhome (OMH) Stock Up 366% Today? (InvestorPlace)",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "5b4fca76ab067583475fdf327ee8e68219784da43a4e64493f12e329cb695437",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OMH",
+      "sha256": "6efa331320883b283d0c01b65aa451a276010c47e4dee96872c9c487d3bea8ce",
+      "fetchedAt": "2026-12-02T13:23:45.911405+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-488f1c0c2508867841c7291e": {
+    "id": "news-488f1c0c2508867841c7291e",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-1f0a6f90a7689f00fb150113",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:44:12-05:00"
+      },
+      {
+        "id": "broker-df43d65d2eaafec4498cbff1",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:50:13-05:00"
+      },
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Tempest Therapeutics Reports 58.3% Response Rate in Initial Phase 1 Trial of TPST-4903 CAR-T Therapy for Multiple Myeloma",
+    "sourceUrl": "https://finviz.com/news/428670/tempest-therapeutics-reports-583-response-rate-in-initial-phase-1-trial-of-tpst-4903-car-t-therapy-for-multiple-myeloma",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Dec-01-26 10:20AM Tempest Therapeutics Reports 58.3% Response Rate in Initial Phase 1 Trial of TPST-",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "8c2105f769073ac4f8ee18f57ba5a58e09f3b97ef9c78a65d5030fb1e6810150",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TPST",
+      "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+      "fetchedAt": "2026-12-02T13:24:25.611740+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-7736bf319f761ad784ad0389": {
+    "id": "news-7736bf319f761ad784ad0389",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-1f0a6f90a7689f00fb150113",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:44:12-05:00"
+      },
+      {
+        "id": "broker-df43d65d2eaafec4498cbff1",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:50:13-05:00"
+      },
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Tempest Therapeutics Reports Positive Initial Phase 1 Results for TPST-4903 Dual-Targeting In Vivo CAR-T in Relapsed or Refractory Multiple Myeloma",
+    "sourceUrl": "https://finviz.com/news/428467/tempest-therapeutics-reports-positive-initial-phase-1-results-for-tpst-4903-dual-targeting-in-vivo-car-t-in-relapsed-or-refractory-multiple-myeloma",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "08:11AM Tempest Therapeutics Reports Positive Initial Phase 1 Results for TPST-4903 Dual-Targeting I",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "2226d6042857616a902244a5f67025f7a77b3cb110828cc7fd3bca6cf7f75123",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TPST",
+      "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+      "fetchedAt": "2026-12-02T13:24:25.611740+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-1a75e24fc849ce64d7e58527": {
+    "id": "news-1a75e24fc849ce64d7e58527",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-1f0a6f90a7689f00fb150113",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:44:12-05:00"
+      },
+      {
+        "id": "broker-df43d65d2eaafec4498cbff1",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:50:13-05:00"
+      },
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Wednesday",
+    "sourceUrl": "https://investorplace.com/2024/06/todays-biggest-pre-market-stock-movers-10-top-gainers-and-losers-on-wednesday-june-20th/",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:28AM Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Wednesday (InvestorPla",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "8b50447fb6e1c2c4b8a999a9db62f471146b8e0ae1bcd5718554235747c3bd32",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TPST",
+      "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+      "fetchedAt": "2026-12-02T13:24:25.611740+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-50b9abf46870c6756a921a6e": {
+    "id": "news-50b9abf46870c6756a921a6e",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-1f0a6f90a7689f00fb150113",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:44:12-05:00"
+      },
+      {
+        "id": "broker-df43d65d2eaafec4498cbff1",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:50:13-05:00"
+      },
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Why Is Tempest Therapeutics (TPST) Stock Up 325% Today?",
+    "sourceUrl": "https://investorplace.com/2023/10/why-is-tempest-therapeutics-tpst-stock-up-325-today/",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:41AM Why Is Tempest Therapeutics (TPST) Stock Up 325% Today? (InvestorPlace)",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "4d242913e513d991f2938a47ab1e468cc2c9f3b601a0657df4e88316a1bf8f7c",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TPST",
+      "sha256": "3f780ff144533668684fee074d6f8e936d64614629d38d757e4ae79f19eb77b2",
+      "fetchedAt": "2026-12-02T13:24:25.611740+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-f1d0f2fbfbf9198678294acf": {
+    "id": "news-f1d0f2fbfbf9198678294acf",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "BC-Most Active Stocks",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018148.html?.tsrc=rss",
+    "publishedAt": "2026-12-01T15:30:18+00:00",
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Tue, 01 Dec 2026 15:30:18 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change Tempest Therapeutics Inc.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "9c4ce69f5d09f7b66f487603a0276749c2e743c300f580e8c678ccd4e86725c6",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+      "sha256": "76d22a3f64dfcea4fef5bb71660c115b8ebfa6ba88479aaab1c5a3707723d9e7",
+      "fetchedAt": "2026-12-02T13:24:25.959573+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-e5ec8b27077606d585695b50": {
+    "id": "news-e5ec8b27077606d585695b50",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Tempest Therapeutics Reports 58.3% Response Rate in Initial Phase 1 Trial of TPST-4903 CAR-T Therapy for Multiple Myeloma",
+    "sourceUrl": "https://investorshub.advfn.com/market-news/article/41029/tempest-therapeutics-reports-58-3-response-rate-in-initial-phase-1-trial-of-tpst-4903-car-t-therapy-for-multiple-myeloma?.tsrc=rss",
+    "publishedAt": "2026-12-01T15:20:25+00:00",
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Tue, 01 Dec 2026 15:20:25 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Tempest Therapeutics, Inc. (NASDAQ:TPST) announced initial clinical results from its ongoing Phase 1 DELIVER-1 dose-escalation study evaluating TPST-4903, an investigational dual-targeting in vivo CAR-T therapy for patients with relapsed or refractory multiple myeloma (rrMM).",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "f6d4e0e0e6bf92a07c3d1f95ed05da70d67324316cc80dea385b9919945e077b",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+      "sha256": "76d22a3f64dfcea4fef5bb71660c115b8ebfa6ba88479aaab1c5a3707723d9e7",
+      "fetchedAt": "2026-12-02T13:24:25.959573+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-7db41169290af8166b94d8d9": {
+    "id": "news-7db41169290af8166b94d8d9",
+    "domain": "news",
+    "symbols": [
+      "TPST"
+    ],
+    "cik": null,
+    "jobIds": [
+      "news-0e1518fa0969342efad2"
+    ],
+    "entries": [
+      {
+        "id": "broker-1f0a6f90a7689f00fb150113",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:44:12-05:00"
+      },
+      {
+        "id": "broker-df43d65d2eaafec4498cbff1",
+        "symbol": "TPST",
+        "opened": "2026-12-01T08:50:13-05:00"
+      },
+      {
+        "id": "broker-c224918ffaf1aa15045e8774",
+        "symbol": "TPST",
+        "opened": "2026-12-01T12:09:58-05:00"
+      }
+    ],
+    "headline": "Tempest Therapeutics Reports Positive Initial Phase 1 Results for TPST-4903 Dual-Targeting In Vivo CAR-T in Relapsed or Refractory Multiple Myeloma",
+    "sourceUrl": "https://finance.yahoo.com/healthcare/articles/tempest-therapeutics-reports-positive-initial-131100903.html?.tsrc=rss",
+    "publishedAt": "2026-12-01T13:11:00+00:00",
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Tue, 01 Dec 2026 13:11:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "-Initial clinical data from DELIVER-1 dose escalation study in 13 relapsed or refractory multiple myeloma patients includes early signals of efficacy and well-tolerated safety -All three patients (100%) at first anticipated therapeutic dose level responded and achieved bone marrow measurable residual disease (MRD) clearance, including two patients who had relapsed from prior BCMA-targeted CAR-T treatment -No immune effector cell-associated neurotoxicity syndrome (ICANS) or dose-limiting toxiciti",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "3a5a323d7d04dcd17e31fa4db9a3c37eff809620f0f6771d08a15ec3fa25bdd8",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TPST&region=US&lang=en-US",
+      "sha256": "76d22a3f64dfcea4fef5bb71660c115b8ebfa6ba88479aaab1c5a3707723d9e7",
+      "fetchedAt": "2026-12-02T13:24:25.959573+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-aad27dddae2bf98c9ffc60cc": {
+    "id": "news-aad27dddae2bf98c9ffc60cc",
+    "domain": "news",
+    "symbols": [
+      "BIAF"
+    ],
+    "cik": "1712762",
+    "jobIds": [
+      "news-fc01e13d0d0dd1d2a98a"
+    ],
+    "entries": [
+      {
+        "id": "broker-9a7a55103bd55945af6e1634",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:30:38-05:00"
+      },
+      {
+        "id": "broker-f0d35acb4049903fca11e9cb",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:44:52-05:00"
+      }
+    ],
+    "headline": "bioAffinity receives Canadian notice of allowance for patent for cancer treatment",
+    "sourceUrl": "https://finance.yahoo.com/healthcare/articles/bioaffinity-receives-canadian-notice-allowance-140600143.html",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Dec-01-26 09:06AM bioAffinity receives Canadian notice of allowance for patent for cancer treatment ",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "a9e84cf8d22170fa263f0435cb121bfa7c84ffa379c5ad8ae52403f0856856cb",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=BIAF",
+      "sha256": "da3a70fe784f6314434516603117c90414bcbe5ccc78ee7f7310fc3d699d8da4",
+      "fetchedAt": "2026-12-02T13:25:20.543512+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-a09d5a340bcdb10f5e508d07": {
+    "id": "news-a09d5a340bcdb10f5e508d07",
+    "domain": "news",
+    "symbols": [
+      "BIAF"
+    ],
+    "cik": "1712762",
+    "jobIds": [
+      "news-fc01e13d0d0dd1d2a98a"
+    ],
+    "entries": [
+      {
+        "id": "broker-9a7a55103bd55945af6e1634",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:30:38-05:00"
+      },
+      {
+        "id": "broker-f0d35acb4049903fca11e9cb",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:44:52-05:00"
+      }
+    ],
+    "headline": "bioAffinity Technologies Receives Notice of Allowance for Canadian Patent Expanding Global Protection of Method Under Development to Treat Multiple Cancer Types",
+    "sourceUrl": "https://www.businesswire.com/news/home/20261201325558/en/",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "08:00AM bioAffinity Technologies Receives Notice of Allowance for Canadian Patent Expanding Global P",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "c1caabfa2a8f068458c988139dac4c53af637bcce3f9a9a61ceb71d9f615ecbb",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=BIAF",
+      "sha256": "da3a70fe784f6314434516603117c90414bcbe5ccc78ee7f7310fc3d699d8da4",
+      "fetchedAt": "2026-12-02T13:25:20.543512+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-af225dee341bb290f71a7b22": {
+    "id": "news-af225dee341bb290f71a7b22",
+    "domain": "news",
+    "symbols": [
+      "BIAF"
+    ],
+    "cik": "1712762",
+    "jobIds": [
+      "news-fc01e13d0d0dd1d2a98a"
+    ],
+    "entries": [
+      {
+        "id": "broker-9a7a55103bd55945af6e1634",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:30:38-05:00"
+      },
+      {
+        "id": "broker-f0d35acb4049903fca11e9cb",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:44:52-05:00"
+      }
+    ],
+    "headline": "bioAffinity receives Canadian notice of allowance for patent for cancer treatment",
+    "sourceUrl": "https://www.proactiveinvestors.com/companies/news/1102737/bioaffinity-receives-canadian-notice-of-allowance-for-sirna-cancer-patent-1102737.html?.tsrc=rss",
+    "publishedAt": "2026-12-01T14:06:00+00:00",
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Tue, 01 Dec 2026 14:06:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "bioAffinity Technologies Inc (NASDAQ:BIAF) has received a Notice of Allowance from the Canadian Intellectual Property Office for a patent covering siRNA compositions and their use in treating cancer, the company said. The patent covers small interfering RNAs that suppress two cell-surface...",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "40839706060184578ef6ffc078dd2022fa9f68430bde4add00c853ff4f2ce42a",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+      "sha256": "ce5caceeab3981a00609d1daca09ad9313ff59a4ef2bc9c156e1b76c63eea701",
+      "fetchedAt": "2026-12-02T13:25:20.889423+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-ae5cdaf8de5fbe2bd853c36f": {
+    "id": "news-ae5cdaf8de5fbe2bd853c36f",
+    "domain": "news",
+    "symbols": [
+      "BIAF"
+    ],
+    "cik": "1712762",
+    "jobIds": [
+      "news-fc01e13d0d0dd1d2a98a"
+    ],
+    "entries": [
+      {
+        "id": "broker-9a7a55103bd55945af6e1634",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:30:38-05:00"
+      },
+      {
+        "id": "broker-f0d35acb4049903fca11e9cb",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:44:52-05:00"
+      }
+    ],
+    "headline": "bioAffinity Technologies Receives Notice of Allowance for Canadian Patent Expanding Global Protection of Method Under Development to Treat Multiple Cancer Types",
+    "sourceUrl": "https://finance.yahoo.com/healthcare/articles/bioaffinity-technologies-receives-notice-allowance-130000796.html?.tsrc=rss",
+    "publishedAt": "2026-12-01T13:00:00+00:00",
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Tue, 01 Dec 2026 13:00:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "SAN ANTONIO, December 01, 2026--bioAffinity received a Notice of Allowance for a Canadian patent on use of siRNAs for selectively killing cancer cells while sparing healthy cells.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "1b7d5bb58e52001a263b404846fdbea0ef6a1fa3004a0e0a753dca5579ecf55b",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BIAF&region=US&lang=en-US",
+      "sha256": "ce5caceeab3981a00609d1daca09ad9313ff59a4ef2bc9c156e1b76c63eea701",
+      "fetchedAt": "2026-12-02T13:25:20.889423+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "sec-filing-66b05957a6ada030e72cca0b": {
+    "id": "sec-filing-66b05957a6ada030e72cca0b",
+    "domain": "sec",
+    "symbols": [
+      "BIAF"
+    ],
+    "cik": "1712762",
+    "entries": [
+      {
+        "id": "cmmq3ou0614ptd4lwp0l5txc8",
+        "symbol": "BIAF",
+        "opened": "2026-03-13T09:59:56-04:00"
+      },
+      {
+        "id": "cmmq3ou0614pud4lwfymobfj8",
+        "symbol": "BIAF",
+        "opened": "2026-03-13T10:16:13-04:00"
+      },
+      {
+        "id": "cmmq3ou0614pvd4lwca88wr5s",
+        "symbol": "BIAF",
+        "opened": "2026-03-13T10:25:16-04:00"
+      },
+      {
+        "id": "cmmq3ou0614pwd4lw0i7t8n38",
+        "symbol": "BIAF",
+        "opened": "2026-03-13T10:57:37-04:00"
+      },
+      {
+        "id": "broker-9a7a55103bd55945af6e1634",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:30:38-05:00"
+      },
+      {
+        "id": "broker-f0d35acb4049903fca11e9cb",
+        "symbol": "BIAF",
+        "opened": "2026-12-01T10:44:52-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-56f13a15135c5cd25e98"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-03-16",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+      "filedOn": "2026-03-16",
+      "operations": [
+        ", as amended (the “Exchange Act”), that involve substantial risks and uncertainties. The forward-looking statements are contained principally in Part I, Item 1. “Business,” Part I, Item 1A. “Risk Factors,” and Part II, Item 7. “Management’s Discussion and Analysis of Financial Condition and Results of Operations,” but are also contained elsewhere in this Annual Report. In some cases, you",
+        "accreditation signifies that a laboratory meets high standards of quality, accuracy and patient safety through comprehensive peer-based inspections conducted every two years. Public and Private Offerings In October 2025, we entered into definitive agreements for the purchase and sale of 720,000 shares of common stock, par value $0.007 per share, at a purch",
+        "Evaluation Program. Certain states that administer the CLIA program also require laboratories to hold a state license in order to operate in or test specimens from the state. Laboratory Developed Tests Laboratories can perform tests using in vitro diagnostic (IVD) products manufactured by third parties or using their own proprietary methods. Tests developed,",
+        "cility with such qualifications to perform its assays, it may not be available to PPLS on commercially reasonable terms. To date, substantially all of our revenue has been derived from the operations of the laboratory. The inability of PPLS to perform its services for its customers if PPLS’ facility is inoperable would significantly impact our ability to generate revenue. PPLS relies on commercial courier delivery s",
+        "r business model. Our revenue prospects could be affected by changes in healthcare spending and policy in the U.S. and abroad. We operate in a highly regulated industry, and new laws, regulations, judicial decisions, or new interpretations of existing laws, regulations, or decisions related to healthcare availability, the method of delivery, or payment for h"
+      ],
+      "security": [
+        "as 78217 (Address of principal executive offices) (Zip Code) (210) 698-5334 ( Registrant’s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common stock, par value $0.007 per share BIAF The Nasdaq Stock Market LLC Tradeable Warrants to purchase Common Stock BIAFW The",
+        "gistrant’s telephone number, including area code) Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common stock, par value $0.007 per share BIAF The Nasdaq Stock Market LLC Tradeable Warrants to purchase Common Stock BIAFW The Nasdaq Stock Market LLC Securities registered "
+      ],
+      "capital": [
+        "ness day of the registrant’s most recently completed second fiscal quarter, the aggregate market value of the voting and non-voting common equity held by non-affiliates of the registrant, based on the closing price of a share of the registrant’s common stock on that date, as reported by the Nasdaq Capital Market on such ",
+        " quarter, the aggregate market value of the voting and non-voting common equity held by non-affiliates of the registrant, based on the closing price of a share of the registrant’s common stock on that date, as reported by the Nasdaq Capital Market on such date was approximately $ 22.6 million. Shares of the registrant’s ",
+        "n persons are affiliates of the registrant for any other purpose. The number of shares outstanding of the issuer’s common stock, $ 0.007 par value (the “Common Stock”), is 4,498,675 as of March 13, 2026. DOCUMENTS INCORPORATED BY REFERENCE Portions of the registrant’s definitive proxy statement relating to the 2026 a",
+        "mon share, basic and diluted (2) $ ( 8.66 ) $ ( 22.50 ) Weighted average common shares outstanding (2) 1,721,082 404,167 (2) The values of Common Stock and paid-in capital, as well as the number of shares issued and outstanding, have been retroactively adjusted in order to give effect to the Company’s 1-for-30 revers",
+        "e of common stock from time to time in an “at the market offering” program. The aggregate market value of the shares of Common Stock eligible for sale is currently $ 5,801,000 . The ATM Agreement provides that WallachBeth will receive 3.0 % of the gross sales price sold under the ATM Agreement. From May 22, 2025, through"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "27228131673e5428d41b86a1257dfc218a2d1469c6087935604bd93cb9ca8481",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1712762/000149315226010143/form10-k.htm",
+      "sha256": "8a071896f26c60b12b60e3afbb47cd62c9e0b80e1323830acfb65f5b2797c4af",
+      "fetchedAt": null
+    }
+  },
+  "news-9eeb65792272c1c2155621fc": {
+    "id": "news-9eeb65792272c1c2155621fc",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Posts Strongest Cyber Monday and Best November in 5 Years as E6, ARCADE, and APOGEE Drive Record Order Numbers",
+    "sourceUrl": "https://finviz.com/news/428759/trugolf-posts-strongest-cyber-monday-and-best-november-in-5-years-as-e6-arcade-and-apogee-drive-record-order-numbers",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "Dec-01-26 03:05PM TruGolf Posts Strongest Cyber Monday and Best November in 5 Years as E6, ARCADE, a",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "fc9577c39da84cbdeb4d53f5551d5c8c888c66e45d2217c9f255a2b7248a7d70",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TRUG",
+      "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+      "fetchedAt": "2026-12-02T13:25:55.293507+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-8620f3e566a2eba837aeb592": {
+    "id": "news-8620f3e566a2eba837aeb592",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "Polymath Launches Confidential Assets Enabling Privacy-Preserving Settlement of Tokenized Assets on its Public Blockchain",
+    "sourceUrl": "https://finviz.com/news/428468/polymath-launches-confidential-assets-enabling-privacy-preserving-settlement-of-tokenized-assets-on-its-public-blockchain",
+    "publishedAt": null,
+    "publicationDate": "2026-12-01",
+    "reportedClock": "08:13AM Polymath Launches Confidential Assets Enabling Privacy-Preserving Settlement of Tokenized As",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "04a83fcf08b032d7938fea7d03f2431a68af5cbed1baa820aea5b16a92d11385",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TRUG",
+      "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+      "fetchedAt": "2026-12-02T13:25:55.293507+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-329bf9a862a34ffd8bc36796": {
+    "id": "news-329bf9a862a34ffd8bc36796",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Reports Record Thanksgiving Weekend Sales, Up 302% Year Over Year",
+    "sourceUrl": "https://finviz.com/news/428047/trugolf-reports-record-thanksgiving-weekend-sales-up-302-year-over-year",
+    "publishedAt": null,
+    "publicationDate": "2026-11-30",
+    "reportedClock": "Nov-30-26 03:45PM TruGolf Reports Record Thanksgiving Weekend Sales, Up 302% Year Over Year (GlobeNe",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "4ddc341ecae31736962c2c5fb7efa0dbb3a6ef577572a95f03c50d6638a7da3c",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TRUG",
+      "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+      "fetchedAt": "2026-12-02T13:25:55.293507+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-7fe6858127e90cf6948bd1c1": {
+    "id": "news-7fe6858127e90cf6948bd1c1",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Holdings (TRUG) Appoints Exclusive Australian Distributor Under Multiyear Agreement Targeting $1M in Annual Sales",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/trugolf-holdings-trug-appoints-exclusive-203000349.html",
+    "publishedAt": null,
+    "publicationDate": "2026-11-30",
+    "reportedClock": "03:30PM TruGolf Holdings (TRUG) Appoints Exclusive Australian Distributor Under Multiyear Agreement ",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "574c49c923d5069b09e71e196de18369ae32efa3f49eb976cac4c9fe630485be",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TRUG",
+      "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+      "fetchedAt": "2026-12-02T13:25:55.293507+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-fe73cbd578031d6d05dfcedc": {
+    "id": "news-fe73cbd578031d6d05dfcedc",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Continues Global Expansion, Appointing Barringtons Distributions as Exclusive Distributor for Australia, Targeting $ 1 Million USD in Sales in its First Year",
+    "sourceUrl": "https://finviz.com/news/427861/trugolf-continues-global-expansion-appointing-barringtons-distributions-as-exclusive-distributor-for-australia-targeting-1-million-usd-in-sales-in-its-first-year",
+    "publishedAt": null,
+    "publicationDate": "2026-11-30",
+    "reportedClock": "08:13AM TruGolf Continues Global Expansion, Appointing Barringtons Distributions as Exclusive Distri",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "8e3724a21d8767a98eca7bff04fd2318c3acf2b6a31f3f36dd9650c219f19a8f",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=TRUG",
+      "sha256": "3efb1bd75258268e29351a1efaa5c239dfaa7356c86e387f9ca3c98a642f763b",
+      "fetchedAt": "2026-12-02T13:25:55.293507+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-683b8a40a006a53e00f591f6": {
+    "id": "news-683b8a40a006a53e00f591f6",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Reports Record Thanksgiving Weekend Sales, Up 302% Year Over Year",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/trugolf-reports-record-thanksgiving-weekend-204500567.html?.tsrc=rss",
+    "publishedAt": "2026-11-30T20:45:00+00:00",
+    "publicationDate": "2026-11-30",
+    "reportedClock": "Mon, 30 Nov 2026 20:45:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Black Friday sales rose 421%, and new E6 sales rose 120%. SALT LAKE CITY, Utah, Nov. 30, 2026 (GLOBE NEWSWIRE) -- TruGolf Holdings, Inc. (Nasdaq: TRUG) (“TruGolf”), a leading provider of golf simulation hardware and software, today announced record sales for the Thanksgiving holiday weekend. Closed sales from Thanksgiving Day through Sunday, November 29, increased 302% compared with the same period in 2025, setting a new company record and the highest holiday-weekend total in five years. Sales f",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "2204511665b54cd000430feb9bf3e353e86d3e6dde0278e6613d6f2f1a17d503",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+      "sha256": "644132eaf9202f9fda77ed21cac949bcc9d12bd7ca3a1a49da1b22130e8a74d8",
+      "fetchedAt": "2026-12-02T13:25:55.627167+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-234017a4646c7c24a6d0388b": {
+    "id": "news-234017a4646c7c24a6d0388b",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Holdings (TRUG) Appoints Exclusive Australian Distributor Under Multiyear Agreement Targeting $1M in Annual Sales",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/trugolf-holdings-trug-appoints-exclusive-203000349.html?.tsrc=rss",
+    "publishedAt": "2026-11-30T20:30:00+00:00",
+    "publicationDate": "2026-11-30",
+    "reportedClock": "Mon, 30 Nov 2026 20:30:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "LOS ANGELES, CA - November 30, 2026 (NEWMEDIAWIRE) - TruGolf (NASDAQ: TRUG) announced a multiyear master distribution agreement appointing Barringtons Distributions Pty Limited, the group behind Australian golf entertainment brand Send It Social, as ...",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "934a64536fc8a907d665bdf88042af344e5e2d7f608f5954528ef889a6fae5dc",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+      "sha256": "644132eaf9202f9fda77ed21cac949bcc9d12bd7ca3a1a49da1b22130e8a74d8",
+      "fetchedAt": "2026-12-02T13:25:55.627167+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-a0b3ff44d2614778ddcd5d8e": {
+    "id": "news-a0b3ff44d2614778ddcd5d8e",
+    "domain": "news",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "jobIds": [
+      "news-eb2c61ad8c6d0bd22c53"
+    ],
+    "entries": [
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "headline": "TruGolf Continues Global Expansion, Appointing Barringtons Distributions as Exclusive Distributor for Australia, Targeting $ 1 Million USD in Sales in its First Year",
+    "sourceUrl": "https://finance.yahoo.com/small-business/articles/trugolf-continues-global-expansion-appointing-131300890.html?.tsrc=rss",
+    "publishedAt": "2026-11-30T13:13:00+00:00",
+    "publicationDate": "2026-11-30",
+    "reportedClock": "Mon, 30 Nov 2026 13:13:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "TruGolf Holdings, Inc. (\"TruGolf\") (NASDAQ: TRUG) today announced a multi-year Master Distribution Agreement appointing Barringtons Distributions Pty Limited, the group behind Australian golf entertainment brand Send It Social, as TruGolf's exclusive distributor for Australia. Under the agreement, Barringtons Distributions will market, sell, install, and support TruGolf products across Australia, including E6 Golf software, APOGEE launch monitors, TruGolf simulator systems, MultiSport ARCADE, an",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "5b679f3ea99b029884c24cba560de0d1d00438166225061d853de6a0e5ce3363",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TRUG&region=US&lang=en-US",
+      "sha256": "644132eaf9202f9fda77ed21cac949bcc9d12bd7ca3a1a49da1b22130e8a74d8",
+      "fetchedAt": "2026-12-02T13:25:55.627167+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "sec-filing-d575531a2682c8ef52d22e76": {
+    "id": "sec-filing-d575531a2682c8ef52d22e76",
+    "domain": "sec",
+    "symbols": [
+      "TRUG"
+    ],
+    "cik": "1857086",
+    "entries": [
+      {
+        "id": "cmtxgin4d0i2t12m9ut930x57",
+        "symbol": "TRUG",
+        "opened": "2026-09-11T08:21:12-04:00"
+      },
+      {
+        "id": "cmtxgin4d0i2u12m9o69o934y",
+        "symbol": "TRUG",
+        "opened": "2026-09-11T09:48:11-04:00"
+      },
+      {
+        "id": "cmtxgin4d0i2v12m9h4mu0cb1",
+        "symbol": "TRUG",
+        "opened": "2026-09-11T09:50:44-04:00"
+      },
+      {
+        "id": "cmtxgin4d0i2w12m9apadrp9t",
+        "symbol": "TRUG",
+        "opened": "2026-09-11T10:25:06-04:00"
+      },
+      {
+        "id": "broker-94961c503b54161ea2775c22",
+        "symbol": "TRUG",
+        "opened": "2026-12-01T09:14:07-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-d9bfeb99bee6b143b34d"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-04-15",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+      "filedOn": "2026-04-15",
+      "operations": [
+        "rding to NGF, the U.S. market now includes approximately 120 large-scale golf entertainment venues, approximately 1,700 simulator businesses focused primarily on golf entertainment, approximately 700 commercial simulator locations focused primarily on club fitting, lessons, and game improvement, and approximately 1,600 green-grass facilities with tech-enabled ranges or indoor",
+        "software solutions for commercial and residential indoor golf environments. Current Operations We currently operate through three principal business channels: (i) the design, manufacture, marketing and sale of indoor golf simulator hardware and launch monitors under the TruGolf brand, generally bundled with proprietary software solutions; (ii) the sale and licensing",
+        "and the use of data generated through our software ecosystem, although these initiatives remain complementary to our current core operations. Our Products Our products consist primarily of launch monitors, golf simulator systems, simulation software, commercial management software tools, and Multi-Sport Arcade entertainment add-ons. Hardware Launch Monitors. Our hardware lineup is anchored by APOGEE, o",
+        "rdware. While E6 CONNECT remains commercially available and continues to serve installed customers and channel relationships, our principal software emphasis is on the future development and broader adoption of E6 GOLF. Plans for Future Operations Expansion into Franchises We have developed and continue to evaluate a commercial franchise-oriented offering centered on indoor golf entertainment venues that may include simulator bays, golf range bays, food and bever",
+        " other off-course golf businesses continued to increase through year-end 2025. The NGF also reports approximately 1,700 simulator businesses focused primarily on golf entertainment, approximately 700 simulator businesses focused primarily on club fitting, instruction and game improvement, and approximately 1,600 green-grass facilities with golf simulators or range technology. Virtual Golf Association We plan to continue developing the Virtual Golf Associ"
+      ],
+      "security": [
+        "Utah 84014 (Address of Principal Executive Offices) (Zip Code) Registrant’s telephone number, including area code: (801) 298-1997 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Common Stock, $0.0001 par value TRUG The Nasdaq Stock Market LLC Securities registered pursuant to Section 12(g) of the",
+        "phone number, including area code: (801) 298-1997 Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Common Stock, $0.0001 par value TRUG The Nasdaq Stock Market LLC Securities registered pursuant to Section 12(g) of the Act: None Indicate by check mark if the regist"
+      ],
+      "capital": [
+        "strant is a shell company (as defined in Rule 12b-2 of the Act). Yes ☐ No ☒ The aggregate market value of the common stock held by non-affiliates of the registrant as of the last business day of the registrant’s most recently completed second fiscal quarter (June 30, 2025) was $ 3.2 million computed by reference to the p",
+        "le 12b-2 of the Act). Yes ☐ No ☒ The aggregate market value of the common stock held by non-affiliates of the registrant as of the last business day of the registrant’s most recently completed second fiscal quarter (June 30, 2025) was $ 3.2 million computed by reference to the price at which the common stock was last sol",
+        "ual revenue, have more than $700.0 million in market value of our capital stock held by non-affiliates or issue more than $1.0 billion of non-convertible debt over a three-year period. So long as we remain an emerging growth company, we may choose to take advantage of some, but not all, of the available benefits of the J",
+        "may be adversely affected by a reverse stock split due to the reduced number of shares outstanding following such an action. This effect could be further compounded if the market price of the Company’s common stock does not increase proportionately as a result of the reverse stock split. - 21 - Our stock price may be",
+        " per common share - basic and diluted $ ( 51.39 ) $ ( 377.98 ) Weighted average shares outstanding - basic and diluted 296,313 23,270 The accompanying notes are an integral part of these consolidated financial statements. F- 4 TRUGOLF HOLDINGS, INC. CONSOLIDATED STATEMENTS OF COMPREHENSIVE LOSS For the For the Year E"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "10ac95339fc154e00d790219f87ad2977478007b971113fb75fdded976268827",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1857086/000149315226016882/form10-k.htm",
+      "sha256": "6f5cf2cd3a5acacfa24bd6bee99d73b773216c151da955bb4ae8fdcf6390c37f",
+      "fetchedAt": null
+    }
   }
 }

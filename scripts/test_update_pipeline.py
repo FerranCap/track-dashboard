@@ -146,6 +146,8 @@ class UpdatePipelineTests(unittest.TestCase):
         self.assertEqual(candidates[first['id']]['decision'], 'rejected')
         huge = {**first, 'id': 'huge', 'excerpt': 'x' * 50000, 'proposal': {'raw': 'x' * 50000}}
         candidates['huge'] = huge
+        candidates['undated'] = {**first, 'id': 'undated', 'publicationDate': None, 'decision': 'pending'}
+        candidates['dated'] = {**first, 'id': 'dated', 'decision': 'pending'}
         write_review_packet(self.root, plan_updates(self.inputs), {'jobs': {}}, candidates, self.config['review'])
         packet = (self.root / 'data/updates/review-packet.json').read_text(encoding='utf-8')
         self.assertLessEqual(len(packet), self.config['review']['maxCharacters'])

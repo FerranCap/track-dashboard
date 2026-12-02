@@ -296,7 +296,7 @@ def write_review_packet(root, plan, state, candidates, config):
         compact = {key: str(exception.get(key, ''))[:config['excerptCharacters']] for key in ('id', 'url', 'reportedDate', 'reason')}
         if len(json.dumps({**packet, 'existingExceptions': [*packet['existingExceptions'], compact]}, ensure_ascii=False, indent=2)) <= budget:
             packet['existingExceptions'].append(compact)
-    for candidate in sorted(candidates.values(), key=lambda item: (item.get('publicationDate', ''), item['id']), reverse=True):
+    for candidate in sorted(candidates.values(), key=lambda item: (item.get('publicationDate') or '', item['id']), reverse=True):
         if candidate.get('decision') in ('accepted', 'rejected') or candidate.get('proposal', {}).get('ready'):
             continue
         compact = {key: candidate.get(key) for key in ('id', 'domain', 'symbols', 'cik', 'headline', 'publicationDate', 'publishedAt', 'sourceUrl', 'reasons', 'evidenceHash', 'proposal')}
