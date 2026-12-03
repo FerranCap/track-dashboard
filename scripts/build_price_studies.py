@@ -1,0 +1,203 @@
+"""Build incremental per-ticker minute studies from local reviewed inputs."""
+
+import argparse
+import csv
+from datetime import datetime
+from decimal import Decimal, InvalidOperation
+import hashlib
+import json
+from pathlib import Path
+import re
+import os
+import tempfile
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+NY = ZoneInfo('America/New_York')
+OUTPUT = Path('data/price-studies')
+
+
+def encoded(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def safe_symbol(symbol):
+    if not isinstance(symbol, str) or not re.fullmatch(r'[A-Z0-9][A-Z0-9._-]{0,23}', symbol):
+        raise ValueError('Invalid ticker')
+    return symbol
+
+
+def valid_price(value):
+    try:
+        result = Decimal(str(value))
+        return result if result.is_finite() and result > 0 else None
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def prepare(root, symbol):
+    symbol = safe_symbol(symbol)
+    index = read_json(root / 'data/prices/index.json')
+    trades = read_json(root / 'data/trades.json')['trades']
+    dates = set()
+    for trade in trades:
+        if trade.get('symbol') == symbol:
+            dates.add(datetime.fromisoformat(trade['opened'].replace('Z', '+00:00')).astimezone(NY).date().isoformat())
+    references = {}
+    source = root / 'data/spikes/events.csv'
+    if source.is_file():
+        with source.open(encoding='utf-8-sig', newline='') as stream:
+            for row in csv.DictReader(stream):
+                if row.get('Ticker') == symbol:
+                    date = row['Date']
+                    dates.add(date)
+                    references[date] = row.get('Previous_Close', '')
+    correction_path = root / 'data/prices/chart-corrections.json'
+    corrections = read_json(correction_path).get('corrections', []) if correction_path.exists() else []
+    corrections = sorted((item for item in corrections if item.get('symbol') == symbol), key=lambda item: (item['date'], item['source'], item['time']))
+    sessions = []
+    for date in sorted(dates):
+        candidates = index.get('tickers', {}).get(symbol, {}).get(date, {}).get('sources', [])
+        detailed = [item for item in candidates if item.get('dataset') == 'DIRECT.BASIC3']
+        selected = detailed or [item for item in candidates if item.get('dataset') == 'XNAS.BASIC']
+        if len(selected) > 1:
+            raise ValueError(f'Ambiguous price sources for {symbol} {date}')
+        item = {'date': date, 'previousClose': references.get(date, ''), 'source': selected[0] if selected else None}
+        if selected:
+            chart_path = (root / selected[0]['file']).resolve()
+            if not chart_path.is_relative_to((root / 'data/prices/tickers').resolve()):
+                raise ValueError('Invalid price chart path')
+            item['sha256'] = hashlib.sha256(chart_path.read_bytes()).hexdigest() if chart_path.is_file() else None
+        sessions.append(item)
+    signature = hashlib.sha256(encoded({'algorithm': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                                         'symbol': symbol, 'sessions': sessions, 'corrections': corrections})).hexdigest()
+    return sessions, corrections, signature
+
+
+def calculate(root, symbol, sessions, corrections, signature):
+    per_minute = {}
+    missing_reference = []
+    missing_chart = []
+    stale = []
+    included = 0
+    for item in sessions:
+        date, source = item['date'], item['source']
+        previous = valid_price(item['previousClose'])
+        if not source or not item.get('sha256'):
+            missing_chart.append(date)
+            continue
+        if previous is None:
+            missing_reference.append(date)
+            continue
+        chart = read_json(root / source['file'])
+        if chart.get('symbol') != symbol or chart.get('date') != date or chart.get('dataset') != source['dataset'] or chart.get('interval') != '1m':
+            raise ValueError(f'Invalid price chart for {symbol} {date}')
+        overrides = {entry['time']: entry for entry in corrections if entry['date'] == date and entry['source'] == source['id']}
+        seen = set()
+        session_values = {}
+        for bar in chart['bars']:
+            seen.add(bar['time'])
+            close = valid_price(bar['close'])
+            override = overrides.get(bar['time'])
+            if override:
+                original = {key: str(bar[key]) for key in ('open', 'high', 'low', 'close')}
+                high, low = valid_price(override.get('high')), valid_price(override.get('low'))
+                if override.get('original') != original or high is None or low is None or high < low:
+                    stale.append(f"{date}:{bar['time']}")
+                elif close is not None:
+                    close = max(low, min(high, close))
+            if close is None:
+                continue
+            local = datetime.fromtimestamp(bar['time'], NY)
+            if local.date().isoformat() != date:
+                raise ValueError('Chart timestamp does not match session date')
+            minute = local.hour * 60 + local.minute
+            if minute in session_values:
+                raise ValueError('Duplicate local minute in chart')
+            session_values[minute] = (close / previous - 1) * 100
+        known = sorted(session_values)
+        for index, minute in enumerate(known):
+            per_minute.setdefault(minute, []).append((session_values[minute], False))
+            if index + 1 == len(known):
+                continue
+            following = known[index + 1]
+            for missing in range(minute + 1, following):
+                fraction = Decimal(missing - minute) / Decimal(following - minute)
+                interpolated = session_values[minute] + (session_values[following] - session_values[minute]) * fraction
+                per_minute.setdefault(missing, []).append((interpolated, True))
+        stale.extend(f'{date}:{time}' for time in overrides if time not in seen)
+        included += 1
+    rows = []
+    for minute, observations in sorted(per_minute.items()):
+        values = sorted(value for value, _ in observations)
+        estimated = sum(interpolated for _, interpolated in observations)
+        middle = len(values) // 2
+        median = values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
+        rows.append({'minute': minute, 'mean': str(sum(values) / len(values)), 'median': str(median), 'count': len(values), 'interpolated': estimated})
+    return {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature, 'unit': 'percent',
+            'reference': 'spike_register_previous_close_unverified', 'sessions': len(sessions), 'includedSessions': included,
+            'missingPreviousClose': missing_reference, 'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows}
+
+
+def valid_study(data, symbol, signature):
+    if not isinstance(data, dict) or data.get('fingerprint') != signature or data.get('symbol') != symbol or data.get('schemaVersion') != 1:
+        return False
+    recorded = data.get('contentSha256')
+    return isinstance(recorded, str) and hashlib.sha256(encoded({key: value for key, value in data.items() if key != 'contentSha256'})).hexdigest() == recorded
+
+
+def status(root, symbol):
+    sessions, corrections, signature = prepare(root, symbol)
+    path = root / OUTPUT / f'{safe_symbol(symbol)}.json'
+    if not path.is_file():
+        return {'status': 'missing', 'symbol': symbol}
+    try:
+        data = read_json(path)
+    except (OSError, ValueError):
+        return {'status': 'stale', 'symbol': symbol}
+    if not valid_study(data, symbol, signature):
+        return {'status': 'stale', 'symbol': symbol}
+    return {'status': 'current', 'symbol': symbol, 'study': data}
+
+
+def build_ticker(root, symbol, check=False):
+    sessions, corrections, signature = prepare(root, symbol)
+    path = root / OUTPUT / f'{safe_symbol(symbol)}.json'
+    if path.is_file():
+        try:
+            current = read_json(path)
+        except (OSError, ValueError):
+            current = None
+        if valid_study(current, symbol, signature):
+            return False
+    if check:
+        raise ValueError(f'Study stale or missing: {symbol}')
+    data = calculate(root, symbol, sessions, corrections, signature)
+    data['contentSha256'] = hashlib.sha256(encoded(data)).hexdigest()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.tmp', delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(encoded(data) + b'\n')
+    try:
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return True
+
+
+def build(root=ROOT, symbol=None, check=False):
+    index = read_json(root / 'data/prices/index.json')
+    symbols = [safe_symbol(symbol)] if symbol else sorted(index.get('tickers', {}))
+    return {'tickers': len(symbols), 'changed': sum(build_ticker(root, ticker, check) for ticker in symbols)}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--ticker')
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(build(symbol=args.ticker, check=args.check)))

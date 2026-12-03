@@ -92,7 +92,7 @@ async function checkTickerPanels() {
   const comparisonIndex = JSON.parse(JSON.stringify(index));
   const comparisonSession = comparisonIndex.tickers.BENF['2026-11-24'];
   comparisonSession.sources.push({ ...comparisonSession.sources[0], id: 'databento:DIRECT.BASIC3', dataset: 'DIRECT.BASIC3', file: 'test-direct', label: 'Combined test source' });
-  context.fetch = async file => ({ ok: true, json: async () => file === 'data/prices/index.json' ? comparisonIndex : file === 'test-direct' ? {...JSON.parse(fs.readFileSync(path.join(root, comparisonSession.sources[0].file), 'utf8')), dataset: 'DIRECT.BASIC3'} : JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) });
+  context.fetch = async file => ({ ok: true, json: async () => file === '/api/chart-corrections' ? {corrections: context.testCorrections || []} : file === 'data/prices/index.json' ? comparisonIndex : file === 'test-direct' ? {...JSON.parse(fs.readFileSync(path.join(root, comparisonSession.sources[0].file), 'utf8')), dataset: 'DIRECT.BASIC3'} : JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) });
   context.rows = [...trades, { ...trades[0], id: 'missing', symbol: 'MISSING' }];
   await run('renderCalendarTradeChart(rows)');
   const markup = panels[0].querySelector('.trade-price-chart').innerHTML;
@@ -110,6 +110,24 @@ async function checkTickerPanels() {
   assert(!panels[0].querySelector('.trade-price-source').innerHTML.includes('XNAS.BASIC'));
   const initialSource = 'databento:DIRECT.BASIC3';
   assert.equal(run("tradePriceSources.get('BENF')"), initialSource);
+  const rawChart = JSON.parse(fs.readFileSync(path.join(root, comparisonSession.sources[0].file), 'utf8'));
+  const sample = rawChart.bars.find(bar => trades.some(trade => bar.time * 1000 >= Date.parse(trade.opened) && (bar.time + 60) * 1000 < Date.parse(trade.closed)));
+  assert(sample, 'A traded candle is available for the correction test');
+  const price = String(Number(sample.close) / 2);
+  context.testCorrections = [{symbol:'BENF', date:'2026-11-24', source:'databento:DIRECT.BASIC3', time:sample.time,
+    original:Object.fromEntries(['open','high','low','close'].map(key => [key, String(sample[key])])), high:price, low:price}];
+  const before = context.renderedCurves['calendar-ticker-chart-0'].series[0].values;
+  run('resetChartCorrections()');
+  await run('renderCalendarTradeChart(rows)');
+  const after = context.renderedCurves['calendar-ticker-chart-0'].series[0].values;
+  assert(panels[0].querySelector('.trade-price-status').textContent.includes('1 correcci\u00f3n aplicada'));
+  assert.notDeepEqual(after, before, 'Corrected close affects the intratrade curve');
+  assert.equal(after.at(-1)[1], before.at(-1)[1], 'Recorded final PnL remains unchanged');
+  const correctedPanel = makePanel();
+  await run('renderWatchlistPriceChart')(correctedPanel, trades);
+  assert(correctedPanel.querySelector('.trade-price-status').textContent.includes('1 correcci\u00f3n aplicada'));
+  context.testCorrections = [];
+  run('resetChartCorrections()');
   context.pnlDisplayUnit = 'r';
   context.sessionRiskAt = () => ({ risk: 100 });
   context.rows = trades.map(trade => ({ ...trade, pnl: trade.pnl / 100 }));

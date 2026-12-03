@@ -292,8 +292,16 @@ async function compareSpikeCharts() {
         if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
         ({corrections, reviews, latestVersion, initialVersion} = result);
         setSpikeReviewState(result);
+        for (const study of document.querySelectorAll('#view-watchlist .watchlist-study-panel')) {
+          if (study.dataset.ticker === ticker) study.dispatchEvent(new Event('price-study-updated'));
+        }
+        resetChartCorrections();
+        for (const panel of document.querySelectorAll('#view-watchlist .calendar-ticker-price')) {
+          panel.priceRequest = null;
+          if (panel.isConnected && panel.closest('.watchlist-session-chart')?.hidden === false && panel.refreshWatchlistPrice) panel.refreshWatchlistPrice();
+        }
         $('spike-correction-load').click();
-        $('spike-correction-status').textContent = restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.';
+        $('spike-correction-status').textContent = (restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.') + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actualízalo en Watchlist.' : '');
         draw();
       } catch (error) { $('spike-correction-status').textContent = `No se guardó: ${error.message}`; }
     }

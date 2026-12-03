@@ -1,0 +1,82 @@
+'use strict';
+
+function priceStudyChart(study, kind) {
+  const rows = study.minutes.map(row => ({minute: row.minute, value: Number(row[kind]), count: row.count, interpolated: row.interpolated || 0})).filter(row => Number.isInteger(row.minute) && Number.isFinite(row.value) && row.count > 0);
+  if (!rows.length) return '<p class="mini-caption">No hay datos suficientes para este estudio.</p>';
+  const width = 1000, height = 300, left = 70, right = 980, top = 18, bottom = 265;
+  const first = rows[0].minute, last = rows.at(-1).minute, span = Math.max(1, last - first);
+  const min = Math.min(0, ...rows.map(row => row.value)), max = Math.max(0, ...rows.map(row => row.value));
+  const pad = Math.max((max - min) * .08, .1), low = min - pad, high = max + pad;
+  const x = minute => left + (minute - first) / span * (right - left);
+  const y = value => bottom - (value - low) / (high - low) * (bottom - top);
+  const clock = minute => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+  let svg = `<svg class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre el cierre anterior"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
+  for (let i = 0; i <= 4; i++) {
+    const value = low + (high-low) * i / 4;
+    svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+4}" fill="#a6b9ce" font-size="12">${value.toFixed(1)}%</text>`;
+  }
+  for (let i = 0; i <= 8; i++) {
+    const minute = Math.round(first + span * i / 8);
+    svg += `<text x="${x(minute)}" y="288" text-anchor="${i === 0 ? 'start' : i === 8 ? 'end' : 'middle'}" fill="#a6b9ce" font-size="11">${clock(minute)}</text>`;
+  }
+  let segment = [];
+  const flush = () => { if (segment.length) svg += `<polyline fill="none" stroke="#62b6ff" stroke-width="1" points="${segment.join(' ')}"/>`; segment = []; };
+  rows.forEach((row, i) => { if (i && row.minute !== rows[i-1].minute + 1) flush(); segment.push(`${x(row.minute)},${y(row.value)}`); });
+  flush();
+  rows.forEach((row, i) => {
+    const isolated = (i === 0 || row.minute !== rows[i - 1].minute + 1) && (i === rows.length - 1 || rows[i + 1].minute !== row.minute + 1);
+    svg += `<circle cx="${x(row.minute)}" cy="${y(row.value)}" r="${isolated ? 3 : 5}" fill="${isolated ? '#62b6ff' : 'transparent'}"><title>${clock(row.minute)} NY · ${row.value.toFixed(2)}% · ${row.count} sesiones · ${row.interpolated} interpoladas</title></circle>`;
+  });
+  return svg + '</svg>';
+}
+
+async function showPriceStudy(container, ticker, kind, rebuild = false) {
+  const token = Symbol('study');
+  container.studyRequest = token;
+  container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
+  try {
+    const response = rebuild
+      ? await fetch('/api/price-study', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ticker})})
+      : await fetch(`/api/price-study?ticker=${encodeURIComponent(ticker)}`, {cache:'no-store'});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Estudio no disponible');
+    if (container.studyRequest !== token || !container.isConnected) return;
+    if (result.status !== 'current') {
+      container.innerHTML = `<p class="watchlist-study-stale">${result.status === 'stale' ? 'Estudio desactualizado por cambios en los datos.' : 'Estudio todavía no generado.'}</p><button class="secondary watchlist-study-rebuild" type="button">Actualizar estudio</button>`;
+      container.querySelector('.watchlist-study-rebuild').onclick = () => showPriceStudy(container, ticker, kind, true);
+      return;
+    }
+    const study = result.study;
+    checkPriceStudyStatus(container, ticker);
+    const issues = [];
+    if (study.missingPreviousClose.length) issues.push(`${study.missingPreviousClose.length} sin cierre anterior`);
+    if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin gráfico`);
+    if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length} correcciones pendientes; se usa la vela original`);
+    const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
+    container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Cierre anterior del registro de spikes, sin verificación independiente${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
+  } catch (error) {
+    if (container.studyRequest === token && container.isConnected) container.innerHTML = `<p class="watchlist-study-stale">No se pudo cargar el estudio: ${esc(error.message)}</p>`;
+  }
+}
+async function checkPriceStudyStatus(container, ticker) {
+  const label = container.parentElement.querySelector('.watchlist-study-state');
+  if (!label) return;
+  const request = Symbol('study status');
+  container.studyStatusRequest = request;
+  try {
+    const response = await fetch(`/api/price-study?ticker=${encodeURIComponent(ticker)}`, {cache:'no-store'});
+    if (!response.ok) throw new Error('Unavailable');
+    const result = await response.json();
+    if (!container.isConnected || container.studyStatusRequest !== request) return;
+    label.textContent = result.status === 'current' ? '' : result.status === 'stale' ? 'Estudio desactualizado' : 'Estudio pendiente de generar';
+    label.classList.toggle('is-stale', result.status !== 'current');
+  } catch {
+    if (container.isConnected && container.studyStatusRequest === request) { label.textContent = 'Estado del estudio no disponible'; label.classList.add('is-stale'); }
+  }
+}
+window.addEventListener('focus', () => {
+  document.querySelectorAll('#view-watchlist .watchlist-study-panel[data-ticker]').forEach(panel => checkPriceStudyStatus(panel, panel.dataset.ticker));
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#watchlist') document.querySelectorAll('#view-watchlist .watchlist-study-panel[data-ticker]').forEach(panel => checkPriceStudyStatus(panel, panel.dataset.ticker));
+});

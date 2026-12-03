@@ -13,6 +13,7 @@ let tradePriceRows = [];
 function resetTradePriceData() {
   tradePriceRequest++;
   tradePriceCache.clear();
+  resetChartCorrections();
 }
 
 function fetchPriceFile(path) {
@@ -24,6 +25,29 @@ function fetchPriceFile(path) {
     tradePriceCache.set(path, request);
   }
   return tradePriceCache.get(path);
+}
+
+let chartCorrectionRequest = null;
+
+function resetChartCorrections() {
+  chartCorrectionRequest = null;
+}
+
+function fetchChartCorrections() {
+  if (!chartCorrectionRequest) {
+    chartCorrectionRequest = fetch('/api/chart-corrections', {cache: 'no-store'}).then(response => {
+      if (!response.ok) throw new Error('Chart corrections unavailable');
+      return response.json();
+    }).then(state => {
+      if (!Array.isArray(state?.corrections)) throw new Error('Invalid chart corrections');
+      return state;
+    }).catch(error => { chartCorrectionRequest = null; throw error; });
+  }
+  return chartCorrectionRequest;
+}
+
+function chartCorrectionNotice(result) {
+  return [result.applied ? `${result.applied} ${result.applied === 1 ? 'correcci\u00f3n aplicada' : 'correcciones aplicadas'}.` : '', result.pending ? `${result.pending} ${result.pending === 1 ? 'correcci\u00f3n pendiente' : 'correcciones pendientes'} de revisi\u00f3n; se muestran sus velas originales.` : ''].filter(Boolean).join(' ');
 }
 
 function tradePriceDate(trade) {
@@ -161,7 +185,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
   const token = Symbol('watchlist chart');
   panel.priceRequest = token;
   const current = () => panel.isConnected && panel.priceRequest === token;
-  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); renderWatchlistPriceChart(panel, trades, spikeEvent); };
+  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderWatchlistPriceChart(panel, trades, spikeEvent); };
   status.textContent = 'Cargando datos de precios…';
   host.replaceChildren();
   host.ondblclick = null;
@@ -191,10 +215,11 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     };
     host.title = sources.length > 1 ? 'Doble clic para cambiar de fuente' : '';
     const source = sources.find(item => item.id === sourceId);
-    const [payload, executionPayload] = await Promise.all([fetchPriceFile(source.file), spikeEvent ? Promise.resolve(null) : fetchPriceFile(session.executionsFile).catch(() => null)]);
+    const [payload, executionPayload, correctionState] = await Promise.all([fetchPriceFile(source.file), spikeEvent ? Promise.resolve(null) : fetchPriceFile(session.executionsFile).catch(() => null), fetchChartCorrections()]);
     if (!current()) return;
     if (payload.dataset !== source.dataset || payload.provider !== source.provider) throw new Error('Price source mismatch');
-    const { bars, window } = spikeEvent ? spikePriceBars(payload, symbol, date) : tradePriceBars(payload, trades, true);
+    const corrected = SpikeReviewCalendar.applyCorrections(payload, correctionState, source.id);
+    const { bars, window } = spikeEvent ? spikePriceBars(corrected.payload, symbol, date) : tradePriceBars(corrected.payload, trades, true);
     const executions = spikeEvent ? [] : trades.map(trade => tradePriceFills(executionPayload, trade));
     if (!bars.length) { status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
     let range = panel.querySelector('.watchlist-chart-range');
@@ -257,10 +282,10 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     const available = bars.filter(bar => minutes.has(bar.time)).length;
     const fallback = sourceId !== preferredSource ? `Fuente elegida no disponible; se usa ${source.label} · ${source.dataset}.` : '';
     const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
-    status.textContent = [fallback, incomplete].filter(Boolean).join(' ');
+    status.textContent = [fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
   } catch (error) {
     if (!current()) return;
-    status.textContent = 'No se pudieron cargar los precios. Pulsa Reintentar.';
+    status.textContent = 'No se pudieron cargar los precios o las correcciones locales. Pulsa Reintentar.';
     console.error('Watchlist price chart:', error);
   }
 }
@@ -306,7 +331,7 @@ async function renderCalendarTradeChart(rows = tradePriceRows) {
     const current = () => request === tradePriceRequest && panel.isConnected;
     const retry = settings.querySelector('.trade-price-retry');
     select.onchange = () => { tradePriceSources.set(symbol, select.value); return renderCalendarTradeChart(); };
-    retry.onclick = () => { tradePriceCache.clear(); renderCalendarTradeChart(); };
+    retry.onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderCalendarTradeChart(); };
     status.textContent = 'Cargando datos de precios…';
     host.replaceChildren();
     host.ondblclick = null;
@@ -338,11 +363,12 @@ async function renderCalendarTradeChart(rows = tradePriceRows) {
       const source = sources.find(item => item.id === sourceId);
       const results = await Promise.all(sessions.map(async (session, i) => {
         const dailySource = session.sources.find(item => item.id === sourceId);
-        const [payload, executions] = await Promise.all([fetchPriceFile(dailySource.file), fetchPriceFile(session.executionsFile).catch(() => null)]);
+        const [payload, executions, correctionState] = await Promise.all([fetchPriceFile(dailySource.file), fetchPriceFile(session.executionsFile).catch(() => null), fetchChartCorrections()]);
         if (payload.dataset !== source.dataset || payload.provider !== source.provider) throw new Error('Price source mismatch');
         const dailyTrades = trades.filter(trade => tradePriceDate(trade) === dates[i]);
-        const data = tradePriceBars(payload, dailyTrades);
-        return { bars: data.bars, executions: dailyTrades.map(trade => tradePriceFills(executions, trade)) };
+        const corrected = SpikeReviewCalendar.applyCorrections(payload, correctionState, dailySource.id);
+        const data = tradePriceBars(corrected.payload, dailyTrades);
+        return { corrected, bars: data.bars, executions: dailyTrades.map(trade => tradePriceFills(executions, trade)) };
       }));
       if (!current()) return;
       const window = tradePriceWindow(trades);
@@ -356,13 +382,13 @@ async function renderCalendarTradeChart(rows = tradePriceRows) {
       for (const interval of window.intervals) for (let time = Math.floor(interval.opened / 60) * 60; time <= Math.floor(interval.closed / 60) * 60; time += 60) minutes.add(time);
       const available = bars.filter(bar => minutes.has(bar.time)).length;
       const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
-      status.textContent = incomplete;
+      status.textContent = [incomplete, ...results.map(result => chartCorrectionNotice(result.corrected))].filter(Boolean).join(' ');
       const points = minutePnlCurve(trades, bars, executions);
       if (points) renderChart(`calendar-ticker-chart-${index}`, [{ values: points, color: '#29d17e' }], { currency: true, axisLeftRatio: 0.107, axisLabelStart: true, timeAxis: true, labels: points.map(point => tradePriceClock.format(new Date(point[0]))), explanation: 'Estimación intratrade con ejecuciones y cierres de velas de un minuto; costes y PnL registrados se reflejan al cerrar cada operación. No se rellenan velas ausentes.' });
       return points;
     } catch (error) {
       if (!current()) return;
-      status.textContent = 'No se pudieron cargar los precios. Pulsa Reintentar.';
+      status.textContent = 'No se pudieron cargar los precios o las correcciones locales. Pulsa Reintentar.';
       console.error('Ticker price chart:', error);
     }
   }));

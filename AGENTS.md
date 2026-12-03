@@ -30,6 +30,12 @@ historical risk dates, news matching precision, evidence, class and split bases,
 and dynamically recalculate results whenever active filters do not match a
 precomputed summary.
 
+## Watchlist movement studies
+
+`data/price-studies/` is a rebuildable per-ticker summary for the Watchlist mean and median movement studies; never edit its generated JSON files by hand. Each distinct ticker/New York session contributes at most once, using the preferred available chart (DIRECT.BASIC3, or XNAS.BASIC when the former is absent), the applicable reviewed chart corrections, and the previous close recorded in `data/spikes/events.csv`. The spike-register previous close is a source observation, not an independently verified official close; label that limitation. Sessions without a valid previous close or chart remain explicitly pending. For each minute use that minute's close as the percentage change from the previous close. Linearly interpolate gaps within each session between its nearest observed corrected closes; never extrapolate before its first or after its last valid bar. Calculate the mean, median, sample count and interpolated count per minute and disclose interpolated values as estimates. Never discard an otherwise usable session because some minutes are missing.
+
+The builder fingerprints the individual source chart contents, relevant trade/spike sessions, previous closes, corrections and algorithm. The local app must show missing or stale summaries and must not silently display them as current. Saving or restoring a chart correction automatically rebuilds the affected ticker; if rebuilding fails, retain the correction and show the study as stale. `python scripts/build_query_data.py` also incrementally rebuilds these summaries, and `python scripts/build_query_data.py --check` checks their freshness. The explicit `python scripts/build_price_studies.py --ticker SYMBOL` rebuilds one ticker, and `--check` validates all indexed tickers. No market downloads or publication are authorized merely to update these summaries. Dynamically recalculate for filters that do not match the precomputed all-session summary. Preserve original chart files and flag stale corrections.
+
 ## Token-efficient incremental updates
 
 When the user requests a database update, including one limited to a specific

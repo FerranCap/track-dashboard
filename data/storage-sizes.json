@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-03T16:30:52.504961+00:00",
-  "totalBytes": 120923458,
+  "generatedAt": "2026-12-03T19:45:38.989536+00:00",
+  "totalBytes": 135409431,
   "directories": {
     "generated": 12601551,
     "hotkeys": 13678,
     "news": 3662092,
-    "prices": 91398570,
+    "price-studies": 14481667,
+    "prices": 91402845,
     "reference": 764489,
     "research": 445294,
     "sec": 77390,

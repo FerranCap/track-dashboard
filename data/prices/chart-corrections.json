@@ -30,6 +30,20 @@
       "low": "0.4506"
     },
     {
+      "symbol": "BAOS",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "time": 1796135520,
+      "original": {
+        "open": "0.1385",
+        "high": "0.1704",
+        "low": "0.1371",
+        "close": "0.1371"
+      },
+      "high": "0.1595775",
+      "low": "0.1371"
+    },
+    {
       "symbol": "GLAS",
       "date": "2026-12-01",
       "source": "databento:XNAS.BASIC",
@@ -88,6 +102,14 @@
       "version": "V0.1",
       "sourceSha256": "a822b3893604db095f83c3c61b0ae20063e970a396517092ef94729df6a675c5",
       "reviewedAt": "2026-12-03T18:38:09.033617+00:00"
+    },
+    {
+      "symbol": "BAOS",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "0ba7ee4e26a2ad73291165a227ee7d7b17c4026d492cb3d9186cf8cb0afe14a3",
+      "reviewedAt": "2026-12-03T19:16:11.257086+00:00"
     },
     {
       "symbol": "EZGO",

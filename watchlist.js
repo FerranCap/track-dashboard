@@ -542,43 +542,71 @@ function initializeWatchlist() {
       const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
       const sessionDates = [...new Set([...tradeDates, ...spikeDates])];
       const sessions = sessionDates.map(date => ({ date, spike: spikeDates.includes(date) && !tradeDates.includes(date) }))
-        .sort((a, b) => b.date.localeCompare(a.date)).map((session, index) => `<details class="watchlist-last-session"><summary>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</summary>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</details>`).join('');
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
+      const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
+      const sessionsMarkup = sessions.length ? `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento"><span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>` : '';
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
-      const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessions}`;
+      const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
       if (item.signature !== html) {
         item.cell.innerHTML = html;
         item.cell.querySelector('.watchlist-similar-host').append(similarityPanels.get(ticker).disclosure);
         item.signature = html;
       }
-      if (!item.row.hidden) item.cell.querySelectorAll('.calendar-ticker-price').forEach((panel, index) => {
-        const session = panel.closest('details');
-        if (session.availabilityRequested) return;
-        session.availabilityRequested = true;
-        const summary = session.querySelector('summary');
-        const isSpikeOnly = summary.textContent.endsWith(' S');
-        const sessionDate = summary.textContent.replace(/ S$/, '').split('/').reverse().join('-');
+      const studyPanel = item.cell.querySelector('.watchlist-study-panel');
+      if (studyPanel && !studyPanel.studyInitialized) {
+        studyPanel.studyInitialized = true;
+        studyPanel.dataset.ticker = ticker;
+        checkPriceStudyStatus(studyPanel, ticker);
+        item.cell.querySelectorAll('.watchlist-study-button').forEach(button => button.addEventListener('click', () => {
+          const opening = studyPanel.hidden || studyPanel.dataset.kind !== button.dataset.study;
+          item.cell.querySelectorAll('.watchlist-session-chart').forEach(chart => { chart.hidden = true; });
+          item.cell.querySelectorAll('.watchlist-session-button, .watchlist-study-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
+          studyPanel.hidden = !opening;
+          studyPanel.dataset.kind = button.dataset.study;
+          button.setAttribute('aria-pressed', String(opening));
+          if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
+          else studyPanel.studyRequest = null;
+        }));
+        studyPanel.addEventListener('price-study-updated', () => {
+          checkPriceStudyStatus(studyPanel, ticker);
+          if (!studyPanel.hidden && studyPanel.dataset.kind) showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
+        });
+      }
+      if (!item.row.hidden) item.cell.querySelectorAll('.watchlist-session-chart').forEach(container => {
+        if (container.availabilityRequested) return;
+        container.availabilityRequested = true;
+        const index = Number(container.dataset.sessionIndex);
+        const session = sessions[index];
+        const panel = container.querySelector('.calendar-ticker-price');
+        const button = item.cell.querySelector(`.watchlist-session-button[data-session-index="${index}"]`);
+        const sessionDate = session.date;
         const sessionTrades = history.filter(trade => tradePriceDate(trade) === sessionDate);
-        const spikeEvent = isSpikeOnly ? tickerSpikes.find(event => event.date === sessionDate) : null;
+        const spikeEvent = session.spike ? tickerSpikes.find(event => event.date === sessionDate) : null;
         const converted = new Map(displayPnlRows(sessionTrades).map(trade => [trade.id, trade]));
         const chartTrades = sessionTrades.map(trade => converted.get(trade.id) || { ...trade, pnl: NaN });
-        let availability = 'loading';
-        summary.setAttribute('aria-disabled', 'true');
-        summary.addEventListener('click', event => { if (availability !== 'available' && availability !== 'unknown') event.preventDefault(); });
-        session.addEventListener('toggle', () => {
-          if (session.open && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades, spikeEvent);
+        button.addEventListener('click', () => {
+          const opening = container.hidden;
+          const study = item.cell.querySelector('.watchlist-study-panel');
+          if (study) { study.hidden = true; study.studyRequest = null; }
+          item.cell.querySelectorAll('.watchlist-study-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
+          item.cell.querySelectorAll('.watchlist-session-chart').forEach(chart => { chart.hidden = true; });
+          item.cell.querySelectorAll('.watchlist-session-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
+          container.hidden = !opening;
+          button.setAttribute('aria-pressed', String(opening));
+          if (opening && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades, spikeEvent);
         });
         fetchPriceFile('data/prices/index.json').then(indexData => {
-          if (!session.isConnected) return;
+          if (!container.isConnected) return;
           const sources = SpikeReviewCalendar.selectSources(indexData.tickers?.[ticker]?.[sessionDate]?.sources);
-          availability = sources.some(source => source.barCount === undefined || source.barCount > 0) ? 'available' : 'unavailable';
-          summary.setAttribute('aria-disabled', String(availability !== 'available'));
-          if (availability === 'unavailable') summary.title = 'Sin datos de precios para esta sesi\u00f3n';
+          const available = sources.some(source => source.barCount === undefined || source.barCount > 0);
+          button.disabled = !available;
+          if (!available) button.title = 'Sin datos de precios para esta sesión';
         }).catch(() => {
-          if (!session.isConnected) return;
-          availability = 'unknown';
-          summary.removeAttribute('aria-disabled');
-          summary.title = 'No se ha podido comprobar la disponibilidad de precios';
+          if (!container.isConnected) return;
+          button.disabled = false;
+          button.title = 'No se ha podido comprobar la disponibilidad de precios';
         });
       });
     }

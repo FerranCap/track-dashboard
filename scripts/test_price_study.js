@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const context = vm.createContext({window:{addEventListener(){}}, document:{}, location:{}, console});
+vm.runInContext(fs.readFileSync('price-study.js', 'utf8'), context);
+context.study = {minutes:[{minute:570,mean:'10',median:'9',count:3},{minute:571,mean:'20',median:'19',count:1},{minute:573,mean:'30',median:'29',count:2}]};
+const html = vm.runInContext('priceStudyChart(study, "mean")', context);
+assert.equal((html.match(/<polyline/g) || []).length, 2);
+assert(html.includes('09:30 NY · 10.00% · 3 sesiones · 0 interpoladas'));
+assert(html.includes('09:33 NY · 30.00% · 2 sesiones · 0 interpoladas'));
+assert(vm.runInContext('priceStudyChart({minutes:[]}, "median")', context).includes('No hay datos'));
+console.log('Movement study chart: OK');

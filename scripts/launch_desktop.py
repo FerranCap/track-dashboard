@@ -9,9 +9,10 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from chart_corrections import get_state, review_chart, save_correction
+from build_price_studies import build_ticker, status as price_study_status
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8765
@@ -23,6 +24,14 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def do_GET(self):
+        request = urlsplit(self.path)
+        if request.path == '/api/price-study':
+            try:
+                symbol = parse_qs(request.query).get('ticker', [''])[0]
+                self.send_json(200, price_study_status(ROOT, symbol))
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                self.send_json(400, {'error': str(exc)})
+            return
         if self.path == '/api/chart-corrections':
             try:
                 self.send_json(200, get_state())
@@ -44,7 +53,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path != '/api/chart-corrections':
+        if self.path not in ('/api/chart-corrections', '/api/price-study'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -57,11 +66,22 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
+            if self.path == '/api/price-study':
+                symbol = payload.get('ticker')
+                build_ticker(ROOT, symbol)
+                self.send_json(200, price_study_status(ROOT, symbol))
+                return
             if payload.get('action') == 'review':
                 review_chart(payload)
             else:
                 save_correction(payload)
-            self.send_json(200, get_state())
+            state = get_state()
+            try:
+                build_ticker(ROOT, payload.get('symbol'))
+                state['studyStatus'] = 'current'
+            except (ValueError, OSError, KeyError, TypeError):
+                state['studyStatus'] = 'stale'
+            self.send_json(200, state)
         except (ValueError, OSError, KeyError, TypeError) as exc:
             self.send_json(400, {'error': str(exc)})
 

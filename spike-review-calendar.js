@@ -40,6 +40,25 @@ const SpikeReviewCalendar = (() => {
     const clamp = value => Math.max(low, Math.min(high, Number(value)));
     return {...bar, high, low, open: clamp(bar.open), close: clamp(bar.close)};
   }
+  function applyCorrections(payload, state, source) {
+    if (!Array.isArray(payload?.bars) || !Array.isArray(state?.corrections)) throw new Error('Invalid chart correction data');
+    const records = state.corrections.filter(item => item.symbol === payload.symbol && item.date === payload.date && item.source === source);
+    const byTime = new Map(records.map(item => [item.time, item]));
+    let applied = 0, pending = 0;
+    const seen = new Set();
+    const bars = payload.bars.map(bar => {
+      const correction = byTime.get(bar.time);
+      if (!correction) return bar;
+      seen.add(bar.time);
+      const high = Number(correction.high), low = Number(correction.low);
+      const matches = ['open', 'high', 'low', 'close'].every(key => correction.original?.[key] === String(bar[key]));
+      if (!matches || !Number.isFinite(high) || !Number.isFinite(low) || low <= 0 || high < low) { pending++; return bar; }
+      applied++;
+      return correctedBar(bar, correction);
+    });
+    pending += records.filter(item => !seen.has(item.time)).length;
+    return {payload: {...payload, bars}, applied, pending};
+  }
   function adjacentTicker(sessions, current, direction) {
     if (!Array.isArray(sessions) || !sessions.length || (direction !== -1 && direction !== 1)) return null;
     const index = sessions.findIndex(session => session.ticker === current);
@@ -68,7 +87,7 @@ const SpikeReviewCalendar = (() => {
     const nextStart = Math.max(0, Math.min(1000 - nextWidth, focus - nextWidth * anchor));
     return [nextStart, nextStart + nextWidth];
   }
-  return {build, selectSources, tradedTickers, correctedBar, adjacentTicker, colorStops, minuteAtPosition, zoomRange};
+  return {build, selectSources, tradedTickers, correctedBar, applyCorrections, adjacentTicker, colorStops, minuteAtPosition, zoomRange};
 })();
 
 if (typeof module !== 'undefined') module.exports = SpikeReviewCalendar;
