@@ -1,0 +1,8533 @@
+{
+  "source": "registro_spikes.csv",
+  "driveFileId": "1RXSC3m9xxLB0PUkMXtT7iZa5c_GZbH8v",
+  "modifiedTime": "2026-12-03T09:20:37.077Z",
+  "sourceRows": 9085,
+  "previousRows": 6995,
+  "newEvents": 2090,
+  "unchanged": 6403,
+  "correctionsPending": [
+    {
+      "date": "2026-09-30",
+      "ticker": "BUUU",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "41.999900817871094",
+        "Close": "3.9749999046325684"
+      },
+      "after": {
+        "High": "41.99990081787109",
+        "Close": "3.974999904632568"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "216.22250366210938"
+      },
+      "after": {
+        "Open": "216.2225036621093"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "NIVF",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "230.39999389648438",
+        "Market_Cap": "14373272.947265625"
+      },
+      "after": {
+        "Previous_Close": "230.3999938964844",
+        "Market_Cap": "14373272.947265623"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "SLGB",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.27799999713897705"
+      },
+      "after": {
+        "Previous_Close": "0.277999997138977"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "LGHL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "98827316.69323349"
+      },
+      "after": {
+        "Market_Cap": "98827316.69323348"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "CMCT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9199999570846558"
+      },
+      "after": {
+        "Previous_Close": "1.919999957084656"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "GOW",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "1.7100000381469727",
+        "High": "3.4700000286102295"
+      },
+      "after": {
+        "Open": "1.7100000381469729",
+        "High": "3.470000028610229"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "XRPN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "12.899999618530273"
+      },
+      "after": {
+        "Previous_Close": "12.899999618530272"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "CHGA",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9600000381469727",
+        "Close": "2.4000000953674316"
+      },
+      "after": {
+        "Previous_Close": "1.9600000381469729",
+        "Close": "2.400000095367432"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "KALA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.42899999022483826"
+      },
+      "after": {
+        "Close": "0.4289999902248382"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "GNS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.15299999713897705"
+      },
+      "after": {
+        "Open": "0.152999997138977"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "AEON",
+      "fields": [
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.32100000977516174",
+        "Low": "0.23999999463558197",
+        "Close": "0.30000001192092896"
+      },
+      "after": {
+        "Open": "0.3210000097751617",
+        "Low": "0.2399999946355819",
+        "Close": "0.3000000119209289"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "NCI",
+      "fields": [
+        "Previous_Close",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "10.079999923706055",
+        "Close": "10.079999923706055",
+        "Market_Cap": "181439998.62670898"
+      },
+      "after": {
+        "Previous_Close": "10.079999923706056",
+        "Close": "10.079999923706056",
+        "Market_Cap": "181439998.62670887"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "VBIO",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "11.319999694824219"
+      },
+      "after": {
+        "Previous_Close": "11.31999969482422"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "BIYA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.9600000381469727"
+      },
+      "after": {
+        "Close": "1.9600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "PWCM",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1056168.0555431843"
+      },
+      "after": {
+        "Market_Cap": "1056168.0555431845"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "RETO",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "1.8200000524520874",
+        "Open": "2.2200000286102295"
+      },
+      "after": {
+        "Previous_Close": "1.820000052452088",
+        "Open": "2.220000028610229"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "WETO",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.9929999709129333"
+      },
+      "after": {
+        "Low": "0.9929999709129332"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "BTTC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.46299999952316284"
+      },
+      "after": {
+        "Previous_Close": "0.4629999995231628"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "MYND",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.33000001311302185"
+      },
+      "after": {
+        "Previous_Close": "0.3300000131130218"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "ticker": "AMSS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.47999998927116394"
+      },
+      "after": {
+        "Open": "0.4799999892711639"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "BUUU",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "3.7009999752044678"
+      },
+      "after": {
+        "Low": "3.700999975204468"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "DXST",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9500000476837158",
+        "Close": "3.0399999618530273"
+      },
+      "after": {
+        "Previous_Close": "1.950000047683716",
+        "Close": "3.039999961853028"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "KALA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.44999998807907104"
+      },
+      "after": {
+        "Previous_Close": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "FAMI",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.12999999523162842",
+        "Open": "0.12999999523162842",
+        "Close": "0.12999999523162842"
+      },
+      "after": {
+        "Previous_Close": "0.1299999952316284",
+        "Open": "0.1299999952316284",
+        "Close": "0.1299999952316284"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "BGIN",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.8700000047683716"
+      },
+      "after": {
+        "Open": "1.870000004768372"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "YMT",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.7899999618530273"
+      },
+      "after": {
+        "Close": "1.7899999618530271"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "SLND",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "37560327.200216234"
+      },
+      "after": {
+        "Market_Cap": "37560327.20021624"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "SLXN",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.600000381469727"
+      },
+      "after": {
+        "High": "9.600000381469728"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "XRPN",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "12.100000381469727",
+        "Close": "12.899999618530273"
+      },
+      "after": {
+        "Open": "12.100000381469728",
+        "Close": "12.899999618530272"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "KMRK",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.9309999942779541",
+        "Open": "0.9330000281333923",
+        "Market_Cap": "24264999.496936798"
+      },
+      "after": {
+        "Previous_Close": "0.930999994277954",
+        "Open": "0.9330000281333924",
+        "Market_Cap": "24264999.4969368"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "JZ",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.44200000166893005",
+        "Close": "0.47600001096725464"
+      },
+      "after": {
+        "Open": "0.44200000166893",
+        "Close": "0.4760000109672546"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "ticker": "EJH",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.5399999618530273"
+      },
+      "after": {
+        "Close": "1.5399999618530271"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "SNDK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "222.22500610351562"
+      },
+      "after": {
+        "Previous_Close": "222.2250061035156"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "SOAR",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.18000000715255737"
+      },
+      "after": {
+        "Previous_Close": "0.1800000071525573"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "GYGY",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.2100000381469727"
+      },
+      "after": {
+        "Open": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "CLRO",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "13644600.944852829"
+      },
+      "after": {
+        "Market_Cap": "13644600.944852827"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "YMT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.7899999618530273"
+      },
+      "after": {
+        "Open": "1.7899999618530271"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "NAMI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "3188159300.6135073"
+      },
+      "after": {
+        "Market_Cap": "3188159300.613508"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "ARAY",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "11.600000381469727"
+      },
+      "after": {
+        "Open": "11.600000381469728"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "TRSG",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "1.3819999694824219",
+        "Open": "1.4600000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.381999969482422",
+        "Open": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "ONFO",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9100000262260437"
+      },
+      "after": {
+        "Previous_Close": "0.9100000262260436"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "FFAI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "451811076.25438154"
+      },
+      "after": {
+        "Market_Cap": "451811076.2543816"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "FAMI",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.12999999523162842",
+        "Open": "0.12999999523162842",
+        "Close": "0.12999999523162842"
+      },
+      "after": {
+        "Previous_Close": "0.1299999952316284",
+        "Open": "0.1299999952316284",
+        "Close": "0.1299999952316284"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "VWAV",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "3.9000000953674316"
+      },
+      "after": {
+        "Low": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "BNKK",
+      "fields": [
+        "Open",
+        "High",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "1.5399999618530273",
+        "High": "2.2200000286102295",
+        "Close": "1.8700000047683716",
+        "Market_Cap": "14961757.838151455"
+      },
+      "after": {
+        "Open": "1.5399999618530271",
+        "High": "2.220000028610229",
+        "Close": "1.870000004768372",
+        "Market_Cap": "14961757.838151457"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "CSAI",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.8499999046325684"
+      },
+      "after": {
+        "Open": "3.849999904632568"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "ticker": "SMJF",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.6180000305175781"
+      },
+      "after": {
+        "Open": "1.618000030517578"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "BUUU",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "4.5914998054504395",
+        "High": "47.999900817871094"
+      },
+      "after": {
+        "Previous_Close": "4.59149980545044",
+        "High": "47.99990081787109"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "SNDK",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "217.82374572753906",
+        "Close": "222.22500610351562"
+      },
+      "after": {
+        "Low": "217.82374572753903",
+        "Close": "222.2250061035156"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "KITT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.9519999027252197"
+      },
+      "after": {
+        "Previous_Close": "2.95199990272522"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "INLF",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "109.91999816894531"
+      },
+      "after": {
+        "High": "109.91999816894533"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "MGLD",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "1.9500000476837158",
+        "Close": "1.9299999475479126"
+      },
+      "after": {
+        "Open": "1.950000047683716",
+        "Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "TDIC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9700000286102295"
+      },
+      "after": {
+        "Previous_Close": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "AIFF",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.7100000381469727"
+      },
+      "after": {
+        "Open": "1.7100000381469729"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "IFBD",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.9299999475479126"
+      },
+      "after": {
+        "High": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "THH",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.4600000381469727"
+      },
+      "after": {
+        "Low": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "BENF",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.4600000381469727"
+      },
+      "after": {
+        "Close": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "FTHM",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "19701317.979023814"
+      },
+      "after": {
+        "Market_Cap": "19701317.97902381"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "WHLR",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "124.80000305175781"
+      },
+      "after": {
+        "Close": "124.8000030517578"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "GIPR",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.38999998569488525"
+      },
+      "after": {
+        "Low": "0.3899999856948852"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "IZM",
+      "fields": [
+        "Low",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "1.0399999618530273",
+        "Close": "1.2899999618530273",
+        "Market_Cap": "14191751.400331497"
+      },
+      "after": {
+        "Low": "1.0399999618530271",
+        "Close": "1.2899999618530271",
+        "Market_Cap": "14191751.400331495"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "RDGT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9100000262260437"
+      },
+      "after": {
+        "Previous_Close": "0.9100000262260436"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "SDEV",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "1.2899999618530273",
+        "High": "1.8300000429153442"
+      },
+      "after": {
+        "Previous_Close": "1.2899999618530271",
+        "High": "1.830000042915344"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "DCX",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "9.600000381469727"
+      },
+      "after": {
+        "Previous_Close": "9.600000381469728"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "ticker": "GPUS",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.18000000715255737",
+        "Open": "0.17000000178813934",
+        "Close": "0.17000000178813934"
+      },
+      "after": {
+        "Previous_Close": "0.1800000071525573",
+        "Open": "0.1700000017881393",
+        "Close": "0.1700000017881393"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "BUUU",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "4.5914998054504395"
+      },
+      "after": {
+        "Close": "4.59149980545044"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "223.18374633789062"
+      },
+      "after": {
+        "Open": "223.18374633789065"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "APUS",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.2899999618530273"
+      },
+      "after": {
+        "Previous_Close": "2.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "DCX",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "11.680000305175781",
+        "Close": "9.600000381469727"
+      },
+      "after": {
+        "Previous_Close": "11.68000030517578",
+        "Close": "9.600000381469728"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "SRZN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "395874723.58703613"
+      },
+      "after": {
+        "Market_Cap": "395874723.5870361"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "GLND",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.2200000286102295"
+      },
+      "after": {
+        "Open": "3.220000028610229"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "IFBD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9860000014305115"
+      },
+      "after": {
+        "Previous_Close": "0.9860000014305116"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "NCPL",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.0399999618530273"
+      },
+      "after": {
+        "Previous_Close": "1.0399999618530271"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "PFSA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "28.079999923706055"
+      },
+      "after": {
+        "Open": "28.07999992370605"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "YMAT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.4600000381469727"
+      },
+      "after": {
+        "Open": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "ticker": "SLGB",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.33000001311302185"
+      },
+      "after": {
+        "Close": "0.3300000131130218"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "SNDK",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "236.92625427246094",
+        "Low": "225.45875549316406"
+      },
+      "after": {
+        "Open": "236.9262542724609",
+        "Low": "225.4587554931641"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "BENF",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "3.1500000953674316",
+        "Close": "2.9000000953674316"
+      },
+      "after": {
+        "High": "3.150000095367432",
+        "Close": "2.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "WHLR",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "124.91999816894531",
+        "Market_Cap": "21905486.950378418"
+      },
+      "after": {
+        "Open": "124.91999816894533",
+        "Market_Cap": "21905486.95037841"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "VSA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.9700000286102295"
+      },
+      "after": {
+        "Low": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "IPDN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.9000000953674316"
+      },
+      "after": {
+        "Previous_Close": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "SOS",
+      "fields": [
+        "High",
+        "Low"
+      ],
+      "before": {
+        "High": "15.600000381469727",
+        "Low": "0.28999999165534973"
+      },
+      "after": {
+        "High": "15.600000381469728",
+        "Low": "0.2899999916553497"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "VTGN",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.38999998569488525"
+      },
+      "after": {
+        "Open": "0.3899999856948852"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "NCPL",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9700000286102295",
+        "Close": "1.0399999618530273"
+      },
+      "after": {
+        "Previous_Close": "0.9700000286102296",
+        "Close": "1.0399999618530271"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "TNMG",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.9100000858306885"
+      },
+      "after": {
+        "Previous_Close": "3.910000085830689"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "SLGB",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.29100000858306885",
+        "Open": "0.29600000381469727",
+        "Market_Cap": "13115000.307559967"
+      },
+      "after": {
+        "Previous_Close": "0.2910000085830688",
+        "Open": "0.2960000038146972",
+        "Market_Cap": "13115000.307559969"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "DCOY",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "3.8499999046325684",
+        "Market_Cap": "2048076.7492675781"
+      },
+      "after": {
+        "Close": "3.849999904632568",
+        "Market_Cap": "2048076.749267578"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "ONCO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "9.100000381469727"
+      },
+      "after": {
+        "Close": "9.100000381469728"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "EDVA",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.23100000619888306",
+        "Open": "0.25099998712539673",
+        "Low": "0.16899999976158142",
+        "Close": "0.20499999821186066"
+      },
+      "after": {
+        "Previous_Close": "0.231000006198883",
+        "Open": "0.2509999871253967",
+        "Low": "0.1689999997615814",
+        "Close": "0.2049999982118606"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "GRML",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "14.149999618530273"
+      },
+      "after": {
+        "Previous_Close": "14.149999618530272"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "KIDZ",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "2.7899999618530273",
+        "Low": "2.5399999618530273"
+      },
+      "after": {
+        "Open": "2.789999961853028",
+        "Low": "2.539999961853028"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "ticker": "RMSG",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.28700000047683716",
+        "Close": "0.31700000166893005"
+      },
+      "after": {
+        "Previous_Close": "0.2870000004768371",
+        "Close": "0.31700000166893"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "219.68812561035156"
+      },
+      "after": {
+        "Open": "219.6881256103516"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "LHSW",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.4639999866485596"
+      },
+      "after": {
+        "Previous_Close": "3.46399998664856"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "DCOY",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1649100.7492675781"
+      },
+      "after": {
+        "Market_Cap": "1649100.749267578"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "IPDN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.9000000953674316"
+      },
+      "after": {
+        "Close": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "ZEO",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.31200000643730164",
+        "Close": "0.49000000953674316"
+      },
+      "after": {
+        "Previous_Close": "0.3120000064373016",
+        "Close": "0.4900000095367431"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "RAIN",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.5399999618530273"
+      },
+      "after": {
+        "High": "1.5399999618530271"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "TOPS",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "1.2899999618530273",
+        "Market_Cap": "4024791.4120594263"
+      },
+      "after": {
+        "Open": "1.2899999618530271",
+        "Market_Cap": "4024791.4120594254"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "EDVA",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.24300000071525574",
+        "Close": "0.23100000619888306"
+      },
+      "after": {
+        "Open": "0.2430000007152557",
+        "Close": "0.231000006198883"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "FAMI",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.12999999523162842",
+        "Open": "0.12999999523162842",
+        "High": "0.25999999046325684",
+        "Close": "0.14000000059604645"
+      },
+      "after": {
+        "Previous_Close": "0.1299999952316284",
+        "Open": "0.1299999952316284",
+        "High": "0.2599999904632568",
+        "Close": "0.1400000005960464"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "GRML",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "9.420000076293945",
+        "Close": "14.149999618530273"
+      },
+      "after": {
+        "Previous_Close": "9.420000076293944",
+        "Close": "14.149999618530272"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "IMCC",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "12.420000076293945"
+      },
+      "after": {
+        "Close": "12.420000076293944"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "SDA",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.48500001430511475",
+        "Low": "0.45899999141693115",
+        "Close": "0.49000000953674316"
+      },
+      "after": {
+        "Previous_Close": "0.4850000143051147",
+        "Low": "0.4589999914169311",
+        "Close": "0.4900000095367431"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "FLNA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9800000190734863"
+      },
+      "after": {
+        "Open": "0.9800000190734864"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "BFRG",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.44020000100135803"
+      },
+      "after": {
+        "Low": "0.440200001001358"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "GELS",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "0.9460999965667725"
+      },
+      "after": {
+        "High": "0.9460999965667723"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "VKTX",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "30.110000610351562",
+        "Close": "40.849998474121094"
+      },
+      "after": {
+        "Previous_Close": "30.11000061035156",
+        "Close": "40.84999847412109"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "GDC",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "1.4600000381469727",
+        "Open": "1.8300000429153442"
+      },
+      "after": {
+        "Previous_Close": "1.4600000381469729",
+        "Open": "1.830000042915344"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "GURE",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "3.2899999618530273",
+        "Open": "3.2899999618530273"
+      },
+      "after": {
+        "Previous_Close": "3.289999961853028",
+        "Open": "3.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "YMT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9299999475479126"
+      },
+      "after": {
+        "Previous_Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "SUPN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "36.189998626708984"
+      },
+      "after": {
+        "Close": "36.18999862670898"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "CLDX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "36.599998474121094"
+      },
+      "after": {
+        "Open": "36.59999847412109"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "ticker": "HCAI",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "10.399999618530273",
+        "Open": "10.399999618530273",
+        "Low": "0.49000000953674316"
+      },
+      "after": {
+        "Previous_Close": "10.399999618530272",
+        "Open": "10.399999618530272",
+        "Low": "0.4900000095367431"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "GRML",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "11.680000305175781",
+        "Close": "9.420000076293945"
+      },
+      "after": {
+        "High": "11.68000030517578",
+        "Close": "9.420000076293944"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "BTTC",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "0.36500000953674316",
+        "High": "0.9800000190734863"
+      },
+      "after": {
+        "Previous_Close": "0.3650000095367431",
+        "High": "0.9800000190734864"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "LOBO",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "12.899999618530273"
+      },
+      "after": {
+        "High": "12.899999618530272"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "QNME",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "22033637.267509818"
+      },
+      "after": {
+        "Market_Cap": "22033637.26750981"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "AVAT",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.8700000047683716"
+      },
+      "after": {
+        "Close": "1.870000004768372"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "ZEO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.31200000643730164"
+      },
+      "after": {
+        "Close": "0.3120000064373016"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "FBGL",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "3.9100000858306885",
+        "Open": "3.9000000953674316",
+        "Low": "3.8999998569488525"
+      },
+      "after": {
+        "Previous_Close": "3.910000085830689",
+        "Open": "3.900000095367432",
+        "Low": "3.899999856948853"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "DDC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9199999570846558"
+      },
+      "after": {
+        "Previous_Close": "1.919999957084656"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "GDC",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "1.2899999618530273",
+        "Close": "1.4600000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.2899999618530271",
+        "Close": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "CELZ",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9659000039100647"
+      },
+      "after": {
+        "Previous_Close": "0.9659000039100648"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "YCBD",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "0.44999998807907104",
+        "Open": "0.44999998807907104"
+      },
+      "after": {
+        "Previous_Close": "0.449999988079071",
+        "Open": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "SLXN",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "10.079999923706055",
+        "Close": "13.055999755859375"
+      },
+      "after": {
+        "Open": "10.079999923706056",
+        "Close": "13.055999755859377"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "AUUD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "14.788731575012207"
+      },
+      "after": {
+        "Open": "14.788731575012209"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "ticker": "CRML",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "9.329999923706055"
+      },
+      "after": {
+        "Close": "9.329999923706056"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "203.14999389648438"
+      },
+      "after": {
+        "Open": "203.1499938964844"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "QNME",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "0.28999999165534973",
+        "Open": "0.28999999165534973"
+      },
+      "after": {
+        "Previous_Close": "0.2899999916553497",
+        "Open": "0.2899999916553497"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "MRNO",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.22599999606609344"
+      },
+      "after": {
+        "Open": "0.2259999960660934"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "GLND",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.2100000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "REFR",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.38999998569488525",
+        "Open": "0.38999998569488525",
+        "Low": "0.36000001430511475"
+      },
+      "after": {
+        "Previous_Close": "0.3899999856948852",
+        "Open": "0.3899999856948852",
+        "Low": "0.3600000143051147"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "SSM",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.4600000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "BTTC",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "0.36500000953674316",
+        "Market_Cap": "0.36500000953674316"
+      },
+      "after": {
+        "Close": "0.3650000095367431",
+        "Market_Cap": "0.3650000095367431"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "TRUG",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "24.899999618530273"
+      },
+      "after": {
+        "Close": "24.89999961853028"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "TCRT",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "2983368.1185483932"
+      },
+      "after": {
+        "Market_Cap": "2983368.118548393"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.24199999868869781",
+        "Open": "0.24500000476837158",
+        "Close": "0.23999999463558197"
+      },
+      "after": {
+        "Previous_Close": "0.2419999986886978",
+        "Open": "0.2450000047683715",
+        "Close": "0.2399999946355819"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "XRTX",
+      "fields": [
+        "Open",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Open": "1.9500000476837158",
+        "High": "2.6500000953674316",
+        "Close": "1.9199999570846558"
+      },
+      "after": {
+        "Open": "1.950000047683716",
+        "High": "2.650000095367432",
+        "Close": "1.919999957084656"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "ZEO",
+      "fields": [
+        "Previous_Close",
+        "High",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.25699999928474426",
+        "High": "0.38929998874664307",
+        "Low": "0.23999999463558197"
+      },
+      "after": {
+        "Previous_Close": "0.2569999992847442",
+        "High": "0.389299988746643",
+        "Low": "0.2399999946355819"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "BTCT",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "1.2899999618530273",
+        "Market_Cap": "12276897.386956215"
+      },
+      "after": {
+        "Close": "1.2899999618530271",
+        "Market_Cap": "12276897.386956217"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "AMBR",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.9700000286102295"
+      },
+      "after": {
+        "Close": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "ticker": "BIAF",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "9.430000305175781"
+      },
+      "after": {
+        "Close": "9.43000030517578"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "SNDK",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "189.99624633789062",
+        "Open": "195.56625366210938"
+      },
+      "after": {
+        "Previous_Close": "189.99624633789065",
+        "Open": "195.5662536621093"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "DTSS",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "0.9700000286102295",
+        "High": "2.2899999618530273"
+      },
+      "after": {
+        "Open": "0.9700000286102296",
+        "High": "2.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "PAAI",
+      "fields": [
+        "High",
+        "Low"
+      ],
+      "before": {
+        "High": "3.4700000286102295",
+        "Low": "0.9394500255584717"
+      },
+      "after": {
+        "High": "3.470000028610229",
+        "Low": "0.9394500255584716"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "GIPR",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.36399999260902405"
+      },
+      "after": {
+        "Previous_Close": "0.363999992609024"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "TCRT",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.2899999618530273"
+      },
+      "after": {
+        "Low": "1.2899999618530271"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "NUWE",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.4600000381469727"
+      },
+      "after": {
+        "High": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "LSTA",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "238006007.87862396"
+      },
+      "after": {
+        "Market_Cap": "238006007.878624"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "ADBT",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.11999999731779099",
+        "Open": "0.15000000596046448",
+        "Close": "0.14000000059604645"
+      },
+      "after": {
+        "Previous_Close": "0.1199999973177909",
+        "Open": "0.1500000059604644",
+        "Close": "0.1400000005960464"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "SURG",
+      "fields": [
+        "Previous_Close",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.14399999380111694",
+        "High": "0.22599999606609344",
+        "Close": "0.15700000524520874"
+      },
+      "after": {
+        "Previous_Close": "0.1439999938011169",
+        "High": "0.2259999960660934",
+        "Close": "0.1570000052452087"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "NCPL",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "0.42399999499320984",
+        "Open": "0.41499999165534973"
+      },
+      "after": {
+        "Previous_Close": "0.4239999949932098",
+        "Open": "0.4149999916553497"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "MNOV",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "3.9000000953674316"
+      },
+      "after": {
+        "High": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "AGMH",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "0.9649999737739563"
+      },
+      "after": {
+        "High": "0.9649999737739564"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "SSM",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.4600000381469727"
+      },
+      "after": {
+        "Close": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "RUBI",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "23.833332061767578",
+        "Close": "23.833332061767578"
+      },
+      "after": {
+        "Open": "23.83333206176757",
+        "Close": "23.83333206176757"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "ticker": "AKAN",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "2.7200000286102295",
+        "Open": "2.9000000953674316"
+      },
+      "after": {
+        "Previous_Close": "2.720000028610229",
+        "Open": "2.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "SNDK",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "188.02499389648438",
+        "Close": "189.99624633789062"
+      },
+      "after": {
+        "Low": "188.0249938964844",
+        "Close": "189.99624633789065"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "QCLS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.46000000834465027"
+      },
+      "after": {
+        "Open": "0.4600000083446502"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "DCX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "57.439998626708984"
+      },
+      "after": {
+        "Open": "57.43999862670898"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "KXIN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "56281408.042503834"
+      },
+      "after": {
+        "Market_Cap": "56281408.04250384"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "GIPR",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.35499998927116394",
+        "Low": "0.33000001311302185",
+        "Close": "0.36399999260902405"
+      },
+      "after": {
+        "Previous_Close": "0.3549999892711639",
+        "Low": "0.3300000131130218",
+        "Close": "0.363999992609024"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.23100000619888306",
+        "Open": "0.23000000417232513",
+        "High": "0.47999998927116394",
+        "Close": "0.30000001192092896"
+      },
+      "after": {
+        "Previous_Close": "0.231000006198883",
+        "Open": "0.2300000041723251",
+        "High": "0.4799999892711639",
+        "Close": "0.3000000119209289"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "TPST",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.2100000381469727"
+      },
+      "after": {
+        "Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "NCT",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "14.475000381469727"
+      },
+      "after": {
+        "High": "14.475000381469728"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "JZXN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.2899999618530273"
+      },
+      "after": {
+        "Close": "1.2899999618530271"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "PDSB",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "0.9909999966621399",
+        "Market_Cap": "55418509.559340835"
+      },
+      "after": {
+        "Close": "0.99099999666214",
+        "Market_Cap": "55418509.55934084"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "FTFT",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.742400169372559"
+      },
+      "after": {
+        "High": "9.74240016937256"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "JDZG",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.8399999141693115"
+      },
+      "after": {
+        "Open": "3.839999914169312"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "WHLR",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "118.80000305175781"
+      },
+      "after": {
+        "High": "118.8000030517578"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "HXHX",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.36809998750686646"
+      },
+      "after": {
+        "Low": "0.3680999875068664"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "DXF",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.44999998807907104"
+      },
+      "after": {
+        "Previous_Close": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "BYAH",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "2.0399999618530273"
+      },
+      "after": {
+        "Low": "2.039999961853028"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "ticker": "ZBAO",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.08399999886751175"
+      },
+      "after": {
+        "Low": "0.0839999988675117"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "SNDK",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "188.64251708984375"
+      },
+      "after": {
+        "Low": "188.6425170898437"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "MEDS",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "3.8499999046325684"
+      },
+      "after": {
+        "High": "3.849999904632568"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "VEEA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.2899999618530273"
+      },
+      "after": {
+        "Previous_Close": "2.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "NAMI",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.9500000476837158"
+      },
+      "after": {
+        "Open": "1.950000047683716"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "PDSB",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.39899998903274536"
+      },
+      "after": {
+        "Previous_Close": "0.3989999890327453"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "FCHL",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "0.9440000057220459",
+        "Open": "0.9599999785423279"
+      },
+      "after": {
+        "Previous_Close": "0.944000005722046",
+        "Open": "0.959999978542328"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "NWGL",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "96.80000305175781"
+      },
+      "after": {
+        "Previous_Close": "96.8000030517578"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "ADBT",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.10000000149011612",
+        "Open": "0.12999999523162842",
+        "Close": "0.12999999523162842"
+      },
+      "after": {
+        "Previous_Close": "0.1000000014901161",
+        "Open": "0.1299999952316284",
+        "Close": "0.1299999952316284"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "DXF",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.44999998807907104",
+        "Close": "0.44999998807907104"
+      },
+      "after": {
+        "Open": "0.449999988079071",
+        "Close": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "PSIG",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.5399999618530273"
+      },
+      "after": {
+        "Previous_Close": "2.539999961853028"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "VRA",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "3.0399999618530273",
+        "Market_Cap": "117317564.37683105"
+      },
+      "after": {
+        "Previous_Close": "3.039999961853028",
+        "Market_Cap": "117317564.37683104"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "ticker": "GVH",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "1.2899999618530273",
+        "Market_Cap": "1968685.7117834091"
+      },
+      "after": {
+        "Close": "1.2899999618530271",
+        "Market_Cap": "1968685.711783409"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "FTFT",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "15020143.008734703"
+      },
+      "after": {
+        "Market_Cap": "15020143.008734705"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "VEEA",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "2.2899999618530273",
+        "Market_Cap": "130728682.80231285"
+      },
+      "after": {
+        "Close": "2.289999961853028",
+        "Market_Cap": "130728682.80231284"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "NCT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "12.649999618530273"
+      },
+      "after": {
+        "Open": "12.649999618530272"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "HAIN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "54601802.169680595"
+      },
+      "after": {
+        "Market_Cap": "54601802.1696806"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "UZX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "2.5759999752044678"
+      },
+      "after": {
+        "Open": "2.575999975204468"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "AGMH",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9200000166893005"
+      },
+      "after": {
+        "Open": "0.9200000166893004"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "PDSB",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.29499998688697815",
+        "Open": "0.27799999713897705",
+        "Low": "0.26100000739097595",
+        "Close": "0.39899998903274536",
+        "Market_Cap": "22312799.980691314"
+      },
+      "after": {
+        "Previous_Close": "0.2949999868869781",
+        "Open": "0.277999997138977",
+        "Low": "0.2610000073909759",
+        "Close": "0.3989999890327453",
+        "Market_Cap": "22312799.98069132"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "SCNI",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "9.319999694824219",
+        "High": "10.680000305175781"
+      },
+      "after": {
+        "Open": "9.31999969482422",
+        "High": "10.68000030517578"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "ELMT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "22.469999313354492"
+      },
+      "after": {
+        "Open": "22.46999931335449"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "LHSW",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "249200010.29968262"
+      },
+      "after": {
+        "Market_Cap": "249200010.29968265"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "SLGB",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.36500000953674316",
+        "Market_Cap": "14662999.600172043"
+      },
+      "after": {
+        "Previous_Close": "0.3650000095367431",
+        "Market_Cap": "14662999.600172045"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "MATH",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.2899999618530273"
+      },
+      "after": {
+        "High": "1.2899999618530271"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "MYSZ",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.7100000381469727"
+      },
+      "after": {
+        "Open": "1.7100000381469729"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "ticker": "QNME",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "0.26159998774528503",
+        "Market_Cap": "10844681.002918303"
+      },
+      "after": {
+        "Low": "0.261599987745285",
+        "Market_Cap": "10844681.002918305"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "SNDK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "211.57374572753906"
+      },
+      "after": {
+        "Previous_Close": "211.57374572753903"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "BDRX",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "12.399999618530273",
+        "Close": "10.399999618530273"
+      },
+      "after": {
+        "High": "12.399999618530272",
+        "Close": "10.399999618530272"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "BENF",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.2120000123977661"
+      },
+      "after": {
+        "Previous_Close": "1.212000012397766"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.23000000417232513",
+        "Low": "0.21549999713897705",
+        "Close": "0.22499999403953552"
+      },
+      "after": {
+        "Previous_Close": "0.2300000041723251",
+        "Low": "0.215499997138977",
+        "Close": "0.2249999940395355"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "FTFT",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "3.4000000953674316"
+      },
+      "after": {
+        "High": "3.400000095367432"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "PCLA",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "12.579999923706055",
+        "Market_Cap": "11664978.263872147"
+      },
+      "after": {
+        "Open": "12.579999923706056",
+        "Market_Cap": "11664978.263872148"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "SURG",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.16500000655651093",
+        "Open": "0.20800000429153442",
+        "Close": "0.17299999296665192"
+      },
+      "after": {
+        "Previous_Close": "0.1650000065565109",
+        "Open": "0.2080000042915344",
+        "Close": "0.1729999929666519"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "UZX",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "3.2200000286102295"
+      },
+      "after": {
+        "High": "3.220000028610229"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "ticker": "PMAX",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.9200000166893005",
+        "Close": "0.9620000123977661"
+      },
+      "after": {
+        "Open": "0.9200000166893004",
+        "Close": "0.962000012397766"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "SNDK",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "220.52125549316406",
+        "Close": "211.57374572753906"
+      },
+      "after": {
+        "Previous_Close": "220.5212554931641",
+        "Close": "211.57374572753903"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "ATTT",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.2200000286102295"
+      },
+      "after": {
+        "Close": "3.220000028610229"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "GSUN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.23000000417232513"
+      },
+      "after": {
+        "Close": "0.2300000041723251"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "DBGI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "3717755.8391132355"
+      },
+      "after": {
+        "Market_Cap": "3717755.839113236"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "IPDN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.9000000953674316"
+      },
+      "after": {
+        "Previous_Close": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "JZ",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9549999833106995"
+      },
+      "after": {
+        "Open": "0.9549999833106996"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "AEON",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.23100000619888306",
+        "Open": "0.29600000381469727",
+        "Close": "0.28999999165534973"
+      },
+      "after": {
+        "Previous_Close": "0.231000006198883",
+        "Open": "0.2960000038146972",
+        "Close": "0.2899999916553497"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "CLIK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9729999899864197"
+      },
+      "after": {
+        "Open": "0.9729999899864196"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "PCLA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "9.149999618530273"
+      },
+      "after": {
+        "Open": "9.149999618530272"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "SKYQ",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "28014692.152512074"
+      },
+      "after": {
+        "Market_Cap": "28014692.15251208"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "SURG",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.17299999296665192",
+        "Open": "0.16599999368190765",
+        "Close": "0.16500000655651093"
+      },
+      "after": {
+        "Previous_Close": "0.1729999929666519",
+        "Open": "0.1659999936819076",
+        "Close": "0.1650000065565109"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "ticker": "PSIG",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "2.2899999618530273"
+      },
+      "after": {
+        "Close": "2.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "SNDK",
+      "fields": [
+        "Open",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "218.91250610351562",
+        "Close": "220.52125549316406",
+        "Market_Cap": "32196103302.001953"
+      },
+      "after": {
+        "Open": "218.9125061035156",
+        "Close": "220.5212554931641",
+        "Market_Cap": "32196103302.00196"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.24300000071525574",
+        "Low": "0.22550000250339508"
+      },
+      "after": {
+        "Previous_Close": "0.2430000007152557",
+        "Low": "0.225500002503395"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "SUNE",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "29374118.570732117"
+      },
+      "after": {
+        "Market_Cap": "29374118.57073212"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "OLB",
+      "fields": [
+        "Previous_Close",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.27320000529289246",
+        "Close": "0.33500000834465027",
+        "Market_Cap": "4185212.3892511427"
+      },
+      "after": {
+        "Previous_Close": "0.2732000052928924",
+        "Close": "0.3350000083446502",
+        "Market_Cap": "4185212.389251143"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "UFG",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.420000076293945"
+      },
+      "after": {
+        "High": "9.420000076293944"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "HPAI",
+      "fields": [
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.41499999165534973",
+        "Low": "0.28299999237060547",
+        "Close": "0.29899999499320984"
+      },
+      "after": {
+        "Open": "0.4149999916553497",
+        "Low": "0.2829999923706054",
+        "Close": "0.2989999949932098"
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "ticker": "ODD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "13.024999618530273"
+      },
+      "after": {
+        "Previous_Close": "13.024999618530272"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "BUUU",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.7950000762939453"
+      },
+      "after": {
+        "Close": "3.795000076293945"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "SNDK",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "216.72250366210938"
+      },
+      "after": {
+        "Low": "216.7225036621093"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "PDSB",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.30000001192092896"
+      },
+      "after": {
+        "Close": "0.3000000119209289"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "OLB",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.27320000529289246"
+      },
+      "after": {
+        "Close": "0.2732000052928924"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "ROIV",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "29976270880.948814"
+      },
+      "after": {
+        "Market_Cap": "29976270880.94881"
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "ticker": "SST",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.8299999237060547"
+      },
+      "after": {
+        "Previous_Close": "3.829999923706055"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "BUUU",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.2009999752044678"
+      },
+      "after": {
+        "Open": "3.200999975204468"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "ANPA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "3.4000000953674316"
+      },
+      "after": {
+        "Low": "3.400000095367432"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "AKAN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.6700000762939453"
+      },
+      "after": {
+        "Previous_Close": "3.670000076293945"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "BIAF",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "103577344.57503891"
+      },
+      "after": {
+        "Market_Cap": "103577344.57503892"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "BAOS",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.32600000500679016"
+      },
+      "after": {
+        "Close": "0.3260000050067901"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "ATER",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "0.9549999833106995"
+      },
+      "after": {
+        "High": "0.9549999833106996"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "ZTG",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.0399999618530273"
+      },
+      "after": {
+        "High": "1.0399999618530271"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "NIKI",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.680000305175781"
+      },
+      "after": {
+        "High": "9.68000030517578"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "GRI",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.2899999618530273"
+      },
+      "after": {
+        "Previous_Close": "2.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "ticker": "OFAL",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "9.149999618530273"
+      },
+      "after": {
+        "Open": "9.149999618530272"
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "193.06875610351562"
+      },
+      "after": {
+        "Open": "193.0687561035156"
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "CHPT",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "9.079999923706055",
+        "Market_Cap": "235150487.50416756"
+      },
+      "after": {
+        "Close": "9.079999923706056",
+        "Market_Cap": "235150487.5041676"
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "GIPR",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.39399999380111694"
+      },
+      "after": {
+        "Previous_Close": "0.3939999938011169"
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "GELS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9909999966621399"
+      },
+      "after": {
+        "Open": "0.99099999666214"
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "0.22499999403953552",
+        "Open": "0.23199999332427979",
+        "High": "0.34200000762939453"
+      },
+      "after": {
+        "Previous_Close": "0.2249999940395355",
+        "Open": "0.2319999933242797",
+        "High": "0.3420000076293945"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "FAMI",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.11999999731779099",
+        "Open": "0.11999999731779099",
+        "Close": "0.15000000596046448"
+      },
+      "after": {
+        "Previous_Close": "0.1199999973177909",
+        "Open": "0.1199999973177909",
+        "Close": "0.1500000059604644"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "VIOT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9700000286102295"
+      },
+      "after": {
+        "Previous_Close": "0.9700000286102296"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "GIPR",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.36500000953674316",
+        "Open": "0.35100001096725464",
+        "Close": "0.39399999380111694"
+      },
+      "after": {
+        "Previous_Close": "0.3650000095367431",
+        "Open": "0.3510000109672546",
+        "Close": "0.3939999938011169"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "CANF",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.2899999618530273"
+      },
+      "after": {
+        "Previous_Close": "3.289999961853028"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "VIVK",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "202.74749755859375"
+      },
+      "after": {
+        "Close": "202.7474975585937"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "SWVL",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.8299999237060547"
+      },
+      "after": {
+        "Previous_Close": "3.829999923706055"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "GYGY",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.9500000476837158"
+      },
+      "after": {
+        "High": "1.950000047683716"
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "ticker": "JLHL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "126670464.03327179"
+      },
+      "after": {
+        "Market_Cap": "126670464.0332718"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "SNDK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "195.83749389648438"
+      },
+      "after": {
+        "Previous_Close": "195.8374938964844"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "RDAC",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "11283468.416333199"
+      },
+      "after": {
+        "Market_Cap": "11283468.4163332"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "GSUN",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.28999999165534973",
+        "Open": "0.29499998688697815",
+        "Low": "0.25999999046325684",
+        "Close": "0.26600000262260437"
+      },
+      "after": {
+        "Previous_Close": "0.2899999916553497",
+        "Open": "0.2949999868869781",
+        "Low": "0.2599999904632568",
+        "Close": "0.2660000026226043"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "PETZ",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "15278436.836900711"
+      },
+      "after": {
+        "Market_Cap": "15278436.836900713"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "OLOX",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "0.9929999709129333",
+        "High": "1.4600000381469727"
+      },
+      "after": {
+        "Previous_Close": "0.9929999709129332",
+        "High": "1.4600000381469729"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "ZEO",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.23800000548362732",
+        "Open": "0.24199999868869781",
+        "Low": "0.18649999797344208"
+      },
+      "after": {
+        "Previous_Close": "0.2380000054836273",
+        "Open": "0.2419999986886978",
+        "Low": "0.186499997973442"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "NWGL",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "96.80000305175781"
+      },
+      "after": {
+        "High": "96.8000030517578"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "KALA",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "10288766.253441215"
+      },
+      "after": {
+        "Market_Cap": "10288766.253441216"
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "ticker": "HKPD",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.15119999647140503"
+      },
+      "after": {
+        "Low": "0.151199996471405"
+      }
+    },
+    {
+      "date": "2026-07-07",
+      "ticker": "SNDK",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "202.41000366210932"
+      },
+      "after": {
+        "Open": "202.4100036621093"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "ALIT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "11.100000381469727"
+      },
+      "after": {
+        "Open": "11.100000381469728"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "12.508626937866211",
+        "Open": "12.495123863220215",
+        "Close": "12.706677436828613"
+      },
+      "after": {
+        "Previous_Close": "12.508626937866213",
+        "Open": "12.495123863220217",
+        "Close": "12.706677436828612"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "JEM",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "59.279998779296875",
+        "High": "59.279998779296875"
+      },
+      "after": {
+        "Open": "59.27999877929688",
+        "High": "59.27999877929688"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "CRWD",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "190.78500366210938"
+      },
+      "after": {
+        "Close": "190.7850036621093"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "INTZ",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9200000166893005"
+      },
+      "after": {
+        "Open": "0.9200000166893004"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "EDBL",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "42.974998474121094"
+      },
+      "after": {
+        "Close": "42.97499847412109"
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ticker": "JBDI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "25415902.729937196"
+      },
+      "after": {
+        "Market_Cap": "25415902.7299372"
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "ticker": "CTVA",
+      "fields": [
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Open": "12.310578346252441",
+        "Low": "12.231058120727539",
+        "Close": "12.508626937866211"
+      },
+      "after": {
+        "Open": "12.31057834625244",
+        "Low": "12.23105812072754",
+        "Close": "12.508626937866213"
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "ticker": "INLF",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "246.39999389648438"
+      },
+      "after": {
+        "High": "246.3999938964844"
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "ticker": "ASTC",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "12.180000305175781"
+      },
+      "after": {
+        "Close": "12.18000030517578"
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "ticker": "CNET",
+      "fields": [
+        "Previous_Close",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.9200000166893005",
+        "Close": "1.2100000381469727",
+        "Market_Cap": "3954799.2146806717"
+      },
+      "after": {
+        "Previous_Close": "0.9200000166893004",
+        "Close": "1.2100000381469729",
+        "Market_Cap": "3954799.214680672"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "12.246062278747559",
+        "Open": "12.231058120727539"
+      },
+      "after": {
+        "Previous_Close": "12.24606227874756",
+        "Open": "12.23105812072754"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "INLF",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "201.60000610351562"
+      },
+      "after": {
+        "Open": "201.6000061035156"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "CLBK",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "9.481818199157715"
+      },
+      "after": {
+        "Close": "9.481818199157717"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "IESC",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "373.05499267578125"
+      },
+      "after": {
+        "Open": "373.0549926757813"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "100409476748.65723"
+      },
+      "after": {
+        "Market_Cap": "100409476748.65724"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "LVWR",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.8300000429153442"
+      },
+      "after": {
+        "High": "1.830000042915344"
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ticker": "CNEY",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.38999998569488525"
+      },
+      "after": {
+        "Low": "0.3899999856948852"
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "12.016504287719727",
+        "Low": "11.997749328613281",
+        "Close": "12.246062278747559"
+      },
+      "after": {
+        "Previous_Close": "12.016504287719728",
+        "Low": "11.99774932861328",
+        "Close": "12.24606227874756"
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "ticker": "CLBK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "9.022727012634277"
+      },
+      "after": {
+        "Previous_Close": "9.022727012634276"
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "101286491256.71387"
+      },
+      "after": {
+        "Market_Cap": "101286491256.71388"
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "ticker": "CNEY",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "0.9800000190734863"
+      },
+      "after": {
+        "High": "0.9800000190734864"
+      }
+    },
+    {
+      "date": "2026-06-25",
+      "ticker": "DLXY",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.9500000476837158"
+      },
+      "after": {
+        "Open": "1.950000047683716"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "11.869466781616211",
+        "Low": "11.821455001831055",
+        "Close": "12.016504287719727"
+      },
+      "after": {
+        "Previous_Close": "11.869466781616213",
+        "Low": "11.821455001831056",
+        "Close": "12.016504287719728"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "CLBK",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "9.022727012634277"
+      },
+      "after": {
+        "Close": "9.022727012634276"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "99832973251.34277"
+      },
+      "after": {
+        "Market_Cap": "99832973251.34276"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "MGN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "206.39999389648438"
+      },
+      "after": {
+        "Previous_Close": "206.3999938964844"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "EHGO",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "31.649999618530273"
+      },
+      "after": {
+        "High": "31.64999961853028"
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ticker": "EVGN",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.49000000953674316",
+        "Low": "0.38999998569488525"
+      },
+      "after": {
+        "Previous_Close": "0.4900000095367431",
+        "Low": "0.3899999856948852"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "11.699925422668457",
+        "Close": "11.869466781616211"
+      },
+      "after": {
+        "Low": "11.699925422668455",
+        "Close": "11.869466781616213"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "DD",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "102795898006.89697"
+      },
+      "after": {
+        "Market_Cap": "102795898006.89696"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "GITS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.8350000381469727"
+      },
+      "after": {
+        "Open": "1.8350000381469729"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "HSCS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "2.7200000286102295"
+      },
+      "after": {
+        "Open": "2.720000028610229"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "BOLD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "2.4000000953674316"
+      },
+      "after": {
+        "Open": "2.400000095367432"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "97330708128.35693"
+      },
+      "after": {
+        "Market_Cap": "97330708128.35692"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "CGTL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "126000003.81469727"
+      },
+      "after": {
+        "Market_Cap": "126000003.81469728"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "MGN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "206.39999389648438"
+      },
+      "after": {
+        "Close": "206.3999938964844"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "GLXG",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "2239999.9618530273"
+      },
+      "after": {
+        "Market_Cap": "2239999.961853028"
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ticker": "BGL",
+      "fields": [
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.36800000071525574",
+        "Low": "0.36399999260902405",
+        "Close": "0.39399999380111694"
+      },
+      "after": {
+        "Open": "0.3680000007152557",
+        "Low": "0.363999992609024",
+        "Close": "0.3939999938011169"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "11.681920051574707"
+      },
+      "after": {
+        "Low": "11.681920051574709"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "ENTX",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.2100000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "101783272117.61475"
+      },
+      "after": {
+        "Market_Cap": "101783272117.61476"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "CRMT",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.4000000953674316"
+      },
+      "after": {
+        "Previous_Close": "2.400000095367432"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "KMRK",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.9800000190734863",
+        "Open": "0.9779999852180481",
+        "Low": "0.9779999852180481",
+        "Close": "1.0399999618530273",
+        "Market_Cap": "20279999.256134033"
+      },
+      "after": {
+        "Previous_Close": "0.9800000190734864",
+        "Open": "0.977999985218048",
+        "Low": "0.977999985218048",
+        "Close": "1.0399999618530271",
+        "Market_Cap": "20279999.25613404"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "MGRX",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.31700000166893005",
+        "Close": "0.29100000858306885"
+      },
+      "after": {
+        "Previous_Close": "0.31700000166893",
+        "Close": "0.2910000085830688"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "CISO",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.25999999046325684",
+        "Market_Cap": "11690840.330198139"
+      },
+      "after": {
+        "Previous_Close": "0.2599999904632568",
+        "Market_Cap": "11690840.33019814"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "FRGT",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "38.099998474121094",
+        "Open": "38.099998474121094",
+        "Close": "44.099998474121094"
+      },
+      "after": {
+        "Previous_Close": "38.09999847412109",
+        "Open": "38.09999847412109",
+        "Close": "44.09999847412109"
+      }
+    },
+    {
+      "date": "2026-06-22",
+      "ticker": "FTEK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.5399999618530273"
+      },
+      "after": {
+        "Previous_Close": "1.5399999618530271"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "11.480870246887207"
+      },
+      "after": {
+        "Low": "11.480870246887209"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "CLBK",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "9.018181800842285",
+        "High": "20.139999389648438"
+      },
+      "after": {
+        "Previous_Close": "9.018181800842283",
+        "High": "20.13999938964844"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "APWC",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "1.9199999570846558",
+        "Market_Cap": "27519449.441882372"
+      },
+      "after": {
+        "Open": "1.919999957084656",
+        "Market_Cap": "27519449.44188237"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "100556672117.61475"
+      },
+      "after": {
+        "Market_Cap": "100556672117.61476"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "HQ",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "23.610000610351562"
+      },
+      "after": {
+        "Previous_Close": "23.61000061035156"
+      }
+    },
+    {
+      "date": "2026-06-18",
+      "ticker": "GPUS",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "25470276.525268078"
+      },
+      "after": {
+        "Market_Cap": "25470276.52526808"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "11.501874923706055"
+      },
+      "after": {
+        "Low": "11.501874923706056"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "98808763374.32861"
+      },
+      "after": {
+        "Market_Cap": "98808763374.3286"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "ILAG",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "2.9000000953674316"
+      },
+      "after": {
+        "Open": "2.900000095367432"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "AZTR",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "32870648.676730633"
+      },
+      "after": {
+        "Market_Cap": "32870648.67673064"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "BIRD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.8399999141693115"
+      },
+      "after": {
+        "Open": "3.839999914169312"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "LPA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.2990000247955322"
+      },
+      "after": {
+        "Open": "3.299000024795532"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "CLPT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "18.149999618530273"
+      },
+      "after": {
+        "Open": "18.14999961853028"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "BRAI",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "9.399999618530273",
+        "High": "11.569999694824219"
+      },
+      "after": {
+        "Open": "9.399999618530272",
+        "High": "11.56999969482422"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "EZGO",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.8399999141693115"
+      },
+      "after": {
+        "Previous_Close": "3.839999914169312"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "CHR",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "1.9600000381469727",
+        "Open": "1.9700000286102295"
+      },
+      "after": {
+        "Previous_Close": "1.9600000381469729",
+        "Open": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-06-17",
+      "ticker": "GDHG",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "181.60000610351562"
+      },
+      "after": {
+        "High": "181.6000061035156"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "11.359339714050293"
+      },
+      "after": {
+        "Previous_Close": "11.359339714050291"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "CRE",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.1500000953674316"
+      },
+      "after": {
+        "Previous_Close": "3.150000095367432"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "CCTG",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "15.579999923706055",
+        "Open": "18.139999389648438"
+      },
+      "after": {
+        "Previous_Close": "15.579999923706056",
+        "Open": "18.13999938964844"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "IVDA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.44999998807907104"
+      },
+      "after": {
+        "Open": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "97398171502.68555"
+      },
+      "after": {
+        "Market_Cap": "97398171502.68556"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "AHMA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9299999475479126"
+      },
+      "after": {
+        "Previous_Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "MCRP",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9199999570846558"
+      },
+      "after": {
+        "Previous_Close": "1.919999957084656"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "FTHM",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.44999998807907104"
+      },
+      "after": {
+        "Low": "0.449999988079071"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "BRIA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.2100000381469727"
+      },
+      "after": {
+        "Low": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "ticker": "CTSO",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "12.100000381469727"
+      },
+      "after": {
+        "High": "12.100000381469728"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "JTAI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "387554.55960023403"
+      },
+      "after": {
+        "Market_Cap": "387554.559600234"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "11.331583023071289",
+        "Close": "11.359339714050293"
+      },
+      "after": {
+        "Low": "11.331583023071287",
+        "Close": "11.359339714050291"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "KXIN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "248534703.04018402"
+      },
+      "after": {
+        "Market_Cap": "248534703.040184"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "CLBK",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "9.081817626953125"
+      },
+      "after": {
+        "Low": "9.081817626953123"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "GLXG",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "1.4600000381469727",
+        "Market_Cap": "3007999.9923706055"
+      },
+      "after": {
+        "Previous_Close": "1.4600000381469729",
+        "Market_Cap": "3007999.992370605"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "IVDA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.30000001192092896"
+      },
+      "after": {
+        "Open": "0.3000000119209289"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "AHMA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.9299999475479126"
+      },
+      "after": {
+        "Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "COSM",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.20999999344348907",
+        "Low": "0.19300000369548798"
+      },
+      "after": {
+        "Previous_Close": "0.209999993443489",
+        "Low": "0.1930000036954879"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "HLP",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "0.47699999809265137",
+        "Market_Cap": "38995977.580696344"
+      },
+      "after": {
+        "Open": "0.4769999980926513",
+        "Market_Cap": "38995977.58069634"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "AIM",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "0.38499999046325684",
+        "Close": "0.38999998569488525"
+      },
+      "after": {
+        "Low": "0.3849999904632568",
+        "Close": "0.3899999856948852"
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "ticker": "FTHM",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "0.41999998688697815",
+        "Low": "0.41999998688697815"
+      },
+      "after": {
+        "Previous_Close": "0.4199999868869781",
+        "Low": "0.4199999868869781"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "94325541871.64307"
+      },
+      "after": {
+        "Market_Cap": "94325541871.64308"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "EDHL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "14396400.572061539"
+      },
+      "after": {
+        "Market_Cap": "14396400.57206154"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "AIDX",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.9599999785423279"
+      },
+      "after": {
+        "Close": "0.959999978542328"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "CIIT",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "445839742.46331596"
+      },
+      "after": {
+        "Market_Cap": "445839742.463316"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "FLYE",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.9700000286102295"
+      },
+      "after": {
+        "Open": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-06-12",
+      "ticker": "MASK",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "9.079999923706055"
+      },
+      "after": {
+        "Previous_Close": "9.079999923706056"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "11.171792984008789",
+        "Open": "11.359339714050293"
+      },
+      "after": {
+        "Previous_Close": "11.171792984008787",
+        "Open": "11.359339714050291"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "CCHH",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "10.149999618530273",
+        "Market_Cap": "114139995.81336975"
+      },
+      "after": {
+        "Open": "10.149999618530272",
+        "Market_Cap": "114139995.81336977"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "93503722117.61475"
+      },
+      "after": {
+        "Market_Cap": "93503722117.61476"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "ICON",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.9279999732971191",
+        "Close": "0.9100000262260437"
+      },
+      "after": {
+        "Open": "0.9279999732971193",
+        "Close": "0.9100000262260436"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "JZXN",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "1.2899999618530273",
+        "Market_Cap": "2059487.3820358515"
+      },
+      "after": {
+        "Low": "1.2899999618530271",
+        "Market_Cap": "2059487.382035852"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "CHAI",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "27.399999618530273",
+        "High": "43.599998474121094"
+      },
+      "after": {
+        "Previous_Close": "27.39999961853028",
+        "High": "43.59999847412109"
+      }
+    },
+    {
+      "date": "2026-06-11",
+      "ticker": "BQ",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "0.9049999713897705",
+        "Close": "1.2100000381469727"
+      },
+      "after": {
+        "Open": "0.9049999713897704",
+        "Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "DSY",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "9.579999923706055",
+        "High": "19.899999618530273"
+      },
+      "after": {
+        "Open": "9.579999923706056",
+        "High": "19.89999961853028"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "CTVA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "11.171792984008789"
+      },
+      "after": {
+        "Close": "11.171792984008787"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "CIIT",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "407842037.96331596"
+      },
+      "after": {
+        "Market_Cap": "407842037.963316"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "BGLC",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.9700000286102295"
+      },
+      "after": {
+        "Close": "1.9700000286102293"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "DAIC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.9299999475479126"
+      },
+      "after": {
+        "Previous_Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "GLE",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.600000381469727"
+      },
+      "after": {
+        "High": "9.600000381469728"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "IZM",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.9000000953674316"
+      },
+      "after": {
+        "Close": "3.900000095367432"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "ILAG",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.2899999618530273"
+      },
+      "after": {
+        "Close": "3.289999961853028"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "91516626748.65723"
+      },
+      "after": {
+        "Market_Cap": "91516626748.65724"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "HXHX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "10.600198745727539"
+      },
+      "after": {
+        "Open": "10.60019874572754"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "CNET",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "3529903.4602657557"
+      },
+      "after": {
+        "Market_Cap": "3529903.460265756"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "DOGZ",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9502000212669373"
+      },
+      "after": {
+        "Previous_Close": "0.9502000212669371"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "BIYA",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "12.100000381469727",
+        "Market_Cap": "121000003.81469727"
+      },
+      "after": {
+        "Close": "12.100000381469728",
+        "Market_Cap": "121000003.81469728"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "CUPR",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.9299999475479126"
+      },
+      "after": {
+        "Open": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-10",
+      "ticker": "CHR",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.9299999475479126"
+      },
+      "after": {
+        "Open": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "CCTG",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "9.579999923706055",
+        "High": "112.80000305175781"
+      },
+      "after": {
+        "Previous_Close": "9.579999923706056",
+        "High": "112.8000030517578"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "11.171792984008789",
+        "Market_Cap": "7564733745.2430725"
+      },
+      "after": {
+        "Low": "11.171792984008787",
+        "Market_Cap": "7564733745.243072"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "GMM",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "10.649999618530273"
+      },
+      "after": {
+        "Open": "10.649999618530272"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "EPSM",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "27547969.059224606"
+      },
+      "after": {
+        "Market_Cap": "27547969.05922461"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "ELPW",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "59.849998474121094"
+      },
+      "after": {
+        "Open": "59.84999847412109"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "DAIC",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.9299999475479126"
+      },
+      "after": {
+        "Close": "1.9299999475479128"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "DSS",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.41999998688697815"
+      },
+      "after": {
+        "Previous_Close": "0.4199999868869781"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "DXST",
+      "fields": [
+        "Open",
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "2.9000000953674316",
+        "Close": "3.4000000953674316",
+        "Market_Cap": "55250001.549720764"
+      },
+      "after": {
+        "Open": "2.900000095367432",
+        "Close": "3.400000095367432",
+        "Market_Cap": "55250001.54972077"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "EZGO",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "9.899999618530273"
+      },
+      "after": {
+        "High": "9.899999618530272"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "HIHO",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "3653514.6765366197"
+      },
+      "after": {
+        "Market_Cap": "3653514.67653662"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "ATHE",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.9200000762939453"
+      },
+      "after": {
+        "Previous_Close": "3.920000076293945"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "INDP",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "1.9299999475479126",
+        "Close": "2.0250000953674316"
+      },
+      "after": {
+        "Low": "1.9299999475479128",
+        "Close": "2.025000095367432"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "HXHX",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "11.640599250793457"
+      },
+      "after": {
+        "High": "11.640599250793455"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "DUO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.9070000052452087"
+      },
+      "after": {
+        "Close": "0.9070000052452089"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "BNAI",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "21.760000228881836"
+      },
+      "after": {
+        "Open": "21.76000022888184"
+      }
+    },
+    {
+      "date": "2026-06-09",
+      "ticker": "ITP",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "10.399999618530273"
+      },
+      "after": {
+        "Close": "10.399999618530272"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "FAC",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "11.899999618530273",
+        "Open": "12.329999923706055",
+        "Low": "9.649999618530273"
+      },
+      "after": {
+        "Previous_Close": "11.899999618530272",
+        "Open": "12.329999923706056",
+        "Low": "9.649999618530272"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "11.557389259338379",
+        "Open": "11.546887397766113"
+      },
+      "after": {
+        "Previous_Close": "11.55738925933838",
+        "Open": "11.546887397766112"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "BYAH",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "9.600000381469727"
+      },
+      "after": {
+        "Open": "9.600000381469728"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "ITOC",
+      "fields": [
+        "High",
+        "Low"
+      ],
+      "before": {
+        "High": "18.399999618530273",
+        "Low": "0.27799999713897705"
+      },
+      "after": {
+        "High": "18.39999961853028",
+        "Low": "0.277999997138977"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "EPSM",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "15991261.228930473"
+      },
+      "after": {
+        "Market_Cap": "15991261.228930471"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "LXEH",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.2100000381469727"
+      },
+      "after": {
+        "Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "IFBD",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9200000166893005",
+        "Close": "1.0399999618530273"
+      },
+      "after": {
+        "Previous_Close": "0.9200000166893004",
+        "Close": "1.0399999618530271"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "GMHS",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9390000104904175",
+        "Close": "0.9829999804496765"
+      },
+      "after": {
+        "Previous_Close": "0.9390000104904176",
+        "Close": "0.9829999804496764"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "CHOW",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.6600000858306885"
+      },
+      "after": {
+        "Previous_Close": "3.660000085830689"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "CLWT",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "11695451.510725021"
+      },
+      "after": {
+        "Market_Cap": "11695451.51072502"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "FRSX",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "196888186.04701412"
+      },
+      "after": {
+        "Market_Cap": "196888186.0470141"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "HUDI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "99407915.28224087"
+      },
+      "after": {
+        "Market_Cap": "99407915.28224088"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "GLXG",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1792000.0076293945"
+      },
+      "after": {
+        "Market_Cap": "1792000.0076293943"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "LHSW",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "31.871999740600586"
+      },
+      "after": {
+        "High": "31.871999740600582"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "JZXN",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "1.9600000381469727"
+      },
+      "after": {
+        "High": "1.9600000381469729"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "CCTG",
+      "fields": [
+        "Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Close": "9.579999923706055",
+        "Market_Cap": "110948374.11642075"
+      },
+      "after": {
+        "Close": "9.579999923706056",
+        "Market_Cap": "110948374.11642076"
+      }
+    },
+    {
+      "date": "2026-06-08",
+      "ticker": "FEBO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.9599999785423279"
+      },
+      "after": {
+        "Close": "0.959999978542328"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "CTVA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "11.557389259338379"
+      },
+      "after": {
+        "Close": "11.55738925933838"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "GMHS",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.9390000104904175"
+      },
+      "after": {
+        "Close": "0.9390000104904176"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "DAIC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.0399999618530273"
+      },
+      "after": {
+        "Previous_Close": "3.039999961853028"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "ELOG",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.2100000381469727"
+      },
+      "after": {
+        "Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "DSS",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.46799999475479126"
+      },
+      "after": {
+        "Open": "0.4679999947547912"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "BCDA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9200000166893005"
+      },
+      "after": {
+        "Previous_Close": "0.9200000166893004"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "GLXG",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "1.2899999618530273",
+        "Low": "0.9549999833106995"
+      },
+      "after": {
+        "Previous_Close": "1.2899999618530271",
+        "Low": "0.9549999833106996"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "BNAI",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "30.899999618530273"
+      },
+      "after": {
+        "High": "30.89999961853028"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "HXHX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "7.9145989418029785"
+      },
+      "after": {
+        "Open": "7.914598941802978"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "ticker": "BBCP",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "10.430000305175781"
+      },
+      "after": {
+        "Close": "10.43000030517578"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "186.90249633789062"
+      },
+      "after": {
+        "Previous_Close": "186.90249633789065"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "BGMS",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.0399999618530273"
+      },
+      "after": {
+        "Low": "1.0399999618530271"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "EDHL",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.6110000610351562"
+      },
+      "after": {
+        "Previous_Close": "2.611000061035156"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "CXAI",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.15919999778270721"
+      },
+      "after": {
+        "Low": "0.1591999977827072"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "IOTR",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.6600000858306885"
+      },
+      "after": {
+        "Open": "3.660000085830689"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "ACCL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "16374999.284744263"
+      },
+      "after": {
+        "Market_Cap": "16374999.284744265"
+      }
+    },
+    {
+      "date": "2026-06-04",
+      "ticker": "DXF",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "0.9100000262260437"
+      },
+      "after": {
+        "High": "0.9100000262260436"
+      }
+    },
+    {
+      "date": "2026-06-03",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "11.573892593383789"
+      },
+      "after": {
+        "Low": "11.573892593383787"
+      }
+    },
+    {
+      "date": "2026-06-03",
+      "ticker": "CRWD",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "186.90249633789062"
+      },
+      "after": {
+        "Close": "186.90249633789065"
+      }
+    },
+    {
+      "date": "2026-06-03",
+      "ticker": "DBGI",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "51.599998474121094"
+      },
+      "after": {
+        "High": "51.59999847412109"
+      }
+    },
+    {
+      "date": "2026-06-03",
+      "ticker": "ATPC",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.9700000286102295"
+      },
+      "after": {
+        "Previous_Close": "2.970000028610229"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "JTAI",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "518558.83775281906"
+      },
+      "after": {
+        "Market_Cap": "518558.8377528191"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "11.654913902282715",
+        "Open": "11.662416458129883"
+      },
+      "after": {
+        "Previous_Close": "11.654913902282717",
+        "Open": "11.662416458129885"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "195.54249572753906",
+        "Open": "191.21249389648438"
+      },
+      "after": {
+        "Previous_Close": "195.54249572753903",
+        "Open": "191.2124938964844"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "LASE",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9279999732971191"
+      },
+      "after": {
+        "Previous_Close": "0.9279999732971193"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "DXST",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "2.9700000286102295"
+      },
+      "after": {
+        "Open": "2.970000028610229"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "91013716256.71387"
+      },
+      "after": {
+        "Market_Cap": "91013716256.71388"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "ASTC",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "28.639999389648438"
+      },
+      "after": {
+        "Open": "28.63999938964844"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "GPUS",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "16272676.762634039"
+      },
+      "after": {
+        "Market_Cap": "16272676.76263404"
+      }
+    },
+    {
+      "date": "2026-06-02",
+      "ticker": "LEGN",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "25.510000228881836",
+        "Close": "36.279998779296875"
+      },
+      "after": {
+        "Previous_Close": "25.51000022888184",
+        "Close": "36.27999877929688"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "11.744935989379883",
+        "Low": "11.557389259338379",
+        "Close": "11.654913902282715"
+      },
+      "after": {
+        "Previous_Close": "11.744935989379885",
+        "Low": "11.55738925933838",
+        "Close": "11.654913902282717"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "CRWD",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "195.54249572753906"
+      },
+      "after": {
+        "Close": "195.54249572753903"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "FOFO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "2.9700000286102295"
+      },
+      "after": {
+        "Close": "2.970000028610229"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "CRE",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.2899999618530273"
+      },
+      "after": {
+        "Close": "3.289999961853028"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "LIQT",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.9700000286102295"
+      },
+      "after": {
+        "Open": "0.9700000286102296"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "JZXN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1682751.9419163465"
+      },
+      "after": {
+        "Market_Cap": "1682751.9419163463"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "MASK",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "14.319999694824219",
+        "Open": "21.639999389648438"
+      },
+      "after": {
+        "Previous_Close": "14.31999969482422",
+        "Open": "21.63999938964844"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "EQ",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "2.9000000953674316",
+        "Open": "2.9000000953674316"
+      },
+      "after": {
+        "Previous_Close": "2.900000095367432",
+        "Open": "2.900000095367432"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "EEIQ",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "3.2200000286102295"
+      },
+      "after": {
+        "Previous_Close": "3.220000028610229"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "DBGI",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "19.360000610351562"
+      },
+      "after": {
+        "Previous_Close": "19.36000061035156"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "FLNC",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "27.149999618530273"
+      },
+      "after": {
+        "Close": "27.14999961853028"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "CCTG",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.49300000071525574"
+      },
+      "after": {
+        "Low": "0.4930000007152557"
+      }
+    },
+    {
+      "date": "2026-06-01",
+      "ticker": "EWTX",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "40.599998474121094"
+      },
+      "after": {
+        "Open": "40.59999847412109"
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "ticker": "MNTN",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "183319039.22819132"
+      },
+      "after": {
+        "Market_Cap": "183319039.2281913"
+      }
+    },
+    {
+      "date": "2026-02-04",
+      "ticker": "SLAB",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "203.41000366210932"
+      },
+      "after": {
+        "Close": "203.4100036621093"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "204.53280639648438",
+        "Low": "198.19239807128906"
+      },
+      "after": {
+        "Previous_Close": "204.5328063964844",
+        "Low": "198.19239807128903"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "BUUU",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9330000281333923",
+        "Open": "0.9700000286102295",
+        "Close": "1.1490000486373901"
+      },
+      "after": {
+        "Previous_Close": "0.9330000281333924",
+        "Open": "0.9700000286102296",
+        "Close": "1.14900004863739"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "10.841710090637207"
+      },
+      "after": {
+        "Low": "10.841710090637209"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "IESC",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "184.52000427246094",
+        "Close": "190.14500427246094"
+      },
+      "after": {
+        "Low": "184.5200042724609",
+        "Close": "190.1450042724609"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "GCL",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "1.2100000381469727"
+      },
+      "after": {
+        "Open": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "ILAG",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "3.9100000858306885",
+        "Open": "3.9100000858306885"
+      },
+      "after": {
+        "Previous_Close": "3.910000085830689",
+        "Open": "3.910000085830689"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "AUID",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "23929856.815371513"
+      },
+      "after": {
+        "Market_Cap": "23929856.81537152"
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "ticker": "JZXN",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.2899999618530273"
+      },
+      "after": {
+        "Close": "1.2899999618530271"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "BKNG",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "202.00039672851562",
+        "Close": "204.53280639648438"
+      },
+      "after": {
+        "Low": "202.0003967285156",
+        "Close": "204.5328063964844"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "KLAC",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "22242045914.382935"
+      },
+      "after": {
+        "Market_Cap": "22242045914.38293"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "10.960240364074707"
+      },
+      "after": {
+        "Previous_Close": "10.960240364074709"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "ANL",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "3.4700000286102295",
+        "Open": "3.5399999618530273"
+      },
+      "after": {
+        "Previous_Close": "3.470000028610229",
+        "Open": "3.539999961853028"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "CRWD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "115.18499755859375"
+      },
+      "after": {
+        "Open": "115.18499755859376"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "GCTS",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9909999966621399"
+      },
+      "after": {
+        "Previous_Close": "0.99099999666214"
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "ticker": "IOTR",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "118502997.06459045"
+      },
+      "after": {
+        "Market_Cap": "118502997.06459044"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "10.952737808227539",
+        "Open": "10.952737808227539",
+        "Close": "10.960240364074707"
+      },
+      "after": {
+        "Previous_Close": "10.95273780822754",
+        "Open": "10.95273780822754",
+        "Close": "10.960240364074709"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "ticker": "CRWD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "119.86499786376953"
+      },
+      "after": {
+        "Open": "119.86499786376952"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "ticker": "KXIN",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "199.39500427246094"
+      },
+      "after": {
+        "Open": "199.3950042724609"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "ticker": "AUST",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "2.2200000286102295"
+      },
+      "after": {
+        "Previous_Close": "2.220000028610229"
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "ticker": "BATL",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "3.8299999237060547"
+      },
+      "after": {
+        "Open": "3.829999923706055"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "CTVA",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "10.894224166870117",
+        "Close": "10.952737808227539"
+      },
+      "after": {
+        "Open": "10.894224166870115",
+        "Close": "10.95273780822754"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "CVNA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "95.52400207519531"
+      },
+      "after": {
+        "Open": "95.52400207519533"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "CRWD",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "487.20001220703125"
+      },
+      "after": {
+        "High": "487.2000122070313"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "GITS",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "1.9500000476837158",
+        "Low": "1.9500000476837158"
+      },
+      "after": {
+        "Open": "1.950000047683716",
+        "Low": "1.950000047683716"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "HIND",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "2.6500000953674316"
+      },
+      "after": {
+        "Low": "2.650000095367432"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "IVF",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "38.599998474121094"
+      },
+      "after": {
+        "Open": "38.59999847412109"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "JZXN",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.7100000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.7100000381469729"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "ABOS",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "2.7200000286102295"
+      },
+      "after": {
+        "Close": "2.720000028610229"
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "ticker": "IOTR",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "108242994.61841583"
+      },
+      "after": {
+        "Market_Cap": "108242994.61841585"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "BKNG",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "204.55320739746094"
+      },
+      "after": {
+        "Open": "204.5532073974609"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "CTVA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "10.859715461730957"
+      },
+      "after": {
+        "Open": "10.859715461730955"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "BNAI",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "55.154998779296875",
+        "Low": "26.329999923706055"
+      },
+      "after": {
+        "Open": "55.15499877929688",
+        "Low": "26.32999992370605"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "113.12249755859375",
+        "Open": "113.49749755859375",
+        "Low": "113.12249755859375"
+      },
+      "after": {
+        "Previous_Close": "113.12249755859376",
+        "Open": "113.49749755859376",
+        "Low": "113.12249755859376"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "94059352523.80371"
+      },
+      "after": {
+        "Market_Cap": "94059352523.80373"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "GAUZ",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "37.599998474121094"
+      },
+      "after": {
+        "High": "37.59999847412109"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "ABOS",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "125992719.37861443"
+      },
+      "after": {
+        "Market_Cap": "125992719.37861444"
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "ticker": "LE",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "18.760000228881836"
+      },
+      "after": {
+        "Close": "18.76000022888184"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "BKNG",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "202.68960571289062",
+        "Low": "202.68960571289062"
+      },
+      "after": {
+        "Open": "202.68960571289065",
+        "Low": "202.68960571289065"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "10.703676223754883"
+      },
+      "after": {
+        "Low": "10.703676223754885"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "CVNA",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "95.69000244140625",
+        "Low": "92.48999786376953"
+      },
+      "after": {
+        "Previous_Close": "95.69000244140624",
+        "Low": "92.48999786376952"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "113.44249725341797",
+        "Close": "113.12249755859375"
+      },
+      "after": {
+        "Previous_Close": "113.44249725341795",
+        "Close": "113.12249755859376"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "CNEY",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "0.47600001096725464"
+      },
+      "after": {
+        "Open": "0.4760000109672546"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "91296106821.44165"
+      },
+      "after": {
+        "Market_Cap": "91296106821.44164"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "AUST",
+      "fields": [
+        "Previous_Close",
+        "High"
+      ],
+      "before": {
+        "Previous_Close": "1.9500000476837158",
+        "High": "3.9200000762939453"
+      },
+      "after": {
+        "Previous_Close": "1.950000047683716",
+        "High": "3.920000076293945"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "BATL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "21064400.169173956"
+      },
+      "after": {
+        "Market_Cap": "21064400.16917396"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "CRE",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.29109999537467957"
+      },
+      "after": {
+        "Low": "0.2910999953746795"
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "ticker": "JEM",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "0.17499999701976776",
+        "Close": "61.439998626708984"
+      },
+      "after": {
+        "Low": "0.1749999970197677",
+        "Close": "61.43999862670898"
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "ticker": "CTVA",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "10.783196449279785",
+        "Low": "10.696173667907715"
+      },
+      "after": {
+        "Open": "10.783196449279783",
+        "Low": "10.696173667907717"
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "ticker": "CVNA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "95.69000244140625"
+      },
+      "after": {
+        "Close": "95.69000244140624"
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "ticker": "CRWD",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "113.61250305175781",
+        "Close": "113.44249725341797"
+      },
+      "after": {
+        "Open": "113.6125030517578",
+        "Close": "113.44249725341795"
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "ticker": "ARBE",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "1.8300000429153442"
+      },
+      "after": {
+        "Close": "1.830000042915344"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "10.337583541870117",
+        "Open": "10.553638458251953"
+      },
+      "after": {
+        "Previous_Close": "10.337583541870115",
+        "Open": "10.553638458251951"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "110.68250274658203"
+      },
+      "after": {
+        "Previous_Close": "110.68250274658205"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "IMTE",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "0.9179999828338623"
+      },
+      "after": {
+        "Close": "0.9179999828338624"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "BOXL",
+      "fields": [
+        "Open",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Open": "13.079999923706055",
+        "High": "15.180000305175781",
+        "Close": "10.920000076293945"
+      },
+      "after": {
+        "Open": "13.079999923706056",
+        "High": "15.18000030517578",
+        "Close": "10.920000076293944"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "LSTA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "59.849998474121094"
+      },
+      "after": {
+        "Open": "59.84999847412109"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "BRLS",
+      "fields": [
+        "Previous_Close",
+        "Market_Cap"
+      ],
+      "before": {
+        "Previous_Close": "0.9800000190734863",
+        "Market_Cap": "25227089.078632593"
+      },
+      "after": {
+        "Previous_Close": "0.9800000190734864",
+        "Market_Cap": "25227089.0786326"
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "ticker": "LUCD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.2100000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.2100000381469729"
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "ticker": "BKNG",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "198.09759521484375"
+      },
+      "after": {
+        "Low": "198.0975952148437"
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "10.265565872192383",
+        "Close": "10.337583541870117"
+      },
+      "after": {
+        "Low": "10.265565872192385",
+        "Close": "10.337583541870115"
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "ticker": "IVF",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "257088175.67606354"
+      },
+      "after": {
+        "Market_Cap": "257088175.6760636"
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "ticker": "CRWD",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "110.05774688720703",
+        "Close": "110.68250274658203"
+      },
+      "after": {
+        "Low": "110.05774688720705",
+        "Close": "110.68250274658205"
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "ticker": "CNEY",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "0.49000000953674316"
+      },
+      "after": {
+        "Low": "0.4900000095367431"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "207.72239685058594",
+        "Open": "207.72239685058594"
+      },
+      "after": {
+        "Previous_Close": "207.722396850586",
+        "Open": "207.722396850586"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "CTVA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "10.426107406616211"
+      },
+      "after": {
+        "Open": "10.426107406616213"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "CRWD",
+      "fields": [
+        "High",
+        "Low"
+      ],
+      "before": {
+        "High": "459.70001220703125",
+        "Low": "110.90374755859375"
+      },
+      "after": {
+        "High": "459.7000122070313",
+        "Low": "110.90374755859376"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "APH",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "93351913130.95093"
+      },
+      "after": {
+        "Market_Cap": "93351913130.95091"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "BIYA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "45.099998474121094",
+        "Open": "61.099998474121094"
+      },
+      "after": {
+        "Previous_Close": "45.09999847412109",
+        "Open": "61.09999847412109"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "CGTL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1451999969.4824219"
+      },
+      "after": {
+        "Market_Cap": "1451999969.482422"
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "ticker": "DXF",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "1.7100000381469727"
+      },
+      "after": {
+        "Previous_Close": "1.7100000381469729"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "207.48080444335938",
+        "Close": "207.72239685058594"
+      },
+      "after": {
+        "Previous_Close": "207.4808044433593",
+        "Close": "207.722396850586"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "CTVA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "10.540135383605957"
+      },
+      "after": {
+        "Open": "10.540135383605955"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "CVNA",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "91.72200012207031",
+        "Open": "92.69999694824219"
+      },
+      "after": {
+        "Previous_Close": "91.72200012207033",
+        "Open": "92.6999969482422"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "115.17500305175781",
+        "Open": "115.98999786376953"
+      },
+      "after": {
+        "Previous_Close": "115.1750030517578",
+        "Open": "115.98999786376952"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "AUID",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "0.9929999709129333",
+        "Open": "1.9299999475479126",
+        "Close": "1.7100000381469727"
+      },
+      "after": {
+        "Previous_Close": "0.9929999709129332",
+        "Open": "1.9299999475479128",
+        "Close": "1.7100000381469729"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "CGTL",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "1143000030.5175781"
+      },
+      "after": {
+        "Market_Cap": "1143000030.517578"
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "ticker": "ELAB",
+      "fields": [
+        "Previous_Close",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "213.60000610351562",
+        "Close": "222.60000610351562"
+      },
+      "after": {
+        "Previous_Close": "213.6000061035156",
+        "Close": "222.6000061035156"
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "212.58839416503906",
+        "Open": "210.50120544433594",
+        "Close": "207.48080444335938"
+      },
+      "after": {
+        "Previous_Close": "212.58839416503903",
+        "Open": "210.501205444336",
+        "Close": "207.4808044433593"
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "ticker": "CVNA",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "93.49800109863281",
+        "Close": "91.72200012207031"
+      },
+      "after": {
+        "Open": "93.4980010986328",
+        "Close": "91.72200012207033"
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "ticker": "AMCR",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "44.099998474121094",
+        "Close": "44.099998474121094"
+      },
+      "after": {
+        "Open": "44.09999847412109",
+        "Close": "44.09999847412109"
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "117.00499725341797",
+        "Open": "116.44999694824219",
+        "Low": "112.94000244140625",
+        "Close": "115.17500305175781"
+      },
+      "after": {
+        "Previous_Close": "117.00499725341795",
+        "Open": "116.4499969482422",
+        "Low": "112.94000244140624",
+        "Close": "115.1750030517578"
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "ticker": "LFS",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "2.4700000286102295",
+        "Open": "2.4700000286102295",
+        "Close": "2.9700000286102295"
+      },
+      "after": {
+        "Previous_Close": "2.470000028610229",
+        "Open": "2.470000028610229",
+        "Close": "2.970000028610229"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "215.66079711914062",
+        "Low": "210.72079467773438",
+        "Close": "212.58839416503906"
+      },
+      "after": {
+        "Previous_Close": "215.66079711914065",
+        "Low": "210.7207946777344",
+        "Close": "212.58839416503903"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "10.289571762084961"
+      },
+      "after": {
+        "Low": "10.28957176208496"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "CVNA",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "94.39600372314453"
+      },
+      "after": {
+        "Open": "94.39600372314452"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "High",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "116.74749755859375",
+        "High": "476.54998779296875",
+        "Close": "117.00499725341797"
+      },
+      "after": {
+        "Previous_Close": "116.74749755859376",
+        "High": "476.5499877929688",
+        "Close": "117.00499725341795"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "BCTX",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "10.920000076293945"
+      },
+      "after": {
+        "Close": "10.920000076293944"
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "ticker": "IOTR",
+      "fields": [
+        "Open",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "3.2200000286102295",
+        "Market_Cap": "101830500.73385239"
+      },
+      "after": {
+        "Open": "3.220000028610229",
+        "Market_Cap": "101830500.7338524"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "BKNG",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "218.16799926757812",
+        "Close": "215.66079711914062"
+      },
+      "after": {
+        "Open": "218.16799926757807",
+        "Close": "215.66079711914065"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close",
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "10.300074577331543",
+        "Open": "10.289571762084961",
+        "Low": "10.192048072814941"
+      },
+      "after": {
+        "Previous_Close": "10.300074577331545",
+        "Open": "10.28957176208496",
+        "Low": "10.19204807281494"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "CVNA",
+      "fields": [
+        "Previous_Close",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "92.61799621582031",
+        "Low": "91.05999755859375"
+      },
+      "after": {
+        "Previous_Close": "92.61799621582033",
+        "Low": "91.05999755859376"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "CRWD",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "116.74749755859375"
+      },
+      "after": {
+        "Close": "116.74749755859376"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "LVLU",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "15.899999618530273",
+        "Close": "12.149999618530273"
+      },
+      "after": {
+        "High": "15.899999618530272",
+        "Close": "12.149999618530272"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "BDSX",
+      "fields": [
+        "High",
+        "Market_Cap"
+      ],
+      "before": {
+        "High": "9.829999923706055",
+        "Market_Cap": "64272690.673116684"
+      },
+      "after": {
+        "High": "9.829999923706056",
+        "Market_Cap": "64272690.67311669"
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "ticker": "ANAB",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "29.633333206176758",
+        "Market_Cap": "901339849.3931885"
+      },
+      "after": {
+        "Low": "29.63333320617676",
+        "Market_Cap": "901339849.3931884"
+      }
+    },
+    {
+      "date": "2026-01-09",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Low": "10.297074317932129",
+        "Close": "10.300074577331543"
+      },
+      "after": {
+        "Low": "10.297074317932127",
+        "Close": "10.300074577331545"
+      }
+    },
+    {
+      "date": "2026-01-09",
+      "ticker": "CVNA",
+      "fields": [
+        "High",
+        "Close"
+      ],
+      "before": {
+        "High": "466.15899658203125",
+        "Close": "92.61799621582031"
+      },
+      "after": {
+        "High": "466.1589965820313",
+        "Close": "92.61799621582033"
+      }
+    },
+    {
+      "date": "2026-01-09",
+      "ticker": "ICON",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "3.2200000286102295",
+        "Open": "3.6700000762939453"
+      },
+      "after": {
+        "Previous_Close": "3.220000028610229",
+        "Open": "3.670000076293945"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "CTVA",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "10.185296058654785"
+      },
+      "after": {
+        "Low": "10.185296058654783"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "CVNA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "90.15599822998047"
+      },
+      "after": {
+        "Previous_Close": "90.15599822998048"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "CRWD",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "119.55000305175781"
+      },
+      "after": {
+        "Open": "119.5500030517578"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "FLYX",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "433293901.14307404"
+      },
+      "after": {
+        "Market_Cap": "433293901.1430741"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "ICON",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "3.2200000286102295"
+      },
+      "after": {
+        "Close": "3.220000028610229"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "ANAB",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "30.139999389648438"
+      },
+      "after": {
+        "Previous_Close": "30.13999938964844"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "FBP",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "21.110000610351562"
+      },
+      "after": {
+        "Previous_Close": "21.11000061035156"
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "ticker": "ATRO",
+      "fields": [
+        "Open",
+        "Low"
+      ],
+      "before": {
+        "Open": "47.932960510253906",
+        "Low": "47.932960510253906"
+      },
+      "after": {
+        "Open": "47.93296051025391",
+        "Low": "47.93296051025391"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "CTVA",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "10.408102035522461"
+      },
+      "after": {
+        "Previous_Close": "10.40810203552246"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "CVNA",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "90.15599822998047"
+      },
+      "after": {
+        "Close": "90.15599822998048"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "High",
+        "Low"
+      ],
+      "before": {
+        "Previous_Close": "114.58000183105469",
+        "High": "486.54998779296875",
+        "Low": "115.57099914550781"
+      },
+      "after": {
+        "Previous_Close": "114.58000183105467",
+        "High": "486.5499877929688",
+        "Low": "115.5709991455078"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "AMOD",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "19.639999389648438",
+        "Open": "26.719999313354492"
+      },
+      "after": {
+        "Previous_Close": "19.63999938964844",
+        "Open": "26.71999931335449"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "IPSC",
+      "fields": [
+        "Open",
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Open": "0.9200000166893005",
+        "Low": "0.9200000166893005",
+        "Market_Cap": "112486092.97403455"
+      },
+      "after": {
+        "Open": "0.9200000166893004",
+        "Low": "0.9200000166893004",
+        "Market_Cap": "112486092.97403456"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "CDIO",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "2.7899999618530273"
+      },
+      "after": {
+        "Close": "2.789999961853028"
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "ticker": "GPUS",
+      "fields": [
+        "Market_Cap"
+      ],
+      "before": {
+        "Market_Cap": "25470276.525268078"
+      },
+      "after": {
+        "Market_Cap": "25470276.52526808"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "BKNG",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "210.84080505371094"
+      },
+      "after": {
+        "Low": "210.8408050537109"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "CTVA",
+      "fields": [
+        "Open",
+        "Close"
+      ],
+      "before": {
+        "Open": "10.157539367675781",
+        "Close": "10.408102035522461"
+      },
+      "after": {
+        "Open": "10.15753936767578",
+        "Close": "10.40810203552246"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close",
+        "Low",
+        "Close"
+      ],
+      "before": {
+        "Previous_Close": "114.13749694824219",
+        "Low": "112.82250213623047",
+        "Close": "114.58000183105469"
+      },
+      "after": {
+        "Previous_Close": "114.1374969482422",
+        "Low": "112.82250213623048",
+        "Close": "114.58000183105467"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "DRUG",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "119.80000305175781"
+      },
+      "after": {
+        "Open": "119.8000030517578"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "CRML",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "9.399999618530273"
+      },
+      "after": {
+        "Previous_Close": "9.399999618530272"
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "ticker": "AEVA",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "15.180000305175781",
+        "Market_Cap": "1055540729.1564941"
+      },
+      "after": {
+        "Low": "15.18000030517578",
+        "Market_Cap": "1055540729.156494"
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "ticker": "BKNG",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "212.92799377441406"
+      },
+      "after": {
+        "Previous_Close": "212.9279937744141"
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "ticker": "CTVA",
+      "fields": [
+        "Low",
+        "Market_Cap"
+      ],
+      "before": {
+        "Low": "10.009001731872559",
+        "Market_Cap": "6921198901.4902115"
+      },
+      "after": {
+        "Low": "10.00900173187256",
+        "Market_Cap": "6921198901.490212"
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "ticker": "CRWD",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "114.13749694824219"
+      },
+      "after": {
+        "Close": "114.1374969482422"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "BURU",
+      "fields": [
+        "High"
+      ],
+      "before": {
+        "High": "40.599998474121094"
+      },
+      "after": {
+        "High": "40.59999847412109"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "BKNG",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "212.92799377441406"
+      },
+      "after": {
+        "Close": "212.9279937744141"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "CRWD",
+      "fields": [
+        "Previous_Close"
+      ],
+      "before": {
+        "Previous_Close": "117.19000244140625"
+      },
+      "after": {
+        "Previous_Close": "117.19000244140624"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "IGR",
+      "fields": [
+        "Close"
+      ],
+      "before": {
+        "Close": "13.170000076293945"
+      },
+      "after": {
+        "Close": "13.170000076293944"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "CHOW",
+      "fields": [
+        "Open",
+        "High"
+      ],
+      "before": {
+        "Open": "10.600000381469727",
+        "High": "11.399999618530273"
+      },
+      "after": {
+        "Open": "10.600000381469728",
+        "High": "11.399999618530272"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "DXF",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "1.8200000524520874"
+      },
+      "after": {
+        "Low": "1.820000052452088"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "LILAK",
+      "fields": [
+        "Low"
+      ],
+      "before": {
+        "Low": "4.9626359939575195"
+      },
+      "after": {
+        "Low": "4.96263599395752"
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "ticker": "BVC",
+      "fields": [
+        "Previous_Close",
+        "Open"
+      ],
+      "before": {
+        "Previous_Close": "11.399999618530273",
+        "Open": "12.100000381469727"
+      },
+      "after": {
+        "Previous_Close": "11.399999618530272",
+        "Open": "12.100000381469728"
+      }
+    },
+    {
+      "date": "2025-11-24",
+      "ticker": "AEHL",
+      "fields": [
+        "Open"
+      ],
+      "before": {
+        "Open": "125.76000213623047"
+      },
+      "after": {
+        "Open": "125.76000213623048"
+      }
+    }
+  ],
+  "note": "Changes are limited to floating point representation at relative and absolute tolerance 1e-10; original canonical values retained without accepting corrections."
+}

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-03T16:25:53.497429+00:00",
-  "totalBytes": 119229406,
+  "generatedAt": "2026-12-03T16:30:52.504961+00:00",
+  "totalBytes": 120923458,
   "directories": {
-    "generated": 11427490,
+    "generated": 12601551,
     "hotkeys": 13678,
     "news": 3662092,
     "prices": 91398570,
     "reference": 764489,
     "research": 445294,
     "sec": 77390,
-    "spikes": 1147894,
+    "spikes": 1667885,
     "trades": 2980838,
     "updates": 5955204
   },
@@ -25,7 +25,7 @@
     "trades": 1312776,
     "journal": 41872,
     "sessionRisk": 794,
-    "spikeEvents": 1146314,
+    "spikeEvents": 1486236,
     "tickerProfiles": 555800,
     "dataCompleteness": 63709,
     "capitalHistory": 30045,
@@ -36,7 +36,7 @@
     "priceIndex": 56090,
     "queryManifest": 242362,
     "tradeIndex": 459227,
-    "spikeIndex": 3968133,
+    "spikeIndex": 5142194,
     "updatePacket": 9342,
     "hotkeysV14": 3648
   }
