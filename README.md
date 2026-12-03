@@ -5,24 +5,17 @@ and `python scripts/update_data.py run --limit 5`. See the
 [update workflow](data/updates/README.md) for persistent queues/cache, bounded
 review packets, reviewed promotion, SEC facts and cost-checked Databento jobs.
 
-[Abrir la web de Track Dashboard](https://FerranCap.github.io/track-dashboard/)
+## Aplicacion local para Windows
 
-Dashboard de trading para GitHub Pages. Construye `data/trades.json` desde los CSV de `data/trades/` en cada publicación.
+Abre el acceso directo `Track Dashboard` con doble clic, o ejecuta `Track Dashboard.bat`. Necesitas Python 3 y Microsoft Edge instalados. La aplicacion se abre en una ventana propia y lee los archivos de esta carpeta mediante un servidor disponible solo en este ordenador. Cierra la ventana para detenerlo. Si el puerto 8765 esta ocupado, cierra la otra instancia o libera ese puerto.
 
-## Instalación con GitHub Desktop
+Los cambios en los archivos locales se ven al volver a cargar la aplicacion; no necesitan un push. Haz commit y push para guardar una copia en GitHub. La publicacion en GitHub Pages ya no se ejecuta automaticamente al hacer push; el flujo manual anterior se conserva.
 
-1. Descarga el ZIP y descomprímelo.
-2. En GitHub Desktop, abre el repositorio `track-dashboard`: **Repository > Show in Explorer**.
-3. Copia **el contenido** de esta carpeta descomprimida en la carpeta del repositorio (la que ya contiene `.git`). No copies ni borres `.git`.
-4. Confirma que aparecen `.github/workflows/update-dashboard.yml`, `data/trades/*.csv`, `scripts/*.py`, `index.html`, `dashboard.js`, `styles.css`.
-5. En GitHub Desktop, revisa los cambios, escribe `Restore complete dashboard` y pulsa **Commit to main** y **Push origin**.
-6. En GitHub.com, abre **Settings > Pages > Build and deployment**, selecciona **Source: GitHub Actions**. Este proyecto despliega mediante Actions; **no uses Deploy from a branch**.
-7. En la pestaña **Actions**, comprueba la ejecución **Build and deploy Track Dashboard**. Si es la primera vez, puedes abrirla y pulsar **Run workflow**.
-8. Abre `https://FerranCap.github.io/track-dashboard/` y comprueba que muestra **Versión: 20261105-data-audit-6** y **Datos cargados**. Si hay un error, revisa la consola con F12.
+La aplicacion usa un perfil local de Edge independiente, guardado en `.cache/desktop-profile/`. Sus borradores y preferencias pertenecen a ese perfil, no al navegador habitual. Los datos canonicos siguen en `data/`. En Spikes se puede ajustar el maximo y el minimo de una vela de una fuente y guardar o restaurar la correccion. Las decisiones se guardan en `data/prices/chart-corrections.json`, separadas de los datos originales; por ahora se aplican solo en los graficos de comparacion de Spikes. Cada fuente tiene una version por ticker y sesion: V0.0 por defecto y V0.1 tras guardar una correccion o marcarla revisada. Si cambia la fuente, la revision queda pendiente. Las versiones disponibles se definen en `scripts/chart_corrections.py`.
 
-## Actualización diaria
+## Actualizacion diaria
 
-Copia los nuevos exportes CSV a `data/trades/`, confirma los cambios con GitHub Desktop y pulsa **Push origin**. La acción leerá los CSV y desplegará la web con el JSON generado. No edites `data/trades.json` a mano. También puedes ejecutar `python scripts/build_data.py` para regenerarlo localmente.
+Copia los nuevos exportes CSV a `data/trades/` y ejecuta los procesos de importacion y reconstruccion indicados en [AGENTS.md](AGENTS.md). No edites `data/trades.json` a mano. Los archivos regenerados se muestran localmente al recargar la aplicacion.
 
 ## Formatos y precisión
 

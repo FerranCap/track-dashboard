@@ -3,3 +3,5 @@
 __pycache__/
 data/updates/.lock
 data/updates/**/*.tmp
+.cache/desktop-profile/
+Track Dashboard.lnk

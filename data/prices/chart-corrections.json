@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "corrections": [
+    {
+      "symbol": "AEHL",
+      "date": "2026-11-30",
+      "source": "databento:XNAS.BASIC",
+      "time": 1796072760,
+      "original": {
+        "open": "18.51",
+        "high": "18.51",
+        "low": "13",
+        "close": "13"
+      },
+      "high": "13.9367",
+      "low": "13"
+    },
+    {
+      "symbol": "AMOD",
+      "date": "2026-12-02",
+      "source": "databento:DIRECT.BASIC3",
+      "time": 1796230380,
+      "original": {
+        "open": "0.4513",
+        "high": "0.6212",
+        "low": "0.4506",
+        "close": "0.455"
+      },
+      "high": "0.4661354",
+      "low": "0.4506"
+    },
+    {
+      "symbol": "GLAS",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "time": 1796157300,
+      "original": {
+        "open": "2.38",
+        "high": "2.39",
+        "low": "1.5",
+        "close": "2.371"
+      },
+      "high": "2.39",
+      "low": "2.348354"
+    },
+    {
+      "symbol": "OMH",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "time": 1796159340,
+      "original": {
+        "open": "10.9583",
+        "high": "13.532",
+        "low": "5.9735",
+        "close": "11.5307"
+      },
+      "high": "12.3452291",
+      "low": "10.3152608"
+    },
+    {
+      "symbol": "RETO",
+      "date": "2026-11-30",
+      "source": "databento:XNAS.BASIC",
+      "time": 1796073660,
+      "original": {
+        "open": "12.0005",
+        "high": "12.3",
+        "low": "9.395",
+        "close": "11.95"
+      },
+      "high": "12.3",
+      "low": "11.08571"
+    }
+  ],
+  "reviews": [
+    {
+      "symbol": "AEHL",
+      "date": "2026-11-30",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "f8c5916b347d5ddcc140d2df0bac92c7df99d79e1d5300f7c1d78bc12ac1a1d6",
+      "reviewedAt": "2026-12-03T18:58:12.846577+00:00"
+    },
+    {
+      "symbol": "AMOD",
+      "date": "2026-12-02",
+      "source": "databento:DIRECT.BASIC3",
+      "version": "V0.1",
+      "sourceSha256": "a822b3893604db095f83c3c61b0ae20063e970a396517092ef94729df6a675c5",
+      "reviewedAt": "2026-12-03T18:38:09.033617+00:00"
+    },
+    {
+      "symbol": "EZGO",
+      "date": "2026-12-02",
+      "source": "databento:DIRECT.BASIC3",
+      "version": "V0.1",
+      "sourceSha256": "854c4c00e111fe5ff1e9262fb9fc22093190f8bce97c58790b0bf880fcd59318",
+      "reviewedAt": "2026-12-03T18:39:22.411140+00:00"
+    },
+    {
+      "symbol": "GLAS",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "baf0c450dead752666295bf1e331becc94efb567a170bb31a8008f39ad0fd879",
+      "reviewedAt": "2026-12-03T18:50:19.774978+00:00"
+    },
+    {
+      "symbol": "OMH",
+      "date": "2026-12-01",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "fe352379f9d8c19f64519f1424ff814a732f04844f82025cf0c695c0ffd9933b",
+      "reviewedAt": "2026-12-03T18:51:04.389979+00:00"
+    },
+    {
+      "symbol": "RETO",
+      "date": "2026-11-30",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "47b9e583c917a20b6f78ec595f872e793b0d31004cc50357e0c9563a5957a7ae",
+      "reviewedAt": "2026-12-03T18:58:35.643576+00:00"
+    },
+    {
+      "symbol": "UK",
+      "date": "2026-12-02",
+      "source": "databento:DIRECT.BASIC3",
+      "version": "V0.1",
+      "sourceSha256": "05b9525a51dff10217d496ee745f9a30eca44909f83a0bfe25e574c1e86f8292",
+      "reviewedAt": "2026-12-03T18:39:25.643143+00:00"
+    }
+  ]
+}

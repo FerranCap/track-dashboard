@@ -49,32 +49,6 @@ function initializeWatchlist() {
   } catch {}
   const settingsPanel = document.querySelector('.watchlist-settings');
   const countrySetting = settingsPanel.querySelector('[data-similar-country]');
-  const priceSourceSetting = document.getElementById('watchlist-price-source');
-  fetchPriceFile('data/prices/index.json').then(index => {
-    const sources = new Map();
-    for (const sessions of Object.values(index.tickers || {})) for (const session of Object.values(sessions)) for (const source of session.sources || []) sources.set(source.id, source);
-    if (!sources.has(watchlistPriceSource)) sources.set(watchlistPriceSource, { id: watchlistPriceSource, label: watchlistPriceSource, dataset: '' });
-    priceSourceSetting.replaceChildren();
-    for (const source of sources.values()) {
-      const option = document.createElement('option');
-      option.value = source.id;
-      option.textContent = [source.label, source.dataset].filter(Boolean).join(' \u00b7 ');
-      priceSourceSetting.append(option);
-    }
-    priceSourceSetting.value = watchlistPriceSource;
-    priceSourceSetting.disabled = false;
-  }).catch(() => { priceSourceSetting.options[0].textContent = 'Fuentes no disponibles'; });
-  priceSourceSetting.addEventListener('change', () => {
-    watchlistPriceSource = priceSourceSetting.value;
-    try { localStorage.setItem('track-watchlist-price-source', watchlistPriceSource); } catch {}
-    for (const panel of body.querySelectorAll('.calendar-ticker-price')) {
-      panel.priceSourceOverride = null;
-      panel.priceResizeObserver?.disconnect();
-      panel.priceRequest = null;
-      if (panel.closest('details')?.open && panel.isConnected && panel.refreshWatchlistPrice) panel.refreshWatchlistPrice();
-    }
-  });
-
   countrySetting.checked = similaritySettings.country;
   for (const key of ['float', 'marketCap']) {
     settingsPanel.querySelector(`[data-similar-enabled="${key}"]`).checked = similaritySettings[key].enabled;
@@ -596,7 +570,7 @@ function initializeWatchlist() {
         });
         fetchPriceFile('data/prices/index.json').then(indexData => {
           if (!session.isConnected) return;
-          const sources = indexData.tickers?.[ticker]?.[sessionDate]?.sources || [];
+          const sources = SpikeReviewCalendar.selectSources(indexData.tickers?.[ticker]?.[sessionDate]?.sources);
           availability = sources.some(source => source.barCount === undefined || source.barCount > 0) ? 'available' : 'unavailable';
           summary.setAttribute('aria-disabled', String(availability !== 'available'));
           if (availability === 'unavailable') summary.title = 'Sin datos de precios para esta sesi\u00f3n';

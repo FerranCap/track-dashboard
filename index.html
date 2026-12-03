@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Track | Trading Statistics</title>
+  <link rel="icon" href="output/imagegen/track-study-icon-256.png" type="image/png" sizes="256x256">
   <!-- Research temporarily disabled.
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261203-spike-compare-2">
+  <link rel="stylesheet" href="styles.css?v=20261203-chart-proportions-11">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -147,7 +148,7 @@
 </section>
 <div class="intro">
 <div>
-<div class="page-title-row"><h1 id="page-title">General</h1><details class="watchlist-settings"><summary aria-label="Configuración de Watchlist" title="Configuración de Watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/><circle cx="12" cy="12" r="7.5"/></g></svg></summary><div class="watchlist-settings-panel"><h2>Fuente de los gráficos</h2><label class="watchlist-source-setting">Fuente <select id="watchlist-price-source" aria-label="Fuente de precios de Watchlist" disabled><option>Cargando fuentes...</option></select></label><h2>Tickers similares</h2><label><input type="checkbox" data-similar-country> Mismo país de constitución</label><fieldset><legend><label><input type="checkbox" data-similar-enabled="float"> Float</label></legend><label>Por debajo (%) <input type="number" min="0" max="100" step="1" data-similar-below="float"></label><label>Por encima (%) <input type="number" min="0" step="1" data-similar-above="float"></label></fieldset><fieldset><legend><label><input type="checkbox" data-similar-enabled="marketCap"> Capitalización</label></legend><label>Por debajo (%) <input type="number" min="0" max="100" step="1" data-similar-below="marketCap"></label><label>Por encima (%) <input type="number" min="0" step="1" data-similar-above="marketCap"></label></fieldset></div></details></div>
+<div class="page-title-row"><h1 id="page-title">General</h1><details class="watchlist-settings"><summary aria-label="Configuración de Watchlist" title="Configuración de Watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/><circle cx="12" cy="12" r="7.5"/></g></svg></summary><div class="watchlist-settings-panel"><h2>Tickers similares</h2><label><input type="checkbox" data-similar-country> Mismo país de constitución</label><fieldset><legend><label><input type="checkbox" data-similar-enabled="float"> Float</label></legend><label>Por debajo (%) <input type="number" min="0" max="100" step="1" data-similar-below="float"></label><label>Por encima (%) <input type="number" min="0" step="1" data-similar-above="float"></label></fieldset><fieldset><legend><label><input type="checkbox" data-similar-enabled="marketCap"> Capitalización</label></legend><label>Por debajo (%) <input type="number" min="0" max="100" step="1" data-similar-below="marketCap"></label><label>Por encima (%) <input type="number" min="0" step="1" data-similar-above="marketCap"></label></fieldset></div></details></div>
 <p id="page-description">
 </p>
 </div>
@@ -226,21 +227,8 @@
 </section>
 </div>
 <div id="view-spikes" class="view" aria-labelledby="page-title" hidden>
-<section class="section panel spike-chart-comparison">
-<div class="panel-head"><div><h2>Comparar gráficos</h2><small>Velas de un minuto y volumen por fuente · hora de Nueva York</small></div></div>
-<form id="spike-chart-form" class="spike-chart-controls">
-<label>Ticker<input id="spike-chart-ticker" list="spike-chart-tickers" required autocomplete="off" placeholder="Ej. TPST"><datalist id="spike-chart-tickers"></datalist></label>
-<label>Fecha<input id="spike-chart-date" type="date" required></label>
-<label>Desde<input id="spike-chart-start" type="time" aria-label="Hora inicial en Nueva York"></label>
-<label>Hasta<input id="spike-chart-end" type="time" aria-label="Hora final en Nueva York"></label>
-<button type="submit">Comparar</button>
-</form>
-<p class="mini-caption">Deja las horas vacías para ver toda la sesión. Las fuentes comparten escala de precio, volumen y tiempo; la serie combinada tiene cobertura sin verificar.</p>
-<p id="spike-chart-status" class="mini-caption" role="status">Introduce un ticker y una fecha para ver sus gráficos disponibles.</p>
-<div id="spike-chart-results" class="spike-chart-results"></div>
-</section>
 <section class="section panel">
-<div class="panel-head"><div><h2>Eventos spike</h2><small>Un evento por ticker y fecha. Los datos de mercado y capitalización proceden del registro fuente.</small></div><span id="spike-count" class="muted"></span></div>
+<div class="panel-head"><div><h2>Spikes</h2><small>Un evento por ticker y fecha. Los datos de mercado y capitalización proceden del registro fuente.</small></div><span id="spike-count" class="muted"></span></div>
 <div class="spike-filters">
 <label>Ticker<input id="spike-filter-ticker" type="search" placeholder="Ej. RETO"></label>
 <label>Desde<input id="spike-filter-from" type="date"></label>
@@ -254,6 +242,26 @@
 <div id="spike-summary" class="metrics four spike-summary"></div>
 <div class="table-wrap spike-table-wrap"><table id="spike-table"><thead><tr><th>Fecha</th><th>Ticker</th><th>Sesión</th><th class="number">Spike %</th><th class="number">Gap %</th><th class="number">Cierre %</th><th class="number">Volumen</th><th class="number">Cap. fuente</th><th>Trade</th></tr></thead><tbody id="spike-rows"></tbody></table></div>
 <div class="table-footer"><span id="spike-pagination-info"></span><div><button id="spike-prev" class="secondary" type="button">Anterior</button><button id="spike-next" class="secondary" type="button">Siguiente</button></div></div>
+</section>
+<section class="section panel spike-chart-comparison">
+<div class="panel-head"><div><h2>Revisión</h2></div></div>
+<div class="spike-review-calendar" aria-label="Calendario de revisiones">
+<div class="spike-review-calendar-header"><strong>Calendario de revisiones</strong><div><button id="spike-review-prev" class="secondary" type="button" aria-label="Mes anterior">&#8592;</button><select id="spike-review-month" aria-label="Mes de revisi&#243;n"></select><button id="spike-review-next" class="secondary" type="button" aria-label="Mes siguiente">&#8594;</button></div></div>
+<div id="spike-review-legend" class="spike-review-legend"></div>
+<div class="spike-review-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div id="spike-review-days" class="spike-review-days"></div>
+<p id="spike-review-status" class="mini-caption" role="status">Cargando calendario...</p>
+</div>
+<form id="spike-chart-form" class="spike-chart-controls">
+<label>Ticker<input id="spike-chart-ticker" list="spike-chart-tickers" required autocomplete="off" placeholder="Ej. TPST"><datalist id="spike-chart-tickers"></datalist></label>
+<label>Fecha<input id="spike-chart-date" type="date" required></label>
+<div id="spike-review-session" class="spike-review-session" role="group" aria-label="Tickers de la sesi&#243;n"></div>
+</form>
+<p id="spike-chart-status" class="mini-caption" role="status">Introduce un ticker y una fecha para ver sus gráficos disponibles.</p>
+<div id="spike-chart-tools" hidden>
+<div id="spike-chart-results" class="spike-chart-results"></div>
+<div class="spike-chart-zoom"><label>Intervalo visible <span id="spike-chart-range-label"></span></label><div class="spike-range-inputs"><input id="spike-range-start" type="range" min="0" max="1000" value="0" aria-label="Inicio del intervalo"><input id="spike-range-end" type="range" min="0" max="1000" value="1000" aria-label="Final del intervalo"></div></div>
+<div class="spike-correction"><strong>Corregir vela</strong><div class="spike-correction-controls"><label>Fuente<select id="spike-correction-source"></select></label><label>Minuto de Nueva York<input id="spike-correction-time" type="time"></label><button id="spike-correction-load" type="button">Seleccionar vela</button></div><div id="spike-correction-editor" hidden><p id="spike-correction-original" class="mini-caption"></p><p id="spike-correction-adjusted" class="mini-caption" aria-live="polite"></p><label>Máximo <input id="spike-correction-high" type="range" min="0" max="1000"><input id="spike-correction-high-value" type="number" step="any" min="0"></label><label>Mínimo <input id="spike-correction-low" type="range" min="0" max="1000"><input id="spike-correction-low-value" type="number" step="any" min="0"></label><div class="spike-correction-controls"><button id="spike-correction-save" type="button">Guardar corrección</button><button id="spike-correction-restore" type="button" class="secondary">Restaurar original</button></div></div><p id="spike-correction-status" class="mini-caption" role="status"></p></div></div>
 </section>
 <section id="spike-detail" class="section panel" hidden><div class="panel-head"><h2 id="spike-detail-title">Detalle del evento</h2><button id="spike-detail-close" class="secondary" type="button">Cerrar</button></div><div id="spike-detail-content"></div></section>
 </div>
@@ -852,16 +860,12 @@
 <div id="growth-projection-average-pnl-chart" class="chart"></div>
 </section>
 </div>
-    <footer>
-<span id="dataset-info">
-</span>
-<span>Versión: 20261106-news-date-fallback-31</span>
-</footer>
+
 </main>
 </div>
 <div id="data-tooltip" class="data-tooltip" role="tooltip" hidden></div>
 <script src="query-data.js?v=20261201-spikes-1" defer></script>
-<script src="trade-price-chart.js?v=20261203-four-feed" defer></script>
+<script src="trade-price-chart.js?v=20261203-chart-proportions-4" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
 <script src="consistency.js?v=20261115-pnl-colors-68" defer></script>
 <script src="duration.js?v=20261115-pnl-colors-68" defer></script>
@@ -878,13 +882,14 @@
 <script src="projection.js?v=20261117-average-size-2" defer></script>
 <script src="optimal.js?v=20261110-historical-r-66" defer></script>
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
-<script src="watchlist.js?v=20261203-spike-header-help" defer></script>
+<script src="watchlist.js?v=20261203-preferred-feed-1" defer></script>
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
 <script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
-<script src="spikes.js?v=20261203-four-feed" defer></script>
+<script src="spike-review-calendar.js?v=20261203-preferred-feed-8" defer></script>
+<script src="spikes.js?v=20261203-chart-proportions-18" defer></script>
 <script src="workspace.js?v=20261201-data-tab-1" defer>
 </script>
-<script src="dashboard.js?v=20261201-spikes-1" defer>
+<script src="dashboard.js?v=20261203-trade-marker-2" defer>
 </script>
 </body>
 </html>

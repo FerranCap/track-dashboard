@@ -306,9 +306,9 @@ async function loadData(options = {}){
     updateSecCapital(secCapitalPayload, next);
     updateDataCompleteness(completenessPayload, next);
     dataset=next;sessionRiskHistory=riskHistory;populateFilters(dataset.trades, Boolean(options.preserveFilters));
+    if (typeof renderSpikeReviewCalendar === 'function') renderSpikeReviewCalendar();
     $('search').value=previousSearch;
     $('last-updated').textContent=`Datos generados: ${new Date(next.generatedAt).toLocaleString('es-ES')}`;
-    $('dataset-info').textContent=`${next.tradeCount} trades · ${next.uniqueExecutionRows} ejecuciones únicas · ${next.sourceFiles.length} CSV Quant compatibles`;
     $('source-status').textContent='Datos cargados';
     if(next.unsupportedFiles.length||next.inconsistentIds){$('error').hidden=false;$('error').textContent=`Aviso: ${next.unsupportedFiles.length?`CSV de otro formato (no combinados): ${next.unsupportedFiles.join(', ')}. `:''}${next.inconsistentIds?`${next.inconsistentIds} IDs contradictorios entre exportaciones.`:''}`;}
     applyFilters();

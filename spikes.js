@@ -9,22 +9,156 @@ let spikeLoadGeneration = 0;
 let spikeEventsById = new Map();
 let spikeChartGeneration = 0;
 
+let spikeReviewIndex = null;
+let spikeReviewState = null;
+let spikeReviewModel = null;
+let spikeReviewMonth = null;
+
+function renderSpikeReviewCalendar() {
+  if (!spikeReviewModel || !spikeReviewMonth) return;
+  const {dates, versions, versionColors, latestVersion} = spikeReviewModel;
+  const [year, month] = spikeReviewMonth.split('-').map(Number);
+  const first = new Date(Date.UTC(year, month - 1, 1));
+  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const offset = (first.getUTCDay() + 6) % 7;
+  const selectedDate = $('spike-chart-date').value;
+  const months = Object.keys(dates).map(date => date.slice(0, 7)).concat(spikeReviewMonth).sort();
+  const [firstYear, firstMonth] = months[0].split('-').map(Number);
+  const [lastYear, lastMonth] = months[months.length - 1].split('-').map(Number);
+  const options = [];
+  for (let value = firstYear * 12 + firstMonth - 1; value <= lastYear * 12 + lastMonth - 1; value++) {
+    const optionYear = Math.floor(value / 12), optionMonth = String(value % 12 + 1).padStart(2, '0');
+    const optionValue = `${optionYear}-${optionMonth}`;
+    options.push(`<option value="${optionValue}"${optionValue === spikeReviewMonth ? ' selected' : ''}>${optionMonth}/${optionYear}</option>`);
+  }
+  $('spike-review-month').innerHTML = options.join('');
+  $('spike-review-legend').innerHTML = versions.map(version => `<span><i class="spike-review-swatch" style="--swatch:${versionColors[version]}"></i>${esc(version)}${version === latestVersion ? ' (última)' : ''}</span>`).join('') + '<span><i class="spike-review-swatch" style="--swatch:#7a8798"></i>Fuente cambiada · revisión pendiente</span>';
+  let html = '<span></span>'.repeat(offset);
+  for (let day = 1; day <= days; day++) {
+    const date = `${spikeReviewMonth}-${String(day).padStart(2, '0')}`;
+    const sessions = dates[date] || [];
+    const charts = sessions.flatMap(session => session.charts);
+    const shades = [...new Set(charts.map(chart => chart.color))];
+    const descriptions = [...new Set(charts.map(chart => chart.stale ? `${chart.version}, fuente cambiada` : chart.version))];
+    const colors = SpikeReviewCalendar.colorStops(charts);
+    const background = shades.length ? ` style="background:linear-gradient(to right,${colors})"` : '';
+    const title = sessions.length ? `${date}: ${sessions.length} sesiones · ${descriptions.join(', ')}` : `${date}: sin gráficos guardados`;
+    html += `<button type="button" data-review-date="${date}" aria-label="${esc(title)}" title="${esc(title)}" aria-pressed="${date === selectedDate}"${background}${sessions.length ? '' : ' disabled'}>${day}</button>`;
+  }
+  $('spike-review-days').innerHTML = html;
+  $('spike-review-status').textContent = '';
+  const sessions = dates[selectedDate] || [];
+  const selector = $('spike-review-session');
+  const currentTicker = $('spike-chart-ticker').value.trim().toUpperCase();
+  const traded = SpikeReviewCalendar.tradedTickers(dataset?.trades, selectedDate, tradePriceDate);
+  const legend = sessions.length && traded ? '<div class="spike-trade-legend"><span class="spike-trade-dot has-trades"></span> Con trade <span class="spike-trade-dot no-trades"></span> Sin trade</div>' : '';
+  selector.innerHTML = legend + sessions.map(session => {
+    const labels = [...new Set(session.charts.map(chart => chart.stale ? `${chart.version} pendiente` : chart.version))].join(', ');
+    const tradeStatus = traded ? (traded.has(session.ticker) ? 'Con trade' : 'Sin trade') : 'Trades no disponibles';
+    const dot = traded ? `<span class="spike-trade-dot ${traded.has(session.ticker) ? 'has-trades' : 'no-trades'}" aria-hidden="true"></span>` : '';
+    return `<button type="button" class="secondary" data-review-ticker="${esc(session.ticker)}" aria-pressed="${session.ticker === currentTicker}" aria-label="${esc(session.ticker)} · ${esc(labels)} · ${tradeStatus}" title="${tradeStatus}">${dot}${esc(session.ticker)} · ${esc(labels)}</button>`;
+  }).join('');
+}
+
+function setSpikeReviewState(state) {
+  if (!spikeReviewIndex || !Array.isArray(state.reviews) || !Array.isArray(state.versions) || !state.initialVersion) return;
+  spikeReviewState = state;
+  spikeReviewModel = SpikeReviewCalendar.build(spikeReviewIndex, state);
+  renderSpikeReviewCalendar();
+}
+
+async function loadSpikeReviewCalendar() {
+  try {
+    const [index, response] = await Promise.all([fetchPriceFile('data/prices/index.json'), fetch('/api/chart-corrections', {cache: 'no-store'})]);
+    if (!response.ok) throw new Error('Review state unavailable');
+    const state = await response.json();
+    spikeReviewIndex = index;
+    spikeReviewMonth = $('spike-chart-date').value.slice(0, 7) || new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit'}).format(new Date());
+    setSpikeReviewState(state);
+    if (!spikeReviewModel) throw new Error('Review state invalid');
+  } catch (error) {
+    $('spike-review-status').textContent = 'No se pudo cargar el calendario de versiones. Abre o reinicia la aplicación local.';
+    console.error('Spike review calendar:', error);
+  }
+}
+
+function initializeSpikeReviewCalendar() {
+  $('spike-review-month').addEventListener('change', event => {
+    spikeReviewMonth = event.target.value;
+    renderSpikeReviewCalendar();
+  });
+  for (const [id, delta] of [['spike-review-prev', -1], ['spike-review-next', 1]]) {
+    $(id).onclick = () => {
+      if (!spikeReviewMonth) return;
+      const [year, month] = spikeReviewMonth.split('-').map(Number);
+      spikeReviewMonth = new Date(Date.UTC(year, month - 1 + delta, 1)).toISOString().slice(0, 7);
+      renderSpikeReviewCalendar();
+    };
+  }
+  $('spike-review-days').onclick = event => {
+    const button = event.target.closest('[data-review-date]');
+    if (!button) return;
+    $('spike-chart-date').value = button.dataset.reviewDate;
+    $('spike-chart-ticker').value = '';
+    spikeChartGeneration++;
+    $('spike-chart-results').replaceChildren();
+    $('spike-chart-tools').hidden = true;
+    $('spike-chart-status').textContent = 'Selecciona un ticker para abrir la sesión.';
+    renderSpikeReviewCalendar();
+    $('spike-review-session').querySelector('button')?.focus();
+  };
+  $('spike-review-session').onclick = event => {
+    const button = event.target.closest('[data-review-ticker]');
+    if (!button) return;
+    $('spike-chart-ticker').value = button.dataset.reviewTicker;
+    renderSpikeReviewCalendar();
+    compareSpikeCharts();
+  };
+  $('spike-chart-date').addEventListener('change', event => {
+    if (event.target.value) spikeReviewMonth = event.target.value.slice(0, 7);
+    spikeChartGeneration++;
+    $('spike-chart-results').replaceChildren();
+    $('spike-chart-tools').hidden = true;
+    $('spike-chart-status').textContent = 'Selecciona un ticker para abrir la sesión.';
+    renderSpikeReviewCalendar();
+    if (event.target.value && $('spike-chart-ticker').value.trim()) compareSpikeCharts();
+  });
+  $('spike-chart-ticker').addEventListener('change', () => {
+    renderSpikeReviewCalendar();
+    compareSpikeCharts();
+  });
+  document.addEventListener('keydown', event => {
+    if ($('view-spikes').hidden || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    const target = event.target;
+    if (target instanceof Element && (target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])') || target.isContentEditable)) return;
+    const sessions = spikeReviewModel?.dates[$('spike-chart-date').value] || [];
+    const current = $('spike-chart-ticker').value.trim().toUpperCase();
+    const ticker = SpikeReviewCalendar.adjacentTicker(sessions, current, event.key === 'ArrowRight' ? 1 : -1);
+    if (!ticker) return;
+    event.preventDefault();
+    $('spike-chart-ticker').value = ticker;
+    renderSpikeReviewCalendar();
+    compareSpikeCharts();
+  });
+  loadSpikeReviewCalendar();
+}
+
+
 async function compareSpikeCharts() {
   const generation = ++spikeChartGeneration;
   const ticker = $('spike-chart-ticker').value.trim().toUpperCase();
   const date = $('spike-chart-date').value;
-  const start = $('spike-chart-start').value;
-  const end = $('spike-chart-end').value;
   const status = $('spike-chart-status');
   const host = $('spike-chart-results');
+  const tools = $('spike-chart-tools');
+  host.spikeResizeObserver?.disconnect();
+  tools.hidden = true;
   host.replaceChildren();
   if (!ticker || !date) { status.textContent = 'Introduce un ticker y una fecha.'; return; }
-  if (start && end && start >= end) { status.textContent = 'La hora final debe ser posterior a la inicial.'; return; }
   status.textContent = 'Cargando gráficos…';
   try {
     const index = await fetchPriceFile('data/prices/index.json');
-    if (generation !== spikeChartGeneration) return;
-    const sources = index.tickers?.[ticker]?.[date]?.sources || [];
+    const sources = SpikeReviewCalendar.selectSources(index.tickers?.[ticker]?.[date]?.sources);
     if (!sources.length) { status.textContent = `No hay gráficos guardados para ${ticker} el ${date}.`; return; }
     const results = await Promise.all(sources.map(async source => {
       try {
@@ -32,33 +166,193 @@ async function compareSpikeCharts() {
         if (data.symbol !== ticker || data.date !== date || data.dataset !== source.dataset || data.provider !== source.provider || data.interval !== '1m' || !Array.isArray(data.bars)) throw new Error('Invalid source');
         let previous = -Infinity;
         const bars = data.bars.map(bar => {
-          const item = {time: bar.time, volume: bar.volume, ...Object.fromEntries(['open', 'high', 'low', 'close'].map(key => [key, Number(bar[key])]))};
+          const original = Object.fromEntries(['open', 'high', 'low', 'close'].map(key => [key, String(bar[key])]));
+          const item = {time: bar.time, volume: bar.volume, original, ...Object.fromEntries(Object.entries(original).map(([key, value]) => [key, Number(value)]))};
           if (!Number.isInteger(item.time) || item.time % 60 || item.time <= previous || !Number.isSafeInteger(item.volume) || item.volume < 0 || !['open', 'high', 'low', 'close'].every(key => Number.isFinite(item[key]) && item[key] > 0) || item.low > Math.min(item.open, item.close) || item.high < Math.max(item.open, item.close)) throw new Error('Invalid bar');
           previous = item.time;
           return item;
-        }).filter(bar => {
-          const clock = tradePriceClock.format(new Date(bar.time * 1000));
-          return (!start || clock >= start) && (!end || clock < end);
         });
         return {source, bars};
       } catch (error) { return {source, error}; }
     }));
+    const allBars = results.flatMap(result => result.bars || []);
     if (generation !== spikeChartGeneration) return;
-    const bars = results.flatMap(result => result.bars || []);
-    if (!bars.length) { status.textContent = results.some(result => result.error) ? 'No se pudieron cargar las fuentes o no hay velas en ese intervalo.' : 'No hay velas en ese intervalo.'; return; }
-    const window = {start: Math.min(...bars.map(bar => bar.time)), end: Math.max(...bars.map(bar => bar.time)) + 60, intervals: []};
-    const scale = {minimum: Math.min(...bars.map(bar => bar.low)), maximum: Math.max(...bars.map(bar => bar.high)), maxVolume: Math.max(1, ...bars.map(bar => bar.volume))};
-    status.textContent = `${ticker} · ${date} · ${results.length} ${results.length === 1 ? 'fuente' : 'fuentes'} · horas de Nueva York`;
-    host.innerHTML = results.map(({source, bars: series, error}) => {
-      const title = `${ticker} · ${source.label} · ${date}`;
-      const chart = error ? '<p class="mini-caption">No se pudo cargar esta fuente.</p>' : !series.length ? '<p class="mini-caption">Sin velas en este intervalo.</p>' : priceChartSvg(series, window, [], title, [], 0, scale);
-      return `<article class="spike-chart-card"><h3>${esc(source.label)} · ${esc(source.dataset)}</h3><p class="mini-caption">${series ? `${integerFormat.format(series.length)} velas · Volumen ${integerFormat.format(series.reduce((sum, bar) => sum + bar.volume, 0))}` : 'Fuente no disponible'}${source.dataset === 'DIRECT.BASIC3' ? ' · Cobertura no verificada' : ''}</p>${chart}</article>`;
-    }).join('');
+    if (!allBars.length) { status.textContent = 'No hay velas disponibles en ese intervalo.'; return; }
+    let corrections = [], reviews = [];
+    let latestVersion = null, initialVersion = null;
+    let editable = false;
+    try {
+      const response = await fetch('/api/chart-corrections', {cache: 'no-store'});
+      if (!response.ok) throw new Error('Corrections unavailable');
+      const state = await response.json();
+      ({corrections, reviews, latestVersion, initialVersion} = state);
+      setSpikeReviewState(state);
+      if (!Array.isArray(corrections) || !Array.isArray(reviews) || !latestVersion || !initialVersion) throw new Error('Invalid corrections');
+      editable = true;
+    } catch { $('spike-correction-status').textContent = 'Abre la aplicación local para guardar correcciones.'; }
+    if (generation !== spikeChartGeneration) return;
+    const first = Math.min(...allBars.map(bar => bar.time));
+    const last = Math.max(...allBars.map(bar => bar.time)) + 60;
+    const lower = $('spike-range-start'), upper = $('spike-range-end');
+    lower.value = 0; upper.value = 1000;
+    const select = $('spike-correction-source');
+    select.innerHTML = results.filter(item => item.bars?.length).map(item => `<option value="${esc(item.source.id)}">${esc(item.source.label)} · ${esc(item.source.dataset)}</option>`).join('');
+    $('spike-correction-time').value = '';
+    $('spike-correction-editor').hidden = true;
+    $('spike-correction-load').disabled = !editable;
+    if (editable) $('spike-correction-status').textContent = 'Selecciona la fuente y el minuto que quieres corregir.';
+    tools.hidden = false;
+    status.textContent = '';
+    const matching = (record, source, bar) => record.symbol === ticker && record.date === date && record.source === source.id && record.time === bar.time;
+    const validOriginal = (record, bar) => ['open', 'high', 'low', 'close'].every(key => record.original?.[key] === bar.original[key]);
+    let selected = null;
+    let preview = null;
+    function draw() {
+      let low = Number(lower.value), high = Number(upper.value);
+      if (low >= high) { if (document.activeElement === lower) low = high - 1; else high = low + 1; lower.value = low; upper.value = high; }
+      const viewStart = first + (last - first) * low / 1000;
+      const viewEnd = first + (last - first) * high / 1000;
+      $('spike-chart-range-label').textContent = `${tradePriceClock.format(new Date(viewStart * 1000))} – ${tradePriceClock.format(new Date(viewEnd * 1000))} · Nueva York`;
+      const plotted = results.map(result => ({...result, visible: (result.bars || []).filter(bar => bar.time >= viewStart && bar.time < viewEnd).map(bar => {
+        const correction = corrections.find(item => matching(item, result.source, bar) && validOriginal(item, bar));
+        const change = selected && preview && selected.source.id === result.source.id && selected.bar.time === bar.time ? preview : correction;
+        return change ? SpikeReviewCalendar.correctedBar(bar, change) : bar;
+      })}));
+      const visible = plotted.flatMap(result => result.visible);
+      if (!visible.length) { host.innerHTML = '<p class="mini-caption">Sin velas en este intervalo.</p>'; return; }
+      const window = {start: viewStart, end: viewEnd, intervals: []};
+      const scale = {minimum: Math.min(...visible.map(bar => bar.low)), maximum: Math.max(...visible.map(bar => bar.high)), maxVolume: Math.max(1, ...visible.map(bar => bar.volume))};
+      host.innerHTML = plotted.map(({source, visible: series, error}) => {
+        const title = `${ticker} · ${source.label} · ${date}`;
+        const chart = error ? '<p class="mini-caption">No se pudo cargar esta fuente.</p>' : !series.length ? '<p class="mini-caption">Sin velas en este intervalo.</p>' : priceChartSvg(series, window, [], title, [], 0, scale, Math.max(1, Math.min(12, Math.max(5, Math.floor(host.clientWidth / 90)), Math.floor((viewEnd - viewStart) / 60))), {width: host.clientWidth - 20, height: globalThis.innerWidth <= 900 ? Math.max(260, Math.min(globalThis.innerHeight * .38, 400)) : Math.max(300, Math.min(globalThis.innerHeight * .42, 440))});
+        const saved = corrections.filter(item => item.symbol === ticker && item.date === date && item.source === source.id);
+        const sourceBars = results.find(item => item.source.id === source.id)?.bars || [];
+        const pending = saved.filter(item => { const bar = sourceBars.find(value => value.time === item.time); return bar && !validOriginal(item, bar); }).length;
+        const count = saved.length;
+        const review = reviews.find(item => item.symbol === ticker && item.date === date && item.source === source.id);
+        const version = editable ? (review?.version || initialVersion) : 'no disponible';
+        const versionDetail = review && !review.sourceCurrent ? ' · fuente modificada, revisión pendiente' : '';
+        return `<article class="spike-chart-card" data-source="${esc(source.id)}"><h3>${esc(ticker)} | ${esc(source.label)} · ${esc(source.dataset)}</h3><p class="mini-caption">${integerFormat.format(series.length)} velas visibles · Versión ${esc(version)}${versionDetail} · ${count} correcciones guardadas${pending ? ` · ${pending} pendientes de revisión` : ''}${source.dataset === 'DIRECT.BASIC3' ? ' · Cobertura no verificada' : ''}</p>${chart}</article>`;
+      }).join('');
+    }
+    lower.oninput = upper.oninput = draw;
+    $('spike-correction-load').onclick = () => {
+      const result = results.find(item => item.source.id === select.value);
+      const bar = result?.bars?.find(item => tradePriceClock.format(new Date(item.time * 1000)) === $('spike-correction-time').value);
+      if (!bar) { $('spike-correction-editor').hidden = true; selected = preview = null; $('spike-correction-status').textContent = 'No hay una vela para ese minuto y fuente en el intervalo cargado.'; draw(); return; }
+      selected = {source: result.source, bar};
+      const existing = corrections.find(item => matching(item, selected.source, bar));
+      const usable = existing && validOriginal(existing, bar);
+      preview = {high: usable ? existing.high : bar.original.high, low: usable ? existing.low : bar.original.low};
+      $('spike-correction-original').textContent = `Original: apertura ${bar.original.open} · máximo ${bar.original.high} · mínimo ${bar.original.low} · cierre ${bar.original.close}${existing && !usable ? ' · La fuente cambió; corrección pendiente de revisar.' : ''}`;
+      $('spike-correction-status').textContent = usable ? 'Corrección guardada; puedes modificarla o restaurarla.' : 'Ajusta los extremos y guarda para conservar el cambio.';
+      $('spike-correction-editor').hidden = false;
+      $('spike-correction-high-value').value = preview.high;
+      $('spike-correction-low-value').value = preview.low;
+      $('spike-correction-high-value').setCustomValidity('');
+      $('spike-correction-low-value').setCustomValidity('');
+      function refreshEditor() {
+        const high = Number(preview.high), low = Number(preview.low);
+        const upperLimit = Math.max(bar.high, high);
+        const lowerLimit = Math.min(bar.low, low);
+        $('spike-correction-high').value = upperLimit === low ? 1000 : 1000 * (high - low) / (upperLimit - low);
+        $('spike-correction-low').value = high === lowerLimit ? 0 : 1000 * (low - lowerLimit) / (high - lowerLimit);
+        const adjusted = SpikeReviewCalendar.correctedBar(bar, preview);
+        $('spike-correction-adjusted').textContent = `Ajustada: apertura ${adjusted.open} · máximo ${preview.high} · mínimo ${preview.low} · cierre ${adjusted.close}`;
+        draw();
+      }
+      for (const field of ['high', 'low']) {
+        const slider = $(`spike-correction-${field}`), input = $(`spike-correction-${field}-value`);
+        slider.oninput = () => {
+          const high = Number(preview.high), low = Number(preview.low);
+          const value = field === 'high' ? low + (Math.max(bar.high, high) - low) * Number(slider.value) / 1000 : Math.min(bar.low, low) + (high - Math.min(bar.low, low)) * Number(slider.value) / 1000;
+          input.value = String(Number(value.toPrecision(10)));
+          input.setCustomValidity('');
+          preview[field] = input.value;
+          refreshEditor();
+        };
+        input.oninput = () => {
+          const value = Number(input.value);
+          const valid = input.value !== '' && Number.isFinite(value) && value > 0 && (field === 'high' ? value >= Number(preview.low) : value <= Number(preview.high));
+          input.setCustomValidity(valid ? '' : 'El máximo debe ser mayor o igual que el mínimo, y ambos deben ser positivos.');
+          if (valid) { preview[field] = input.value; refreshEditor(); }
+        };
+      }
+      refreshEditor();
+    };
+    select.onchange = () => { selected = preview = null; $('spike-correction-editor').hidden = true; draw(); };
+    $('spike-correction-time').onchange = select.onchange;
+    async function persist(restore) {
+      if (!selected) return;
+      if (!restore && (!$('spike-correction-high-value').reportValidity() || !$('spike-correction-low-value').reportValidity())) return;
+      const payload = {symbol: ticker, date, source: selected.source.id, time: selected.bar.time, original: selected.bar.original, ...preview, restore};
+      try {
+        const response = await fetch('/api/chart-corrections', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
+        ({corrections, reviews, latestVersion, initialVersion} = result);
+        setSpikeReviewState(result);
+        $('spike-correction-load').click();
+        $('spike-correction-status').textContent = restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.';
+        draw();
+      } catch (error) { $('spike-correction-status').textContent = `No se guardó: ${error.message}`; }
+    }
+    if (host.spikeWheelHandler) host.removeEventListener('wheel', host.spikeWheelHandler);
+    host.spikeWheelHandler = event => {
+      const svg = event.target.closest('.trade-candle-svg');
+      if (!svg || !event.deltaY) return;
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const point = svg.createSVGPoint();
+      point.x = event.clientX;
+      point.y = event.clientY;
+      const x = point.matrixTransform(matrix.inverse()).x;
+      const left = Number(svg.dataset.plotLeft), right = Number(svg.dataset.plotRight);
+      if (!Number.isFinite(x) || !Number.isFinite(left) || !Number.isFinite(right) || right <= left || x < left || x > right) return;
+      const range = SpikeReviewCalendar.zoomRange(Number(lower.value), Number(upper.value), (x - left) / (right - left), event.deltaY, 120000 / (last - first));
+      if (!range) return;
+      event.preventDefault();
+      lower.value = Math.round(range[0]);
+      upper.value = Math.round(range[1]);
+      draw();
+    };
+    host.addEventListener('wheel', host.spikeWheelHandler, {passive: false});
+    host.onclick = event => {
+      const svg = event.target.closest('.trade-candle-svg');
+      const card = svg?.closest('.spike-chart-card');
+      if (!svg || !card || !editable) return;
+      const point = svg.createSVGPoint();
+      point.x = event.clientX;
+      point.y = event.clientY;
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const x = point.matrixTransform(matrix.inverse()).x;
+      const timestamp = SpikeReviewCalendar.minuteAtPosition(x, Number(svg.dataset.plotLeft), Number(svg.dataset.plotRight), Number(svg.dataset.timeStart), Number(svg.dataset.timeEnd));
+      if (timestamp === null) return;
+      select.value = card.dataset.source;
+      $('spike-correction-time').value = tradePriceClock.format(new Date(timestamp * 1000));
+      $('spike-correction-load').click();
+    };
+    let chartWidth = host.clientWidth, viewportHeight = globalThis.innerHeight;
+    host.spikeResizeObserver = new ResizeObserver(() => {
+      if (host.clientWidth !== chartWidth || globalThis.innerHeight !== viewportHeight) {
+        chartWidth = host.clientWidth;
+        viewportHeight = globalThis.innerHeight;
+        if (host.clientWidth) draw();
+      }
+    });
+    host.spikeResizeObserver.observe(host);
+    $('spike-correction-save').onclick = () => persist(false);
+    $('spike-correction-restore').onclick = () => {
+      if (selected && window.confirm('\u00bfSeguro que quieres restaurar la vela original?')) persist(true);
+    };
+    draw();
   } catch (error) {
     if (generation === spikeChartGeneration) status.textContent = 'No se pudo cargar el índice de precios.';
     console.error('Spike chart comparison:', error);
   }
 }
+
 
 const spikeCompletenessFields = [
   ['previousClose', 'Cierre previo'], ['open', 'Open'], ['high', 'High'], ['low', 'Low'], ['close', 'Close'],
@@ -286,6 +580,7 @@ function ensureSpikeCompleteness() {
 }
 
 function initializeSpikes() {
+  initializeSpikeReviewCalendar();
   $('spike-chart-form').addEventListener('submit', event => { event.preventDefault(); compareSpikeCharts(); });
   $('spike-chart-ticker').addEventListener('focus', async () => {
     try {

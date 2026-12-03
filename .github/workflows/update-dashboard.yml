@@ -1,45 +1,6 @@
 name: Build and deploy Track Dashboard
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'data/**'
-      - '!data/research/**'
-      - '!data/updates/**'
-      - '!data/prices/raw/**'
-      - '!data/prices/bars/**'
-      - '!data/prices/quotes/**'
-      - 'scripts/**'
-      - '.github/workflows/update-dashboard.yml'
-      - 'index.html'
-      - 'dashboard.js'
-      - 'spikes.js'
-      - 'query-data.js'
-      - 'workspace.js'
-      - 'watchlist.js'
-      - 'watchlist-similar.js'
-      - 'journal.js'
-      - 'journal.css'
-      - 'hotkeys.js'
-      - 'hotkeys.css'
-      - 'projection.js'
-      - 'optimal.js'
-      - 'swing.js'
-      - 'news.js'
-      - 'sec-capital.js'
-      - 'data-completeness.js'
-      - 'filters.js'
-      - 'date-fields.js'
-      - 'data-architecture.js'
-      - 'help.js'
-      - 'table-sort.js'
-      - 'consistency.js'
-      - 'calendar.js'
-      - 'trade-price-chart.js'
-      - 'duration.js'
-      - 'studies.js'
-      - 'styles.css'
   workflow_dispatch:
 
 permissions:

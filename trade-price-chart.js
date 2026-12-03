@@ -83,9 +83,9 @@ function tradePriceFills(payload, trade) {
   return { complete: entry.complete && fills.length === entry.fills.length, fills };
 }
 
-function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null) {
+function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null) {
   const compact = compactWidth > 0;
-  const width = compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : 107, right = width - (compact ? 20 : 42);
+  const width = dimensions ? Math.max(300, Math.round(dimensions.width)) : compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : dimensions ? 70 : 107, right = width - (compact ? 20 : dimensions ? 20 : 42);
   const x = time => left + (time - window.start) / (window.end - window.start) * (right - left);
   const lanes = [];
   const labels = trades.map(trade => {
@@ -101,7 +101,9 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
   });
   const laneHeight = compact ? 13 : 26;
   const offset = lanes.length * laneHeight;
-  const height = (compact ? 350 : 500) + offset, top = (compact ? 14 : 36) + offset, bottom = (compact ? 238 : 360) + offset, volumeTop = (compact ? 255 : 385) + offset, volumeBottom = (compact ? 320 : 450) + offset;
+  const verticalScale = dimensions ? Math.max(200, dimensions.height) / 500 : 1;
+  const height = dimensions ? Math.max(200, dimensions.height) : (compact ? 350 : 500) + offset;
+  const top = ((compact ? 14 : 36) + offset) * verticalScale, bottom = ((compact ? 238 : 360) + offset) * verticalScale, volumeTop = ((compact ? 255 : 385) + offset) * verticalScale, volumeBottom = ((compact ? 320 : 450) + offset) * verticalScale;
   const prices = [...bars.flatMap(bar => [bar.low, bar.high]), ...fills.map(fill => Number(fill.price))];
   const minimum = sharedScale?.minimum ?? Math.min(...prices), maximum = sharedScale?.maximum ?? Math.max(...prices);
   const padding = Math.max((maximum - minimum) * .15, maximum * .001, .00001);
@@ -111,7 +113,7 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
   const price = value => new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const clock = time => tradePriceClock.format(new Date(time * 1000));
   const maxVolume = sharedScale?.maxVolume ?? Math.max(1, ...bars.map(bar => bar.volume));
-  let svg = `<svg class="trade-candle-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><rect x="${left}" y="${top}" width="${right-left}" height="${volumeBottom-top}" fill="#101b2b"/>`;
+  let svg = `<svg class="trade-candle-svg" data-plot-left="${left}" data-plot-right="${right}" data-time-start="${window.start}" data-time-end="${window.end}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><rect x="${left}" y="${top}" width="${right-left}" height="${volumeBottom-top}" fill="#101b2b"/>`;
   for (const item of labels) {
     const color = item.trade.pnl > 0 ? '#36d49b' : item.trade.pnl < 0 ? '#ff8190' : '#a6b9ce';
     svg += `<text class="trade-pnl-label" x="${item.center}" y="${top - 8 - item.lane * laneHeight}" text-anchor="middle" fill="${color}" font-size="21"><title>${esc(`Resultado del trade: ${item.label}`)}</title>${esc(item.label)}</text>`;
@@ -121,15 +123,15 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
     const value = low + (high - low) * i / 4;
     svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="17" y="${y(value)+7}" text-anchor="start" fill="#a6b9ce" font-size="21">${price(value)}</text>`;
   }
-  for (let i = 0; i <= 5; i++) {
-    const time = window.start + (window.end - window.start) * i / 5;
-    svg += `<text x="${x(time)}" y="${(compact ? 340 : 480) + offset}" text-anchor="${i===0?'start':i===5?'end':'middle'}" fill="#a6b9ce" font-size="21">${clock(time)}</text>`;
+  for (let i = 0; i <= timeTickCount; i++) {
+    const time = window.start + (window.end - window.start) * i / timeTickCount;
+    svg += `<text x="${x(time)}" y="${((compact ? 340 : 480) + offset) * verticalScale}" text-anchor="${i===0?'start':i===timeTickCount?'end':'middle'}" fill="#a6b9ce" font-size="21">${clock(time)}</text>`;
   }
   for (const bar of bars) {
     const cx = x(bar.time + 30), color = bar.close >= bar.open ? '#36d49b' : '#ff6c81';
     const tip = `${clock(bar.time)} NY · O ${price(bar.open)} · H ${price(bar.high)} · L ${price(bar.low)} · C ${price(bar.close)} · Vol ${bar.volume.toLocaleString('es-ES')}`;
     const volumeHeight = bar.volume / maxVolume * (volumeBottom-volumeTop);
-    svg += `<g><title>${esc(tip)}</title><line x1="${cx}" x2="${cx}" y1="${y(bar.high)}" y2="${y(bar.low)}" stroke="${color}" stroke-width="1.3"/><rect x="${cx-candleWidth/2}" y="${Math.min(y(bar.open),y(bar.close))}" width="${candleWidth}" height="${Math.max(1.3,Math.abs(y(bar.open)-y(bar.close)))}" fill="${color}"/><rect x="${cx-candleWidth/2}" y="${volumeBottom-volumeHeight}" width="${candleWidth}" height="${Math.max(.5,volumeHeight)}" fill="${color}" opacity=".5"/></g>`;
+    svg += `<g data-price-time="${bar.time}"><title>${esc(tip)}</title><line x1="${cx}" x2="${cx}" y1="${y(bar.high)}" y2="${y(bar.low)}" stroke="${color}" stroke-width="1.3"/><rect x="${cx-candleWidth/2}" y="${Math.min(y(bar.open),y(bar.close))}" width="${candleWidth}" height="${Math.max(1.3,Math.abs(y(bar.open)-y(bar.close)))}" fill="${color}"/><rect x="${cx-candleWidth/2}" y="${volumeBottom-volumeHeight}" width="${candleWidth}" height="${Math.max(.5,volumeHeight)}" fill="${color}" opacity=".5"/></g>`;
   }
   for (const interval of window.intervals) for (const [time, color] of [[interval.opened, '#f6c66b'], [interval.closed, '#87b8ff']]) svg += `<line x1="${x(time)}" x2="${x(time)}" y1="${top}" y2="${volumeBottom}" stroke="${color}" stroke-dasharray="4 5" opacity=".65"/>`;
   for (const fill of fills) {
@@ -170,13 +172,13 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     if (!current()) return;
     if (index.schemaVersion !== 1 || index.interval !== '1m') throw new Error('Invalid price index');
     const session = index.tickers?.[symbol]?.[date];
-    const sources = (session?.sources || []).filter(source => !spikeEvent || source.dataset === 'XNAS.BASIC');
+    const sources = SpikeReviewCalendar.selectSources(session?.sources);
     if (!sources.length) {
       select.innerHTML = '<option>Sin fuentes disponibles</option>';
       status.textContent = 'No hay velas de un minuto guardadas para esta sesión.';
       return;
     }
-    const preferredSource = spikeEvent ? 'databento:XNAS.BASIC' : (panel.priceSourceOverride || watchlistPriceSource);
+    const preferredSource = panel.priceSourceOverride || watchlistPriceSource;
     let sourceId = preferredSource;
     if (!sources.some(source => source.id === sourceId)) sourceId = sources[0].id;
     select.innerHTML = sources.map(source => `<option value="${esc(source.id)}"${source.id === sourceId ? ' selected' : ''}>${esc(source.label)} · ${esc(source.dataset)}</option>`).join('');
@@ -316,7 +318,7 @@ async function renderCalendarTradeChart(rows = tradePriceRows) {
       if (priceIndex.schemaVersion !== 1 || priceIndex.interval !== '1m') throw new Error('Invalid price index');
       const dates = [...new Set(trades.map(tradePriceDate))];
       const sessions = dates.map(date => priceIndex.tickers?.[symbol]?.[date]);
-      const sources = (sessions[0]?.sources || []).filter(source => sessions.every(session => session?.sources?.some(item => item.id === source.id)));
+      const sources = SpikeReviewCalendar.selectSources(sessions[0]?.sources).filter(source => sessions.every(session => SpikeReviewCalendar.selectSources(session?.sources).some(item => item.id === source.id)));
       if (!sources.length) {
         select.innerHTML = '<option>Sin fuentes disponibles</option>';
         status.textContent = `No hay velas de 1 minuto guardadas para todos los trades de ${symbol} de este día.`;
