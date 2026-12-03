@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.ITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "fba360c25a40f48f3ef61e88c4fda5744c514ba4045e44241fc9662788b0e91d",
+  "recordCount": 15962,
+  "estimatedCostUsd": "0.00428134203",
+  "downloadedAt": "2026-12-03T13:07:38.796325+00:00"
+}

@@ -32,7 +32,8 @@ data/prices/
   and dated symbol mappings, requested and observed ranges, session timezone,
   session hours, price units, adjustment basis and known gaps or limitations.
 - `chart.json`: reusable browser series with UTC epoch seconds and USD prices
-  serialized as decimal strings. Sources are never combined.
+  serialized as decimal strings. Venue sources remain separate; the explicitly
+  requested `DIRECT.BASIC3` series combines the four approved sources.
 - `executions.json`: deduplicated original CSV fills keyed by trade ID, with exact
   opening/closing timestamps to reject stale trade corrections. It contains no
   account identifiers and does not change trade accounting.
@@ -71,3 +72,23 @@ Local additions require a commit and push to be available on another computer.
 Large historical downloads may require Git LFS; it has not been configured by
 creating this directory. Do not publish raw downloads automatically through the
 website deployment.
+
+## Direct-feed reconstruction
+
+`scripts/high_quality_prices.py` quotes all missing `trades` datasets for one
+New York calendar day, then downloads only with `--execute-download` and an
+explicit total cost ceiling. Original DBN files and SHA-256 manifests are stored
+per dataset; existing validated one-minute bars cannot supply trade-level data.
+The derived `DIRECT.BASIC3` manifest records per-source counts, selected and
+excluded publishers, zero-quantity exclusions and known limitations. Run the
+chart, completeness and query builders and checks after this workflow.
+
+The output is an unverified direct-feed reconstruction, not official SIP data.
+The current series combines full Nasdaq Basic with ARCX.PILLAR, XNYS.PILLAR
+and EDGX.PITCH for traded sessions. Spike-only sessions use XNAS.BASIC bars.
+Earlier downloads remain archived and are excluded from the website index.
+Other venues and FINRA/NYSE TRF are absent from DIRECT.BASIC3. Event-time aggregation uses deterministic
+tie-breaking. Source timestamp semantics, missing trades, late corrections, trade
+conditions and zero-quantity events require independent review. An empty feed
+does not establish complete coverage. Symbols with venue-specific suffixes are
+rejected until their dated mappings have been reviewed.

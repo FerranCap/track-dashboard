@@ -4,8 +4,9 @@ const tradePriceCache = new Map();
 const tradePriceClock = new Intl.DateTimeFormat('es-ES', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 let tradePriceRequest = 0;
 const tradePriceSources = new Map();
-let watchlistPriceSource = 'databento:XNAS.BASIC';
+let watchlistPriceSource = 'databento:DIRECT.BASIC3';
 try { watchlistPriceSource = localStorage.getItem('track-watchlist-price-source') || watchlistPriceSource; } catch {}
+if (!['databento:DIRECT.BASIC3', 'databento:XNAS.BASIC'].includes(watchlistPriceSource)) watchlistPriceSource = 'databento:DIRECT.BASIC3';
 const tradePriceMargin = 15;
 let tradePriceRows = [];
 
@@ -82,7 +83,7 @@ function tradePriceFills(payload, trade) {
   return { complete: entry.complete && fills.length === entry.fills.length, fills };
 }
 
-function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0) {
+function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null) {
   const compact = compactWidth > 0;
   const width = compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : 107, right = width - (compact ? 20 : 42);
   const x = time => left + (time - window.start) / (window.end - window.start) * (right - left);
@@ -102,14 +103,14 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
   const offset = lanes.length * laneHeight;
   const height = (compact ? 350 : 500) + offset, top = (compact ? 14 : 36) + offset, bottom = (compact ? 238 : 360) + offset, volumeTop = (compact ? 255 : 385) + offset, volumeBottom = (compact ? 320 : 450) + offset;
   const prices = [...bars.flatMap(bar => [bar.low, bar.high]), ...fills.map(fill => Number(fill.price))];
-  const minimum = Math.min(...prices), maximum = Math.max(...prices);
+  const minimum = sharedScale?.minimum ?? Math.min(...prices), maximum = sharedScale?.maximum ?? Math.max(...prices);
   const padding = Math.max((maximum - minimum) * .15, maximum * .001, .00001);
   const low = minimum - padding, high = maximum + padding;
   const y = price => bottom - (price - low) / (high - low) * (bottom - top);
   const candleWidth = Math.min(18, (right - left) / ((window.end - window.start) / 60) * .68);
   const price = value => new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const clock = time => tradePriceClock.format(new Date(time * 1000));
-  const maxVolume = Math.max(1, ...bars.map(bar => bar.volume));
+  const maxVolume = sharedScale?.maxVolume ?? Math.max(1, ...bars.map(bar => bar.volume));
   let svg = `<svg class="trade-candle-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><rect x="${left}" y="${top}" width="${right-left}" height="${volumeBottom-top}" fill="#101b2b"/>`;
   for (const item of labels) {
     const color = item.trade.pnl > 0 ? '#36d49b' : item.trade.pnl < 0 ? '#ff8190' : '#a6b9ce';
@@ -169,13 +170,13 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     if (!current()) return;
     if (index.schemaVersion !== 1 || index.interval !== '1m') throw new Error('Invalid price index');
     const session = index.tickers?.[symbol]?.[date];
-    const sources = session?.sources || [];
+    const sources = (session?.sources || []).filter(source => !spikeEvent || source.dataset === 'XNAS.BASIC');
     if (!sources.length) {
       select.innerHTML = '<option>Sin fuentes disponibles</option>';
       status.textContent = 'No hay velas de un minuto guardadas para esta sesión.';
       return;
     }
-    const preferredSource = panel.priceSourceOverride || watchlistPriceSource;
+    const preferredSource = spikeEvent ? 'databento:XNAS.BASIC' : (panel.priceSourceOverride || watchlistPriceSource);
     let sourceId = preferredSource;
     if (!sources.some(source => source.id === sourceId)) sourceId = sources[0].id;
     select.innerHTML = sources.map(source => `<option value="${esc(source.id)}"${source.id === sourceId ? ' selected' : ''}>${esc(source.label)} · ${esc(source.dataset)}</option>`).join('');
@@ -321,7 +322,7 @@ async function renderCalendarTradeChart(rows = tradePriceRows) {
         status.textContent = `No hay velas de 1 minuto guardadas para todos los trades de ${symbol} de este día.`;
         return;
       }
-      let sourceId = tradePriceSources.get(symbol) || 'databento:XNAS.BASIC';
+      let sourceId = tradePriceSources.get(symbol) || 'databento:DIRECT.BASIC3';
       if (!sources.some(source => source.id === sourceId)) sourceId = sources[0].id;
       tradePriceSources.set(symbol, sourceId);
       select.innerHTML = sources.map(source => `<option value="${esc(source.id)}"${source.id === sourceId ? ' selected' : ''}>${esc(source.label)} · ${esc(source.dataset)}</option>`).join('');

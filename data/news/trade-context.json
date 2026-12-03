@@ -19,6 +19,7 @@
     "ALP",
     "AMD",
     "AMIX",
+    "AMOD",
     "ANT",
     "APUS",
     "ARAI",
@@ -236,6 +237,7 @@
     "TOVX",
     "TRAW",
     "TRUG",
+    "UK",
     "VCIG",
     "VEEA",
     "VEEE",
@@ -260,7 +262,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "f010f2fe487d3b546c54cbfd59bcf50bd4dca430be352dc75ac75ac64af7b922",
+  "tradeAccountingSha256": "e344731e86480c726d3e50cc51077456519a416d076431eb0451d0c10d3c9814",
   "articles": [
     {
       "id": "news-a85f5b8016cb2564b2caf707",
@@ -12074,6 +12076,87 @@
       "sourceWarnings": [
         "The article reports a last-traded price of $13.4610 and volume of 5,121,749; Yahoo Finance historical data show a November 27 close of $12.90 and volume 5,121,700. This discrepancy is unresolved; neither figure is substituted or used to infer a cause.",
         "Publication is date-only for matching. Its reported clock has no confirmed timezone, so publication before the November 30 entry is not established."
+      ]
+    },
+    {
+      "id": "news-609125ac0fa372a5e9af97eb",
+      "eventId": "news-609125ac0fa372a5e9af97eb",
+      "symbol": "AMOD",
+      "issuerName": "Alpha Modus Holdings, Inc.",
+      "issuerCik": "1862463",
+      "headline": "Why did Alpha Modus (AMOD) stock go up? No filing explains it",
+      "publishedAt": null,
+      "publicationDate": "2026-12-02",
+      "timePrecision": "day",
+      "publisher": "Microcap Ledger",
+      "kind": "independent_report",
+      "category": "company_update",
+      "summary": "The publisher discusses Alpha Modus filings and says it had not found a new company release by the morning of December 2. The report includes later-day market figures and may have been updated after entry; this is not evidence that no other news existed or that its contents were available at entry.",
+      "url": "https://microcapledger.com/moves/amod-up-2026-12-02/",
+      "sourceUrls": [
+        "https://finviz.com/stock?t=AMOD",
+        "https://microcapledger.com/moves/amod-up-2026-12-02/"
+      ],
+      "timestampEvidence": "The search index dates the report December 2; its page shows an update on December 2 but no confirmed publication hour. The 09:54 clock describes facts as of that time, not publication time.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-03",
+      "sourceWarnings": [
+        "The same-day date match does not establish publication before entry. The current article includes end-of-day values and conflicting descriptions of the price move; its state at entry is unverified."
+      ]
+    },
+    {
+      "id": "news-3f85940ccc53cddb86fc7642",
+      "eventId": "news-3f85940ccc53cddb86fc7642",
+      "symbol": "EZGO",
+      "issuerName": "EZGO Technologies Ltd.",
+      "issuerCik": "1806904",
+      "headline": "EZGO Announces Closing of US$825,000 Private Placement",
+      "publishedAt": "2026-12-02T08:00:00-05:00",
+      "publicationDate": "2026-12-02",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "private_placement",
+      "summary": "EZGO reports closing on December 1 of a $825,000 private placement of 2,500,000 ordinary shares at $0.33 to non-US investors. The shares were not registered and are subject to restrictions.",
+      "url": "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+      "sourceUrls": [
+        "https://finviz.com/news/429075/ezgo-announces-closing-of-us825000-private-placement",
+        "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+        "https://www.sec.gov/Archives/edgar/data/1806904/000121390026125713/ea031405201ex99-1.htm"
+      ],
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 08:00 ET.",
+      "verificationStatus": "verified_publication",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-03",
+      "sourceWarnings": []
+    },
+    {
+      "id": "news-52dcca76e23a2881a6901fe1",
+      "eventId": "news-52dcca76e23a2881a6901fe1",
+      "symbol": "UK",
+      "issuerName": "Ucommune International Ltd",
+      "issuerCik": "1821424",
+      "headline": "Ucommune Acquires Aero Velocity, a Drone Technology & Services Business",
+      "publishedAt": "2026-12-02T09:00:00-05:00",
+      "publicationDate": "2026-12-02",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "acquisition",
+      "summary": "Ucommune announced a closed merger with Aero Velocity and separation of its legacy China business. Warrants and change of control remain subject to conditions including shareholder and Nasdaq approvals.",
+      "url": "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+      "sourceUrls": [
+        "https://finviz.com/news/429177/ucommune-acquires-aero-velocity-a-drone-technology-services-business",
+        "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+        "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/ea0313873-6k_ucommune.htm"
+      ],
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 09:00 ET.",
+      "verificationStatus": "verified_publication",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-03",
+      "sourceWarnings": [
+        "The press release is dated December 2; the SEC report says the merger closed November 30 and legacy separation occurred December 1. Conditional future control and warrant exercise are not presented as completed."
       ]
     }
   ],
@@ -32697,6 +32780,228 @@
       "eventCount": 0,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-ce8f974b8559dd95dd5d3875",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T08:30:06-05:00",
+      "windowStartAt": "2026-11-30T13:30:06+00:00",
+      "windowEndAt": "2026-12-02T13:30:06+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 1746.0,
+          "ageSecondsMax": 1806.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-f64e8468153fc93e2a699b21",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T08:52:25-05:00",
+      "windowStartAt": "2026-11-30T13:52:25+00:00",
+      "windowEndAt": "2026-12-02T13:52:25+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 3085.0,
+          "ageSecondsMax": 3145.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-ca545abdddcd590f2741a9bf",
+      "symbol": "UK",
+      "entryAt": "2026-12-02T09:11:20-05:00",
+      "windowStartAt": "2026-11-30T14:11:20+00:00",
+      "windowEndAt": "2026-12-02T14:11:20+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-52dcca76e23a2881a6901fe1",
+          "eventId": "news-52dcca76e23a2881a6901fe1",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 620.0,
+          "ageSecondsMax": 680.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-3957b440500f1d50dbc24164",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T09:16:34-05:00",
+      "windowStartAt": "2026-11-30T14:16:34+00:00",
+      "windowEndAt": "2026-12-02T14:16:34+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 4534.0,
+          "ageSecondsMax": 4594.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-e86943e422fbebc6ec965f52",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T09:33:18-05:00",
+      "windowStartAt": "2026-11-30T14:33:18+00:00",
+      "windowEndAt": "2026-12-02T14:33:18+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 5538.0,
+          "ageSecondsMax": 5598.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-bdba5f535acdc23862ad0e8f",
+      "symbol": "AMOD",
+      "entryAt": "2026-12-02T10:14:35-05:00",
+      "windowStartAt": "2026-11-30T15:14:35+00:00",
+      "windowEndAt": "2026-12-02T15:14:35+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-609125ac0fa372a5e9af97eb",
+          "eventId": "news-609125ac0fa372a5e9af97eb",
+          "matchingBasis": "publication_date",
+          "daysBeforeEntry": 0,
+          "publicationBeforeEntryUnconfirmed": true,
+          "ageSecondsMin": null,
+          "ageSecondsMax": null
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-a77aaae1a85becb40f40243d",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T10:17:15-05:00",
+      "windowStartAt": "2026-11-30T15:17:15+00:00",
+      "windowEndAt": "2026-12-02T15:17:15+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 8175.0,
+          "ageSecondsMax": 8235.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-38e887403f9aecee9eb9dc1f",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T11:03:17-05:00",
+      "windowStartAt": "2026-11-30T16:03:17+00:00",
+      "windowEndAt": "2026-12-02T16:03:17+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 10937.0,
+          "ageSecondsMax": 10997.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-16b534cda05da2ff347aebee",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T11:26:02-05:00",
+      "windowStartAt": "2026-11-30T16:26:02+00:00",
+      "windowEndAt": "2026-12-02T16:26:02+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 12302.0,
+          "ageSecondsMax": 12362.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-a5bd9f2aaf513d77c8f44566",
+      "symbol": "EZGO",
+      "entryAt": "2026-12-02T11:28:26-05:00",
+      "windowStartAt": "2026-11-30T16:28:26+00:00",
+      "windowEndAt": "2026-12-02T16:28:26+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-03",
+      "articles": [
+        {
+          "articleId": "news-3f85940ccc53cddb86fc7642",
+          "eventId": "news-3f85940ccc53cddb86fc7642",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 12446.0,
+          "ageSecondsMax": 12506.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -46065,14 +46370,129 @@
       "limitations": [
         "Historical review is partial and non-exhaustive. Yahoo Finance news retrieval was rate-limited; other publications may exist."
       ]
+    },
+    {
+      "symbol": "EZGO",
+      "issuerCik": "1806904",
+      "windowHours": 48,
+      "checkedOn": "2026-12-03",
+      "coverage": "partial",
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "pipelineJobId": "news-1f79a36b5429ab5f7df5",
+      "jobFingerprint": "1f79a36b5429ab5f7df5f1a2c4cdb21f020b10e177a01839f3336ac7e0db3f35",
+      "reviewer": "Codex",
+      "tradeEntries": {
+        "broker-ce8f974b8559dd95dd5d3875": "2026-12-02T08:30:06-05:00",
+        "broker-f64e8468153fc93e2a699b21": "2026-12-02T08:52:25-05:00",
+        "broker-3957b440500f1d50dbc24164": "2026-12-02T09:16:34-05:00",
+        "broker-e86943e422fbebc6ec965f52": "2026-12-02T09:33:18-05:00",
+        "broker-a77aaae1a85becb40f40243d": "2026-12-02T10:17:15-05:00",
+        "broker-38e887403f9aecee9eb9dc1f": "2026-12-02T11:03:17-05:00",
+        "broker-16b534cda05da2ff347aebee": "2026-12-02T11:26:02-05:00",
+        "broker-a5bd9f2aaf513d77c8f44566": "2026-12-02T11:28:26-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=EZGO",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/EZGO/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
+    },
+    {
+      "symbol": "UK",
+      "issuerCik": "1821424",
+      "windowHours": 48,
+      "checkedOn": "2026-12-03",
+      "coverage": "partial",
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "pipelineJobId": "news-32f0bd99082b1ffba120",
+      "jobFingerprint": "32f0bd99082b1ffba120a4aefaef022fb4f34622d36d2eafc068d532edeeeff7",
+      "reviewer": "Codex",
+      "tradeEntries": {
+        "broker-ca545abdddcd590f2741a9bf": "2026-12-02T09:11:20-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=UK",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/UK/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
+    },
+    {
+      "symbol": "AMOD",
+      "issuerCik": "1862463",
+      "windowHours": 48,
+      "checkedOn": "2026-12-03",
+      "coverage": "partial",
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "pipelineJobId": "news-96f1b4cf499dfa856296",
+      "jobFingerprint": "96f1b4cf499dfa8562968f7c0cb6fa26bf9058bf262f6c12428fb6a70619ad18",
+      "reviewer": "Codex",
+      "tradeEntries": {
+        "broker-bdba5f535acdc23862ad0e8f": "2026-12-02T10:14:35-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=AMOD",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/AMOD/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://microcapledger.com/moves/amod-up-2026-12-02/",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
     }
   ],
   "counts": {
-    "trades": 909,
-    "articles": 450,
-    "events": 380,
-    "tradeArticleLinks": 949,
-    "dateFallbackLinks": 308,
-    "tradesWithNews": 631
+    "trades": 919,
+    "articles": 453,
+    "events": 383,
+    "tradeArticleLinks": 959,
+    "dateFallbackLinks": 309,
+    "tradesWithNews": 641
   }
 }

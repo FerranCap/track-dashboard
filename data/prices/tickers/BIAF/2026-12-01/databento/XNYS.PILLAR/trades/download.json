@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "4c8471816b44e89562a3bfd0acd893661a4e2af3e246e221d16c9dd117b0a61a",
+  "recordCount": 2291,
+  "estimatedCostUsd": "0.000614494085",
+  "downloadedAt": "2026-12-03T15:46:38.259888+00:00"
+}

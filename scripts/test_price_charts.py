@@ -27,7 +27,7 @@ class PriceChartTests(unittest.TestCase):
         index = json.loads((ROOT / 'data/prices/index.json').read_text(encoding='utf-8'))
         session = index['tickers']['BENF']['2026-11-24']
         self.assertEqual({s['dataset']: s['barCount'] for s in session['sources']},
-                         {'XNAS.ITCH': 703, 'XNAS.BASIC': 695, 'EQUS.MINI': 576})
+                         {'XNAS.BASIC': 695})
         self.assertEqual(check(), len(indexed_browser_files(index)))
         for source in session['sources']:
             path = ROOT / source['file']

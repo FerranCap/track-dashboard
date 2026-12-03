@@ -9,7 +9,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261201-storage-sizes-6">
+  <link rel="stylesheet" href="styles.css?v=20261203-spike-compare-2">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -226,6 +226,19 @@
 </section>
 </div>
 <div id="view-spikes" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel spike-chart-comparison">
+<div class="panel-head"><div><h2>Comparar gráficos</h2><small>Velas de un minuto y volumen por fuente · hora de Nueva York</small></div></div>
+<form id="spike-chart-form" class="spike-chart-controls">
+<label>Ticker<input id="spike-chart-ticker" list="spike-chart-tickers" required autocomplete="off" placeholder="Ej. TPST"><datalist id="spike-chart-tickers"></datalist></label>
+<label>Fecha<input id="spike-chart-date" type="date" required></label>
+<label>Desde<input id="spike-chart-start" type="time" aria-label="Hora inicial en Nueva York"></label>
+<label>Hasta<input id="spike-chart-end" type="time" aria-label="Hora final en Nueva York"></label>
+<button type="submit">Comparar</button>
+</form>
+<p class="mini-caption">Deja las horas vacías para ver toda la sesión. Las fuentes comparten escala de precio, volumen y tiempo; la serie combinada tiene cobertura sin verificar.</p>
+<p id="spike-chart-status" class="mini-caption" role="status">Introduce un ticker y una fecha para ver sus gráficos disponibles.</p>
+<div id="spike-chart-results" class="spike-chart-results"></div>
+</section>
 <section class="section panel">
 <div class="panel-head"><div><h2>Eventos spike</h2><small>Un evento por ticker y fecha. Los datos de mercado y capitalización proceden del registro fuente.</small></div><span id="spike-count" class="muted"></span></div>
 <div class="spike-filters">
@@ -516,6 +529,7 @@
 </section>
 </div>
 <div id="view-data-home" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel"><h2>Fuentes de los gráficos</h2><p>En días con trades se utiliza la combinación de Nasdaq Basic, NYSE Arca, NYSE y Cboe EDGX: <code>XNAS.BASIC</code>, <code>ARCX.PILLAR</code>, <code>XNYS.PILLAR</code> y <code>EDGX.PITCH</code>. Si todavía no hay una serie combinada, puede mostrarse Nasdaq Basic como alternativa.</p><p class="mini-caption">En días con spike y sin trade se utiliza únicamente <code>XNAS.BASIC</code>. La combinación no representa todo el mercado ni es una serie SIP; su cobertura y las reglas de las velas no están verificadas frente a otras plataformas.</p></section>
 <section class="section panel data-architecture-panel">
 <div class="panel-head"><div><h2>Cómo se procesa la base de datos</h2><small>Del dato de origen a las vistas que utiliza el dashboard.</small></div></div>
 <div class="architecture-flow" aria-label="Pipeline de procesamiento de datos">
@@ -847,7 +861,7 @@
 </div>
 <div id="data-tooltip" class="data-tooltip" role="tooltip" hidden></div>
 <script src="query-data.js?v=20261201-spikes-1" defer></script>
-<script src="trade-price-chart.js?v=20261201-watchlist-spikes-1" defer></script>
+<script src="trade-price-chart.js?v=20261203-four-feed" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
 <script src="consistency.js?v=20261115-pnl-colors-68" defer></script>
 <script src="duration.js?v=20261115-pnl-colors-68" defer></script>
@@ -864,10 +878,10 @@
 <script src="projection.js?v=20261117-average-size-2" defer></script>
 <script src="optimal.js?v=20261110-historical-r-66" defer></script>
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
-<script src="watchlist.js?v=20261201-watchlist-spikes-10" defer></script>
+<script src="watchlist.js?v=20261203-spike-header-help" defer></script>
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
-<script src="hotkeys.js?v=20261201-daily-stop-17" defer></script>
-<script src="spikes.js?v=20261201-2" defer></script>
+<script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
+<script src="spikes.js?v=20261203-four-feed" defer></script>
 <script src="workspace.js?v=20261201-data-tab-1" defer>
 </script>
 <script src="dashboard.js?v=20261201-spikes-1" defer>

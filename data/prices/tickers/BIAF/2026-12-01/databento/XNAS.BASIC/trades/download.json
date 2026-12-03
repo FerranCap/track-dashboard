@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.BASIC",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "e2ba6497bac3323616976620023e093a8812e7a4f9906a4c83bd6cfe430ac609",
+  "recordCount": 152627,
+  "estimatedCostUsd": "0.040937751532",
+  "downloadedAt": "2026-12-03T15:46:29.215885+00:00"
+}

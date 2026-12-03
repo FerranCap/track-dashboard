@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.BASIC",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "89273fd733e7bf169b529be8a4094d1c54b57db334dddb5ba04ae04b51c1a643",
+  "recordCount": 219614,
+  "estimatedCostUsd": "0.05890506506",
+  "downloadedAt": "2026-12-03T13:07:57.662722+00:00"
+}

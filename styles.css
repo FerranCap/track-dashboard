@@ -121,6 +121,17 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 }
 
 .spike-filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:18px 0}
+.spike-chart-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+.spike-chart-controls label{display:grid;gap:6px;color:#a6b9ce;font-size:11px}
+.spike-chart-controls input{min-width:0;min-height:30px;width:130px;padding:4px 7px;font-size:12px}
+.spike-chart-controls input[type="time"]{width:110px}
+.spike-chart-controls button{padding:6px 10px;font-size:11px}
+.spike-chart-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spike-chart-card{min-width:0;padding:14px;border:1px solid #2b3c53;border-radius:9px;background:#111b2a}
+.spike-chart-card h3{margin:0 0 8px;font-size:14px}
+.spike-chart-card .trade-candle-svg{width:100%;min-width:0;height:auto;display:block}
+.spike-chart-card .trade-candle-svg text{font-size:13px}
+@media(max-width:900px){.spike-chart-results{grid-template-columns:1fr}}
 .spike-filters label{display:grid;gap:6px;color:#a6b9ce;font-size:11px}
 .spike-filters input,.spike-filters select{min-width:0;width:100%;font-size:12px}
 .spike-summary{margin:18px 0}

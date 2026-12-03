@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "AMOD",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "334c62ebaf3d9f61a2430d2e4cfa5574a94989e863403308d53a0a1febd77ec5",
+  "recordCount": 9187,
+  "estimatedCostUsd": "0.002464145422",
+  "downloadedAt": "2026-12-03T16:23:32.427635+00:00"
+}

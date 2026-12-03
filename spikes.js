@@ -7,6 +7,58 @@ let spikeLoadRequest = null;
 let spikeLoadError = null;
 let spikeLoadGeneration = 0;
 let spikeEventsById = new Map();
+let spikeChartGeneration = 0;
+
+async function compareSpikeCharts() {
+  const generation = ++spikeChartGeneration;
+  const ticker = $('spike-chart-ticker').value.trim().toUpperCase();
+  const date = $('spike-chart-date').value;
+  const start = $('spike-chart-start').value;
+  const end = $('spike-chart-end').value;
+  const status = $('spike-chart-status');
+  const host = $('spike-chart-results');
+  host.replaceChildren();
+  if (!ticker || !date) { status.textContent = 'Introduce un ticker y una fecha.'; return; }
+  if (start && end && start >= end) { status.textContent = 'La hora final debe ser posterior a la inicial.'; return; }
+  status.textContent = 'Cargando gráficos…';
+  try {
+    const index = await fetchPriceFile('data/prices/index.json');
+    if (generation !== spikeChartGeneration) return;
+    const sources = index.tickers?.[ticker]?.[date]?.sources || [];
+    if (!sources.length) { status.textContent = `No hay gráficos guardados para ${ticker} el ${date}.`; return; }
+    const results = await Promise.all(sources.map(async source => {
+      try {
+        const data = await fetchPriceFile(source.file);
+        if (data.symbol !== ticker || data.date !== date || data.dataset !== source.dataset || data.provider !== source.provider || data.interval !== '1m' || !Array.isArray(data.bars)) throw new Error('Invalid source');
+        let previous = -Infinity;
+        const bars = data.bars.map(bar => {
+          const item = {time: bar.time, volume: bar.volume, ...Object.fromEntries(['open', 'high', 'low', 'close'].map(key => [key, Number(bar[key])]))};
+          if (!Number.isInteger(item.time) || item.time % 60 || item.time <= previous || !Number.isSafeInteger(item.volume) || item.volume < 0 || !['open', 'high', 'low', 'close'].every(key => Number.isFinite(item[key]) && item[key] > 0) || item.low > Math.min(item.open, item.close) || item.high < Math.max(item.open, item.close)) throw new Error('Invalid bar');
+          previous = item.time;
+          return item;
+        }).filter(bar => {
+          const clock = tradePriceClock.format(new Date(bar.time * 1000));
+          return (!start || clock >= start) && (!end || clock < end);
+        });
+        return {source, bars};
+      } catch (error) { return {source, error}; }
+    }));
+    if (generation !== spikeChartGeneration) return;
+    const bars = results.flatMap(result => result.bars || []);
+    if (!bars.length) { status.textContent = results.some(result => result.error) ? 'No se pudieron cargar las fuentes o no hay velas en ese intervalo.' : 'No hay velas en ese intervalo.'; return; }
+    const window = {start: Math.min(...bars.map(bar => bar.time)), end: Math.max(...bars.map(bar => bar.time)) + 60, intervals: []};
+    const scale = {minimum: Math.min(...bars.map(bar => bar.low)), maximum: Math.max(...bars.map(bar => bar.high)), maxVolume: Math.max(1, ...bars.map(bar => bar.volume))};
+    status.textContent = `${ticker} · ${date} · ${results.length} ${results.length === 1 ? 'fuente' : 'fuentes'} · horas de Nueva York`;
+    host.innerHTML = results.map(({source, bars: series, error}) => {
+      const title = `${ticker} · ${source.label} · ${date}`;
+      const chart = error ? '<p class="mini-caption">No se pudo cargar esta fuente.</p>' : !series.length ? '<p class="mini-caption">Sin velas en este intervalo.</p>' : priceChartSvg(series, window, [], title, [], 0, scale);
+      return `<article class="spike-chart-card"><h3>${esc(source.label)} · ${esc(source.dataset)}</h3><p class="mini-caption">${series ? `${integerFormat.format(series.length)} velas · Volumen ${integerFormat.format(series.reduce((sum, bar) => sum + bar.volume, 0))}` : 'Fuente no disponible'}${source.dataset === 'DIRECT.BASIC3' ? ' · Cobertura no verificada' : ''}</p>${chart}</article>`;
+    }).join('');
+  } catch (error) {
+    if (generation === spikeChartGeneration) status.textContent = 'No se pudo cargar el índice de precios.';
+    console.error('Spike chart comparison:', error);
+  }
+}
 
 const spikeCompletenessFields = [
   ['previousClose', 'Cierre previo'], ['open', 'Open'], ['high', 'High'], ['low', 'Low'], ['close', 'Close'],
@@ -234,6 +286,13 @@ function ensureSpikeCompleteness() {
 }
 
 function initializeSpikes() {
+  $('spike-chart-form').addEventListener('submit', event => { event.preventDefault(); compareSpikeCharts(); });
+  $('spike-chart-ticker').addEventListener('focus', async () => {
+    try {
+      const index = await fetchPriceFile('data/prices/index.json');
+      $('spike-chart-tickers').innerHTML = Object.keys(index.tickers || {}).sort().map(ticker => `<option value="${esc(ticker)}"></option>`).join('');
+    } catch (error) { console.error('Price ticker index:', error); }
+  }, {once: true});
   const filterIds = ['spike-filter-ticker', 'spike-filter-from', 'spike-filter-to', 'spike-filter-session',
     'spike-filter-min', 'spike-filter-volume', 'spike-filter-traded', 'spike-filter-sort'];
   for (const id of filterIds) $(id).addEventListener('input', () => { spikePage = 0; renderSpikeView(); });

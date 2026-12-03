@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.BASIC",
+  "symbol": "AMOD",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "0b2fb5fe7720991e1aebb40092464b4c07d11ee3b55cdc94a4763fd9fc27a8ee",
+  "recordCount": 138400,
+  "estimatedCostUsd": "0.037121772766",
+  "downloadedAt": "2026-12-03T16:23:09.627636+00:00"
+}

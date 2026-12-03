@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "UK",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "2e3bf21f600f4170a1a4e78c613d3d7d2a91559e5b43e52e4a773eb79a88edaa",
+  "recordCount": 1678,
+  "estimatedCostUsd": "0.000450074673",
+  "downloadedAt": "2026-12-03T16:25:12.454845+00:00"
+}

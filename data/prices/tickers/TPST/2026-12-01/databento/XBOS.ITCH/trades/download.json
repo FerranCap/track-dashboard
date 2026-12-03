@@ -1,0 +1,12 @@
+{
+  "dataset": "XBOS.ITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "4783a04d5a1c8357d4564d4ffc41e0c198e22769357c6be89d93ca43117b7dd3",
+  "recordCount": 1024,
+  "estimatedCostUsd": "0.000274658203",
+  "downloadedAt": "2026-12-03T13:07:43.864722+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "EZGO",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "9cf825e17f9c52218cd8f05c0561c11da48df23d3898e6c5cb32ee174206053a",
+  "recordCount": 4614,
+  "estimatedCostUsd": "0.001237571239",
+  "downloadedAt": "2026-12-03T16:24:19.742256+00:00"
+}

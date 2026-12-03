@@ -1,0 +1,12 @@
+{
+  "dataset": "XCIS.TRADESBBO",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "bf743a505e0f514eeb78a31b43b454635223bd194822b44b9e3077e7932451da",
+  "recordCount": 104,
+  "estimatedCostUsd": "0.000027894974",
+  "downloadedAt": "2026-12-03T13:08:24.324200+00:00"
+}

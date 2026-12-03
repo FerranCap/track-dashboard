@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGA.PITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "5a167dd55aa40de92da5839d0871c34e4f7c768cbd1479c75dfc4eeb76308252",
+  "recordCount": 37438,
+  "estimatedCostUsd": "0.01004165411",
+  "downloadedAt": "2026-12-03T13:08:40.820203+00:00"
+}

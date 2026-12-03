@@ -53,6 +53,33 @@ def price_download(root, job, maximum_cost, execute=False, client=None, max_reco
     gaps = uncovered_price_windows(root, job)
     if not gaps:
         return {'status': 'already_downloaded', 'jobId': job['id'], 'estimatedCostUsd': 0}
+    if job['dataset'] == 'DIRECT.BASIC3':
+        import contextlib
+        import io
+        from high_quality_prices import main as combined_prices, window
+        from update_pipeline import NY
+        start = stamp(job['start']).astimezone(NY)
+        day = start.date().isoformat()
+        if len(job['symbols']) != 1 or (stamp(job['start']), stamp(job['end'])) != window(day):
+            raise ValueError('Combined price jobs require one ticker and one New York calendar day.')
+        if client is None and not os.environ.get('DATABENTO_API_KEY'):
+            return {'status': 'needs_DATABENTO_API_KEY', 'jobId': job['id']}
+        args = ['--ticker', job['symbols'][0], '--date', day, '--max-cost-usd', str(maximum_cost)]
+        if execute:
+            args.append('--execute-download')
+        output = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(output):
+                result = combined_prices(args, root=root, client=client)
+        except ValueError as exc:
+            if 'Combined preflight exceeds budget' in str(exc):
+                quote = __import__('json').JSONDecoder().raw_decode(output.getvalue())[0]
+                return {'status': 'cost_budget_exceeded', 'jobId': job['id'], 'estimatedCostUsd': float(quote['totalUsd'])}
+            raise
+        if any('error' in item for item in result['quotes'].values()):
+            return {'status': 'preflight_failed', 'jobId': job['id'], 'quotes': result['quotes']}
+        return {'status': 'downloaded' if execute else 'quote_only', 'jobId': job['id'],
+                'estimatedCostUsd': float(result['totalUsd']), 'quotes': result['quotes']}
     if client is None:
         if not os.environ.get('DATABENTO_API_KEY'):
             return {'status': 'needs_DATABENTO_API_KEY', 'jobId': job['id']}

@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "UK",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "c698ee6945371b604d701d80547dd177412fe49db8d647b2fef4cef4bc0dc2d6",
+  "recordCount": 22662,
+  "estimatedCostUsd": "0.00607842207",
+  "downloadedAt": "2026-12-03T16:25:16.108845+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "ARCX.PILLAR",
+  "symbol": "AMOD",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "d19819d3ddff334b101bf12a36c3ef0ff0ab581ebb329f7924c575da53b30569",
+  "recordCount": 103591,
+  "estimatedCostUsd": "0.027785271406",
+  "downloadedAt": "2026-12-03T16:23:16.462638+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "5f6fe106324a00c4e7722a9ac0a3c3a161c07ace339725a80f100ac1f0f7718b",
+  "recordCount": 17621,
+  "estimatedCostUsd": "0.004726320505",
+  "downloadedAt": "2026-12-03T15:46:44.281889+00:00"
+}

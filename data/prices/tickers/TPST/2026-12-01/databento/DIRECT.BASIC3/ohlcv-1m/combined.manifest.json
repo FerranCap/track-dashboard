@@ -1,0 +1,74 @@
+{
+  "provider": "databento",
+  "dataset": "DIRECT.BASIC3",
+  "schema": "ohlcv-1m",
+  "type": "validated_price_download",
+  "validatedOHLCV": true,
+  "normalizedFile": "data/prices/tickers/TPST/2026-12-01/databento/DIRECT.BASIC3/ohlcv-1m/combined.parquet",
+  "checksums": {
+    "normalized": "7089e5fadae6a58927056f56720975068016415b68845bde9033ebab63182b1c"
+  },
+  "rowCount": 900,
+  "normalizedBytes": 34647,
+  "symbols": [
+    "TPST"
+  ],
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "sources": {
+    "XNAS.BASIC": {
+      "records": 219614,
+      "selected": 219266,
+      "zeroQuantityExcluded": 348,
+      "allowedPublishers": [
+        81,
+        82,
+        83,
+        88,
+        89
+      ],
+      "excludedPublishers": [],
+      "sha256": "89273fd733e7bf169b529be8a4094d1c54b57db334dddb5ba04ae04b51c1a643"
+    },
+    "ARCX.PILLAR": {
+      "records": 76583,
+      "selected": 76583,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        43
+      ],
+      "excludedPublishers": [],
+      "sha256": "88b6370e45f8588a21fc2051d6f4ea42e628659fae02f39b0406f03e15ebdd87"
+    },
+    "XNYS.PILLAR": {
+      "records": 1617,
+      "selected": 1617,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        9
+      ],
+      "excludedPublishers": [],
+      "sha256": "1d63da0ac81b5f84768cc8f597241a15a8464aed87bf487d0a66d1711424eb63"
+    },
+    "EDGX.PITCH": {
+      "records": 39288,
+      "selected": 39288,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        8
+      ],
+      "excludedPublishers": [],
+      "sha256": "db30d3048f160f900804a50b8a5eafed34362933365173e89508ffe5d4fbed6d"
+    }
+  },
+  "limitations": [
+    "Direct-feed reconstruction, not an official SIP series.",
+    "Trade conditions, corrections and cancellations may not be represented in normalized trades.",
+    "Event timestamps differ in meaning across feeds; timestamp ties use deterministic source order.",
+    "Other exchanges and FINRA/NYSE TRF are not included; completeness is not independently verified.",
+    "Zero-quantity trades are excluded; their semantics and corrections require source-level verification.",
+    "Requested windows use provider timestamps; event-time coverage at session boundaries is not independently verified."
+  ],
+  "coverage": "unverified",
+  "method": "ts_event; ties ts_recv, dataset order, sequence, source record order; fixed point 1e-9"
+}

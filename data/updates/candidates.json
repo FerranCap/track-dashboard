@@ -3374,5 +3374,217 @@
       "sha256": "6f5cf2cd3a5acacfa24bd6bee99d73b773216c151da955bb4ae8fdcf6390c37f",
       "fetchedAt": null
     }
+  },
+  "news-3f85940ccc53cddb86fc7642": {
+    "id": "news-3f85940ccc53cddb86fc7642",
+    "domain": "news",
+    "symbols": [
+      "EZGO"
+    ],
+    "cik": "1806904",
+    "jobIds": [
+      "news-1f79a36b5429ab5f7df5"
+    ],
+    "entries": [
+      {
+        "id": "broker-ce8f974b8559dd95dd5d3875",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T08:30:06-05:00"
+      },
+      {
+        "id": "broker-f64e8468153fc93e2a699b21",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T08:52:25-05:00"
+      },
+      {
+        "id": "broker-3957b440500f1d50dbc24164",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T09:16:34-05:00"
+      },
+      {
+        "id": "broker-e86943e422fbebc6ec965f52",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T09:33:18-05:00"
+      },
+      {
+        "id": "broker-a77aaae1a85becb40f40243d",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T10:17:15-05:00"
+      },
+      {
+        "id": "broker-38e887403f9aecee9eb9dc1f",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:03:17-05:00"
+      },
+      {
+        "id": "broker-16b534cda05da2ff347aebee",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:26:02-05:00"
+      },
+      {
+        "id": "broker-a5bd9f2aaf513d77c8f44566",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:28:26-05:00"
+      }
+    ],
+    "headline": "EZGO Announces Closing of US$825,000 Private Placement",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+    "publicationDate": "2026-12-02",
+    "publishedAt": "2026-12-02T08:00:00-05:00",
+    "publisher": "PR Newswire",
+    "excerpt": "EZGO reports closing on December 1 of a $825,000 private placement of 2,500,000 ordinary shares at $0.33 to non-US investors. The shares were not registered and are subject to restrictions.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "ad5e5441ac3ab4839299723c2d9b8bd1baffb963d7194e6e1f829e79c58c2de4",
+    "receipt": {
+      "url": "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+      "sha256": null,
+      "fetchedAt": "2026-12-03"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-3f85940ccc53cddb86fc7642",
+      "evidenceHash": "ad5e5441ac3ab4839299723c2d9b8bd1baffb963d7194e6e1f829e79c58c2de4",
+      "action": "accept",
+      "issuerCik": "1806904",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "private_placement",
+      "summary": "EZGO reports closing on December 1 of a $825,000 private placement of 2,500,000 ordinary shares at $0.33 to non-US investors. The shares were not registered and are subject to restrictions.",
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 08:00 ET.",
+      "sourceUrls": [
+        "https://finviz.com/news/429075/ezgo-announces-closing-of-us825000-private-placement",
+        "https://www.sec.gov/Archives/edgar/data/1806904/000121390026125713/ea031405201ex99-1.htm"
+      ],
+      "sourceWarnings": []
+    },
+    "reviewedOn": "2026-12-03"
+  },
+  "news-52dcca76e23a2881a6901fe1": {
+    "id": "news-52dcca76e23a2881a6901fe1",
+    "domain": "news",
+    "symbols": [
+      "UK"
+    ],
+    "cik": "1821424",
+    "jobIds": [
+      "news-32f0bd99082b1ffba120"
+    ],
+    "entries": [
+      {
+        "id": "broker-ca545abdddcd590f2741a9bf",
+        "symbol": "UK",
+        "opened": "2026-12-02T09:11:20-05:00"
+      }
+    ],
+    "headline": "Ucommune Acquires Aero Velocity, a Drone Technology & Services Business",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+    "publicationDate": "2026-12-02",
+    "publishedAt": "2026-12-02T09:00:00-05:00",
+    "publisher": "PR Newswire",
+    "excerpt": "Ucommune announced a closed merger with Aero Velocity and separation of its legacy China business. Warrants and change of control remain subject to conditions including shareholder and Nasdaq approvals.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "4a4b05c60d21109db2084705c98ac9ae6239eb959d5c3ea1a924be108eb04d56",
+    "receipt": {
+      "url": "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+      "sha256": null,
+      "fetchedAt": "2026-12-03"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-52dcca76e23a2881a6901fe1",
+      "evidenceHash": "4a4b05c60d21109db2084705c98ac9ae6239eb959d5c3ea1a924be108eb04d56",
+      "action": "accept",
+      "issuerCik": "1821424",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "acquisition",
+      "summary": "Ucommune announced a closed merger with Aero Velocity and separation of its legacy China business. Warrants and change of control remain subject to conditions including shareholder and Nasdaq approvals.",
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 09:00 ET.",
+      "sourceUrls": [
+        "https://finviz.com/news/429177/ucommune-acquires-aero-velocity-a-drone-technology-services-business",
+        "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/ea0313873-6k_ucommune.htm"
+      ],
+      "sourceWarnings": [
+        "The press release is dated December 2; the SEC report says the merger closed November 30 and legacy separation occurred December 1. Conditional future control and warrant exercise are not presented as completed."
+      ]
+    },
+    "reviewedOn": "2026-12-03"
+  },
+  "news-609125ac0fa372a5e9af97eb": {
+    "id": "news-609125ac0fa372a5e9af97eb",
+    "domain": "news",
+    "symbols": [
+      "AMOD"
+    ],
+    "cik": "1862463",
+    "jobIds": [
+      "news-96f1b4cf499dfa856296"
+    ],
+    "entries": [
+      {
+        "id": "broker-bdba5f535acdc23862ad0e8f",
+        "symbol": "AMOD",
+        "opened": "2026-12-02T10:14:35-05:00"
+      }
+    ],
+    "headline": "Why did Alpha Modus (AMOD) stock go up? No filing explains it",
+    "sourceUrl": "https://microcapledger.com/moves/amod-up-2026-12-02/",
+    "publicationDate": "2026-12-02",
+    "publishedAt": null,
+    "publisher": "Microcap Ledger",
+    "excerpt": "The publisher discusses Alpha Modus filings and says it had not found a new company release by the morning of December 2. The report includes later-day market figures and may have been updated after entry; this is not evidence that no other news existed or that its contents were available at entry.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "7e1041182c0e70dd8b06e04bad3097ea35d32ceee575cdbab077a71f620cd541",
+    "receipt": {
+      "url": "https://microcapledger.com/moves/amod-up-2026-12-02/",
+      "sha256": null,
+      "fetchedAt": "2026-12-03"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    },
+    "decision": "accepted",
+    "resolution": {
+      "candidateId": "news-609125ac0fa372a5e9af97eb",
+      "evidenceHash": "7e1041182c0e70dd8b06e04bad3097ea35d32ceee575cdbab077a71f620cd541",
+      "action": "accept",
+      "issuerCik": "1862463",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "day",
+      "publisher": "Microcap Ledger",
+      "kind": "independent_report",
+      "category": "company_update",
+      "summary": "The publisher discusses Alpha Modus filings and says it had not found a new company release by the morning of December 2. The report includes later-day market figures and may have been updated after entry; this is not evidence that no other news existed or that its contents were available at entry.",
+      "timestampEvidence": "The search index dates the report December 2; its page shows an update on December 2 but no confirmed publication hour. The 09:54 clock describes facts as of that time, not publication time.",
+      "sourceUrls": [
+        "https://finviz.com/stock?t=AMOD"
+      ],
+      "sourceWarnings": [
+        "The same-day date match does not establish publication before entry. The current article includes end-of-day values and conflicting descriptions of the price move; its state at entry is unverified."
+      ]
+    },
+    "reviewedOn": "2026-12-03"
   }
 }

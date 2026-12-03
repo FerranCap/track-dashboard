@@ -13,7 +13,10 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo('America/New_York')
-LABELS = {'XNAS.ITCH': 'Nasdaq', 'XNAS.BASIC': 'Nasdaq Basic', 'EQUS.MINI': 'US Equities Mini'}
+LABELS = {'XNAS.ITCH': 'Nasdaq', 'XNAS.BASIC': 'Nasdaq Basic', 'EQUS.MINI': 'US Equities Mini',
+          'DIRECT.COMBINED': 'Direct feeds (coverage unverified)',
+          'DIRECT.BASIC6': 'Nasdaq Basic + 6 feeds (coverage unverified)',
+          'DIRECT.BASIC3': 'Nasdaq Basic + NYSE Arca + NYSE + EDGX'}
 
 
 def read(path):
@@ -102,6 +105,8 @@ def build(root=ROOT):
     for path in sorted(manifests):
         manifest = read(path)
         if not manifest.get('validatedOHLCV') or manifest.get('schema') != 'ohlcv-1m':
+            continue
+        if manifest.get('dataset') not in ('XNAS.BASIC', 'DIRECT.BASIC3'):
             continue
         parquet = safe_path(root, manifest['normalizedFile'])
         if hashlib.sha256(parquet.read_bytes()).hexdigest() != manifest['checksums']['normalized']:

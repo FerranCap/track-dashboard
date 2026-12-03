@@ -535,7 +535,21 @@ function initializeWatchlist() {
       const spikeDates = [...new Set(tickerSpikes.map(event => event.date))].sort().reverse();
       const markupValues = entries => entries.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('');
       const spikeValue = (value, formatter) => Number.isFinite(value) ? formatter(value) : '—';
-      const spikeHeaders = ['Fecha', 'Sesión', 'Spike %', 'Gap %', 'Cambio cierre %', 'Cierre previo', 'Open', 'High', 'Close', 'Volumen', 'Capitalización', 'Public float · USD', 'Acciones en circulación'];
+      const spikeHeaders = [
+        ['Fecha', 'Fecha del evento en Nueva York. S indica que no hay un trade asociado ese día.'],
+        ['Sesión', 'Sesión del mercado indicada en el registro del spike.'],
+        ['Spike %', 'Porcentaje de subida del spike indicado en el registro fuente.'],
+        ['Gap %', 'Variación porcentual de apertura respecto al cierre previo, según el registro fuente.'],
+        ['Cambio cierre %', 'Variación porcentual al cierre indicada en el registro fuente.'],
+        ['Cierre previo', 'Precio de cierre anterior indicado en el registro, en USD.'],
+        ['Open', 'Precio de apertura indicado en el registro, en USD.'],
+        ['High', 'Precio máximo indicado en el registro, en USD.'],
+        ['Close', 'Precio de cierre indicado en el registro, en USD.'],
+        ['Volumen', 'Volumen de acciones indicado en el registro fuente.'],
+        ['Capitalización', 'Capitalización de mercado indicada en el registro fuente, en USD; no está verificada independientemente.'],
+        ['Public float · USD', 'Valor monetario del public float indicado en el registro fuente, en USD; no es un número de acciones.'],
+        ['Acciones en circulación', 'Número de acciones en circulación indicado en el registro fuente; no está verificado independientemente.']
+      ];
       const spikeRows = tickerSpikes.slice().sort((a, b) => b.date.localeCompare(a.date)).map(event => {
         const dateLabel = event.date.split('-').reverse().join('/') + (event.tradeIds.length ? '' : ' S');
         const values = [
@@ -551,7 +565,7 @@ function initializeWatchlist() {
         ];
         return `<tr>${values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`;
       }).join('');
-      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table"><thead><tr>${spikeHeaders.map(header => `<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
+      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
       const sessionDates = [...new Set([...tradeDates, ...spikeDates])];
       const sessions = sessionDates.map(date => ({ date, spike: spikeDates.includes(date) && !tradeDates.includes(date) }))
         .sort((a, b) => b.date.localeCompare(a.date)).map((session, index) => `<details class="watchlist-last-session"><summary>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</summary>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</details>`).join('');

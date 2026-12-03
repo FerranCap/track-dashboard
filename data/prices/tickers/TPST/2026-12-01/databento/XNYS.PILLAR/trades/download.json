@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "1d63da0ac81b5f84768cc8f597241a15a8464aed87bf487d0a66d1711424eb63",
+  "recordCount": 1617,
+  "estimatedCostUsd": "0.000433713198",
+  "downloadedAt": "2026-12-03T13:08:02.888722+00:00"
+}

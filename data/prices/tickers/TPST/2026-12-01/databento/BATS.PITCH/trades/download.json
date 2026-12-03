@@ -1,0 +1,12 @@
+{
+  "dataset": "BATS.PITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "b0bd5c330e6f8ca8e90103e4c676f21fe13178277163599ad617a4dc6bc0a240",
+  "recordCount": 6242,
+  "estimatedCostUsd": "0.001674234867",
+  "downloadedAt": "2026-12-03T13:08:27.146200+00:00"
+}

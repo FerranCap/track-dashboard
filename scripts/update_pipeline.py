@@ -156,6 +156,17 @@ def plan_updates(inputs):
                        for symbol in symbols if profiles.get(symbol, {}).get('source_filing_url')]
             add_job('sec', cik, trades, missingFields=sorted(needed), filingEvidence=filings)
         for schema in config['prices']['schemas']:
+            if config['prices']['datasets'] == ['DIRECT.BASIC3']:
+                per_session = defaultdict(list)
+                for trade in trades:
+                    day = stamp(trade['opened']).astimezone(NY).date()
+                    per_session[(trade['symbol'], day)].append(trade)
+                for (symbol, day), entries in per_session.items():
+                    local = datetime.combine(day, datetime.min.time(), tzinfo=NY)
+                    end = datetime.combine(day + timedelta(days=1), datetime.min.time(), tzinfo=NY)
+                    add_job('prices', cik, entries, start=local.isoformat(), end=end.isoformat(),
+                            dataset='DIRECT.BASIC3', schema=schema, windowBasis='calendar_days')
+                continue
             price_windows = []
             for trade in trades:
                 local = stamp(trade['opened']).astimezone(NY).replace(hour=0, minute=0, second=0, microsecond=0)

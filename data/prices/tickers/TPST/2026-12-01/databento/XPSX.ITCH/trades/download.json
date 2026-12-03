@@ -1,0 +1,12 @@
+{
+  "dataset": "XPSX.ITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "6796f0eae709a4911e1bec2eddada66cea7ef67c7bcfa4da388e037e4c78dfe8",
+  "recordCount": 1326,
+  "estimatedCostUsd": "0.000355660915",
+  "downloadedAt": "2026-12-03T13:07:47.320723+00:00"
+}

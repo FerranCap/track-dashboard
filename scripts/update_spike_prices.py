@@ -16,7 +16,7 @@ from update_prices import price_download
 
 def spike_job(root, day, symbol, dataset):
     session = datetime.strptime(day, '%Y-%m-%d').date()
-    if session.isoformat() != day or dataset not in ('XNAS.ITCH', 'XNAS.BASIC', 'EQUS.MINI'):
+    if session.isoformat() != day or dataset != 'XNAS.BASIC':
         raise ValueError('Invalid spike date or dataset.')
     with (root / 'data/spikes/events.csv').open(encoding='utf-8-sig', newline='') as source:
         matches = [row for row in csv.DictReader(source) if row['Date'] == day and row['Ticker'] == symbol]

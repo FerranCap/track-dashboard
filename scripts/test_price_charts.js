@@ -85,7 +85,10 @@ async function checkTickerPanels() {
   context.pnlDisplayUnit = 'usd';
   context.renderedCurves = {};
   context.renderChart = (id, series, options) => { context.renderedCurves[id] = { id, series, options }; };
-  context.fetch = async file => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) });
+  const comparisonIndex = JSON.parse(JSON.stringify(index));
+  const comparisonSession = comparisonIndex.tickers.BENF['2026-11-24'];
+  comparisonSession.sources.push({ ...comparisonSession.sources[0], id: 'databento:DIRECT.BASIC3', label: 'Combined test source' });
+  context.fetch = async file => ({ ok: true, json: async () => file === 'data/prices/index.json' ? comparisonIndex : JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) });
   context.rows = [...trades, { ...trades[0], id: 'missing', symbol: 'MISSING' }];
   await run('renderCalendarTradeChart(rows)');
   const markup = panels[0].querySelector('.trade-price-chart').innerHTML;
@@ -101,8 +104,8 @@ async function checkTickerPanels() {
   assert.equal(panels[1].querySelector('.trade-price-chart').innerHTML, '');
   assert.equal(panels[0].querySelector('.trade-price-source').disabled, false);
   const calendarHost = panels[0].querySelector('.trade-price-chart');
-  const sourceIds = session.sources.map(source => source.id);
-  const initialSource = 'databento:XNAS.BASIC';
+  const sourceIds = comparisonSession.sources.map(source => source.id);
+  const initialSource = 'databento:DIRECT.BASIC3';
   await calendarHost.ondblclick();
   assert.equal(run("tradePriceSources.get('BENF')"), sourceIds[(sourceIds.indexOf(initialSource) + 1) % sourceIds.length]);
   for (let i = 1; i < sourceIds.length; i++) await calendarHost.ondblclick();

@@ -1,0 +1,12 @@
+{
+  "dataset": "MEMX.MEMOIR",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "0597b664e6c8246fbfa141942d12b36bb7c723ec45be071583567b6e6608eacf",
+  "recordCount": 7071,
+  "estimatedCostUsd": "0.001896589994",
+  "downloadedAt": "2026-12-03T15:46:56.861910+00:00"
+}

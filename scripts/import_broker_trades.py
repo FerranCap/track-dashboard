@@ -1,7 +1,9 @@
 """Normalize a complete broker session into closed position cycles with an explicit PnL basis."""
 import argparse
 import csv
+import contextlib
 import hashlib
+import io
 import json
 import re
 from datetime import datetime
@@ -104,13 +106,35 @@ def main():
                 raise ValueError('Overlapping Quant trades require reconciliation before broker import')
     target = ROOT / 'data' / 'trades' / f'quant-trades-broker-{args.date}.csv'
     target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open('w', encoding='utf-8', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
-        writer.writeheader()
-        writer.writerows(output)
+    unchanged = False
+    if target.exists():
+        with target.open(encoding='utf-8-sig', newline='') as stream:
+            previous = list(csv.DictReader(stream))
+        if previous != output:
+            raise ValueError('Existing session differs; reconcile corrections or incomplete exports before replacing it')
+        unchanged = True
+    else:
+        with target.open('w', encoding='utf-8', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=FIELDS)
+            writer.writeheader()
+            writer.writerows(output)
+    from build_data import build as build_trades
+    from update_session_prices import session_prices
+    from update_data import rebuild
+    with contextlib.redirect_stdout(io.StringIO()):
+        build_trades()
+    try:
+        prices = session_prices(ROOT, args.date, [row['Symbol'] for row in output])
+    except Exception as exc:
+        prices = {'status': 'pending_error', 'date': args.date, 'errorType': type(exc).__name__}
+    from build_price_charts import build as build_price_charts
+    from update_pipeline import write_json
+    build_price_charts(ROOT)
+    write_json(ROOT / 'data/updates' / f'session-prices-{args.date}.json', prices)
+    rebuild(ROOT)
     print(json.dumps({'file': target.name, 'closedTrades': len(summaries), 'executions': len(output),
                       'pnl': str(sum((Decimal(row['pnl']) for row in summaries), Decimal(0))),
-                      'pnlBasis': args.pnl_basis, 'trades': summaries}, indent=2))
+                      'pnlBasis': args.pnl_basis, 'unchanged': unchanged, 'prices': prices, 'trades': summaries}, indent=2))
 
 
 if __name__ == '__main__':

@@ -219,8 +219,16 @@ reconciliation; they are not automated guesses.
 
 ## Databento prices
 
-Price jobs cover one-minute XNAS.ITCH, XNAS.BASIC and EQUS.MINI bars for the traded New York calendar
-day only, from local midnight to the following local midnight. No additional days
+Daily trade-file imports automatically preflight all four direct feeds for all
+traded tickers in the session and download only when the combined estimated
+cost, including cached source costs, is at most USD 0.70. Broker imports run
+`update_session_prices.py` automatically; other formats must run it for the
+verified session and all its traded symbols. Failed or unavailable preflights
+and excess cost remain pending. A journal entry alone never downloads prices.
+
+Price jobs cover the four-feed DIRECT.BASIC3 series for each traded New York calendar
+day only, from local midnight to the following local midnight. Spike-only sessions use
+XNAS.BASIC one-minute bars. No additional days
 are downloaded unless explicitly requested.
 Dataset and window settings are configurable. Existing research chart snippets
 are not assumed to cover whole sessions. Already validated overlapping download

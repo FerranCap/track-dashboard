@@ -1,23 +1,23 @@
 {
   "checkedOn": "2026-11-05",
-  "tickerCount": 509,
-  "identities": 509,
-  "incorporationCountries": 509,
-  "operatingCountries": 331,
+  "tickerCount": 511,
+  "identities": 511,
+  "incorporationCountries": 511,
+  "operatingCountries": 332,
   "operationsStatus": {
-    "explicit_filing": 122,
-    "unverified": 178,
+    "explicit_filing": 123,
+    "unverified": 179,
     "reviewed": 161,
     "facilities_inference": 48
   },
   "securityTypes": {
-    "direct_equity": 479,
+    "direct_equity": 481,
     "ADS": 29,
     "ETF": 1
   },
   "vieStatus": {
-    "no_explicit": 32,
-    "unknown": 426,
+    "no_explicit": 33,
+    "unknown": 427,
     "yes_explicit": 51
   }
 }

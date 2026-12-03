@@ -1,0 +1,12 @@
+{
+  "dataset": "MEMX.MEMOIR",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "f877e6ffb436bf22f918212f7e0cde921d1cbd3373b65e22883c370b28060f7a",
+  "recordCount": 26089,
+  "estimatedCostUsd": "0.006997615099",
+  "downloadedAt": "2026-12-03T13:08:46.031201+00:00"
+}

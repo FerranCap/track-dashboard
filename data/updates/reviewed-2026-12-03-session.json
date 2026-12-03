@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex",
+  "reviewedOn": "2026-12-03",
+  "items": [
+    {
+      "candidateId": "news-3f85940ccc53cddb86fc7642",
+      "evidenceHash": "ad5e5441ac3ab4839299723c2d9b8bd1baffb963d7194e6e1f829e79c58c2de4",
+      "action": "accept",
+      "issuerCik": "1806904",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "private_placement",
+      "summary": "EZGO reports closing on December 1 of a $825,000 private placement of 2,500,000 ordinary shares at $0.33 to non-US investors. The shares were not registered and are subject to restrictions.",
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 08:00 ET.",
+      "sourceUrls": [
+        "https://finviz.com/news/429075/ezgo-announces-closing-of-us825000-private-placement",
+        "https://www.sec.gov/Archives/edgar/data/1806904/000121390026125713/ea031405201ex99-1.htm"
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "candidateId": "news-52dcca76e23a2881a6901fe1",
+      "evidenceHash": "4a4b05c60d21109db2084705c98ac9ae6239eb959d5c3ea1a924be108eb04d56",
+      "action": "accept",
+      "issuerCik": "1821424",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "minute",
+      "publisher": "PR Newswire",
+      "kind": "issuer_release",
+      "category": "acquisition",
+      "summary": "Ucommune announced a closed merger with Aero Velocity and separation of its legacy China business. Warrants and change of control remain subject to conditions including shareholder and Nasdaq approvals.",
+      "timestampEvidence": "The original PR Newswire release explicitly gives December 2, 09:00 ET.",
+      "sourceUrls": [
+        "https://finviz.com/news/429177/ucommune-acquires-aero-velocity-a-drone-technology-services-business",
+        "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/ea0313873-6k_ucommune.htm"
+      ],
+      "sourceWarnings": [
+        "The press release is dated December 2; the SEC report says the merger closed November 30 and legacy separation occurred December 1. Conditional future control and warrant exercise are not presented as completed."
+      ]
+    },
+    {
+      "candidateId": "news-609125ac0fa372a5e9af97eb",
+      "evidenceHash": "7e1041182c0e70dd8b06e04bad3097ea35d32ceee575cdbab077a71f620cd541",
+      "action": "accept",
+      "issuerCik": "1862463",
+      "identityEvidence": "Issuer is explicitly identified by ticker, name and matching SEC filings.",
+      "timePrecision": "day",
+      "publisher": "Microcap Ledger",
+      "kind": "independent_report",
+      "category": "company_update",
+      "summary": "The publisher discusses Alpha Modus filings and says it had not found a new company release by the morning of December 2. The report includes later-day market figures and may have been updated after entry; this is not evidence that no other news existed or that its contents were available at entry.",
+      "timestampEvidence": "The search index dates the report December 2; its page shows an update on December 2 but no confirmed publication hour. The 09:54 clock describes facts as of that time, not publication time.",
+      "sourceUrls": [
+        "https://finviz.com/stock?t=AMOD"
+      ],
+      "sourceWarnings": [
+        "The same-day date match does not establish publication before entry. The current article includes end-of-day values and conflicting descriptions of the price move; its state at entry is unverified."
+      ]
+    }
+  ],
+  "jobReviews": [
+    {
+      "jobId": "news-1f79a36b5429ab5f7df5",
+      "fingerprint": "1f79a36b5429ab5f7df5f1a2c4cdb21f020b10e177a01839f3336ac7e0db3f35",
+      "windowReviewed": true,
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=EZGO",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/EZGO/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/ezgo-announces-closing-of-us825-000-private-placement-302955134.html",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
+    },
+    {
+      "jobId": "news-32f0bd99082b1ffba120",
+      "fingerprint": "32f0bd99082b1ffba120a4aefaef022fb4f34622d36d2eafc068d532edeeeff7",
+      "windowReviewed": true,
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=UK",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/UK/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
+    },
+    {
+      "jobId": "news-96f1b4cf499dfa856296",
+      "fingerprint": "96f1b4cf499dfa8562968f7c0cb6fa26bf9058bf262f6c12428fb6a70619ad18",
+      "windowReviewed": true,
+      "scope": "Reviewed exact December 2 trade entries using Finviz, Yahoo indexed pages, original issuer releases and SEC evidence.",
+      "sources": [
+        {
+          "url": "https://finviz.com/stock?t=AMOD",
+          "access": "reviewed",
+          "note": "Issuer-specific news listing reviewed."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/AMOD/news/",
+          "access": "search_index",
+          "note": "Indexed results consulted; direct news page was unavailable."
+        },
+        {
+          "url": "https://microcapledger.com/moves/amod-up-2026-12-02/",
+          "access": "reviewed",
+          "note": "Publication and issuer evidence examined."
+        }
+      ],
+      "limitations": [
+        "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
+        "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
+      ]
+    }
+  ]
+}

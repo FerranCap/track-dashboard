@@ -2,6 +2,12 @@
 
 Codigo siempre en ingles. Comentarios breves y sin emoticonos.
 
+## High-quality direct-feed charts
+
+For daily trade imports, automatically use `scripts/update_session_prices.py` to preflight and download the four-feed charts for all traded tickers on that New York session date, with a combined maximum of USD 0.70 per session. The broker importer invokes it automatically; Quant and other import workflows must invoke it after the trade rebuild with the actual traded symbols. Its preflight covers all missing feeds and tickers before any download and reuses checksum-verified raw downloads; existing one-minute bars cannot substitute for trade records. Account for prior cached source costs for the session when retrying, never exceed the cumulative ceiling, and leave costs above the ceiling, missing data or failed preflights explicitly pending. Do not download surrounding days. The separate explicit single-ticker `scripts/high_quality_prices.py` workflow remains available with its own authorized ceiling. After the batch, run `python scripts/build_price_charts.py`, `python scripts/build_data_completeness.py`, `python scripts/build_query_data.py`, `python scripts/build_query_data.py --check` and applicable tests.
+
+The standard for traded sessions is full XNAS.BASIC plus ARCX.PILLAR, XNYS.PILLAR and EDGX.PITCH, each selected by publisher metadata, stored as DIRECT.BASIC3. For spike sessions without trades use XNAS.BASIC OHLCV only. Keep the four-feed and spike-only paths within the requested batch cost ceiling, and use DIRECT.BASIC3 jobs in the normal update workflow. Earlier source downloads and their provenance remain archived, but older combinations and the old three-source setup are not displayed or included in website packages. Previously available XNAS.BASIC can serve as a clearly labelled fallback while the four-feed series is unavailable. The reconstruction is not an official SIP series and does not include every market or FINRA/NYSE TRF. Preserve fixed-point prices and provenance, and disclose missing or unverified feeds, corrections, trade conditions and timestamp semantics. Never claim complete coverage merely because requests succeeded. Validate symbol conventions and exchange publisher mappings for the specific ticker and date; ambiguous mappings remain pending. A quote may differ from the final provider charge. Keep output local unless publication is requested.
+
 ## Prepared website data
 
 Canonical trade exports, issuer profiles, reviewed SEC evidence, curated news,
@@ -68,8 +74,9 @@ Keep update state/cache in the repository, credentials in environment variables,
 and reports concise. The tools make no model calls. A database-update request
 authorizes running the explicit Databento price command for missing trade days,
 then missing spike days, with provider cost preflight and execution flag. The
-default maximum cost is USD 0.02 per update batch; never download a job whose
-preflight estimate exceeds that ceiling. Reuse validated coverage and do not
+default maximum cost is USD 0.02 per database-update batch; the separate USD 0.70
+per-session ceiling applies to automatic daily trade-file imports. Never exceed
+the applicable ceiling. Reuse validated coverage and do not
 download surrounding days. Build charts only for covered trade/spike sessions
 that lack them. Do not publish, commit or push collection output unless requested
 or already authorized.
@@ -79,10 +86,14 @@ or already authorized.
 Download historical prices only for the New York calendar day on which the
 ticker was traded, or for a spike session/ticker pair not already covered by the
 trade pass, without surrounding days. Preserve provider preflight and the USD
-0.02 maximum cost per update batch.
+0.02 ceiling for database-update batches, or the USD 0.70 cumulative session
+ceiling for daily trade-file imports.
 
-Do not download or refresh Databento data when recording a journal entry or
-importing a daily trade file. Session uploads may happen during the trading day.
+Do not download or refresh Databento data when recording a journal entry alone.
+Daily trade-file imports automatically preflight and download the traded-session
+four-feed prices under the USD 0.70 cumulative session ceiling. If a session is
+still in progress or data is unavailable, leave its prices pending and do not
+download surrounding days. Reuse validated coverage.
 When the user asks to update the database, automatically run the historical
 price workflow above after the trade and spike coverage review. The explicit
 price command, provider cost preflight, execution flag and cost ceiling still
@@ -138,11 +149,11 @@ When the user submits a completed Entrada screenshot for recording:
 
 ## Journal-driven session risk
 
-The user has authorized ongoing updates of the daily stop (R) from the journal: `R = 17 * RiskScale`, in USD, effective from 2026-12-02. `RiskScale` is the evaluated journal `sizeAfter` used as the Hotkeys reference, not the execution `sizing` score or the previous R. Preserve earlier effective risk values and their historical USD/R conversions. After recording or correcting an evaluated journal session, reconcile its size calculation and update `data/session-risk.json` as part of the same workflow; no new permission is required for each update.
+The user has authorized ongoing updates of the daily stop (R) from the journal: `R = 12 * RiskScale`, in USD, effective from 2026-12-03 inclusive. The previous multiplier was 17 from 2026-12-02. `RiskScale` is the evaluated journal `sizeAfter` used as the Hotkeys reference, not the execution `sizing` score or the previous R. Preserve earlier effective risk values and their historical USD/R conversions. After recording or correcting an evaluated journal session, reconcile its size calculation and update `data/session-risk.json` as part of the same workflow; no new permission is required for each update.
 
 - Use the full-precision `sizeAfter` to calculate R; round only display amounts. For example, the 2026-11-20 `sizeAfter` of `5.148524522850525` gives R of `154.45573568551575` USD, displayed as 154.46 USD.
 - The resulting R applies to the next trading session, not retroactively to the session that generated the journal score. Preserve the R actually effective for earlier sessions and their historical USD/R conversions. The initial transition is effective 2026-11-23, using the evaluated journal sizeAfter from 2026-11-20.
-- Keep the existing `effectiveDate` and positive `risk` schema, sorted unique activation dates, and unchanged earlier history. An identical reimport is a no-op. If RiskScale does not change, retain the existing effective R without adding a redundant change. Missing or invalid size calculations must not produce an invented R or erase a valid risk entry. Reconcile historical corrections and any affected later size/risk chain before changing subsequent entries.
+- Keep the existing `effectiveDate` and positive `risk` schema, sorted unique activation dates, and unchanged earlier history. An identical reimport is a no-op. If RiskScale and its multiplier do not change, retain the existing effective R without adding a redundant change. Missing or invalid size calculations must not produce an invented R or erase a valid risk entry. Reconcile historical corrections and any affected later size/risk chain before changing subsequent entries.
 - Verify the journal-to-risk calculation, effective dates and historical USD/R conversion, and run the existing checks when risk data changes. Update dated regression expectations only after independently reconciling the new values. Report the new RiskScale, R/daily stop and activation date. These updates remain local unless publication is authorized and must not change canonical trade PnL or trigger issuer/news research.
 - After the journal and any resulting session-risk changes are final, run `python scripts/build_query_data.py` and `python scripts/build_query_data.py --check` before the applicable tests. This refreshes prepared historical R values without downloading market data.
 
@@ -191,7 +202,8 @@ Inspect the data and adapt the importer only when grouping, timestamps and accou
 4. Check newly observed symbols against `data/reference/ticker-profiles.csv`. For every new symbol, research the actual issuer using primary sources such as SEC filings and issuer documents. Populate the canonical CSV through the existing research/classification workflow and persistent reviewed overrides; regenerate the dataset afterward. Record issuer identity, incorporation country and detailed jurisdiction, principal operating country, direct equity versus ADS/ADR, VIE status, source URLs, source dates and review date wherever supported. Keep genuinely uncertain fields unknown; do not infer operating country from the ticker, exchange or headquarters, and do not treat an absent VIE mention as proof of no VIE. New tickers must be surfaced to the user even if research resolves all their fields.
 5. For each new ticker, report the exact values added, their supporting sources and any unresolved fields so the user can correct the issuer classification. Apply subsequent user corrections to persistent reviewed overrides and rebuild the canonical data so re-extraction does not erase them. Keep unresolved fields visible in Tickers. Do not leave a new ticker unresearched merely because it initially lacks a profile; if sources cannot establish a value, explain that specific uncertainty.
 6. Research news context for the newly imported or corrected trades, including existing tickers, using the workflow below. Do not limit this step to new issuer profiles or to the VIVK pilot.
-7. Report the imported session, added trades, session PnL and updated total, plus news added, date-only matches and material source limitations or pending symbols. Changes remain local unless publication is requested or already authorized; do not imply the GitHub Pages site has updated before deployment.
+7. Automatically run the traded-session price workflow with all traded symbols and a USD 0.70 cumulative session ceiling; report the quote, downloads and any pending jobs. The broker importer does this itself. Quant and other formats must call `python scripts/update_session_prices.py --date YYYY-MM-DD --symbols SYMBOL1,SYMBOL2` and then rebuild the chart, completeness and query layers. Never download or substitute surrounding days.
+8. Report the imported session, added trades, session PnL and updated total, plus news added, date-only matches and material source limitations or pending symbols. Changes remain local unless publication is requested or already authorized; do not imply the GitHub Pages site has updated before deployment.
 
 ## Spike event updates from Google Drive
 

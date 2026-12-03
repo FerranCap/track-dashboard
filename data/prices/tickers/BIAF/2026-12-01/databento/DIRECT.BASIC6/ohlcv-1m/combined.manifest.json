@@ -1,0 +1,102 @@
+{
+  "provider": "databento",
+  "dataset": "DIRECT.BASIC6",
+  "schema": "ohlcv-1m",
+  "validatedOHLCV": true,
+  "normalizedFile": "data/prices/tickers/BIAF/2026-12-01/databento/DIRECT.BASIC6/ohlcv-1m/combined.parquet",
+  "checksums": {
+    "normalized": "ee142606b12cb257d0dd9eaf2486bbc244941959c1a4381e74c002eecd1f418a"
+  },
+  "rowCount": 664,
+  "symbols": [
+    "BIAF"
+  ],
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "sources": {
+    "XNAS.BASIC": {
+      "records": 152627,
+      "selected": 151211,
+      "zeroQuantityExcluded": 1416,
+      "allowedPublishers": [
+        81,
+        82,
+        83,
+        88,
+        89
+      ],
+      "excludedPublishers": [],
+      "sha256": "e2ba6497bac3323616976620023e093a8812e7a4f9906a4c83bd6cfe430ac609"
+    },
+    "ARCX.PILLAR": {
+      "records": 52078,
+      "selected": 52078,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        43
+      ],
+      "excludedPublishers": [],
+      "sha256": "929f23a1eedbb1dd5ac9b4ec9ec59b0feabc4ea98a00082d1c6f61181f1b462f"
+    },
+    "XNYS.PILLAR": {
+      "records": 2291,
+      "selected": 2291,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        9
+      ],
+      "excludedPublishers": [],
+      "sha256": "4c8471816b44e89562a3bfd0acd893661a4e2af3e246e221d16c9dd117b0a61a"
+    },
+    "EDGX.PITCH": {
+      "records": 17621,
+      "selected": 17621,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        8
+      ],
+      "excludedPublishers": [],
+      "sha256": "5f6fe106324a00c4e7722a9ac0a3c3a161c07ace339725a80f100ac1f0f7718b"
+    },
+    "BATS.PITCH": {
+      "records": 4830,
+      "selected": 4830,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        5
+      ],
+      "excludedPublishers": [],
+      "sha256": "7812febb68e4f39fcd9d23351d514e015b718c6b40d8b89dfe61f6366fc2e379"
+    },
+    "IEXG.TOPS": {
+      "records": 3395,
+      "selected": 3395,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        38
+      ],
+      "excludedPublishers": [],
+      "sha256": "5bac030664a56e120e847f2b37abac29a64d44dc175a2f1bc07d1372eb223248"
+    },
+    "MEMX.MEMOIR": {
+      "records": 7071,
+      "selected": 7071,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        15
+      ],
+      "excludedPublishers": [],
+      "sha256": "0597b664e6c8246fbfa141942d12b36bb7c723ec45be071583567b6e6608eacf"
+    }
+  },
+  "limitations": [
+    "Direct-feed reconstruction, not an official SIP series.",
+    "Trade conditions, corrections and cancellations may not be represented in normalized trades.",
+    "Event timestamps differ in meaning across feeds; timestamp ties use deterministic source order.",
+    "Other exchanges and FINRA/NYSE TRF are not included; completeness is not independently verified.",
+    "Zero-quantity trades are excluded; their semantics and corrections require source-level verification.",
+    "Requested windows use provider timestamps; event-time coverage at session boundaries is not independently verified."
+  ],
+  "coverage": "unverified",
+  "method": "ts_event; ties ts_recv, dataset order, sequence, source record order; fixed point 1e-9"
+}

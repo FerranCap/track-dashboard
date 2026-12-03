@@ -1,0 +1,12 @@
+{
+  "dataset": "XCHI.PILLAR",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "154267c4965f1d8d30d82a4786489f1481407054e27881858115be583db58582",
+  "recordCount": 70,
+  "estimatedCostUsd": "0.000018775463",
+  "downloadedAt": "2026-12-03T13:08:19.774200+00:00"
+}

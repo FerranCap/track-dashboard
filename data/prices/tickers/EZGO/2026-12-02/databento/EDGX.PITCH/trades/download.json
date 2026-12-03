@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "EZGO",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "9a1ec2299e4da2e5a1f89a5ff1b9f69273a59b0e9faa12db809b6713f5f3162e",
+  "recordCount": 87402,
+  "estimatedCostUsd": "0.023443043232",
+  "downloadedAt": "2026-12-03T16:24:25.472253+00:00"
+}

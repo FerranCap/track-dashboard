@@ -1,0 +1,12 @@
+{
+  "dataset": "ARCX.PILLAR",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "929f23a1eedbb1dd5ac9b4ec9ec59b0feabc4ea98a00082d1c6f61181f1b462f",
+  "recordCount": 52078,
+  "estimatedCostUsd": "0.013968408108",
+  "downloadedAt": "2026-12-03T15:46:34.180886+00:00"
+}

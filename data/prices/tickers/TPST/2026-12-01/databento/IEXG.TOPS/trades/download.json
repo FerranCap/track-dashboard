@@ -1,0 +1,12 @@
+{
+  "dataset": "IEXG.TOPS",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "243e1b8a236619ca1389f4ca2681dd94e0ada1d4b00aa9461b26ac1f85d8a1a5",
+  "recordCount": 3149,
+  "estimatedCostUsd": "0.000844627619",
+  "downloadedAt": "2026-12-03T13:08:53.976200+00:00"
+}

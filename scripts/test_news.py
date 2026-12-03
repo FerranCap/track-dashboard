@@ -189,7 +189,11 @@ class NewsContextTests(unittest.TestCase):
         self.assertIn('omh-20260721-agm-report-date', {article['id'] for article in articles})
         november_inlf = [trade for trade in generated['trades'] if trade['symbol'] == 'INLF' and trade['entryAt'].startswith('2026-11')]
         self.assertTrue(all(not trade['articles'] for trade in november_inlf))
-        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 308)
+        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 309)
+        amod = next(trade for trade in generated['trades'] if trade['tradeId'] == 'broker-bdba5f535acdc23862ad0e8f')
+        self.assertEqual(len(amod['articles']), 1)
+        self.assertEqual(amod['articles'][0]['matchingBasis'], 'publication_date')
+        self.assertTrue(amod['articles'][0]['publicationBeforeEntryUnconfirmed'])
         weto_filing = next(article for article in articles if article['id'] == 'news-866b17ab5a5516cc32fee7a1')
         self.assertEqual(weto_filing['publicationDate'], '2026-03-19')
         weto_entries = [trade for trade in generated['trades'] if trade['symbol'] == 'WETO' and trade['entryAt'].startswith('2026-03-19')]

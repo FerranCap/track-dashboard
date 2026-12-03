@@ -1,0 +1,205 @@
+{
+  "provider": "databento",
+  "dataset": "DIRECT.COMBINED",
+  "schema": "ohlcv-1m",
+  "validatedOHLCV": true,
+  "normalizedFile": "data/prices/tickers/TPST/2026-12-01/databento/DIRECT.COMBINED/ohlcv-1m/combined.parquet",
+  "checksums": {
+    "normalized": "1fedeef3403f00bf068eca2611facb1d03106c4132581629ede7b44413d2b4e4"
+  },
+  "rowCount": 922,
+  "symbols": [
+    "TPST"
+  ],
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "sources": {
+    "XNAS.ITCH": {
+      "records": 15962,
+      "selected": 15962,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        2
+      ],
+      "excludedPublishers": [],
+      "sha256": "fba360c25a40f48f3ef61e88c4fda5744c514ba4045e44241fc9662788b0e91d"
+    },
+    "XBOS.ITCH": {
+      "records": 1024,
+      "selected": 1024,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        3
+      ],
+      "excludedPublishers": [],
+      "sha256": "4783a04d5a1c8357d4564d4ffc41e0c198e22769357c6be89d93ca43117b7dd3"
+    },
+    "XPSX.ITCH": {
+      "records": 1326,
+      "selected": 1326,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        4
+      ],
+      "excludedPublishers": [],
+      "sha256": "6796f0eae709a4911e1bec2eddada66cea7ef67c7bcfa4da388e037e4c78dfe8"
+    },
+    "XNAS.BASIC": {
+      "records": 219614,
+      "selected": 200886,
+      "zeroQuantityExcluded": 348,
+      "allowedPublishers": [
+        82,
+        83
+      ],
+      "excludedPublishers": [
+        81,
+        88,
+        89
+      ],
+      "sha256": "89273fd733e7bf169b529be8a4094d1c54b57db334dddb5ba04ae04b51c1a643"
+    },
+    "XNYS.PILLAR": {
+      "records": 1617,
+      "selected": 1617,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        9
+      ],
+      "excludedPublishers": [],
+      "sha256": "1d63da0ac81b5f84768cc8f597241a15a8464aed87bf487d0a66d1711424eb63"
+    },
+    "ARCX.PILLAR": {
+      "records": 76583,
+      "selected": 76583,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        43
+      ],
+      "excludedPublishers": [],
+      "sha256": "88b6370e45f8588a21fc2051d6f4ea42e628659fae02f39b0406f03e15ebdd87"
+    },
+    "XASE.PILLAR": {
+      "records": 535,
+      "selected": 535,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        11
+      ],
+      "excludedPublishers": [],
+      "sha256": "f676d5c4e4eb1aa985a43dc723a8f177312be24467ff185ddbbede88c1b5d821"
+    },
+    "XCHI.PILLAR": {
+      "records": 70,
+      "selected": 70,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        12
+      ],
+      "excludedPublishers": [],
+      "sha256": "154267c4965f1d8d30d82a4786489f1481407054e27881858115be583db58582"
+    },
+    "XCIS.TRADESBBO": {
+      "records": 104,
+      "selected": 104,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        91
+      ],
+      "excludedPublishers": [],
+      "sha256": "bf743a505e0f514eeb78a31b43b454635223bd194822b44b9e3077e7932451da"
+    },
+    "BATS.PITCH": {
+      "records": 6242,
+      "selected": 6242,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        5
+      ],
+      "excludedPublishers": [],
+      "sha256": "b0bd5c330e6f8ca8e90103e4c676f21fe13178277163599ad617a4dc6bc0a240"
+    },
+    "BATY.PITCH": {
+      "records": 2131,
+      "selected": 2131,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        6
+      ],
+      "excludedPublishers": [],
+      "sha256": "bb44c4391ed4f9327ddc8d8e642c307b7efd4c85aaaa376469ad4ed01b47c373"
+    },
+    "EDGX.PITCH": {
+      "records": 39288,
+      "selected": 39288,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        8
+      ],
+      "excludedPublishers": [],
+      "sha256": "db30d3048f160f900804a50b8a5eafed34362933365173e89508ffe5d4fbed6d"
+    },
+    "EDGA.PITCH": {
+      "records": 37438,
+      "selected": 37438,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        7
+      ],
+      "excludedPublishers": [],
+      "sha256": "5a167dd55aa40de92da5839d0871c34e4f7c768cbd1479c75dfc4eeb76308252"
+    },
+    "MEMX.MEMOIR": {
+      "records": 26089,
+      "selected": 26089,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        15
+      ],
+      "excludedPublishers": [],
+      "sha256": "f877e6ffb436bf22f918212f7e0cde921d1cbd3373b65e22883c370b28060f7a"
+    },
+    "EPRL.DOM": {
+      "records": 6847,
+      "selected": 6847,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        16
+      ],
+      "excludedPublishers": [],
+      "sha256": "bf2b0c6cc5b46440d375bb2509bb7ad9b4ea58f8acf89fec76fbd8c544f5cb63"
+    },
+    "IEXG.TOPS": {
+      "records": 3149,
+      "selected": 3149,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        38
+      ],
+      "excludedPublishers": [],
+      "sha256": "243e1b8a236619ca1389f4ca2681dd94e0ada1d4b00aa9461b26ac1f85d8a1a5"
+    },
+    "XNYS.TRADES": {
+      "records": 50326,
+      "selected": 48709,
+      "zeroQuantityExcluded": 0,
+      "allowedPublishers": [
+        19
+      ],
+      "excludedPublishers": [
+        45
+      ],
+      "sha256": "c5f201d1733c9d359215c8822d5b472991adc50c50b66739daebff3e546fd0c7"
+    }
+  },
+  "limitations": [
+    "Direct-feed reconstruction, not an official SIP series.",
+    "Trade conditions, corrections and cancellations may not be represented in normalized trades.",
+    "Event timestamps differ in meaning across feeds; timestamp ties use deterministic source order.",
+    "FINY coverage and trade completeness are not independently verified.",
+    "Zero-quantity trades are excluded; their semantics and corrections require source-level verification.",
+    "Requested windows use provider timestamps; event-time coverage at session boundaries is not independently verified."
+  ],
+  "coverage": "unverified",
+  "method": "ts_event; ties ts_recv, dataset order, sequence, source record order; fixed point 1e-9"
+}

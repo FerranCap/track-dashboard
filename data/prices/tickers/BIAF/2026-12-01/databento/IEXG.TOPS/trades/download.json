@@ -1,0 +1,12 @@
+{
+  "dataset": "IEXG.TOPS",
+  "symbol": "BIAF",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "5bac030664a56e120e847f2b37abac29a64d44dc175a2f1bc07d1372eb223248",
+  "recordCount": 3395,
+  "estimatedCostUsd": "0.000910609961",
+  "downloadedAt": "2026-12-03T15:46:51.618911+00:00"
+}

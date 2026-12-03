@@ -1,0 +1,12 @@
+{
+  "dataset": "BATY.PITCH",
+  "symbol": "TPST",
+  "date": "2026-12-01",
+  "start": "2026-12-01T05:00:00+00:00",
+  "end": "2026-12-02T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "bb44c4391ed4f9327ddc8d8e642c307b7efd4c85aaaa376469ad4ed01b47c373",
+  "recordCount": 2131,
+  "estimatedCostUsd": "0.000571578741",
+  "downloadedAt": "2026-12-03T13:08:31.609199+00:00"
+}

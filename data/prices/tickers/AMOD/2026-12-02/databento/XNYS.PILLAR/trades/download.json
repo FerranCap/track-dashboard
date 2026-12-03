@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "AMOD",
+  "date": "2026-12-02",
+  "start": "2026-12-02T05:00:00+00:00",
+  "end": "2026-12-03T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "64708c36bb7d9f2d59d90b3d533ae056b6c585de0dec17d23f5a381d0ece8d1a",
+  "recordCount": 1230,
+  "estimatedCostUsd": "0.000329911709",
+  "downloadedAt": "2026-12-03T16:23:20.072639+00:00"
+}
