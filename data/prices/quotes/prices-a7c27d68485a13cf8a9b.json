@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-a7c27d68485a13cf8a9b",
+  "estimatedCostUsd": 0.009161800146,
+  "recordCount": 14639,
+  "maximumCostUsd": 0.009161800146,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "APH",
+      "ARBB",
+      "ASTI",
+      "BKNG",
+      "CLYM",
+      "CRWD",
+      "CTVA",
+      "CVNA",
+      "FEBO",
+      "GLSI",
+      "IMNM",
+      "KLAC",
+      "KXIN",
+      "KYTX",
+      "LILAK",
+      "MIST",
+      "MLI",
+      "MNST",
+      "NTCL",
+      "OCG",
+      "REZI",
+      "RILY",
+      "RUSHA",
+      "SBS",
+      "SF",
+      "SNDK",
+      "YCBD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-15T00:00:00-05:00",
+    "end": "2025-12-16T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

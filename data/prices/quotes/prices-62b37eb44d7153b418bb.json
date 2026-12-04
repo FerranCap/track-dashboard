@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-62b37eb44d7153b418bb",
+  "estimatedCostUsd": 0.009181827307,
+  "recordCount": 14671,
+  "maximumCostUsd": 0.009181827307,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AKTX",
+      "AQB",
+      "ASTI",
+      "BGL",
+      "BURU",
+      "CAPS",
+      "CISS",
+      "COOT",
+      "DKI",
+      "EDUC",
+      "HIND",
+      "IPM",
+      "MBRX",
+      "NFE",
+      "NUAI",
+      "OMEX",
+      "OPAD",
+      "OPTT",
+      "QNRX",
+      "SABS",
+      "SPRC",
+      "SQFT",
+      "SUPN",
+      "TGE",
+      "TNMG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-17T00:00:00-04:00",
+    "end": "2025-09-18T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-ff7f2bf67245b15bd1b6",
+  "estimatedCostUsd": 0.009084194899,
+  "recordCount": 14515,
+  "maximumCostUsd": 0.009084194899,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACRV",
+      "BURU",
+      "CLRO",
+      "CNF",
+      "DUO",
+      "FBIO",
+      "GELS",
+      "GNPX",
+      "GTBP",
+      "HKPD",
+      "HTCR",
+      "INHD",
+      "ISPC",
+      "LDI",
+      "MBRX",
+      "NAKA",
+      "NFE",
+      "OMEX",
+      "OPAD",
+      "OPTT",
+      "OPTX",
+      "PFAI",
+      "SCAG",
+      "SKIN",
+      "SSM",
+      "SUPN",
+      "VEEE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-05T00:00:00-04:00",
+    "end": "2025-09-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}
