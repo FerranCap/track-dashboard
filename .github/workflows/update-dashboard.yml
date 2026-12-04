@@ -45,7 +45,7 @@ jobs:
       - name: Assemble website
         run: |
           mkdir -p site/data/reference site/data/news site/data/hotkeys site/data/sec
-          cp index.html dashboard.js query-data.js workspace.js filters.js news.js help.js table-sort.js consistency.js calendar.js duration.js studies.js spikes.js styles.css site/
+          cp index.html sidebar.js axis-hover.js dashboard.js query-data.js workspace.js filters.js news.js help.js table-sort.js consistency.js calendar.js duration.js studies.js spikes.js styles.css site/
           cp trade-price-chart.js site/
           python scripts/build_price_charts.py --package site
           cp projection.js swing.js optimal.js watchlist.js watchlist-similar.js sec-capital.js data-completeness.js data-architecture.js site/

@@ -197,7 +197,7 @@ function svgChart(series,opts={}){
       const position = l + (time-firstTime)/(lastTime-firstTime)*plotW;
       shapes += `<text x="${position}" y="${H-12}" fill="#97aec8" font-size="11" text-anchor="middle">${clock.format(new Date(time))}</text>`;
     }
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.title||'Trading chart')}">${shapes}</svg>`;
+    return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left:l,right:W-r,top:t,bottom:H-b,yMin:low,yMax:high,yUnit:opts.currency ? (opts.currencyUnit === "usd" ? "USD" : pnlDisplayUnit.toUpperCase()) : (opts.unit || ""),xLabels:axis.map((p,i)=>opts.labels?.[i] || String(p[0])),xMode:opts.bar ? "bins" : "points",xTimes:opts.timeAxis && lastTime>firstTime ? [firstTime,lastTime] : null,xClock:!!opts.timeTicks}) : ''} viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.title||'Trading chart')}">${shapes}</svg>`;
   }
   const labelWidth=Math.max(65,...labels.map((p,i)=>chartLabel(opts.labels?.[i]||p[0]).length*6.5+18));
   const ticks=Math.min(8,labels.length,Math.max(1,Math.floor(plotW/(labelWidth*1.5))+1));
@@ -207,7 +207,7 @@ function svgChart(series,opts={}){
     const anchor=ticks===1?'middle':j===0?'start':j===ticks-1?'end':'middle';
     shapes+=`<text x="${X(index)}" y="${H-12}" fill="#97aec8" font-size="11" text-anchor="${anchor}" ${helpAttributes(`${full}. ${opts.explanation || chartHelp('',opts)}`)}>${esc(shown)}</text>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.title||'Trading chart')}">${shapes}</svg>`;
+  return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left:l,right:W-r,top:t,bottom:H-b,yMin:low,yMax:high,yUnit:opts.currency ? (opts.currencyUnit === "usd" ? "USD" : pnlDisplayUnit.toUpperCase()) : (opts.unit || ""),xLabels:axis.map((p,i)=>opts.labels?.[i] || String(p[0])),xMode:opts.bar ? "bins" : "points",xTimes:opts.timeAxis && lastTime>firstTime ? [firstTime,lastTime] : null,xClock:!!opts.timeTicks}) : ''} viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(opts.title||'Trading chart')}">${shapes}</svg>`;
 }
 function equity(rows){let p=0;return rows.map(t=>[t.date,+(p+=t.pnl).toFixed(4)]);}
 function alignedEquity(rows,axis){

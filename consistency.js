@@ -221,7 +221,7 @@ function concentrationChartSvg(series, opts) {
     const label = name.length > labelLength ? `${name.slice(0, labelLength - 1)}…` : name;
     shapes += `<text x="${left - 10}" y="${y + 4}" text-anchor="end" fill="#bfd1e9" font-size="11" ${helpAttributes(full)}>${esc(label)}</text><rect x="${Math.min(x(0), x(point[1]))}" y="${y - 8}" width="${Math.max(1, Math.abs(x(point[1]) - x(0)))}" height="17" rx="3" fill="${point[1] < 0 ? '#fb4f61' : opts.currency ? '#24c86a' : '#5c9bff'}" ${helpAttributes(full)}><title>${esc(full)}</title></rect><text x="${width - 8}" y="${y + 4}" text-anchor="end" fill="#bfd1e9" font-size="11" ${helpAttributes(full)}>${esc(valueLabel(point[1]))}</text>`;
   });
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title)}">${shapes}</svg>`;
+  return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right:width-right,top:top-12,bottom:height-8,xMin:low,xMax:high,xUnit:opts.currency ? pnlDisplayUnit.toUpperCase() : (opts.unit || ""),yLabels:points.map(p=>String(p[0])),yMode:"rows",yStart:top,yStep:rowHeight,axisTop:true}) : ''} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title)}">${shapes}</svg>`;
 }
 
 function renderConsistencyConcentration(rows) {

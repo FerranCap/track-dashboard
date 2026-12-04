@@ -79,7 +79,7 @@ function sessionSwingSvg(sessions, opts = {}) {
     const index = tickCount === 1 ? 0 : Math.round(tick * (sessions.length - 1) / (tickCount - 1));
     shapes += `<text x="${x(index)}" y="${height - 12}" fill="#97aec8" font-size="11" text-anchor="middle">${esc(chartLabel(sessions[index].date))}</text>`;
   }
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title || 'Oscilación del PnL por sesión frente a R')}">${shapes}</svg>`;
+  return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right:width-right,top,bottom:height-bottom,yMin:low,yMax:high,yUnit:normalized ? "R" : "USD",xLabels:sessions.map(s=>s.date),xMode:"bins"}) : ''} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title || 'Oscilación del PnL por sesión frente a R')}">${shapes}</svg>`;
 }
 
 function renderSessionSwings(rows, projected = false, error = '') {

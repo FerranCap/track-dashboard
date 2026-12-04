@@ -9,10 +9,10 @@ function movementsChart(study) {
   const x = minute => 70 + (minute - first) / Math.max(1, last - first) * 910;
   const y = value => 265 - (value - low) / (high - low) * 247;
   const clock = minute => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
-  let svg = '<svg class="watchlist-study-svg" viewBox="0 0 1000 300" role="img" aria-label="Punto medio del máximo y mínimo por sesión en porcentaje"><rect x="70" y="18" width="910" height="247" fill="#101b2b"/>';
+  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left:70,right:980,top:18,bottom:265,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 1000 300" role="img" aria-label="Punto medio del máximo y mínimo por sesión en porcentaje"><rect x="70" y="18" width="910" height="247" fill="#101b2b"/>`; 
   for (let i = 0; i <= 4; i++) {
     const value = low + (high - low) * i / 4;
-    svg += `<line x1="70" x2="980" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(1)}%</text>`;
+    svg += `<line x1="70" x2="980" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(0)}%</text>`;
   }
   for (let i = 0; i <= 8; i++) {
     const minute = Math.round(first + (last - first) * i / 8);
@@ -42,10 +42,10 @@ function priceStudyChart(study, kind) {
   const x = minute => left + (minute - first) / span * (right - left);
   const y = value => bottom - (value - low) / (high - low) * (bottom - top);
   const clock = minute => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
-  let svg = `<svg class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre el cierre de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
+  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre el cierre de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
   for (let i = 0; i <= 4; i++) {
     const value = low + (high-low) * i / 4;
-    svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(1)}%</text>`;
+    svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(0)}%</text>`;
   }
   for (let i = 0; i <= 8; i++) {
     const minute = Math.round(first + span * i / 8);

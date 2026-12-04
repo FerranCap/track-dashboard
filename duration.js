@@ -73,7 +73,7 @@ function durationScatterSvg(series, opts) {
     if (!Number.isFinite(point[0]) || !Number.isFinite(point[1])) continue;
     shapes += `<circle cx="${x(point[0])}" cy="${y(point[1])}" r="4" fill="${item.color}" fill-opacity=".65" ${helpAttributes(`${point[2]}\n\n${opts.explanation}`)}><title>${esc(point[2])}</title></circle>`;
   }
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title)}">${shapes}</svg>`;
+  return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right:width-right,top,bottom:height-bottom,xMin:0,xMax,yMin,yMax,xLabels:opts.xCategories,xMode:"points",xUnit:opts.xCurrency ? "USD" : "",yUnit:opts.currency ? (opts.currencyUnit === "usd" ? "USD" : pnlDisplayUnit.toUpperCase()) : ""}) : ''} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.title)}">${shapes}</svg>`;
 }
 
 function renderDurationStudies(rows) {

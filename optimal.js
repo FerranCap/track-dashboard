@@ -139,7 +139,7 @@ function optimalKellySvg(model, opts = {}) {
     if (growth !== null) shapes += `<circle cx="${x(marker.percent)}" cy="${y(growth)}" r="5" fill="${marker.color}" stroke="#101827" stroke-width="2" ${attributes}><title>${esc(guide(marker))}</title></circle>`;
   }
   shapes += `<text x="${left}" y="14" fill="#a8bbd2" font-size="10">Crecimiento logarítmico teórico · %</text><text x="${left + plotWidth / 2}" y="${height - 7}" text-anchor="middle" fill="#a8bbd2" font-size="11">Pérdida media por trade perdedor · % de R</text>`;
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Curva de Kelly: porcentaje histórico, elegido y óptimo teórico">${shapes}</svg>`;
+  return `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right:width-right,top,bottom:height-bottom,xMin:0,xMax:upperPercent,yMin:low,yMax:high,xUnit:"%",yUnit:"%"}) : ''} viewBox="0 0 ${width} ${height}" role="img" aria-label="Curva de Kelly: porcentaje histórico, elegido y óptimo teórico">${shapes}</svg>`;
 }
 
 function renderOptimal(rows) {

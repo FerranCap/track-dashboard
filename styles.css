@@ -634,3 +634,31 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .chart-restore-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .chart-restore-confirm { color: #ffd7dc; background: #6c2531; border-color: #c64f60; }
 .chart-restore-confirm:hover { background: #893240; border-color: #ef7787; }
+
+.axis-hover-tooltip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  padding: 5px 8px;
+  border: 1px solid #536a85;
+  border-radius: 4px;
+  background: #101b2b;
+  color: #eef5ff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sidebar-toggle { display: grid; place-items: center; padding: 6px; background: #152135; color: #a8bbd2; }
+.sidebar-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sidebar-collapsed .sidebar-toggle svg { transform: scaleX(-1); }
+@media (min-width: 761px) {
+  .sidebar-collapsed .sidebar { width: 66px; padding-left: 9px; padding-right: 9px; }
+  .sidebar-collapsed .app-shell { margin-left: 66px; }
+  .sidebar-collapsed .sidebar nav a:not(.nav-caption-link) { justify-content: center; padding-left: 0; padding-right: 0; }
+  .sidebar-collapsed .sidebar nav a span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .sidebar-collapsed .sidebar .nav-caption:not(.nav-caption-link), .sidebar-collapsed .sidebar-note { display: none; }
+  .sidebar-collapsed .sidebar nav a.nav-caption-link { padding: 6px 0; text-align: center; font-size: 8px; letter-spacing: 0; }
+}
+@media (max-width: 760px) {
+  .sidebar-collapsed .sidebar { display: none; }
+}

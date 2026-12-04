@@ -602,7 +602,8 @@ function initializeWatchlist() {
         const button = item.cell.querySelector(`.watchlist-session-button[data-session-index="${index}"]`);
         const sessionDate = session.date;
         const sessionTrades = history.filter(trade => tradePriceDate(trade) === sessionDate);
-        const spikeEvent = session.spike ? tickerSpikes.find(event => event.date === sessionDate) : null;
+        const sessionEvent = tickerSpikes.find(event => event.date === sessionDate) || null;
+        const spikeEvent = session.spike ? sessionEvent : null;
         const converted = new Map(displayPnlRows(sessionTrades).map(trade => [trade.id, trade]));
         const chartTrades = sessionTrades.map(trade => converted.get(trade.id) || { ...trade, pnl: NaN });
         button.addEventListener('click', () => {
@@ -614,7 +615,7 @@ function initializeWatchlist() {
           item.cell.querySelectorAll('.watchlist-session-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
           container.hidden = !opening;
           button.setAttribute('aria-pressed', String(opening));
-          if (opening && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades, spikeEvent);
+          if (opening && !panel.priceRequest) renderWatchlistPriceChart(panel, chartTrades, spikeEvent, sessionEvent);
         });
         fetchPriceFile('data/prices/index.json').then(indexData => {
           if (!container.isConnected) return;

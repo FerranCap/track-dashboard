@@ -10,12 +10,12 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261204-restore-dialog-1">
+  <link rel="stylesheet" href="styles.css?v=20261204-sidebar-1">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
 <body>
-<aside class="sidebar">
+<aside id="sidebar" class="sidebar">
 <nav aria-label="Apartados">
 <div class="nav-group" role="group" aria-labelledby="nav-journey">
 <div id="nav-journey" class="nav-caption">TRAYECTORIA</div>
@@ -136,7 +136,7 @@
 </div>
 </aside>
 <div class="app-shell">  <header class="topbar">
-<div class="header-brand"><div class="header-title">Estudio de trading</div><button id="pnl-unit-toggle" class="pnl-unit-toggle" type="button" role="switch" aria-checked="false" aria-label="Mostrar P&L en USD" title="USD o R histórica: cada trade usa la R vigente en su fecha de entrada en Nueva York."><span>R</span><span class="pnl-unit-track" aria-hidden="true"></span><strong>$</strong></button></div><div class="header-actions">
+<div class="header-brand"><button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Plegar menú lateral" title="Plegar menú lateral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14m7-10-3 3 3 3"/></svg></button><div class="header-title">Estudio de trading</div><button id="pnl-unit-toggle" class="pnl-unit-toggle" type="button" role="switch" aria-checked="false" aria-label="Mostrar P&L en USD" title="USD o R histórica: cada trade usa la R vigente en su fecha de entrada en Nueva York."><span>R</span><span class="pnl-unit-track" aria-hidden="true"></span><strong>$</strong></button></div><div class="header-actions">
 <span id="source-status" class="status">Cargandoâ€¦</span>
 <button id="refresh" type="button">Actualizar</button>
 </div>
@@ -864,11 +864,13 @@
 </main>
 </div>
 <div id="data-tooltip" class="data-tooltip" role="tooltip" hidden></div>
+<script src="sidebar.js?v=2" defer></script>
+<script src="axis-hover.js?v=3" defer></script>
 <script src="query-data.js?v=20261201-spikes-1" defer></script>
-<script src="trade-price-chart.js?v=20261204-restore-dialog-1" defer></script>
+<script src="trade-price-chart.js?v=20261204-percent-3" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
-<script src="consistency.js?v=20261115-pnl-colors-68" defer></script>
-<script src="duration.js?v=20261115-pnl-colors-68" defer></script>
+<script src="consistency.js?v=20261204-axis-hover-1" defer></script>
+<script src="duration.js?v=20261204-axis-hover-1" defer></script>
 <script src="studies.js?v=20261115-pnl-colors-68" defer></script>
 <script src="table-sort.js?v=20261204-spike-inline-correction-1" defer></script>
 <script src="help.js?v=20261127-calendar-focus-1" defer></script>
@@ -878,19 +880,19 @@
 <script src="data-completeness.js?v=20261127-1" defer></script>
 <script src="data-architecture.js?v=20261201-storage-sizes-1" defer></script>
 <script src="news.js?v=20261128-query-1" defer></script>
-<script src="swing.js?v=20261110-historical-r-66" defer></script>
+<script src="swing.js?v=20261204-axis-hover-1" defer></script>
 <script src="projection.js?v=20261117-average-size-2" defer></script>
-<script src="optimal.js?v=20261110-historical-r-66" defer></script>
+<script src="optimal.js?v=20261204-axis-hover-1" defer></script>
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
-<script src="price-study.js?v=20261204-movements-3" defer></script>
-<script src="watchlist.js?v=20261204-movements-1" defer></script>
-<script src="journal.js?v=20261115-european-dates-14" defer></script>
+<script src="price-study.js?v=20261204-percent-1" defer></script>
+<script src="watchlist.js?v=20261204-percent-1" defer></script>
+<script src="journal.js?v=20261204-axis-hover-1" defer></script>
 <script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
 <script src="spike-review-calendar.js?v=20261203-apply-all-9" defer></script>
 <script src="spikes.js?v=20261204-restore-dialog-1" defer></script>
 <script src="workspace.js?v=20261201-data-tab-1" defer>
 </script>
-<script src="dashboard.js?v=20261204-ready-1" defer>
+<script src="dashboard.js?v=20261204-axis-hover-1" defer>
 </script>
 </body>
 </html>

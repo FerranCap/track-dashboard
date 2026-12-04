@@ -119,7 +119,7 @@ function tradePriceFills(payload, trade) {
   return { complete: entry.complete && fills.length === entry.fills.length, fills };
 }
 
-function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null) {
+function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null, percentBase = null) {
   const compact = compactWidth > 0;
   const width = dimensions ? Math.max(300, Math.round(dimensions.width)) : compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : dimensions ? 70 : 107, right = width - (compact ? 20 : dimensions ? 20 : 42);
   const x = time => left + (time - window.start) / (window.end - window.start) * (right - left);
@@ -149,7 +149,9 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
   const price = value => new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const clock = time => tradePriceClock.format(new Date(time * 1000));
   const maxVolume = sharedScale?.maxVolume ?? Math.max(1, ...bars.map(bar => bar.volume));
-  let svg = `<svg class="trade-candle-svg" data-plot-left="${left}" data-plot-right="${right}" data-time-start="${window.start}" data-time-end="${window.end}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><rect x="${left}" y="${top}" width="${right-left}" height="${volumeBottom-top}" fill="#101b2b"/>`;
+  const axisValue = value => percentBase ? (value / percentBase - 1) * 100 : value;
+  const axisLabel = value => percentBase ? `${axisValue(value).toFixed(0)}%` : price(value);
+  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:axisValue(low),yMax:axisValue(high),yUnit:percentBase ? "%" : "USD",yDecimals:percentBase ? 0 : undefined,xMin:window.start,xMax:window.end,xSeconds:true,xAxisTop:volumeBottom}) : ''} class="trade-candle-svg" data-plot-left="${left}" data-plot-right="${right}" data-time-start="${window.start}" data-time-end="${window.end}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><rect x="${left}" y="${top}" width="${right-left}" height="${volumeBottom-top}" fill="#101b2b"/>`;
   for (const item of labels) {
     const color = item.trade.pnl > 0 ? '#36d49b' : item.trade.pnl < 0 ? '#ff8190' : '#a6b9ce';
     svg += `<text class="trade-pnl-label" x="${item.center}" y="${top - 8 - item.lane * laneHeight}" text-anchor="middle" fill="${color}" font-size="21"><title>${esc(`Resultado del trade: ${item.label}`)}</title>${esc(item.label)}</text>`;
@@ -157,7 +159,7 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
   for (const interval of window.intervals) svg += `<rect x="${x(interval.opened)}" y="${top}" width="${Math.max(1,x(interval.closed)-x(interval.opened))}" height="${bottom-top}" fill="#7caaff" opacity=".07"/>`;
   for (let i = 0; i <= 4; i++) {
     const value = low + (high - low) * i / 4;
-    svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="17" y="${y(value)+7}" text-anchor="start" fill="#a6b9ce" font-size="21">${price(value)}</text>`;
+    svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="17" y="${y(value)+7}" text-anchor="start" fill="#a6b9ce" font-size="21">${axisLabel(value)}</text>`;
   }
   for (let i = 0; i <= timeTickCount; i++) {
     const time = window.start + (window.end - window.start) * i / timeTickCount;
@@ -188,17 +190,17 @@ function calendarPriceMarkup(index) {
   return `<section id="calendar-ticker-price-${index}" class="calendar-ticker-price" aria-label="Velas y ejecuciones del ticker"><div class="trade-price-chart" tabindex="0" role="region" aria-label="Velas de un minuto y todas las ejecuciones del ticker"></div><p class="trade-price-status mini-caption" role="status"></p>${settings}${bug ? '<div class="watchlist-correction spike-correction" hidden></div>' : ''}</section>`;
 }
 
-async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
+async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessionEvent = spikeEvent) {
   if (!panel || (!trades.length && !spikeEvent)) return;
   const select = panel.querySelector('.trade-price-source');
   const status = panel.querySelector('.trade-price-status');
   const host = panel.querySelector('.trade-price-chart');
   const symbol = spikeEvent?.ticker || trades[0].symbol, date = spikeEvent?.date || tradePriceDate(trades[0]);
-  panel.refreshWatchlistPrice = () => renderWatchlistPriceChart(panel, trades, spikeEvent);
+  panel.refreshWatchlistPrice = () => renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent);
   const token = Symbol('watchlist chart');
   panel.priceRequest = token;
   const current = () => panel.isConnected && panel.priceRequest === token;
-  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderWatchlistPriceChart(panel, trades, spikeEvent); };
+  panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent); };
   status.textContent = 'Cargando datos de precios…';
   host.classList?.add('watchlist-chart-loading');
   host.ondblclick = null;
@@ -221,7 +223,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     if (!sources.some(source => source.id === sourceId)) sourceId = sources[0].id;
     select.innerHTML = sources.map(source => `<option value="${esc(source.id)}"${source.id === sourceId ? ' selected' : ''}>${esc(source.label)} · ${esc(source.dataset)}</option>`).join('');
     select.disabled = sources.length === 1;
-    select.onchange = () => { panel.priceSourceOverride = select.value; return renderWatchlistPriceChart(panel, trades, spikeEvent); };
+    select.onchange = () => { panel.priceSourceOverride = select.value; return renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent); };
     host.ondblclick = () => {
       if (select.disabled) return;
       select.value = sources[(sources.findIndex(item => item.id === sourceId) + 1) % sources.length].id;
@@ -236,6 +238,10 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     const { bars, window } = spikeEvent ? spikePriceBars(corrected.payload, symbol, date) : tradePriceBars(corrected.payload, trades, true);
     const executions = spikeEvent ? [] : trades.map(trade => tradePriceFills(executionPayload, trade));
     if (!bars.length) { host.replaceChildren(); status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
+    const previousClose = Number(sessionEvent?.previousClose);
+    const hasPreviousClose = Number.isFinite(previousClose) && previousClose > 0;
+    const percentBase = hasPreviousClose ? previousClose : bars[0].open;
+    const percentNote = hasPreviousClose ? 'Eje Y: variación sobre el cierre previo del registro de spikes, no verificado como cierre oficial.' : 'Eje Y: variación sobre la apertura de la primera vela disponible; cierre previo no disponible.';
     let range = panel.querySelector('.watchlist-chart-range');
     if (!range) {
       range = document.createElement('div');
@@ -259,7 +265,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
       const visibleTrades = trades.filter(trade => Date.parse(trade.opened) / 1000 < selectedEnd && Date.parse(trade.closed) / 1000 >= selectedStart);
       const visibleWindow = { ...window, start: selectedStart, end: selectedEnd, intervals: window.intervals.filter(interval => interval.opened < selectedEnd && interval.closed >= selectedStart).map(interval => ({ opened: Math.max(interval.opened, selectedStart), closed: Math.min(interval.closed, selectedEnd) })) };
       if (!visibleBars.length) { host.innerHTML = '<p class="mini-caption">Sin velas en este intervalo.</p>'; return; }
-      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width);
+      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width, null, 5, null, percentBase);
     };
     const updateRange = (event, redraw = true) => {
       let start = Number(lower.value), end = Number(upper.value);
@@ -344,7 +350,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
         if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
         resetChartCorrections();
         document.querySelectorAll('#view-watchlist .watchlist-study-panel').forEach(study => { if (study.dataset.ticker === symbol) study.dispatchEvent(new Event('price-study-updated')); });
-        await renderWatchlistPriceChart(panel, trades, spikeEvent);
+        await renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent);
         if (panel.isConnected) panel.querySelector('.correction-status').textContent = (restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.') + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actualízalo en Watchlist.' : '');
       } catch (error) { field('status').textContent = `No se guardó: ${error.message}`; }
     }
@@ -381,7 +387,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     const available = bars.filter(bar => minutes.has(bar.time)).length;
     const fallback = sourceId !== preferredSource ? `Fuente elegida no disponible; se usa ${source.label} · ${source.dataset}.` : '';
     const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
-    status.textContent = [fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
+    status.textContent = [percentNote, fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
   } catch (error) {
     if (!current()) return;
     host.replaceChildren();

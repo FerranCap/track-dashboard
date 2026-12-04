@@ -120,7 +120,7 @@ function journalChartSvg(definition, rows) {
   const first = Date.parse(rows[0].date), last = Date.parse(rows.at(-1).date);
   const x = date => left + (last === first ? 0.5 : (Date.parse(date) - first) / (last - first)) * (width - left - right);
   const y = value => top + (high - value) / (high - low) * (height - top - bottom);
-  let markup = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${journalEscape(definition.title)}"><title>${journalEscape(definition.title)}. Pasa sobre un punto para ver fecha y valor.</title>`;
+  let markup = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right:width-right,top,bottom:height-bottom,yMin:low,yMax:high,yUnit:unit.trim(),xTimes:[first,last]}) : ''} viewBox="0 0 ${width} ${height}" role="img" aria-label="${journalEscape(definition.title)}"><title>${journalEscape(definition.title)}. Pasa sobre un punto para ver fecha y valor.</title>`;
   for (let tick = 0; tick <= 4; tick++) {
     const value = low + (high - low) * tick / 4;
     markup += `<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" stroke="#304058" stroke-dasharray="3 5"/><text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${journalNumber(value, digits)}${unit}</text>`;
