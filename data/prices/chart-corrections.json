@@ -58,6 +58,20 @@
       "low": "2.348354"
     },
     {
+      "symbol": "JAGX",
+      "date": "2026-10-06",
+      "source": "databento:XNAS.BASIC",
+      "time": 1791273600,
+      "original": {
+        "open": "6.1099",
+        "high": "6.65",
+        "low": "4.99",
+        "close": "6.1688"
+      },
+      "high": "6.47238",
+      "low": "5.86163944"
+    },
+    {
       "symbol": "KLAC",
       "date": "2025-12-10",
       "source": "databento:XNAS.BASIC",
@@ -70,6 +84,96 @@
       },
       "high": "1226.3259",
       "low": "1220.212772"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767951720,
+      "original": {
+        "open": "1345.27",
+        "high": "1345.51",
+        "low": "1345.2",
+        "close": "1345.51"
+      },
+      "high": "1345.51",
+      "low": "1345.27",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767953460,
+      "original": {
+        "open": "1348.82",
+        "high": "1350",
+        "low": "1348.55",
+        "close": "1348.55"
+      },
+      "high": "1348.82",
+      "low": "1348.55",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767963660,
+      "original": {
+        "open": "1329.16",
+        "high": "1330.47",
+        "low": "1324.6",
+        "close": "1324.6"
+      },
+      "high": "1329.16",
+      "low": "1324.6",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767963780,
+      "original": {
+        "open": "1343.645",
+        "high": "1365.25",
+        "low": "1324.825",
+        "close": "1365.25"
+      },
+      "high": "1365.25",
+      "low": "1343.645",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767986940,
+      "original": {
+        "open": "1400.6301",
+        "high": "1401.87",
+        "low": "1357.15",
+        "close": "1400.795"
+      },
+      "high": "1400.945336802072",
+      "low": "1398.886956",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "time": 1767992460,
+      "original": {
+        "open": "1396.64",
+        "high": "1401.96",
+        "low": "1395.74",
+        "close": "1401.96"
+      },
+      "high": "1401.96",
+      "low": "1396.64",
+      "method": "volatility_median"
     },
     {
       "symbol": "OMH",
@@ -156,6 +260,140 @@
       "low": "0.091311"
     },
     {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794328860,
+      "original": {
+        "open": "5.465",
+        "high": "5.47",
+        "low": "5.111",
+        "close": "5.1812"
+      },
+      "high": "5.467340425531915",
+      "low": "5.1483404255319165",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794336480,
+      "original": {
+        "open": "4.925",
+        "high": "6.43",
+        "low": "4.86",
+        "close": "4.861"
+      },
+      "high": "5.174334329349271",
+      "low": "4.860834329349269",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794336540,
+      "original": {
+        "open": "4.865",
+        "high": "6.4399",
+        "low": "4.75",
+        "close": "4.7898"
+      },
+      "high": "5.173991342044963",
+      "low": "4.781991342044962",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794344880,
+      "original": {
+        "open": "4.6004",
+        "high": "4.89",
+        "low": "4.51",
+        "close": "4.6191"
+      },
+      "high": "4.792526985884305",
+      "low": "4.542526985884306",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794345780,
+      "original": {
+        "open": "4.89",
+        "high": "4.89",
+        "low": "3.9601",
+        "close": "4.385"
+      },
+      "high": "4.89",
+      "low": "4.140000000000001",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794347100,
+      "original": {
+        "open": "4.71",
+        "high": "5.0339",
+        "low": "4.71",
+        "close": "4.7327"
+      },
+      "high": "5.00225",
+      "low": "4.71",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794347160,
+      "original": {
+        "open": "4.7296",
+        "high": "5.0339",
+        "low": "4.6541",
+        "close": "4.6892"
+      },
+      "high": "4.955404228049499",
+      "low": "4.663154228049499",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PEPG",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794348660,
+      "original": {
+        "open": "4.7609",
+        "high": "5.1",
+        "low": "4.7609",
+        "close": "5.01"
+      },
+      "high": "5.010900000000001",
+      "low": "4.7609",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "PLAG",
+      "date": "2026-09-04",
+      "source": "databento:XNAS.BASIC",
+      "time": 1788509160,
+      "original": {
+        "open": "0.8661",
+        "high": "1.11",
+        "low": "0.8533",
+        "close": "0.8537"
+      },
+      "high": "0.8930885",
+      "low": "0.8533"
+    },
+    {
       "symbol": "PLAG",
       "date": "2026-10-19",
       "source": "databento:XNAS.BASIC",
@@ -196,6 +434,246 @@
       },
       "high": "12.3",
       "low": "11.08571"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766149200,
+      "original": {
+        "open": "219.46",
+        "high": "224.418",
+        "low": "219.46",
+        "close": "220.84"
+      },
+      "high": "220.84",
+      "low": "219.46",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766149320,
+      "original": {
+        "open": "221.2203",
+        "high": "223.4897",
+        "low": "220.02",
+        "close": "221.7"
+      },
+      "high": "222.7245284297659",
+      "low": "220.53317842976588",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766151420,
+      "original": {
+        "open": "220.7687",
+        "high": "221",
+        "low": "220.69",
+        "close": "221"
+      },
+      "high": "221",
+      "low": "220.7687",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766151780,
+      "original": {
+        "open": "220.2438",
+        "high": "220.8736",
+        "low": "220.2438",
+        "close": "220.87"
+      },
+      "high": "220.87",
+      "low": "220.2438",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766153520,
+      "original": {
+        "open": "221.24",
+        "high": "221.25",
+        "low": "221",
+        "close": "221"
+      },
+      "high": "221.24",
+      "low": "221",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766153760,
+      "original": {
+        "open": "221.97",
+        "high": "221.97",
+        "low": "221.34",
+        "close": "221.78"
+      },
+      "high": "221.97",
+      "low": "221.78",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766153880,
+      "original": {
+        "open": "221.2527",
+        "high": "221.39",
+        "low": "221",
+        "close": "221.39"
+      },
+      "high": "221.39",
+      "low": "221.11235000000002",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766158620,
+      "original": {
+        "open": "234.34",
+        "high": "234.56",
+        "low": "229.91",
+        "close": "233.99"
+      },
+      "high": "234.5161176744186",
+      "low": "230.7238176744186",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766175600,
+      "original": {
+        "open": "237.6127",
+        "high": "237.7225",
+        "low": "234.01",
+        "close": "237.599"
+      },
+      "high": "237.67656050881365",
+      "low": "235.51161050881367",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766181120,
+      "original": {
+        "open": "238.9",
+        "high": "239.4",
+        "low": "238.8",
+        "close": "238.8"
+      },
+      "high": "239.16000000000003",
+      "low": "238.8",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766181540,
+      "original": {
+        "open": "239",
+        "high": "239.17",
+        "low": "238.7",
+        "close": "239.17"
+      },
+      "high": "239.17",
+      "low": "239",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766182440,
+      "original": {
+        "open": "239.03",
+        "high": "239.45",
+        "low": "239.02",
+        "close": "239.45"
+      },
+      "high": "239.45",
+      "low": "239.03",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766182800,
+      "original": {
+        "open": "238.58",
+        "high": "239.29",
+        "low": "238.58",
+        "close": "239.1"
+      },
+      "high": "239.1",
+      "low": "238.58",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766183280,
+      "original": {
+        "open": "239.0007",
+        "high": "239.1787",
+        "low": "239",
+        "close": "239.1787"
+      },
+      "high": "239.1787",
+      "low": "239.0007",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766183460,
+      "original": {
+        "open": "239",
+        "high": "239.06",
+        "low": "239",
+        "close": "239.0087"
+      },
+      "high": "239.02999999999997",
+      "low": "239",
+      "method": "volatility_median"
+    },
+    {
+      "symbol": "SNDK",
+      "date": "2025-12-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1766184240,
+      "original": {
+        "open": "238.96",
+        "high": "239.1499",
+        "low": "238.88",
+        "close": "238.88"
+      },
+      "high": "238.96",
+      "low": "238.88",
+      "method": "volatility_median"
     }
   ],
   "reviews": [
@@ -240,12 +718,28 @@
       "reviewedAt": "2026-12-03T18:50:19.774978+00:00"
     },
     {
+      "symbol": "JAGX",
+      "date": "2026-10-06",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "c877a444014e8097c2b2f99d9feee2aff26c1a2905b1be015aad5898b5864b51",
+      "reviewedAt": "2026-12-04T19:33:00.571125+00:00"
+    },
+    {
       "symbol": "KLAC",
       "date": "2025-12-10",
       "source": "databento:XNAS.BASIC",
       "version": "V0.1",
       "sourceSha256": "e40e04779461b8ad12155b4756a227fa3176a4949dead38c0cd68cfef7293b14",
       "reviewedAt": "2026-12-04T17:42:12.055515+00:00"
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-01-09",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "d178f411e48b5c6f4c362005b9c00706e2d6a6c2034b79cd7ea03fe2c1b1d5da",
+      "reviewedAt": "2026-12-04T19:32:05.632149+00:00"
     },
     {
       "symbol": "OMH",
@@ -270,6 +764,14 @@
       "version": "V0.1",
       "sourceSha256": "d99880b384e6043cb4422c53fa5c0ca89a75377d8bc73802716cfc9000dc6884",
       "reviewedAt": "2026-12-04T17:40:29.052513+00:00"
+    },
+    {
+      "symbol": "PLAG",
+      "date": "2026-09-04",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "11978510e8398024afe5dbe5be6de0e9bc88a73265616bd85e09b0536d074ef4",
+      "reviewedAt": "2026-12-04T19:47:29.070430+00:00"
     },
     {
       "symbol": "PLAG",

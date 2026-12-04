@@ -5,6 +5,14 @@ const SpikeReviewCalendar = (() => {
   function colors(versions) {
     return Object.fromEntries(versions.map((version, index) => [version, palette[index] || `hsl(${Math.round(index * 137.508) % 360} 65% 58%)`]));
   }
+  function reviewStatus(state, symbol, date, source) {
+    if (!Array.isArray(state?.reviews) || !Array.isArray(state?.versions) || !state.initialVersion) return null;
+    const versions = [...new Set([...state.versions, ...state.reviews.map(item => item.version)])];
+    const review = state.reviews.find(item => item.symbol === symbol && item.date === date && item.source === source);
+    const version = review?.version || state.initialVersion;
+    const stale = Boolean(review && !review.sourceCurrent);
+    return {version, stale, color: stale ? '#7a8798' : colors(versions)[version]};
+  }
   function selectSources(sources) {
     if (!Array.isArray(sources)) return [];
     const detailed = sources.filter(source => source.dataset === 'DIRECT.BASIC3');
@@ -87,7 +95,7 @@ const SpikeReviewCalendar = (() => {
     const nextStart = Math.max(0, Math.min(1000 - nextWidth, focus - nextWidth * anchor));
     return [nextStart, nextStart + nextWidth];
   }
-  return {build, selectSources, tradedTickers, correctedBar, applyCorrections, adjacentTicker, colorStops, minuteAtPosition, zoomRange};
+  return {build, reviewStatus, selectSources, tradedTickers, correctedBar, applyCorrections, adjacentTicker, colorStops, minuteAtPosition, zoomRange};
 })();
 
 if (typeof module !== 'undefined') module.exports = SpikeReviewCalendar;

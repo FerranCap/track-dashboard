@@ -12,7 +12,7 @@ import sys
 import threading
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from chart_corrections import get_state, review_chart, save_correction
+from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
 from build_price_studies import build_ticker, status as price_study_status
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,7 +66,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get('Content-Length', '0'))
-            if not 0 < length <= 8192:
+            if not 0 < length <= 1048576:
                 raise ValueError('Invalid request size')
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
@@ -76,7 +76,11 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 build_ticker(ROOT, symbol)
                 self.send_json(200, price_study_status(ROOT, symbol))
                 return
-            if payload.get('action') == 'review':
+            if payload.get('action') == 'reset':
+                reset_chart(payload)
+            elif payload.get('action') == 'batch':
+                save_correction_batch(payload)
+            elif payload.get('action') == 'review':
                 review_chart(payload)
             else:
                 save_correction(payload)

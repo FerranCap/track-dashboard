@@ -1,5 +1,30 @@
 'use strict';
 
+function chartReviewMarkup(state, symbol, date, source) {
+  const review = SpikeReviewCalendar.reviewStatus(state, symbol, date, source);
+  if (!review || !review.color) return '<span class="chart-review-status">Revisi\u00f3n no disponible</span>';
+  const label = `Revisi\u00f3n ${review.version}${review.stale ? ' \u00b7 fuente cambiada, pendiente de revisar' : ''}`;
+  return `<span class="chart-review-status"><i class="spike-review-swatch" style="--swatch:${esc(review.color)}" aria-hidden="true"></i>${esc(label)}</span>`;
+}
+
+function suggestVolatilityCorrection(bars, index, excluded, percent) {
+  const bar = bars[index];
+  const neighbors = bars.slice(Math.max(0, index - 5), index).concat(bars.slice(index + 1, index + 6)).filter(other => Math.abs(other.time - bar.time) <= 300 && !excluded.has(other.time));
+  const ranges = neighbors.map(other => other.high - other.low).sort((a, b) => a - b);
+  if (ranges.length < 4) return {pending: true};
+  const middle = Math.floor(ranges.length / 2);
+  const median = ranges.length % 2 ? ranges[middle] : (ranges[middle - 1] + ranges[middle]) / 2;
+  if (!(median > 0)) return {pending: true};
+  const allowed = median * (1 + percent / 100);
+  const bodyHigh = Math.max(bar.open, bar.close), bodyLow = Math.min(bar.open, bar.close);
+  const upperWick = bar.high - bodyHigh, lowerWick = bodyLow - bar.low;
+  const wick = upperWick + lowerWick;
+  if (bar.high - bar.low <= allowed || wick <= 0) return null;
+  const factor = Math.min(1, Math.max(0, allowed - (bodyHigh - bodyLow)) / wick);
+  return {time:bar.time, high:String(bodyHigh + upperWick * factor), low:String(bodyLow - lowerWick * factor)};
+}
+
+
 const tradePriceCache = new Map();
 const tradePriceClock = new Intl.DateTimeFormat('es-ES', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 let tradePriceRequest = 0;
@@ -62,6 +87,18 @@ function confirmChartRestore() {
   });
 }
 
+function confirmChartReset() {
+  return new Promise(resolve => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'chart-restore-dialog';
+    dialog.setAttribute('aria-labelledby', 'chart-reset-title');
+    dialog.innerHTML = '<form method="dialog"><h3 id="chart-reset-title">Restablecer revisi\u00f3n</h3><p>Se eliminar\u00e1n todas las correcciones de esta fuente y sesi\u00f3n, incluidos los cambios sin guardar. El gr\u00e1fico volver\u00e1 a V0.0. Esta acci\u00f3n no se puede deshacer.</p><div class="chart-restore-actions"><button class="secondary" value="cancel" autofocus>Cancelar</button><button class="chart-restore-confirm" value="reset">Restablecer</button></div></form>';
+    dialog.addEventListener('close', () => { const confirmed = dialog.returnValue === 'reset'; dialog.remove(); resolve(confirmed); }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 function tradePriceDate(trade) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(trade.opened));
 }
@@ -119,7 +156,7 @@ function tradePriceFills(payload, trade) {
   return { complete: entry.complete && fills.length === entry.fills.length, fills };
 }
 
-function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null, percentBase = null) {
+function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null, percentBase = null, correctionMarkers = []) {
   const compact = compactWidth > 0;
   const width = dimensions ? Math.max(300, Math.round(dimensions.width)) : compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : dimensions ? 70 : 107, right = width - (compact ? 20 : dimensions ? 20 : 42);
   const x = time => left + (time - window.start) / (window.end - window.start) * (right - left);
@@ -171,6 +208,11 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
     const volumeHeight = bar.volume / maxVolume * (volumeBottom-volumeTop);
     svg += `<g data-price-time="${bar.time}"><title>${esc(tip)}</title><line x1="${cx}" x2="${cx}" y1="${y(bar.high)}" y2="${y(bar.low)}" stroke="${color}" stroke-width="1.3"/><rect x="${cx-candleWidth/2}" y="${Math.min(y(bar.open),y(bar.close))}" width="${candleWidth}" height="${Math.max(1.3,Math.abs(y(bar.open)-y(bar.close)))}" fill="${color}"/><rect x="${cx-candleWidth/2}" y="${volumeBottom-volumeHeight}" width="${candleWidth}" height="${Math.max(.5,volumeHeight)}" fill="${color}" opacity=".5"/></g>`;
   }
+  for (const marker of correctionMarkers) {
+    if (marker.time < window.start || marker.time >= window.end) continue;
+    const cx = x(marker.time + 30), label = marker.preview ? 'Propuesta del detector' : 'Correcci\u00f3n guardada por el detector';
+    svg += `<path class="volatility-correction-marker" d="M ${cx-3} ${top+2} h 6 l -3 6 Z" fill="${marker.preview ? '#f6c66b' : '#6db7ff'}"><title>${esc(`${label} \u00b7 ${clock(marker.time)} NY`)}</title></path>`;
+  }
   for (const interval of window.intervals) for (const [time, color] of [[interval.opened, '#f6c66b'], [interval.closed, '#87b8ff']]) svg += `<line x1="${x(time)}" x2="${x(time)}" y1="${top}" y2="${volumeBottom}" stroke="${color}" stroke-dasharray="4 5" opacity=".65"/>`;
   for (const fill of fills) {
     const cx = x(fill.time), cy = y(Number(fill.price)), entry = fill.role === 'entry', color = fill.side === 'BUY' ? '#baff45' : '#ff5252';
@@ -201,6 +243,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
   panel.priceRequest = token;
   const current = () => panel.isConnected && panel.priceRequest === token;
   panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent); };
+  status.hidden = false;
   status.textContent = 'Cargando datos de precios…';
   host.classList?.add('watchlist-chart-loading');
   host.ondblclick = null;
@@ -256,16 +299,19 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     upper.value = '1000';
     let selectedStart = window.start, selectedEnd = window.end;
     let preview = null;
+    let batchPreview = new Map();
     const draw = () => {
       const width = host.clientWidth || panel.clientWidth;
       if (!current() || !width) return;
       panel.priceChartWidth = width;
-      const visibleBars = bars.filter(bar => bar.time >= selectedStart && bar.time < selectedEnd).map(bar => preview && selected && bar.time === preview.time ? SpikeReviewCalendar.correctedBar({...bar, ...Object.fromEntries(Object.entries(selected.original).map(([key, value]) => [key, Number(value)]))}, preview) : bar);
+      const visibleBars = bars.filter(bar => bar.time >= selectedStart && bar.time < selectedEnd).map(bar => preview && selected && bar.time === preview.time ? SpikeReviewCalendar.correctedBar({...bar, ...Object.fromEntries(Object.entries(selected.original).map(([key, value]) => [key, Number(value)]))}, preview) : batchPreview.has(bar.time) ? SpikeReviewCalendar.correctedBar(bar, batchPreview.get(bar.time)) : bar);
       const visibleFills = executions.flatMap(item => item.fills).filter(item => item.time >= selectedStart && item.time < selectedEnd);
       const visibleTrades = trades.filter(trade => Date.parse(trade.opened) / 1000 < selectedEnd && Date.parse(trade.closed) / 1000 >= selectedStart);
       const visibleWindow = { ...window, start: selectedStart, end: selectedEnd, intervals: window.intervals.filter(interval => interval.opened < selectedEnd && interval.closed >= selectedStart).map(interval => ({ opened: Math.max(interval.opened, selectedStart), closed: Math.min(interval.closed, selectedEnd) })) };
       if (!visibleBars.length) { host.innerHTML = '<p class="mini-caption">Sin velas en este intervalo.</p>'; return; }
-      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width, null, 5, null, percentBase);
+      const savedMarkers = correctionState.corrections.filter(item => item.symbol === symbol && item.date === date && item.source === source.id && item.method === 'volatility_median' && payload.bars.some(bar => bar.time === item.time && ['open','high','low','close'].every(key => item.original?.[key] === String(bar[key]))));
+      const correctionMarkers = [...savedMarkers.map(item => ({time:item.time, preview:false})), ...[...batchPreview.values()].filter(item => item.method === 'volatility_median').map(item => ({time:item.time, preview:true}))];
+      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width, null, 5, null, percentBase, correctionMarkers);
     };
     const updateRange = (event, redraw = true) => {
       let start = Number(lower.value), end = Number(upper.value);
@@ -298,11 +344,60 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     bugButton.onclick = () => {
       editor.hidden = !editor.hidden;
       bugButton.setAttribute('aria-pressed', String(!editor.hidden));
-      if (editor.hidden) { preview = null; draw(); }
+      if (editor.hidden) { preview = null; batchPreview.clear(); field('batch-save').hidden = field('batch-cancel').hidden = true; draw(); }
     };
-    editor.innerHTML = `<strong>Corregir vela</strong><div class="spike-correction-controls"><span>Fuente: ${esc(source.label)} · ${esc(source.dataset)}</span><label>Minuto de Nueva York <input class="correction-time" type="time"></label><button class="correction-load" type="button">Seleccionar vela</button></div><div class="correction-fields" hidden><p class="correction-original mini-caption"></p><p class="correction-adjusted mini-caption"></p><label>Máximo <input class="correction-high" type="range" min="0" max="1000"><input class="correction-high-value" type="number" step="any" min="0"></label><label>Mínimo <input class="correction-low" type="range" min="0" max="1000"><input class="correction-low-value" type="number" step="any" min="0"></label><div class="spike-correction-controls"><button class="correction-save" type="button">Guardar corrección</button><button class="correction-restore secondary" type="button">Restaurar original</button></div></div><p class="correction-status mini-caption" role="status">Selecciona una vela en el gráfico o introduce un minuto.</p>`;
+    editor.innerHTML = `${chartReviewMarkup(correctionState, symbol, date, source.id)} <button class="correction-reset chart-review-reset secondary" type="button" title="Restablecer revisi\u00f3n a V0.0" aria-label="Restablecer revisi\u00f3n a V0.0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M4 9a8 8 0 1 1-1 5"/></svg></button><div class="spike-correction-controls"><label>Minuto de Nueva York <input class="correction-time" type="time"></label><button class="correction-load" type="button">Seleccionar vela</button><label>Exceso permitido sobre rango vecino (%) <input class="correction-batch-percent" type="number" min="0" max="10000" step="any" value="200"></label><button class="correction-batch-preview" type="button">Detectar y previsualizar</button><button class="correction-batch-save" type="button" hidden>Aceptar todo</button><button class="correction-batch-cancel secondary" type="button" hidden>Descartar todo</button></div><div class="correction-fields" hidden><p class="correction-original mini-caption"></p><p class="correction-adjusted mini-caption"></p><label>M\u00e1ximo <input class="correction-high" type="range" min="0" max="1000"><input class="correction-high-value" type="number" step="any" min="0"></label><label>M\u00ednimo <input class="correction-low" type="range" min="0" max="1000"><input class="correction-low-value" type="number" step="any" min="0"></label></div><p class="correction-status mini-caption" role="status"></p><p class="correction-batch-status mini-caption" role="status"></p>`;
     const field = name => editor.querySelector(`.correction-${name}`);
     let selected = null;
+    field('reset').onclick = async () => {
+      if (!await confirmChartReset()) return;
+      try {
+        const response = await fetch('/api/chart-corrections', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'reset',symbol,date,source:source.id})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'No se pudo restablecer');
+        resetChartCorrections();
+        document.querySelectorAll('#view-watchlist .watchlist-study-panel').forEach(study => { if (study.dataset.ticker === symbol) study.dispatchEvent(new Event('price-study-updated')); });
+        await renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent);
+        if (panel.isConnected) panel.querySelector('.correction-status').textContent = 'Revisi\u00f3n restablecida a V0.0.' + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actual\u00edzalo en Watchlist.' : '');
+      } catch (error) { field('status').textContent = `No se pudo restablecer: ${error.message}`; }
+    };
+    field('batch-preview').onclick = () => {
+      const input = field('batch-percent'), percent = Number(input.value);
+      if (!input.reportValidity() || !Number.isFinite(percent) || percent < 0 || percent > 10000) return;
+      preview = null; selected = null; field('fields').hidden = true;
+      const existing = new Set(correctionState.corrections.filter(item => item.symbol === symbol && item.date === date && item.source === source.id).map(item => item.time));
+      let pending = 0;
+      for (let i = 0; i < bars.length; i++) {
+        const bar = bars[i];
+        if (existing.has(bar.time) || batchPreview.has(bar.time)) continue;
+        const suggestion = suggestVolatilityCorrection(bars, i, existing, percent);
+        if (suggestion?.pending) pending++;
+        else if (suggestion) batchPreview.set(bar.time, {...suggestion, method:"volatility_median"});
+      }
+      field('batch-status').textContent = `${batchPreview.size} velas propuestas en toda la sesi\u00f3n. Vista previa estimada: revisa el gr\u00e1fico antes de guardar. Sin referencia suficiente: ${pending}. Las correcciones anteriores se conservan.`;
+      field('batch-save').hidden = field('batch-cancel').hidden = batchPreview.size === 0;
+      draw();
+    };
+    field('batch-cancel').onclick = () => { batchPreview.clear(); preview = selected = null; field('fields').hidden = true; field('batch-save').hidden = field('batch-cancel').hidden = true; field('batch-status').textContent = 'Propuestas descartadas.'; draw(); };
+    field('batch-percent').oninput = () => {};
+    field('batch-save').onclick = async () => {
+      if (!batchPreview.size) return;
+      const changes = [...batchPreview.values()].map(item => {
+        const originalBar = payload.bars.find(bar => bar.time === item.time);
+        const previous = correctionState.corrections.find(record => record.symbol === symbol && record.date === date && record.source === source.id && record.time === item.time);
+        return {...item, original:Object.fromEntries(['open','high','low','close'].map(key => [key, String(originalBar[key])])), ...(previous ? {expected:{high:previous.high, low:previous.low, original:previous.original}} : {})};
+      });
+      field('batch-save').disabled = true;
+      try {
+        const response = await fetch('/api/chart-corrections', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'batch',symbol,date,source:source.id,changes})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
+        resetChartCorrections();
+        document.querySelectorAll('#view-watchlist .watchlist-study-panel').forEach(study => { if (study.dataset.ticker === symbol) study.dispatchEvent(new Event('price-study-updated')); });
+        await renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent);
+        if (panel.isConnected) panel.querySelector('.correction-batch-status').textContent = `${changes.length} correcciones guardadas localmente.` + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actual\u00edzalo en Watchlist.' : '');
+      } catch (error) { field('batch-status').textContent = `No se guard\u00f3: ${error.message}`; field('batch-save').disabled = false; }
+    };
     function selectBar(time) {
       const originalBar = payload.bars.find(bar => bar.time === time);
       if (!originalBar) { selected = preview = null; field('fields').hidden = true; field('status').textContent = 'No hay una vela para ese minuto y fuente.'; draw(); return; }
@@ -310,7 +405,8 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
       selected = {time, original};
       const saved = correctionState.corrections.find(item => item.symbol === symbol && item.date === date && item.source === source.id && item.time === time);
       const valid = saved && Object.keys(original).every(key => saved.original?.[key] === original[key]);
-      preview = {time, high: valid ? saved.high : original.high, low: valid ? saved.low : original.low};
+      const proposed = batchPreview.get(time);
+      preview = {time, high: proposed?.high ?? (valid ? saved.high : original.high), low: proposed?.low ?? (valid ? saved.low : original.low)};
       field('time').value = tradePriceClock.format(new Date(time * 1000));
       field('original').textContent = `Original: apertura ${original.open} · máximo ${original.high} · mínimo ${original.low} · cierre ${original.close}`;
       field('status').textContent = saved && !valid ? 'La fuente cambió; corrección pendiente de revisar.' : 'Ajusta los extremos y guarda para conservar el cambio.';
@@ -320,6 +416,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     }
     function refreshEditor() {
       if (!selected || !preview) return;
+      if (batchPreview.has(selected.time)) batchPreview.set(selected.time, {...batchPreview.get(selected.time), ...preview});
       const high = Number(preview.high), low = Number(preview.low), original = selected.original;
       const upperLimit = Math.max(Number(original.high), high), lowerLimit = Math.min(Number(original.low), low);
       field('high').value = upperLimit === low ? 1000 : 1000 * (high - low) / (upperLimit - low);
@@ -333,7 +430,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
       input.oninput = () => {
         const value = Number(input.value), valid = input.value !== '' && Number.isFinite(value) && value > 0 && (name === 'high' ? value >= Number(preview.low) : value <= Number(preview.high));
         input.setCustomValidity(valid ? '' : 'El máximo debe ser mayor o igual que el mínimo, y ambos deben ser positivos.');
-        if (valid) { preview[name] = input.value; refreshEditor(); }
+        if (valid) { preview[name] = input.value; batchPreview.set(selected.time, {...batchPreview.get(selected.time), ...preview}); field('batch-save').hidden = field('batch-cancel').hidden = false; refreshEditor(); }
       };
       slider.oninput = () => {
         const high = Number(preview.high), low = Number(preview.low), original = selected.original;
@@ -342,20 +439,6 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
       };
     }
     field('load').onclick = () => selectBar(payload.bars.find(bar => tradePriceClock.format(new Date(bar.time * 1000)) === field('time').value)?.time);
-    async function persist(restore) {
-      if (!selected || (!restore && (!field('high-value').reportValidity() || !field('low-value').reportValidity()))) return;
-      try {
-        const response = await fetch('/api/chart-corrections', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({symbol, date, source:source.id, time:selected.time, original:selected.original, high:preview.high, low:preview.low, restore})});
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
-        resetChartCorrections();
-        document.querySelectorAll('#view-watchlist .watchlist-study-panel').forEach(study => { if (study.dataset.ticker === symbol) study.dispatchEvent(new Event('price-study-updated')); });
-        await renderWatchlistPriceChart(panel, trades, spikeEvent, sessionEvent);
-        if (panel.isConnected) panel.querySelector('.correction-status').textContent = (restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.') + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actualízalo en Watchlist.' : '');
-      } catch (error) { field('status').textContent = `No se guardó: ${error.message}`; }
-    }
-    field('save').onclick = () => persist(false);
-    field('restore').onclick = async () => { if (selected && await confirmChartRestore()) persist(true); };
     host.onclick = event => {
       if (editor.hidden) return;
       const svg = event.target.closest('.trade-candle-svg'), matrix = svg?.getScreenCTM();
@@ -388,6 +471,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     const fallback = sourceId !== preferredSource ? `Fuente elegida no disponible; se usa ${source.label} · ${source.dataset}.` : '';
     const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
     status.textContent = [percentNote, fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
+    if (panel.closest('.spike-inline-chart')) { host.title = [host.title, status.textContent].filter(Boolean).join('\n'); status.hidden = true; }
   } catch (error) {
     if (!current()) return;
     host.replaceChildren();

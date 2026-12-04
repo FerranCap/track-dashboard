@@ -10,7 +10,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261204-watchlist-scroll-5">
+  <link rel="stylesheet" href="styles.css?v=20261204-correction-gap-1">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -261,7 +261,7 @@
 <div id="spike-chart-tools" hidden>
 <div id="spike-chart-results" class="spike-chart-results"></div>
 <div class="spike-chart-zoom"><label>Intervalo visible <span id="spike-chart-range-label"></span></label><div class="spike-range-inputs"><input id="spike-range-start" type="range" min="0" max="1000" value="0" aria-label="Inicio del intervalo"><input id="spike-range-end" type="range" min="0" max="1000" value="1000" aria-label="Final del intervalo"></div></div>
-<div class="spike-correction"><strong>Corregir vela</strong><div class="spike-correction-controls"><label>Fuente<select id="spike-correction-source"></select></label><label>Minuto de Nueva York<input id="spike-correction-time" type="time"></label><button id="spike-correction-load" type="button">Seleccionar vela</button></div><div id="spike-correction-editor" hidden><p id="spike-correction-original" class="mini-caption"></p><p id="spike-correction-adjusted" class="mini-caption" aria-live="polite"></p><label>Máximo <input id="spike-correction-high" type="range" min="0" max="1000"><input id="spike-correction-high-value" type="number" step="any" min="0"></label><label>Mínimo <input id="spike-correction-low" type="range" min="0" max="1000"><input id="spike-correction-low-value" type="number" step="any" min="0"></label><div class="spike-correction-controls"><button id="spike-correction-save" type="button">Guardar corrección</button><button id="spike-correction-restore" type="button" class="secondary">Restaurar original</button></div></div><p id="spike-correction-status" class="mini-caption" role="status"></p></div></div>
+<div class="spike-correction"><strong>Corregir vela</strong> <span id="spike-correction-review"></span> <button id="spike-review-reset" class="chart-review-reset secondary" type="button" title="Restablecer revisi&#243;n a V0.0" aria-label="Restablecer revisi&#243;n a V0.0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M4 9a8 8 0 1 1-1 5"/></svg></button><div class="spike-correction-controls"><label>Fuente<select id="spike-correction-source"></select></label><label>Minuto de Nueva York<input id="spike-correction-time" type="time"></label><button id="spike-correction-load" type="button">Seleccionar vela</button></div><div id="spike-correction-editor" hidden><p id="spike-correction-original" class="mini-caption"></p><p id="spike-correction-adjusted" class="mini-caption" aria-live="polite"></p><label>Máximo <input id="spike-correction-high" type="range" min="0" max="1000"><input id="spike-correction-high-value" type="number" step="any" min="0"></label><label>Mínimo <input id="spike-correction-low" type="range" min="0" max="1000"><input id="spike-correction-low-value" type="number" step="any" min="0"></label></div><p id="spike-correction-status" class="mini-caption" role="status"></p><div class="spike-correction-controls"><label>Exceso permitido sobre rango vecino (%) <input id="spike-batch-percent" type="number" min="0" max="10000" step="any" value="200"></label><button id="spike-batch-preview" type="button">Detectar y previsualizar</button><button id="spike-batch-save" type="button" hidden>Aceptar todo</button><button id="spike-batch-cancel" class="secondary" type="button" hidden>Descartar todo</button></div><p id="spike-batch-status" class="mini-caption" role="status">Compara el rango con la mediana de hasta cinco velas anteriores y cinco posteriores. Las propuestas reducen mechas y conservan apertura y cierre. Tri&#225;ngulo amarillo: propuesta; azul: correcci&#243;n guardada por el detector. Pueden afectar movimientos reales; revisa antes de guardar.</p></div></div>
 </section>
 <section id="spike-detail" class="section panel" hidden><div class="panel-head"><h2 id="spike-detail-title">Detalle del evento</h2><button id="spike-detail-close" class="secondary" type="button">Cerrar</button></div><div id="spike-detail-content"></div></section>
 </div>
@@ -867,7 +867,7 @@
 <script src="sidebar.js?v=2" defer></script>
 <script src="axis-hover.js?v=3" defer></script>
 <script src="query-data.js?v=20261201-spikes-1" defer></script>
-<script src="trade-price-chart.js?v=20261204-percent-3" defer></script>
+<script src="trade-price-chart.js?v=20261204-correction-gap-1" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
 <script src="consistency.js?v=20261204-axis-hover-1" defer></script>
 <script src="duration.js?v=20261204-axis-hover-1" defer></script>
@@ -888,8 +888,8 @@
 <script src="watchlist.js?v=20261204-percent-1" defer></script>
 <script src="journal.js?v=20261204-axis-hover-1" defer></script>
 <script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
-<script src="spike-review-calendar.js?v=20261203-apply-all-9" defer></script>
-<script src="spikes.js?v=20261204-restore-dialog-1" defer></script>
+<script src="spike-review-calendar.js?v=20261204-review-label-1" defer></script>
+<script src="spikes.js?v=20261204-review-reset-1" defer></script>
 <script src="workspace.js?v=20261204-watchlist-scroll-5" defer>
 </script>
 <script src="dashboard.js?v=20261204-axis-hover-1" defer>

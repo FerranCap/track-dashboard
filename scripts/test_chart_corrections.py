@@ -36,6 +36,54 @@ class ChartCorrectionTests(unittest.TestCase):
         self.assertEqual(corrections.save_correction({**self.payload, 'restore': True}), [])
         self.assertEqual(self.chart.read_bytes(), original)
 
+    def test_batch_is_atomic_and_preserves_existing_corrections(self):
+        second = {**self.bar, 'time': self.bar['time'] + 60}
+        chart = json.loads(self.chart.read_text())
+        chart['bars'].append(second)
+        self.chart.write_text(json.dumps(chart))
+        original_chart = self.chart.read_bytes()
+        first = {key: self.payload[key] for key in ('time', 'original', 'high', 'low')}
+        other = {**first, 'time': second['time'], 'original': {key: second[key] for key in ('open', 'high', 'low', 'close')}}
+        identity = {key: self.payload[key] for key in ('symbol', 'date', 'source')}
+        with self.assertRaises(ValueError):
+            corrections.save_correction_batch({**identity, 'changes': [first, {**other, 'original': {}}]})
+        self.assertFalse(corrections.STORE.exists())
+        self.assertEqual(len(corrections.save_correction_batch({**identity, 'changes': [first, other]})), 2)
+        self.assertEqual(corrections.get_state()['reviews'][0]['version'], corrections.LATEST_VERSION.value)
+        self.assertTrue(corrections.get_state()['reviews'][0]['sourceCurrent'])
+        before = corrections.STORE.read_bytes()
+        with self.assertRaises(ValueError):
+            corrections.save_correction_batch({**identity, 'changes': [first]})
+        self.assertEqual(corrections.STORE.read_bytes(), before)
+        self.assertEqual(self.chart.read_bytes(), original_chart)
+
+    def test_batch_updates_existing_correction_and_restores_original(self):
+        saved = corrections.save_correction(self.payload)[0]
+        identity = {key: self.payload[key] for key in ('symbol', 'date', 'source')}
+        expected = {key: saved[key] for key in ('high', 'low', 'original')}
+        change = {key: self.payload[key] for key in ('time', 'original', 'high', 'low')}
+        change.update(high='7', expected=expected)
+        updated = corrections.save_correction_batch({**identity, 'changes': [change]})[0]
+        self.assertEqual(updated['high'], '7')
+        with self.assertRaises(ValueError):
+            corrections.save_correction_batch({**identity, 'changes': [change]})
+        change.update(high=self.bar['high'], low=self.bar['low'], expected={key: updated[key] for key in ('high', 'low', 'original')})
+        self.assertEqual(corrections.save_correction_batch({**identity, 'changes': [change]}), [])
+
+    def test_reset_removes_only_selected_source_review_and_corrections(self):
+        corrections.save_correction(self.payload)
+        state = corrections.read_state()
+        other = {**state['corrections'][0], 'symbol': 'OTHER'}
+        state['corrections'].append(other)
+        state['reviews'].append({'symbol': 'OTHER', 'date': self.payload['date'], 'source': self.payload['source'], 'version': 'V0.1'})
+        corrections.write_state(state)
+        original = self.chart.read_bytes()
+        corrections.reset_chart(self.payload)
+        result = corrections.read_state()
+        self.assertEqual(result['corrections'], [other])
+        self.assertEqual([item['symbol'] for item in result['reviews']], ['OTHER'])
+        self.assertEqual(self.chart.read_bytes(), original)
+
     def test_versions_start_at_zero_and_follow_each_source(self):
         initial = corrections.get_state()
         self.assertEqual(initial['initialVersion'], 'V0.0')

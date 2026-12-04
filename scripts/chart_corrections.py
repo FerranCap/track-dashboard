@@ -111,6 +111,16 @@ def review_chart(payload):
         write_state(state)
 
 
+def reset_chart(payload):
+    with LOCK:
+        chart_source(payload)
+        state = read_state()
+        identity = chart_key(payload)
+        state['corrections'] = [item for item in state['corrections'] if chart_key(item) != identity]
+        state['reviews'] = [item for item in state['reviews'] if chart_key(item) != identity]
+        write_state(state)
+
+
 def save_correction(payload):
     timestamp = payload.get('time')
     if type(timestamp) is not int:
@@ -123,6 +133,7 @@ def save_correction(payload):
         key = lambda item: (*chart_key(item), item['time'])
         identity = (*chart_key(payload), timestamp)
         state = read_state()
+        previous = next((item for item in state['corrections'] if key(item) == identity), None)
         records = [item for item in state['corrections'] if key(item) != identity]
         if payload.get('restore') is not True:
             try:
@@ -134,9 +145,63 @@ def save_correction(payload):
                     raise ValueError('Invalid candle high or low')
             except (InvalidOperation, KeyError) as exc:
                 raise ValueError('Invalid candle prices') from exc
-            records.append(dict(symbol=payload['symbol'], date=payload['date'], source=payload['source'], time=timestamp,
-                                original=original, high=str(high), low=str(low)))
+            record = dict(symbol=payload['symbol'], date=payload['date'], source=payload['source'], time=timestamp,
+                          original=original, high=str(high), low=str(low))
+            if previous and previous.get('original') == original and previous.get('method') == 'volatility_median':
+                record['method'] = 'volatility_median'
+            records.append(record)
         state['corrections'] = sorted(records, key=key)
+        if not stale_corrections(state, payload, chart):
+            record_review(state, payload, fingerprint)
+        write_state(state)
+        return state['corrections']
+
+
+def save_correction_batch(payload):
+    changes = payload.get('changes')
+    if not isinstance(changes, list) or not changes or len(changes) > 2000:
+        raise ValueError('Invalid correction batch')
+    with LOCK:
+        chart, fingerprint = chart_source(payload)
+        bars = {bar['time']: bar for bar in chart['bars']}
+        state = read_state()
+        existing = {item['time']: item for item in state['corrections'] if chart_key(item) == chart_key(payload)}
+        records = []
+        seen = set()
+        for change in changes:
+            if not isinstance(change, dict):
+                raise ValueError('Invalid correction')
+            timestamp = change.get('time')
+            if type(timestamp) is not int or timestamp in seen:
+                raise ValueError('Candle duplicated; reload before saving')
+            previous = existing.get(timestamp)
+            expected = change.get('expected')
+            if previous and (not isinstance(expected, dict) or expected != {key: previous[key] for key in ('high', 'low', 'original')}):
+                raise ValueError('Correction changed; reload before saving')
+            if not previous and expected is not None:
+                raise ValueError('Correction changed; reload before saving')
+            seen.add(timestamp)
+            bar = bars.get(timestamp)
+            if bar is None:
+                raise ValueError('Candle not found')
+            original = {key: str(bar[key]) for key in ('open', 'high', 'low', 'close')}
+            if change.get('original') != original:
+                raise ValueError('The source candle changed; reload before saving')
+            try:
+                high, low = Decimal(str(change['high'])), Decimal(str(change['low']))
+                if not high.is_finite() or not low.is_finite() or low <= 0 or high < low:
+                    raise ValueError('Invalid candle high or low')
+            except (InvalidOperation, KeyError) as exc:
+                raise ValueError('Invalid candle prices') from exc
+            if high == Decimal(original['high']) and low == Decimal(original['low']):
+                continue
+            record = dict(symbol=payload['symbol'], date=payload['date'], source=payload['source'], time=timestamp, original=original, high=str(high), low=str(low))
+            if change.get('method') == 'volatility_median' or (previous and previous.get('method') == 'volatility_median'):
+                record['method'] = 'volatility_median'
+            records.append(record)
+        state['corrections'] = [item for item in state['corrections'] if chart_key(item) != chart_key(payload) or item['time'] not in seen]
+        state['corrections'].extend(records)
+        state['corrections'].sort(key=lambda item: (*chart_key(item), item['time']))
         if not stale_corrections(state, payload, chart):
             record_review(state, payload, fingerprint)
         write_state(state)

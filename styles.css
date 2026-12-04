@@ -664,3 +664,18 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 }
 
 .watchlist-active #view-watchlist { padding-top: var(--watchlist-scroll-space, 0px); }
+
+.spike-table-wrap:has(.spike-inline-chart) { max-height: 1800px; }
+
+.chart-review-status { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; color: #b8cbe2; font-size: 11px; }
+
+.spike-inline-chart .trade-price-heading { margin-bottom: 10px; }
+.spike-inline-chart .trade-price-heading label { flex: 0 1 auto; }
+.spike-inline-chart .trade-price-heading select { width: min(250px, 42vw); }
+.watchlist-correction .correction-fields > label { grid-template-columns: 75px minmax(100px, 1fr) 120px; }
+
+.correction-batch-save, #spike-batch-save { background: #16794f; border-color: #3bc98b; color: #fff; }
+.chart-review-reset { display: inline-grid; place-items: center; width: 25px; height: 25px; padding: 4px; margin-left: 5px; vertical-align: middle; }
+.chart-review-reset svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.watchlist-correction:not([hidden]) { margin-top: 10px; }
