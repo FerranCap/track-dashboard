@@ -349,6 +349,11 @@ if (typeof ResizeObserver !== 'undefined') {
   });
   document.querySelectorAll('.chart').forEach(element => chartObserver.observe(element));
 }
-loadData().then(success => {
-  if (window.chrome?.webview) window.chrome.webview.postMessage(success ? 'dashboard-ready' : 'dashboard-error');
+loadData().then(async success => {
+  if (!window.chrome?.webview) return;
+  if (success) {
+    if (document.fonts?.ready) await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }
+  window.chrome.webview.postMessage(success ? 'dashboard-ready' : 'dashboard-error');
 });

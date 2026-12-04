@@ -107,8 +107,13 @@ internal sealed class DashboardWindow : Form
             };
             loading.SetProgress(2, "Cargando la interfaz y los datos...");
             browser.CoreWebView2.Navigate("http://127.0.0.1:8765/index.html");
-            await Task.Delay(TimeSpan.FromSeconds(15));
-            if (!IsDisposed) ShowDashboard();
+            await Task.Delay(TimeSpan.FromSeconds(60));
+            if (!IsDisposed && !transitioning && !loadingOverlay.IsDisposed)
+            {
+                loadingOverlay.Hide();
+                MessageBox.Show(this, "El panel no ha terminado de cargar. Comprueba los datos y vuelve a abrir la aplicación.", "Track Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
+            }
         }
         catch (Exception ex)
         {
@@ -136,19 +141,33 @@ internal sealed class DashboardWindow : Form
     {
         if (IsDisposed || loadingOverlay.IsDisposed || transitioning) return;
         transitioning = true;
+        loading.Stop();
         var transitionClock = Stopwatch.StartNew();
         var reveal = new Timer { Interval = 16 };
         reveal.Tick += delegate
         {
             if (IsDisposed || loadingOverlay.IsDisposed) { reveal.Stop(); reveal.Dispose(); return; }
             double progress = Math.Min(1, transitionClock.Elapsed.TotalMilliseconds / 700.0);
-            double eased = 1 - Math.Pow(1 - progress, 3);
-            ((LoadingOverlay)loadingOverlay).RevealUpwards(eased);
+            double compression;
+            double lift;
+            if (progress < 0.32)
+            {
+                double squeeze = progress / 0.32;
+                compression = 1 - Math.Pow(1 - squeeze, 2);
+                lift = 0;
+            }
+            else
+            {
+                double release = (progress - 0.32) / 0.68;
+                compression = Math.Pow(Math.Max(0, 1 - release / 0.25), 2);
+                lift = 1 - Math.Pow(1 - release, 2);
+            }
+            loading.SetSquash(compression);
+            if (lift > 0) ((LoadingOverlay)loadingOverlay).RevealUpwards(lift);
             if (progress >= 1)
             {
                 reveal.Stop();
                 reveal.Dispose();
-                loading.Stop();
                 loadingOverlay.Close();
                 loadingOverlay.Dispose();
             }
@@ -189,8 +208,7 @@ internal sealed class LoadingOverlay : Form
         Rectangle bounds = Owner.RectangleToScreen(Owner.ClientRectangle);
         int offset = (int)Math.Ceiling(bounds.Height * progress);
         Bounds = new Rectangle(bounds.X, bounds.Y - offset, bounds.Width, bounds.Height);
-        int height = Math.Max(0, bounds.Height - offset);
-        var region = new Region(new Rectangle(0, offset, bounds.Width, height));
+        var region = new Region(new Rectangle(0, offset, bounds.Width, Math.Max(0, bounds.Height - offset)));
         Region previous = Region;
         Region = region;
         if (previous != null) previous.Dispose();
@@ -204,6 +222,8 @@ internal sealed class LoadingPanel : Panel
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private string status = "Iniciando el servicio local...";
     private int completedStages;
+    private double? stoppedWave;
+    private float squash;
 
     public LoadingPanel(string imagePath)
     {
@@ -215,7 +235,17 @@ internal sealed class LoadingPanel : Panel
         timer.Start();
     }
 
-    public void Stop() { timer.Stop(); }
+    public void Stop()
+    {
+        stoppedWave = Math.Max(0, Math.Sin(clock.Elapsed.TotalSeconds * Math.PI * 1.5));
+        timer.Stop();
+    }
+
+    public void SetSquash(double amount)
+    {
+        squash = (float)Math.Max(0, Math.Min(1, amount));
+        Invalidate();
+    }
 
     public void SetProgress(int stages, string value) { completedStages = Math.Max(completedStages, stages); status = value; Invalidate(); }
 
@@ -224,11 +254,14 @@ internal sealed class LoadingPanel : Panel
         base.OnPaint(e);
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
         e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        e.Graphics.TranslateTransform(0, ClientSize.Height * 0.02f * squash);
         int size = 112;
-        double wave = Math.Max(0, Math.Sin(clock.Elapsed.TotalSeconds * Math.PI * 1.5));
+        double wave = stoppedWave ?? Math.Max(0, Math.Sin(clock.Elapsed.TotalSeconds * Math.PI * 1.5));
         float x = (ClientSize.Width - size) / 2f;
         float y = (ClientSize.Height - size) / 2f - 28 - (float)(wave * 18);
-        e.Graphics.DrawImage(logo, x, y, size, size);
+        float logoWidth = size * (1 + 0.16f * squash);
+        float logoHeight = size * (1 - 0.25f * squash);
+        e.Graphics.DrawImage(logo, x - (logoWidth - size) / 2f, y + size - logoHeight, logoWidth, logoHeight);
         float barWidth = Math.Min(240, Math.Max(80, ClientSize.Width - 48));
         float barX = (ClientSize.Width - barWidth) / 2f;
         float barY = (ClientSize.Height + size) / 2f + 3;

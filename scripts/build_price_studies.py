@@ -39,24 +39,29 @@ def valid_price(value):
         return None
 
 
-def prepare(root, symbol):
-    symbol = safe_symbol(symbol)
+def load_inputs(root):
     index = read_json(root / 'data/prices/index.json')
     trades = read_json(root / 'data/trades.json')['trades']
-    dates = set()
+    dates_by_symbol = {}
     for trade in trades:
-        if trade.get('symbol') == symbol:
-            dates.add(datetime.fromisoformat(trade['opened'].replace('Z', '+00:00')).astimezone(NY).date().isoformat())
+        if trade.get('symbol'):
+            dates_by_symbol.setdefault(trade['symbol'], set()).add(datetime.fromisoformat(trade['opened'].replace('Z', '+00:00')).astimezone(NY).date().isoformat())
     source = root / 'data/spikes/events.csv'
     if source.is_file():
         with source.open(encoding='utf-8-sig', newline='') as stream:
             for row in csv.DictReader(stream):
-                if row.get('Ticker') == symbol:
-                    date = row['Date']
-                    dates.add(date)
+                if row.get('Ticker'):
+                    dates_by_symbol.setdefault(row['Ticker'], set()).add(row['Date'])
     correction_path = root / 'data/prices/chart-corrections.json'
     corrections = read_json(correction_path).get('corrections', []) if correction_path.exists() else []
-    corrections = sorted((item for item in corrections if item.get('symbol') == symbol), key=lambda item: (item['date'], item['source'], item['time']))
+    return index, dates_by_symbol, corrections
+
+
+def prepare(root, symbol, inputs=None):
+    symbol = safe_symbol(symbol)
+    index, dates_by_symbol, all_corrections = inputs if inputs is not None else load_inputs(root)
+    dates = dates_by_symbol.get(symbol, set())
+    corrections = sorted((item for item in all_corrections if item.get('symbol') == symbol), key=lambda item: (item['date'], item['source'], item['time']))
     sessions = []
     for date in sorted(dates):
         candidates = index.get('tickers', {}).get(symbol, {}).get(date, {}).get('sources', [])
@@ -81,6 +86,7 @@ def calculate(root, symbol, sessions, corrections, signature):
     missing_chart = []
     stale = []
     included = 0
+    movements = []
     for item in sessions:
         date, source = item['date'], item['source']
         if not source or not item.get('sha256'):
@@ -92,17 +98,21 @@ def calculate(root, symbol, sessions, corrections, signature):
         overrides = {entry['time']: entry for entry in corrections if entry['date'] == date and entry['source'] == source['id']}
         seen = set()
         session_values = {}
+        midpoint_values = {}
         for bar in chart['bars']:
             seen.add(bar['time'])
             close = valid_price(bar['close'])
+            high, low = valid_price(bar.get('high')), valid_price(bar.get('low'))
             override = overrides.get(bar['time'])
             if override:
                 original = {key: str(bar[key]) for key in ('open', 'high', 'low', 'close')}
-                high, low = valid_price(override.get('high')), valid_price(override.get('low'))
-                if override.get('original') != original or high is None or low is None or high < low:
+                corrected_high, corrected_low = valid_price(override.get('high')), valid_price(override.get('low'))
+                if override.get('original') != original or corrected_high is None or corrected_low is None or corrected_high < corrected_low:
                     stale.append(f"{date}:{bar['time']}")
-                elif close is not None:
-                    close = max(low, min(high, close))
+                else:
+                    high, low = corrected_high, corrected_low
+                    if close is not None:
+                        close = max(low, min(high, close))
             if close is None:
                 continue
             local = datetime.fromtimestamp(bar['time'], NY)
@@ -112,11 +122,14 @@ def calculate(root, symbol, sessions, corrections, signature):
             if minute in session_values:
                 raise ValueError('Duplicate local minute in chart')
             session_values[minute] = close
+            if high is not None and low is not None and high >= low:
+                midpoint_values[minute] = (high + low) / 2
         known = sorted(session_values)
         if not known:
             missing_chart.append(date)
             continue
         reference = session_values[known[0]]
+        movements.append({'date': date, 'dataset': source['dataset'], 'points': [[minute, str((value / reference - 1) * 100)] for minute, value in sorted(midpoint_values.items())]})
         session_values = {minute: (close / reference - 1) * 100 for minute, close in session_values.items()}
         for index, minute in enumerate(known):
             per_minute.setdefault(minute, []).append((session_values[minute], False))
@@ -138,7 +151,7 @@ def calculate(root, symbol, sessions, corrections, signature):
         rows.append({'minute': minute, 'mean': str(sum(values) / len(values)), 'median': str(median), 'count': len(values), 'interpolated': estimated})
     return {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature, 'unit': 'percent',
             'reference': 'first_corrected_chart_close', 'sessions': len(sessions), 'includedSessions': included,
-            'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows}
+            'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows, 'movements': movements}
 
 
 def valid_study(data, symbol, signature):
@@ -162,8 +175,8 @@ def status(root, symbol):
     return {'status': 'current', 'symbol': symbol, 'study': data}
 
 
-def build_ticker(root, symbol, check=False):
-    sessions, corrections, signature = prepare(root, symbol)
+def build_ticker(root, symbol, check=False, inputs=None):
+    sessions, corrections, signature = prepare(root, symbol, inputs)
     path = root / OUTPUT / f'{safe_symbol(symbol)}.json'
     if path.is_file():
         try:
@@ -188,9 +201,10 @@ def build_ticker(root, symbol, check=False):
 
 
 def build(root=ROOT, symbol=None, check=False):
-    index = read_json(root / 'data/prices/index.json')
+    inputs = load_inputs(root)
+    index = inputs[0]
     symbols = [safe_symbol(symbol)] if symbol else sorted(index.get('tickers', {}))
-    return {'tickers': len(symbols), 'changed': sum(build_ticker(root, ticker, check) for ticker in symbols)}
+    return {'tickers': len(symbols), 'changed': sum(build_ticker(root, ticker, check, inputs) for ticker in symbols)}
 
 
 if __name__ == '__main__':

@@ -101,7 +101,16 @@ function prepareSortableTables() {
       indicator.setAttribute('aria-hidden', 'true');
       header.append(indicator);
     });
-    const state = tableSortStates.get(tableSortKey(table));
+    const key = tableSortKey(table);
+    let state = tableSortStates.get(key);
+    if (!state && table.dataset.defaultSortColumn !== undefined) {
+      const column = Number(table.dataset.defaultSortColumn);
+      const direction = table.dataset.defaultSortDirection;
+      if (Number.isInteger(column) && column >= 0 && column < table.tHead.rows[0].cells.length && ['ascending', 'descending'].includes(direction)) {
+        state = { column, direction };
+        tableSortStates.set(key, state);
+      }
+    }
     if (state) applyTableSort(table, state);
   });
 }

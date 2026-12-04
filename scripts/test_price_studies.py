@@ -58,6 +58,21 @@ class PriceStudyTests(unittest.TestCase):
         self.assertAlmostEqual(float(study['minutes'][1]['mean']), 100 / 11)
         self.assertFalse(build_ticker(self.root, 'TEST'))
 
+    def test_movements_use_corrected_high_low_and_preserve_gaps(self):
+        chart = json.loads((self.root / self.first['file']).read_text())
+        bar = chart['bars'][0]
+        bar['high'], bar['low'] = '120', '100'
+        self.write(self.first['file'], chart)
+        correction = {'symbol':'TEST', 'date':'2026-12-01', 'source':self.first['id'], 'time':bar['time'], 'original':{key:bar[key] for key in ('open','high','low','close')}, 'high':'116', 'low':'100'}
+        self.write('data/prices/chart-corrections.json', {'corrections':[correction]})
+        build_ticker(self.root, 'TEST')
+        session = status(self.root, 'TEST')['study']['movements'][0]
+        self.assertEqual(session['date'], '2026-12-01')
+        self.assertEqual(session['dataset'], 'XNAS.BASIC')
+        self.assertAlmostEqual(float(session['points'][0][1]), -200 / 110)
+        self.assertAlmostEqual(float(session['points'][1][1]), 1000 / 110)
+        self.assertEqual([point[0] for point in session['points']], [570, 571])
+
     def test_interpolates_internal_gaps_without_extrapolation(self):
         self.create_chart('2026-12-02', [('09:30', '80'), ('09:32', '100')])
         build_ticker(self.root, 'TEST')

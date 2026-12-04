@@ -16,8 +16,7 @@ function initializeWatchlist() {
     ['overheadVolume', 'OH Volume', 'textarea'],
     ['underheadVolume', 'UH Volume', 'textarea'],
     ['zeroZone', 'Zero Zone', 'select'],
-    ['extension', 'Ext (%)', 'number'],
-    ['previousRuns', 'Prev Runs', 'textarea']
+    ['extension', 'Ext (%)', 'number']
   ];
   const body = document.getElementById('watchlist-rows');
   const form = document.getElementById('watchlist-add-form');
@@ -26,7 +25,7 @@ function initializeWatchlist() {
   const table = body.closest('table');
   const columns = [...table.querySelectorAll('col')];
   const headers = [...table.tHead.rows[0].cells];
-  const layoutKey = 'track-watchlist-columns-v4';
+  const layoutKey = 'track-watchlist-columns-v6';
   const tradeDetails = new Map();
   const countryControls = [];
   const similarityPanels = new Map();
@@ -93,7 +92,13 @@ function initializeWatchlist() {
   }
 
   try {
-    const widths = JSON.parse(localStorage.getItem(layoutKey) || 'null');
+    let widths = JSON.parse(localStorage.getItem(layoutKey) || 'null');
+    if (!widths) {
+      const previousWidths = JSON.parse(localStorage.getItem('track-watchlist-columns-v5') || 'null');
+      if (Array.isArray(previousWidths) && previousWidths.length === columns.length + 1) {
+        widths = previousWidths.filter((_, index) => index !== 12);
+      }
+    }
     if (Array.isArray(widths) && widths.length === columns.length && widths.every(width => Number.isFinite(width) && width > 0)) {
       applyColumnWidths(widths);
     }
@@ -290,13 +295,7 @@ function initializeWatchlist() {
       const expand = document.createElement('button');
       expand.type = 'button';
       expand.className = 'watchlist-trades-toggle';
-      const tickerLabel = document.createElement('span');
-      tickerLabel.textContent = entry.ticker;
-      const arrow = document.createElement('span');
-      arrow.className = 'watchlist-toggle-arrow';
-      arrow.textContent = '\u25b8';
-      arrow.setAttribute('aria-hidden', 'true');
-      expand.append(tickerLabel, arrow);
+      expand.textContent = entry.ticker;
       expand.hidden = true;
       expand.setAttribute('aria-expanded', 'false');
       expand.setAttribute('aria-label', `Ver estad\u00edsticas de ${entry.ticker}`);
@@ -314,7 +313,7 @@ function initializeWatchlist() {
           populateOptions(control, options, entry[key]);
           if (key === 'country') countryControls.push({ control, entry });
         } else if (type === 'textarea') {
-          const multiline = ['news', 'overheadVolume', 'underheadVolume', 'previousRuns'].includes(key);
+          const multiline = ['news', 'overheadVolume', 'underheadVolume'].includes(key);
           control.rows = multiline ? 2 : 1;
           if (multiline) control.classList.add('watchlist-two-lines');
         } else {
@@ -512,8 +511,8 @@ function initializeWatchlist() {
       const spikeHeaders = [
         ['Fecha', 'Fecha del evento en Nueva York. S indica que no hay un trade asociado ese día.'],
         ['Sesión', 'Sesión del mercado indicada en el registro del spike.'],
-        ['Spike %', 'Porcentaje de subida del spike indicado en el registro fuente.'],
         ['Gap %', 'Variación porcentual de apertura respecto al cierre previo, según el registro fuente.'],
+        ['Spike %', 'Porcentaje de subida del spike indicado en el registro fuente.'],
         ['Cambio cierre %', 'Variación porcentual al cierre indicada en el registro fuente.'],
         ['Cierre previo', 'Precio de cierre anterior indicado en el registro, en USD.'],
         ['Open', 'Precio de apertura indicado en el registro, en USD.'],
@@ -528,8 +527,8 @@ function initializeWatchlist() {
         const dateLabel = event.date.split('-').reverse().join('/') + (event.tradeIds.length ? '' : ' S');
         const values = [
           dateLabel, event.session,
-          spikeValue(event.spikePercentage, value => `${num(value, 2)}%`),
           spikeValue(event.gapPercentage, value => `${num(value, 2)}%`),
+          spikeValue(event.spikePercentage, value => `${num(value, 2)}%`),
           spikeValue(event.closePercentage, value => `${num(value, 2)}%`),
           spikeValue(event.previousClose, usdMoney), spikeValue(event.open, usdMoney),
           spikeValue(event.high, usdMoney), spikeValue(event.close, usdMoney),
@@ -539,19 +538,38 @@ function initializeWatchlist() {
         ];
         return `<tr>${values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`;
       }).join('');
-      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
+      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table" data-default-sort-column="3" data-default-sort-direction="descending"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
       const sessionDates = [...new Set([...tradeDates, ...spikeDates])];
       const sessions = sessionDates.map(date => ({ date, spike: spikeDates.includes(date) && !tradeDates.includes(date) }))
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = sessions.length ? `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento"><span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>` : '';
+      const sessionsMarkup = sessions.length ? `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento"><span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>` : '';
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
       if (item.signature !== html) {
         item.cell.innerHTML = html;
         item.cell.querySelector('.watchlist-similar-host').append(similarityPanels.get(ticker).disclosure);
+        const spikes = item.cell.querySelector('.watchlist-spikes');
+        if (spikes) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'watchlist-spike-columns';
+          button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg>';
+          const updateColumns = () => {
+            spikes.classList.toggle('show-all-columns', !!item.showAllSpikeColumns);
+            button.setAttribute('aria-pressed', String(!!item.showAllSpikeColumns));
+            button.setAttribute('aria-label', item.showAllSpikeColumns ? 'Mostrar columnas principales' : 'Mostrar todas las columnas');
+            button.title = button.getAttribute('aria-label');
+          };
+          button.addEventListener('click', () => {
+            item.showAllSpikeColumns = !item.showAllSpikeColumns;
+            updateColumns();
+          });
+          spikes.insertBefore(button, spikes.querySelector('.watchlist-spike-table-wrap'));
+          updateColumns();
+        }
         item.signature = html;
       }
       const studyPanel = item.cell.querySelector('.watchlist-study-panel');

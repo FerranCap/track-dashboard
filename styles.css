@@ -350,6 +350,13 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-trade-details>td{height:auto!important;padding:8px 10px;background:#122035;border-bottom:1px solid #3a5272}
 .watchlist-history-label{font-size:10px;color:#a8bbd2;margin-bottom:6px}
 .watchlist-spikes{position:relative;margin-top:18px}.watchlist-spikes>summary{position:absolute;left:0;top:6px;z-index:1;display:flex;align-items:center;gap:5px;width:max-content;height:28px;margin:0;padding:0;cursor:pointer;list-style:none;color:#dce9fa;font-size:11px;line-height:1}.watchlist-spikes>summary::-webkit-details-marker{display:none}.watchlist-spikes>summary span{display:none}.watchlist-spikes[open]>summary .watchlist-spike-open-icon,.watchlist-spikes:not([open])>summary .watchlist-spike-closed-icon{display:block}.watchlist-spikes:not([open])>summary .watchlist-spike-collapsed-label{display:inline}.watchlist-spikes:not([open]){min-height:30px;margin-bottom:0}.watchlist-spike-table-wrap{max-width:100%;overflow-x:auto;padding-left:18px;box-sizing:border-box}.watchlist-spike-table{width:max-content;min-width:100%;border-collapse:collapse;font-size:10px;text-align:center}.watchlist-spike-table th,.watchlist-spike-table td{padding:6px 9px;border-bottom:1px solid #304058;white-space:nowrap;text-align:center}.watchlist-spike-table th{color:#91a4be;font-weight:600}.watchlist-spike-table td{color:#dce9fa}
+.watchlist-spikes:not(.show-all-columns) .watchlist-spike-table tr>*:nth-child(2),.watchlist-spikes:not(.show-all-columns) .watchlist-spike-table tr>*:nth-child(n+11){display:none}
+.watchlist-spike-table th,.watchlist-spike-table td{border-bottom:0}
+.watchlist-spike-table th:not(:first-child),.watchlist-spike-table td:not(:first-child){border-left:1px solid #293a50}
+.watchlist-spike-columns{position:absolute;left:0;top:38px;display:grid;place-items:center;width:18px;height:22px;min-height:0;padding:2px;border:0;background:transparent;color:#a7cdff}
+.watchlist-spike-columns svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.watchlist-spike-columns[aria-pressed=true]{color:#fff}
+.watchlist-spike-columns:focus-visible{outline:2px solid #a7cdff;outline-offset:1px}
 .watchlist-history-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0}
 .watchlist-history-stats dt{font-size:10px;color:#91a4be;margin-bottom:4px}
 .watchlist-history-stats dd{font-size:12px;color:#dce9fa;margin:0;white-space:nowrap}
@@ -499,13 +506,9 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 
 #view-watchlist .calendar-ticker-price{width:100%;max-width:none}#view-watchlist .trade-candle-svg{width:100%}#view-watchlist .trade-candle-svg text{font-size:14px}#view-watchlist .watchlist-last-session{margin-top:20px}#view-watchlist .watchlist-last-session h4{margin:0 0 10px}
 
-/* Keep each ticker readable as its details grow. */
 .watchlist-trades-toggle[aria-expanded=true]{transform:rotate(90deg)}
-.watchlist-table .watchlist-entry>*,.watchlist-table .watchlist-links-row>*,.watchlist-table .watchlist-similar-row>td,.watchlist-table .watchlist-trade-details>td{background-color:#1b293b}
-.watchlist-table .watchlist-entry>*{border-top:1px solid #506783}
-.watchlist-table .watchlist-entry>*:first-child,.watchlist-table .watchlist-links-row>*:first-child,.watchlist-table .watchlist-similar-row>td,.watchlist-table .watchlist-trade-details>td{border-left:1px solid #506783}
-.watchlist-table .watchlist-entry>*:last-child,.watchlist-table .watchlist-links-row>*:last-child,.watchlist-table .watchlist-similar-row>td,.watchlist-table .watchlist-trade-details>td{border-right:1px solid #506783}
-.watchlist-table .watchlist-ticker-separator>td{height:12px;padding:0;border:0;border-top:1px solid #506783;background:transparent}
+.watchlist-table .watchlist-entry>*,.watchlist-table .watchlist-links-row>*,.watchlist-table .watchlist-similar-row>td,.watchlist-table .watchlist-trade-details>td{background-color:transparent;border:0}
+.watchlist-table .watchlist-ticker-separator>td{height:6px;padding:0;border:0;border-top:1px solid #506783;background:transparent}
 .watchlist-trades-toggle[hidden]{display:none}
 .page-title-row{display:flex;align-items:center;gap:12px}
 .watchlist-settings{display:none;position:relative}
@@ -592,6 +595,10 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .spike-trade-legend{flex-basis:100%;display:flex;align-items:center;gap:5px;color:#a6b9ce;font-size:11px}.spike-trade-legend .no-trades{margin-left:8px}.spike-trade-dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px;margin-right:5px}.spike-trade-legend .spike-trade-dot{margin-right:0}.spike-trade-dot.has-trades{background:#45d89e}.spike-trade-dot.no-trades{background:#708198}
 .spike-review-calendar-header select#spike-review-month{font-size:12px}
 #view-watchlist .watchlist-session-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#view-watchlist .watchlist-session-button{padding:5px 9px;font-size:12px}#view-watchlist .watchlist-session-button[aria-pressed=true]{border-color:#9fc4ff;background:#315b95;color:#fff}#view-watchlist .watchlist-session-button:disabled{opacity:.5;cursor:default}#view-watchlist .watchlist-session-chart[hidden]{display:none}#view-watchlist .watchlist-session-chart .calendar-ticker-price{margin:8px 0 0;padding:0;border:0}
+.watchlist-table .watchlist-trades-toggle{height:auto;min-height:28px;padding:4px 2px;border:1px solid #365480;border-radius:4px;background:#1b304c;color:#a7cdff;overflow-wrap:anywhere;white-space:normal}
+.watchlist-table .watchlist-trades-toggle:hover,.watchlist-table .watchlist-trades-toggle[aria-expanded=true]{background:#284168;border-color:#8bbaff;color:#fff}
+.watchlist-table .watchlist-trades-toggle:focus-visible{outline:2px solid #a7cdff;outline-offset:1px}
+@media(max-width:1100px){.watchlist-table thead th{white-space:normal;overflow-wrap:normal;line-height:1.15}.watchlist-history-stats{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}}
 #view-watchlist .trade-price-chart.watchlist-chart-loading{min-height:350px}
 #view-watchlist .watchlist-study-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 12px}#view-watchlist .watchlist-study-button{padding:5px 9px;font-size:12px}#view-watchlist .watchlist-study-button[aria-pressed=true]{border-color:#9fc4ff;background:#315b95;color:#fff}.watchlist-study-state{order:2;font-size:11px;color:#a6b9ce}.watchlist-study-state.is-stale,.watchlist-study-stale{color:#ffbf78}.watchlist-study-panel{border:1px solid #2b3c53;border-radius:8px;padding:10px;background:#101b2b}.watchlist-study-panel[hidden]{display:none}.watchlist-study-panel h4{margin:0 0 6px}.watchlist-study-panel .mini-caption{margin:4px 0 8px}.watchlist-study-svg{display:block;width:100%;height:auto;min-width:0}.watchlist-study-rebuild{margin-top:5px}
 .app-shell ::-webkit-scrollbar, .sidebar::-webkit-scrollbar, html::-webkit-scrollbar{width:9px;height:9px}
@@ -600,3 +607,6 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .app-shell ::-webkit-scrollbar-thumb:hover, .sidebar::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:hover{background:#566b83}
 .app-shell ::-webkit-scrollbar-button, .sidebar::-webkit-scrollbar-button, html::-webkit-scrollbar-button{display:none}
 .app-shell ::-webkit-scrollbar-corner, .sidebar::-webkit-scrollbar-corner, html::-webkit-scrollbar-corner{background:#101b2a}
+.watchlist-study-panel .watchlist-movements-legend {
+  font-size: 8px;
+}
