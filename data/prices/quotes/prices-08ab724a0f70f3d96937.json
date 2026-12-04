@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-08ab724a0f70f3d96937",
+  "estimatedCostUsd": 0.010059893131,
+  "recordCount": 16074,
+  "maximumCostUsd": 0.945820331578,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "APH",
+      "BJDX",
+      "BYAH",
+      "CCHH",
+      "CLRO",
+      "CPOP",
+      "CTVA",
+      "EDHL",
+      "IOTR",
+      "JLHL",
+      "MNST",
+      "NPT",
+      "REZI",
+      "SILO",
+      "SKIN",
+      "SKYQ",
+      "SNDK",
+      "TDIC",
+      "TDTH",
+      "TVRD",
+      "VEEE",
+      "VRXA",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-07T00:00:00-04:00",
+    "end": "2026-07-08T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

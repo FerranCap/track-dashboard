@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-c4289b23042a1dca18de",
+  "estimatedCostUsd": 0.010481089354,
+  "recordCount": 16747,
+  "maximumCostUsd": 1.893637001518,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ABTS",
+      "AYTU",
+      "AZI",
+      "BMGL",
+      "BRFH",
+      "CIGL",
+      "CRIS",
+      "CSAI",
+      "GIPR",
+      "GLSI",
+      "GP",
+      "LICN",
+      "LOT",
+      "LVWR",
+      "MPU",
+      "ONFO",
+      "PARA",
+      "PAVS",
+      "PMAX",
+      "PMEC",
+      "POLA",
+      "SLS",
+      "SMTK",
+      "SMX",
+      "SPAI",
+      "SPWR",
+      "TDTH"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-17T00:00:00-05:00",
+    "end": "2026-11-18T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

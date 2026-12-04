@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-2a2b58cfd617c19ff79e",
+  "estimatedCostUsd": 0.00019338727,
+  "recordCount": 309,
+  "maximumCostUsd": 1.998293310405,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VRAX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-02T00:00:00-05:00",
+    "end": "2026-12-03T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

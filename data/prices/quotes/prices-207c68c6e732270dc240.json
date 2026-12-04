@@ -1,0 +1,30 @@
+{
+  "jobId": "prices-207c68c6e732270dc240",
+  "estimatedCostUsd": 0.006025671959,
+  "recordCount": 9628,
+  "maximumCostUsd": 1.390887051825,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ARBE",
+      "ATER",
+      "BNC",
+      "BUUU",
+      "ETS",
+      "INDP",
+      "MOBX",
+      "NUR",
+      "OLB",
+      "ROIV",
+      "SNDK",
+      "SST",
+      "SUNE",
+      "WYHG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-08T00:00:00-04:00",
+    "end": "2026-09-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

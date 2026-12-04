@@ -1,0 +1,42 @@
+{
+  "jobId": "prices-0bd1f2ac1f055bbb23a1",
+  "estimatedCostUsd": 0.010011702776,
+  "recordCount": 15997,
+  "maximumCostUsd": 1.700360506777,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AHT",
+      "AIXI",
+      "ATGL",
+      "BRZE",
+      "COSM",
+      "FRTT",
+      "GMEX",
+      "GOW",
+      "HCAI",
+      "HOST",
+      "HUDI",
+      "HUIZ",
+      "MYGN",
+      "NCPL",
+      "NWGL",
+      "PRSO",
+      "RAPP",
+      "REED",
+      "SAIQ",
+      "SPHL",
+      "SPWR",
+      "TGL",
+      "VCIG",
+      "WORX",
+      "XCH",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-20T00:00:00-04:00",
+    "end": "2026-10-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

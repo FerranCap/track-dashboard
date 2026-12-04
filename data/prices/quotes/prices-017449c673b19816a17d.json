@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-017449c673b19816a17d",
+  "estimatedCostUsd": 0.009778887033,
+  "recordCount": 15625,
+  "maximumCostUsd": 1.5323839485669999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BNKK",
+      "BYSI",
+      "CSAI",
+      "DLXY",
+      "EGG",
+      "FAMI",
+      "FFAI",
+      "FUSE",
+      "GYGY",
+      "KNDI",
+      "KOD",
+      "LABT",
+      "LFCR",
+      "LGPS",
+      "MEDS",
+      "NAMI",
+      "ONFO",
+      "PMAX",
+      "SCYX",
+      "SMJF",
+      "SNDK",
+      "TRSG",
+      "VWAV",
+      "WBUY",
+      "YMT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-28T00:00:00-04:00",
+    "end": "2026-09-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

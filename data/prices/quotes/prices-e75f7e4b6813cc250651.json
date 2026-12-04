@@ -1,0 +1,35 @@
+{
+  "jobId": "prices-e75f7e4b6813cc250651",
+  "estimatedCostUsd": 0.007815599442,
+  "recordCount": 12488,
+  "maximumCostUsd": 0.8867176771210001,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "APH",
+      "ASTC",
+      "AZI",
+      "BTCT",
+      "CNET",
+      "CRIS",
+      "CRWD",
+      "CTVA",
+      "DCOY",
+      "DGNX",
+      "GANX",
+      "INLF",
+      "JEM",
+      "KUST",
+      "LGCL",
+      "MNST",
+      "NNBR",
+      "PAVS",
+      "PETS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-29T00:00:00-04:00",
+    "end": "2026-06-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

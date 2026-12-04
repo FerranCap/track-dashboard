@@ -570,6 +570,7 @@ function initializeWatchlist() {
           else studyPanel.studyRequest = null;
         }));
         studyPanel.addEventListener('price-study-updated', () => {
+          studyPanel.studyData = null;
           checkPriceStudyStatus(studyPanel, ticker);
           if (!studyPanel.hidden && studyPanel.dataset.kind) showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
         });

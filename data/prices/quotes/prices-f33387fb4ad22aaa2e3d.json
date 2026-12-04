@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-f33387fb4ad22aaa2e3d",
+  "estimatedCostUsd": 0.009892165661,
+  "recordCount": 15806,
+  "maximumCostUsd": 1.1271656453649999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ADGM",
+      "AMRC",
+      "APH",
+      "ATPC",
+      "BLZE",
+      "CDTG",
+      "CTVA",
+      "DAIC",
+      "DXST",
+      "ELPW",
+      "IBTA",
+      "INHD",
+      "MOVE",
+      "NUWE",
+      "QNME",
+      "RAIN",
+      "REZI",
+      "SNDK",
+      "SXTC",
+      "VGAS",
+      "VTGN",
+      "XGN",
+      "ZJYL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-04T00:00:00-04:00",
+    "end": "2026-08-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

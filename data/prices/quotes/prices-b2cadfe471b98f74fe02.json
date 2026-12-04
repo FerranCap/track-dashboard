@@ -1,0 +1,40 @@
+{
+  "jobId": "prices-b2cadfe471b98f74fe02",
+  "estimatedCostUsd": 0.010275185108,
+  "recordCount": 16418,
+  "maximumCostUsd": 1.658119469885,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "AMTD",
+      "BDRX",
+      "BSP",
+      "CDT",
+      "COSM",
+      "DLXY",
+      "FFAI",
+      "GRML",
+      "HCAI",
+      "JZ",
+      "KALA",
+      "LQDA",
+      "NCPL",
+      "NIVF",
+      "NXGL",
+      "RKDA",
+      "SPWR",
+      "TCRT",
+      "TDIC",
+      "VCIG",
+      "WFF",
+      "XCH",
+      "YYAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-14T00:00:00-04:00",
+    "end": "2026-10-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

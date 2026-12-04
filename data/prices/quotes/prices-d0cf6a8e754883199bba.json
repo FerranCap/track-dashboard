@@ -1,0 +1,30 @@
+{
+  "jobId": "prices-d0cf6a8e754883199bba",
+  "estimatedCostUsd": 0.005420476198,
+  "recordCount": 8661,
+  "maximumCostUsd": 1.756947249178,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "COSM",
+      "CRIS",
+      "INLF",
+      "JFIN",
+      "MKDW",
+      "NCPL",
+      "RUBI",
+      "SGLY",
+      "SLGB",
+      "SNDK",
+      "SPWR",
+      "VCIG",
+      "WFF",
+      "YMT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-29T00:00:00-04:00",
+    "end": "2026-10-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

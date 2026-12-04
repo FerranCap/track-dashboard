@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-eb3b494fa74f1d67524a",
+  "estimatedCostUsd": 0.008330672979,
+  "recordCount": 13311,
+  "maximumCostUsd": 1.7086911797559998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AHT",
+      "AMOD",
+      "COSM",
+      "ESLA",
+      "HTCO",
+      "LHSW",
+      "OLOX",
+      "POM",
+      "RBNE",
+      "RCT",
+      "REED",
+      "SDEV",
+      "SPHL",
+      "SPWR",
+      "STAK",
+      "SXTC",
+      "VCIG",
+      "VIVO",
+      "WHLR",
+      "XHLD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-21T00:00:00-04:00",
+    "end": "2026-10-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

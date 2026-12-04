@@ -1,0 +1,38 @@
+{
+  "jobId": "prices-ff85b1ebc368746946c7",
+  "estimatedCostUsd": 0.00928196311,
+  "recordCount": 14831,
+  "maximumCostUsd": 0.4951741695459999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AAON",
+      "AGL",
+      "AIM",
+      "ASBP",
+      "CHSN",
+      "ELPW",
+      "EPOW",
+      "ERNA",
+      "FLNC",
+      "GORO",
+      "HIMX",
+      "KALA",
+      "LIFE",
+      "OMEX",
+      "OSG",
+      "REA",
+      "RMSG",
+      "RPGL",
+      "RXT",
+      "SNES",
+      "SPWR",
+      "XMTR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-07T00:00:00-04:00",
+    "end": "2026-05-08T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

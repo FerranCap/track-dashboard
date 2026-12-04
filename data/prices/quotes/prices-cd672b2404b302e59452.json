@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-cd672b2404b302e59452",
+  "estimatedCostUsd": 0.01136854291,
+  "recordCount": 18165,
+  "maximumCostUsd": 1.551485478881,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEON",
+      "AHG",
+      "AMSS",
+      "AURE",
+      "BIYA",
+      "BTTC",
+      "BUUU",
+      "CAPR",
+      "CHGA",
+      "CMCT",
+      "FFR",
+      "GNS",
+      "GOW",
+      "KALA",
+      "LGHL",
+      "LIQT",
+      "MYND",
+      "NCI",
+      "NIVF",
+      "PWCM",
+      "RETO",
+      "SLGB",
+      "SNDK",
+      "TGE",
+      "VBIO",
+      "WETO",
+      "XRPN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-30T00:00:00-04:00",
+    "end": "2026-10-01T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

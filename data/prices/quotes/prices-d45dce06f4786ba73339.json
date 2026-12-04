@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-d45dce06f4786ba73339",
+  "estimatedCostUsd": 0.009208112955,
+  "recordCount": 14713,
+  "maximumCostUsd": 1.72931915522,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AARD",
+      "AIXI",
+      "BKYI",
+      "BOLT",
+      "CLRO",
+      "COSM",
+      "FGL",
+      "GPUS",
+      "HTCO",
+      "HUBC",
+      "JYD",
+      "LABT",
+      "LUCD",
+      "MYND",
+      "NIVF",
+      "NUWE",
+      "RENT",
+      "RIME",
+      "SPRC",
+      "SPWR",
+      "TGL",
+      "XXII",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-23T00:00:00-04:00",
+    "end": "2026-10-24T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

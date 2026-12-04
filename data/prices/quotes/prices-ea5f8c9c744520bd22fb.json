@@ -1,0 +1,37 @@
+{
+  "jobId": "prices-ea5f8c9c744520bd22fb",
+  "estimatedCostUsd": 0.008495897055,
+  "recordCount": 13575,
+  "maximumCostUsd": 1.304941117767,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AMIX",
+      "APH",
+      "CAPR",
+      "CIIT",
+      "CTVA",
+      "CYPH",
+      "DAIC",
+      "DXST",
+      "GGR",
+      "GIPR",
+      "JEM",
+      "LGHL",
+      "OLOX",
+      "ORKT",
+      "OSPR",
+      "PMI",
+      "SDOT",
+      "SNDK",
+      "VBIO",
+      "WLDS",
+      "XPON"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-24T00:00:00-04:00",
+    "end": "2026-08-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

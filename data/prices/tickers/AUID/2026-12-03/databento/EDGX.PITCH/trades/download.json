@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "AUID",
+  "date": "2026-12-03",
+  "start": "2026-12-03T05:00:00+00:00",
+  "end": "2026-12-04T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "5c34f2d0e784788af941c60703b27003570110fc0b1ff102bff2cb85f5bd099c",
+  "recordCount": 16587,
+  "estimatedCostUsd": "0.004448980093",
+  "downloadedAt": "2026-12-04T12:19:49.151168+00:00"
+}

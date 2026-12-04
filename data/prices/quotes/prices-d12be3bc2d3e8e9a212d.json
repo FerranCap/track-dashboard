@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-d12be3bc2d3e8e9a212d",
+  "estimatedCostUsd": 0.012724757195,
+  "recordCount": 20332,
+  "maximumCostUsd": 0.633198857312,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "AEMD",
+      "AIMD",
+      "APPS",
+      "ARAY",
+      "ARTL",
+      "BIYA",
+      "BRAI",
+      "CODX",
+      "COSM",
+      "CPSH",
+      "MWC",
+      "NCPL",
+      "NCRA",
+      "PCLA",
+      "QTEX",
+      "RDW",
+      "SDA",
+      "SNGX",
+      "SPWR",
+      "TDIC",
+      "TE",
+      "TKLF",
+      "UFG",
+      "UZX",
+      "VCIG",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-26T00:00:00-04:00",
+    "end": "2026-05-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

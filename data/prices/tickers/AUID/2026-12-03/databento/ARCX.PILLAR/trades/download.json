@@ -1,0 +1,12 @@
+{
+  "dataset": "ARCX.PILLAR",
+  "symbol": "AUID",
+  "date": "2026-12-03",
+  "start": "2026-12-03T05:00:00+00:00",
+  "end": "2026-12-04T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "054280ebd40fa4622cbe983dd2b7912c20f1b679e2a8a37c1bcb0d57e4c574f0",
+  "recordCount": 121155,
+  "estimatedCostUsd": "0.03249630332",
+  "downloadedAt": "2026-12-04T12:19:40.483081+00:00"
+}

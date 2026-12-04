@@ -13481,6 +13481,65 @@
         "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
         "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
       ]
+    },
+    {
+      "symbol": "QXL",
+      "issuerCik": "797542",
+      "windowHours": 48,
+      "checkedOn": "2026-12-04",
+      "coverage": "partial",
+      "scope": "Issuer releases and issuer-specific publications in the 48 hours before each entry.",
+      "tradeEntries": {
+        "broker-ee837a65bee6dffe5d20ca53": "2026-12-03T08:20:57-05:00",
+        "broker-70f9703e68dd0b05fe3854bd": "2026-12-03T08:25:00-05:00",
+        "broker-0915dd25b366518cdc88a1df": "2026-12-03T08:28:28-05:00",
+        "broker-fee862a2de796a6747197bd5": "2026-12-03T08:40:48-05:00",
+        "broker-99cdc17881244e96189ffa80": "2026-12-03T09:05:18-05:00",
+        "broker-d0c8305f3ed269cea4050dd9": "2026-12-03T09:06:25-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://finviz.com/quote.ashx?t=QXL",
+          "access": "not_verified",
+          "note": "Historical news archive not independently checked."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/QXL/news/",
+          "access": "not_verified",
+          "note": "Historical archive not independently checked."
+        },
+        {
+          "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-d63564md3hfd.html",
+          "access": "reproduced_issuer_release",
+          "note": "Timestamp 07:48 EST; issuer name differs in release body."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Partial search; the original distributor page was inaccessible and news archive coverage is incomplete."
+      ]
+    },
+    {
+      "symbol": "AUID",
+      "issuerCik": "1534154",
+      "windowHours": 48,
+      "checkedOn": "2026-12-04",
+      "coverage": "partial",
+      "scope": "Issuer-specific publications within the trade entry window; date-only results use calendar-date matching.",
+      "tradeEntries": {
+        "broker-ea8c81c37f79a73da758e373": "2026-12-03T10:04:00-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://microcapledger.com/moves/auid-up-2026-12-03/",
+          "access": "dated_reporting",
+          "note": "Same-day report; publication time is not confirmed."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Partial search; historical news archive coverage remains incomplete."
+      ]
     }
   ],
   "matchingPolicy": {

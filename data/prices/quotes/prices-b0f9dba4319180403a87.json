@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-b0f9dba4319180403a87",
+  "estimatedCostUsd": 0.010529279709,
+  "recordCount": 16824,
+  "maximumCostUsd": 1.583668500189,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGMH",
+      "ALEC",
+      "AMOD",
+      "COSM",
+      "CRDL",
+      "EHGO",
+      "GOVX",
+      "GSUN",
+      "HSCS",
+      "JAGX",
+      "KALA",
+      "LHSW",
+      "OLOX",
+      "PCVX",
+      "PDSB",
+      "QNME",
+      "QTEX",
+      "RETO",
+      "SAIQ",
+      "SGLY",
+      "SGRX",
+      "SLGB",
+      "SPWR",
+      "VCIG",
+      "VEEA",
+      "VJET",
+      "VRAX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-05T00:00:00-04:00",
+    "end": "2026-10-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

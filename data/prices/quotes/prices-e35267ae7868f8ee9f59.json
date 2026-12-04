@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-e35267ae7868f8ee9f59",
+  "estimatedCostUsd": 0.00053447485,
+  "recordCount": 854,
+  "maximumCostUsd": 1.996722429992,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TDIC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-02T00:00:00-05:00",
+    "end": "2026-12-03T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

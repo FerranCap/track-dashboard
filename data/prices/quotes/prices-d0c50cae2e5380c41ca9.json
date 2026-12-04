@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-d0c50cae2e5380c41ca9",
+  "estimatedCostUsd": 0.010154396296,
+  "recordCount": 16225,
+  "maximumCostUsd": 1.5731392204799999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIXI",
+      "AMOD",
+      "AUID",
+      "COSM",
+      "CTNT",
+      "CYCU",
+      "FLUX",
+      "GOW",
+      "GSUN",
+      "KALA",
+      "NAUT",
+      "NCT",
+      "NIVF",
+      "QTEX",
+      "RETO",
+      "SCNX",
+      "SDEV",
+      "SGRX",
+      "SMX",
+      "SPWR",
+      "VCIG",
+      "XRPN",
+      "ZNB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-02T00:00:00-04:00",
+    "end": "2026-10-03T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

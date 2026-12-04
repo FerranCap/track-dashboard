@@ -13,6 +13,7 @@ let spikeReviewIndex = null;
 let spikeReviewState = null;
 let spikeReviewModel = null;
 let spikeReviewMonth = null;
+let spikePriceIndex = null;
 
 function renderSpikeReviewCalendar() {
   if (!spikeReviewModel || !spikeReviewMonth) return;
@@ -69,7 +70,12 @@ function setSpikeReviewState(state) {
 
 async function loadSpikeReviewCalendar() {
   try {
-    const [index, response] = await Promise.all([fetchPriceFile('data/prices/index.json'), fetch('/api/chart-corrections', {cache: 'no-store'})]);
+    const priceIndexRequest = fetchPriceFile('data/prices/index.json').then(index => {
+      spikePriceIndex = index?.schemaVersion === 1 && index.tickers ? index : null;
+      renderSpikeCompleteness();
+      return index;
+    });
+    const [index, response] = await Promise.all([priceIndexRequest, fetch('/api/chart-corrections', {cache: 'no-store'})]);
     if (!response.ok) throw new Error('Review state unavailable');
     const state = await response.json();
     spikeReviewIndex = index;
@@ -395,14 +401,39 @@ function renderSpikeCompleteness() {
       missing: events.filter(event => event.dayContext?.newsStatus !== 'reviewed_for_related_trades').map(event => event.id),
       description: 'Noticias revisadas para trades asociados a ese día, no una revisión independiente del spike. El CSV no aporta la hora exacta del evento.' }
   );
+  const untradedEvents = events.filter(event => !event.tradeIds.length);
+  const chartEvents = spikePriceIndex ? untradedEvents.filter(event =>
+    spikePriceIndex.tickers?.[event.ticker]?.[event.date]?.sources?.some(source => source.dataset === 'XNAS.BASIC' && source.file)
+  ) : [];
+  const chartEventIds = new Set(chartEvents.map(event => event.id));
+  rows.push({
+    label: 'Gráfico XNAS.BASIC · spike sin trade',
+    knownIds: chartEvents.map(event => event.id),
+    missing: spikePriceIndex ? untradedEvents.filter(event => !chartEventIds.has(event.id)).map(event => event.id) : [],
+    denominator: untradedEvents.length,
+    pending: !spikePriceIndex,
+    description: 'Gráfico de un minuto disponible para spikes sin trade. Las sesiones con trades se excluyen porque usan el flujo de precios de trades. La presencia del gráfico no implica cobertura completa del mercado.'
+  });
   $('spike-completeness-count').textContent = `${integerFormat.format(total)} eventos · ${integerFormat.format(index.counts.tickers)} tickers`;
   const html = `<p class="mini-caption">Los campos Market Cap y Public Float son observaciones del CSV, no verificaciones independientes. Las fichas y noticias se muestran como cobertura separada, no como campos del evento.</p><div class="data-completeness-grid">${rows.map(row => {
     row.present = row.knownIds.length;
-    const percentage = total ? format.format(row.present / total * 100) : '0';
-    const text = `${row.present} / ${total} · ${percentage} %`;
+    const denominator = row.denominator ?? total;
+    const percentage = !row.pending && denominator ? format.format(row.present / denominator * 100) : '—';
+    const text = row.pending ? 'Índice de precios no disponible' : `${integerFormat.format(row.present)} / ${integerFormat.format(denominator)} · ${percentage} %`;
     const missingPreview = row.missing.slice(0, 100).join(', ');
     const remaining = row.missing.length - Math.min(row.missing.length, 100);
-    return `<details class="data-completeness-item${total && row.present === total ? ' complete' : ''}"><summary><span class="data-completeness-label"><span>${esc(row.label)}</span><strong>${esc(text)}</strong></span><progress max="${total || 1}" value="${row.present}" aria-label="${esc(`${row.label}: ${text}`)}">${esc(percentage)} %</progress></summary><div class="data-completeness-detail"><p>${esc(row.description)}</p><p>Con dato: ${row.present} eventos. Sin dato: ${row.missing.length} eventos.</p><details><summary>Eventos sin dato · ${row.missing.length}</summary><p>${row.missing.length ? `${missingPreview}${remaining ? ` … y ${remaining} más` : ''}` : 'Ninguno.'}</p></details></div></details>`;
+    const isComplete = !row.pending && denominator > 0 && row.present === denominator;
+    const progress = row.pending
+      ? '<span class="muted">Esperando al índice de precios.</span>'
+      : `<progress max="${denominator || 1}" value="${row.present}" aria-label="${esc(`${row.label}: ${text}`)}">${esc(percentage)} %</progress>`;
+    const coverageText = row.denominator !== undefined
+      ? `Con gráfico: ${row.present} de ${denominator} eventos sin trade. Sin gráfico: ${row.missing.length}.`
+      : `Con dato: ${row.present} eventos. Sin dato: ${row.missing.length} eventos.`;
+    const missingLabel = row.denominator !== undefined ? 'Spikes sin gráfico' : 'Eventos sin dato';
+    const detailCounts = row.pending
+      ? '<p>La disponibilidad del gráfico no se pudo calcular.</p>'
+      : `<p>${coverageText}</p><details><summary>${missingLabel} · ${row.missing.length}</summary><p>${row.missing.length ? `${missingPreview}${remaining ? ` … y ${remaining} más` : ''}` : 'Ninguno.'}</p></details>`;
+    return `<details class="data-completeness-item${isComplete ? ' complete' : ''}"><summary><span class="data-completeness-label"><span>${esc(row.label)}</span><strong>${esc(text)}</strong></span>${progress}</summary><div class="data-completeness-detail"><p>${esc(row.description)}</p>${detailCounts}${row.denominator === 0 ? '<p>No hay spikes sin trade en este universo.</p>' : ''}</div></details>`;
   }).join('')}</div>`;
   if (host.innerHTML !== html) host.innerHTML = html;
 }

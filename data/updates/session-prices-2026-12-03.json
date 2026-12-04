@@ -1,0 +1,14 @@
+{
+  "status": "downloaded",
+  "date": "2026-12-03",
+  "symbols": [
+    "AUID",
+    "QXL"
+  ],
+  "estimatedCostUsd": "0.353509247304",
+  "maximumCostUsd": "0.70",
+  "quotes": {
+    "AUID": "0.106385260821",
+    "QXL": "0.247123986483"
+  }
+}

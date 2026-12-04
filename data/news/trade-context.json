@@ -28,6 +28,7 @@
     "ASTC",
     "ATPC",
     "ATRA",
+    "AUID",
     "AUUD",
     "AZI",
     "BCDA",
@@ -191,6 +192,7 @@
     "QQQ",
     "QTEX",
     "QUCY",
+    "QXL",
     "RAYA",
     "RCT",
     "RDAC",
@@ -262,7 +264,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "e344731e86480c726d3e50cc51077456519a416d076431eb0451d0c10d3c9814",
+  "tradeAccountingSha256": "e1fae50ba7fba2477c474e21a56c2946f64fdf97ace982263a2a0c91aca6d260",
   "articles": [
     {
       "id": "news-a85f5b8016cb2564b2caf707",
@@ -12158,6 +12160,59 @@
       "sourceWarnings": [
         "The press release is dated December 2; the SEC report says the merger closed November 30 and legacy separation occurred December 1. Conditional future control and warrant exercise are not presented as completed."
       ]
+    },
+    {
+      "id": "auid-20261203-microcap-ledger-report",
+      "eventId": "auid-20261203-market-report",
+      "symbol": "AUID",
+      "issuerName": "authID Inc.",
+      "issuerCik": "1534154",
+      "headline": "Why did authID (AUID) stock go up? No filing explains it",
+      "publishedAt": null,
+      "publicationDate": "2026-12-03",
+      "timePrecision": "day",
+      "publisher": "Microcap Ledger",
+      "kind": "issuer_reporting",
+      "category": "market_commentary",
+      "summary": "The publisher reported finding no issuer release or SEC filing explaining the day?s move and discussed earlier financing and reverse-split proposals. Publication before entry is not established.",
+      "url": "https://microcapledger.com/moves/auid-up-2026-12-03/",
+      "sourceUrls": [
+        "https://www.sec.gov/Archives/edgar/data/1534154/000121390026123763/ea0313403-pre14a_authid.htm"
+      ],
+      "timestampEvidence": "Publication date is shown as December 3; the article references 9:54 AM as an observation time, not a confirmed publication timestamp.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-04",
+      "sourceWarnings": [
+        "Same-day date match only; publication before the trade entry is not established. The publisher?s claims and its observation time are not independent proof of a catalyst.",
+        "The current page includes the session close; its content as it existed before entry is not verified."
+      ]
+    },
+    {
+      "id": "qxl-20261203-qatacomb-release",
+      "eventId": "qxl-20261203-qatacomb",
+      "symbol": "QXL",
+      "issuerName": "Quantum X Labs Inc.",
+      "issuerCik": "797542",
+      "headline": "Quantum X Labs Aligns with U.S. Government's Push for Quantum-Resistant Cybersecurity, Demonstrating Encryption Breakthrough Using IBM and IonQ Technologies",
+      "publishedAt": "2026-12-03T07:48:00-05:00",
+      "timePrecision": "minute",
+      "publisher": "GlobeNewswire",
+      "author": "Quantum X Labs",
+      "kind": "issuer_release",
+      "category": "technology",
+      "summary": "The company reported research on the security limits of its Qatacomb encryption scheme, including IBM hardware experiments and IonQ noise-model simulations. These are company claims, not independently verified results.",
+      "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-d63564md3hfd.html",
+      "sourceUrls": [
+        "https://www.globenewswire.com/news-release/2026/12/03/3414637/0/en/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-resistant-cybersecurity-demonstrating-encryption-breakthrough-using-ibm-and-ionq-technologies.html"
+      ],
+      "timestampEvidence": "Stock Titan reproduces the release and states 07:48 AM EST.",
+      "verificationStatus": "verified_publication",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-04",
+      "sourceWarnings": [
+        "The reproduced release calls the issuer Quantum X Labs Ltd., while the SEC filing identifies Quantum X Labs Inc.; the ticker and context match. The original distributor page was inaccessible."
+      ]
     }
   ],
   "trades": [
@@ -14321,6 +14376,34 @@
       "entryAt": "2026-01-15T08:17:35-05:00",
       "windowStartAt": "2026-01-13T13:17:35+00:00",
       "windowEndAt": "2026-01-15T13:17:35+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "cmmdufgdo084xspybxtpmnwla",
+      "symbol": "AUID",
+      "entryAt": "2026-01-15T08:42:51-05:00",
+      "windowStartAt": "2026-01-13T13:42:51+00:00",
+      "windowEndAt": "2026-01-15T13:42:51+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "cmmdufgdo0859spybuv30fg4k",
+      "symbol": "AUID",
+      "entryAt": "2026-01-15T09:08:32-05:00",
+      "windowStartAt": "2026-01-13T14:08:32+00:00",
+      "windowEndAt": "2026-01-15T14:08:32+00:00",
       "status": "pending_verification",
       "reviewStatus": "not_reviewed",
       "reviewedOn": null,
@@ -33002,6 +33085,162 @@
       "eventCount": 1,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-ee837a65bee6dffe5d20ca53",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T08:20:57-05:00",
+      "windowStartAt": "2026-12-01T13:20:57+00:00",
+      "windowEndAt": "2026-12-03T13:20:57+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 1917.0,
+          "ageSecondsMax": 1977.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-70f9703e68dd0b05fe3854bd",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T08:25:00-05:00",
+      "windowStartAt": "2026-12-01T13:25:00+00:00",
+      "windowEndAt": "2026-12-03T13:25:00+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 2160.0,
+          "ageSecondsMax": 2220.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-0915dd25b366518cdc88a1df",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T08:28:28-05:00",
+      "windowStartAt": "2026-12-01T13:28:28+00:00",
+      "windowEndAt": "2026-12-03T13:28:28+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 2368.0,
+          "ageSecondsMax": 2428.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-fee862a2de796a6747197bd5",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T08:40:48-05:00",
+      "windowStartAt": "2026-12-01T13:40:48+00:00",
+      "windowEndAt": "2026-12-03T13:40:48+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 3108.0,
+          "ageSecondsMax": 3168.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-99cdc17881244e96189ffa80",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T09:05:18-05:00",
+      "windowStartAt": "2026-12-01T14:05:18+00:00",
+      "windowEndAt": "2026-12-03T14:05:18+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 4578.0,
+          "ageSecondsMax": 4638.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-d0c8305f3ed269cea4050dd9",
+      "symbol": "QXL",
+      "entryAt": "2026-12-03T09:06:25-05:00",
+      "windowStartAt": "2026-12-01T14:06:25+00:00",
+      "windowEndAt": "2026-12-03T14:06:25+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "qxl-20261203-qatacomb-release",
+          "eventId": "qxl-20261203-qatacomb",
+          "matchingBasis": "timestamp",
+          "ageSecondsMin": 4645.0,
+          "ageSecondsMax": 4705.0
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-ea8c81c37f79a73da758e373",
+      "symbol": "AUID",
+      "entryAt": "2026-12-03T10:04:00-05:00",
+      "windowStartAt": "2026-12-01T15:04:00+00:00",
+      "windowEndAt": "2026-12-03T15:04:00+00:00",
+      "status": "news_found",
+      "reviewStatus": "partial",
+      "reviewedOn": "2026-12-04",
+      "articles": [
+        {
+          "articleId": "auid-20261203-microcap-ledger-report",
+          "eventId": "auid-20261203-market-report",
+          "matchingBasis": "publication_date",
+          "daysBeforeEntry": 0,
+          "publicationBeforeEntryUnconfirmed": true,
+          "ageSecondsMin": null,
+          "ageSecondsMax": null
+        }
+      ],
+      "eventCount": 1,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -46485,14 +46724,73 @@
         "Review is partial and non-exhaustive; Yahoo direct news pages were unavailable.",
         "SEC filing acceptance times have not been independently reconciled with public dissemination and are not represented as a separate verified publication."
       ]
+    },
+    {
+      "symbol": "QXL",
+      "issuerCik": "797542",
+      "windowHours": 48,
+      "checkedOn": "2026-12-04",
+      "coverage": "partial",
+      "scope": "Issuer releases and issuer-specific publications in the 48 hours before each entry.",
+      "tradeEntries": {
+        "broker-ee837a65bee6dffe5d20ca53": "2026-12-03T08:20:57-05:00",
+        "broker-70f9703e68dd0b05fe3854bd": "2026-12-03T08:25:00-05:00",
+        "broker-0915dd25b366518cdc88a1df": "2026-12-03T08:28:28-05:00",
+        "broker-fee862a2de796a6747197bd5": "2026-12-03T08:40:48-05:00",
+        "broker-99cdc17881244e96189ffa80": "2026-12-03T09:05:18-05:00",
+        "broker-d0c8305f3ed269cea4050dd9": "2026-12-03T09:06:25-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://finviz.com/quote.ashx?t=QXL",
+          "access": "not_verified",
+          "note": "Historical news archive not independently checked."
+        },
+        {
+          "url": "https://finance.yahoo.com/quote/QXL/news/",
+          "access": "not_verified",
+          "note": "Historical archive not independently checked."
+        },
+        {
+          "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-d63564md3hfd.html",
+          "access": "reproduced_issuer_release",
+          "note": "Timestamp 07:48 EST; issuer name differs in release body."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Partial search; the original distributor page was inaccessible and news archive coverage is incomplete."
+      ]
+    },
+    {
+      "symbol": "AUID",
+      "issuerCik": "1534154",
+      "windowHours": 48,
+      "checkedOn": "2026-12-04",
+      "coverage": "partial",
+      "scope": "Issuer-specific publications within the trade entry window; date-only results use calendar-date matching.",
+      "tradeEntries": {
+        "broker-ea8c81c37f79a73da758e373": "2026-12-03T10:04:00-05:00"
+      },
+      "sources": [
+        {
+          "url": "https://microcapledger.com/moves/auid-up-2026-12-03/",
+          "access": "dated_reporting",
+          "note": "Same-day report; publication time is not confirmed."
+        }
+      ],
+      "unresolvedCandidates": [],
+      "limitations": [
+        "Partial search; historical news archive coverage remains incomplete."
+      ]
     }
   ],
   "counts": {
-    "trades": 919,
-    "articles": 453,
-    "events": 383,
-    "tradeArticleLinks": 959,
-    "dateFallbackLinks": 309,
-    "tradesWithNews": 641
+    "trades": 928,
+    "articles": 455,
+    "events": 385,
+    "tradeArticleLinks": 966,
+    "dateFallbackLinks": 310,
+    "tradesWithNews": 648
   }
 }

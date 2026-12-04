@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-0bdb6babe63e833562d3",
+  "estimatedCostUsd": 0.006779819727,
+  "recordCount": 10833,
+  "maximumCostUsd": 1.404349058871,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEON",
+      "AHMA",
+      "ATTT",
+      "CLIK",
+      "DBGI",
+      "GRAN",
+      "GSUN",
+      "IPDN",
+      "JZ",
+      "PCLA",
+      "PSIG",
+      "SKYQ",
+      "SNDK",
+      "SURG",
+      "UZX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-10T00:00:00-04:00",
+    "end": "2026-09-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

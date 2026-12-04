@@ -11895,6 +11895,59 @@
       "sourceWarnings": [
         "The same-day date match does not establish publication before entry. The current article includes end-of-day values and conflicting descriptions of the price move; its state at entry is unverified."
       ]
+    },
+    {
+      "id": "qxl-20261203-qatacomb-release",
+      "eventId": "qxl-20261203-qatacomb",
+      "symbol": "QXL",
+      "issuerName": "Quantum X Labs Inc.",
+      "issuerCik": "797542",
+      "headline": "Quantum X Labs Aligns with U.S. Government's Push for Quantum-Resistant Cybersecurity, Demonstrating Encryption Breakthrough Using IBM and IonQ Technologies",
+      "publishedAt": "2026-12-03T07:48:00-05:00",
+      "timePrecision": "minute",
+      "publisher": "GlobeNewswire",
+      "author": "Quantum X Labs",
+      "kind": "issuer_release",
+      "category": "technology",
+      "summary": "The company reported research on the security limits of its Qatacomb encryption scheme, including IBM hardware experiments and IonQ noise-model simulations. These are company claims, not independently verified results.",
+      "url": "https://www.stocktitan.net/news/QXL/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-d63564md3hfd.html",
+      "sourceUrls": [
+        "https://www.globenewswire.com/news-release/2026/12/03/3414637/0/en/quantum-x-labs-aligns-with-u-s-government-s-push-for-quantum-resistant-cybersecurity-demonstrating-encryption-breakthrough-using-ibm-and-ionq-technologies.html"
+      ],
+      "timestampEvidence": "Stock Titan reproduces the release and states 07:48 AM EST.",
+      "verificationStatus": "verified_publication",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-04",
+      "sourceWarnings": [
+        "The reproduced release calls the issuer Quantum X Labs Ltd., while the SEC filing identifies Quantum X Labs Inc.; the ticker and context match. The original distributor page was inaccessible."
+      ]
+    },
+    {
+      "id": "auid-20261203-microcap-ledger-report",
+      "eventId": "auid-20261203-market-report",
+      "symbol": "AUID",
+      "issuerName": "authID Inc.",
+      "issuerCik": "1534154",
+      "headline": "Why did authID (AUID) stock go up? No filing explains it",
+      "publishedAt": null,
+      "publicationDate": "2026-12-03",
+      "timePrecision": "day",
+      "publisher": "Microcap Ledger",
+      "kind": "issuer_reporting",
+      "category": "market_commentary",
+      "summary": "The publisher reported finding no issuer release or SEC filing explaining the day?s move and discussed earlier financing and reverse-split proposals. Publication before entry is not established.",
+      "url": "https://microcapledger.com/moves/auid-up-2026-12-03/",
+      "sourceUrls": [
+        "https://www.sec.gov/Archives/edgar/data/1534154/000121390026123763/ea0313403-pre14a_authid.htm"
+      ],
+      "timestampEvidence": "Publication date is shown as December 3; the article references 9:54 AM as an observation time, not a confirmed publication timestamp.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-04",
+      "sourceWarnings": [
+        "Same-day date match only; publication before the trade entry is not established. The publisher?s claims and its observation time are not independent proof of a catalyst.",
+        "The current page includes the session close; its content as it existed before entry is not verified."
+      ]
     }
   ]
 }

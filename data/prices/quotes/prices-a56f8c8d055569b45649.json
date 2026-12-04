@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-a56f8c8d055569b45649",
+  "estimatedCostUsd": 0.01110881567,
+  "recordCount": 17750,
+  "maximumCostUsd": 1.619891375308,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIXI",
+      "BIAF",
+      "CIGL",
+      "COSM",
+      "CPHI",
+      "CRE",
+      "DKI",
+      "ENLV",
+      "FLYE",
+      "GRAN",
+      "HXHX",
+      "INHD",
+      "IPW",
+      "KAPA",
+      "MEDS",
+      "MRNO",
+      "NCT",
+      "OLB",
+      "ONCO",
+      "PARA",
+      "QNME",
+      "RDHL",
+      "SAIQ",
+      "SBFM",
+      "SPWR",
+      "VCIG",
+      "XELB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-10-08T00:00:00-04:00",
+    "end": "2026-10-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

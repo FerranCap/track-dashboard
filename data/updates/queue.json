@@ -1,8 +1,180 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "26cca874125ad11b2a476284d503df51346c92d8aed4fac7501646a6d2f98459",
+  "tradeFingerprint": "3acc5f0818029a2db45cd02475a69504557e8304394c33e9e71261163d08ea7f",
   "jobs": [
+    {
+      "id": "sec-92a6c78c8e4255f53fdb",
+      "fingerprint": "92a6c78c8e4255f53fdbc97cb6f5f92c86daffbe9d5d2115a77d1fe1dc37f144",
+      "domain": "sec",
+      "cik": "1534154",
+      "issuerNames": [
+        "authID Inc."
+      ],
+      "symbols": [
+        "AUID"
+      ],
+      "entries": [
+        {
+          "id": "cmmdufgdo084xspybxtpmnwla",
+          "symbol": "AUID",
+          "opened": "2026-01-15T08:42:51-05:00"
+        },
+        {
+          "id": "cmmdufgdo0859spybuv30fg4k",
+          "symbol": "AUID",
+          "opened": "2026-01-15T09:08:32-05:00"
+        },
+        {
+          "id": "broker-ea8c81c37f79a73da758e373",
+          "symbol": "AUID",
+          "opened": "2026-12-03T10:04:00-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "AUID",
+          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+          "filedOn": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-10e4d6bab0f377aae8fa",
+      "fingerprint": "10e4d6bab0f377aae8fa38ce0ec49e6d4379a21fc6442c6bf4373dacc0226042",
+      "domain": "prices",
+      "cik": "1534154",
+      "issuerNames": [
+        "authID Inc."
+      ],
+      "symbols": [
+        "AUID"
+      ],
+      "entries": [
+        {
+          "id": "broker-ea8c81c37f79a73da758e373",
+          "symbol": "AUID",
+          "opened": "2026-12-03T10:04:00-05:00"
+        }
+      ],
+      "start": "2026-12-03T00:00:00-05:00",
+      "end": "2026-12-04T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "sec-fc78b13bc48e79f0baad",
+      "fingerprint": "fc78b13bc48e79f0baadc6054aa1c41bab35e4f1deb1377962c41dfeb6e8c9ff",
+      "domain": "sec",
+      "cik": "797542",
+      "issuerNames": [
+        "Quantum X Labs Inc."
+      ],
+      "symbols": [
+        "QXL"
+      ],
+      "entries": [
+        {
+          "id": "broker-ee837a65bee6dffe5d20ca53",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:20:57-05:00"
+        },
+        {
+          "id": "broker-70f9703e68dd0b05fe3854bd",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:25:00-05:00"
+        },
+        {
+          "id": "broker-0915dd25b366518cdc88a1df",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:28:28-05:00"
+        },
+        {
+          "id": "broker-fee862a2de796a6747197bd5",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:40:48-05:00"
+        },
+        {
+          "id": "broker-99cdc17881244e96189ffa80",
+          "symbol": "QXL",
+          "opened": "2026-12-03T09:05:18-05:00"
+        },
+        {
+          "id": "broker-d0c8305f3ed269cea4050dd9",
+          "symbol": "QXL",
+          "opened": "2026-12-03T09:06:25-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "QXL",
+          "url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226019787/form8-k.htm",
+          "filedOn": "2026-04-29"
+        }
+      ]
+    },
+    {
+      "id": "prices-066ff0177a514cf12d57",
+      "fingerprint": "066ff0177a514cf12d579ec35b2e0a7db8b4e77a330c294a9d8bdbf680130c82",
+      "domain": "prices",
+      "cik": "797542",
+      "issuerNames": [
+        "Quantum X Labs Inc."
+      ],
+      "symbols": [
+        "QXL"
+      ],
+      "entries": [
+        {
+          "id": "broker-ee837a65bee6dffe5d20ca53",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:20:57-05:00"
+        },
+        {
+          "id": "broker-70f9703e68dd0b05fe3854bd",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:25:00-05:00"
+        },
+        {
+          "id": "broker-0915dd25b366518cdc88a1df",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:28:28-05:00"
+        },
+        {
+          "id": "broker-fee862a2de796a6747197bd5",
+          "symbol": "QXL",
+          "opened": "2026-12-03T08:40:48-05:00"
+        },
+        {
+          "id": "broker-99cdc17881244e96189ffa80",
+          "symbol": "QXL",
+          "opened": "2026-12-03T09:05:18-05:00"
+        },
+        {
+          "id": "broker-d0c8305f3ed269cea4050dd9",
+          "symbol": "QXL",
+          "opened": "2026-12-03T09:06:25-05:00"
+        }
+      ],
+      "start": "2026-12-03T00:00:00-05:00",
+      "end": "2026-12-04T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
     {
       "id": "sec-7f80dddbba31ec94edda",
       "fingerprint": "7f80dddbba31ec94edda116e5e6eacac02a2b7790b4a06194386aca1b40fd118",
@@ -134,62 +306,6 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "news-1f79a36b5429ab5f7df5",
-      "fingerprint": "1f79a36b5429ab5f7df5f1a2c4cdb21f020b10e177a01839f3336ac7e0db3f35",
-      "domain": "news",
-      "cik": "1806904",
-      "issuerNames": [
-        "EZGO Technologies Ltd."
-      ],
-      "symbols": [
-        "EZGO"
-      ],
-      "entries": [
-        {
-          "id": "broker-ce8f974b8559dd95dd5d3875",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T08:30:06-05:00"
-        },
-        {
-          "id": "broker-f64e8468153fc93e2a699b21",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T08:52:25-05:00"
-        },
-        {
-          "id": "broker-3957b440500f1d50dbc24164",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T09:16:34-05:00"
-        },
-        {
-          "id": "broker-e86943e422fbebc6ec965f52",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T09:33:18-05:00"
-        },
-        {
-          "id": "broker-a77aaae1a85becb40f40243d",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T10:17:15-05:00"
-        },
-        {
-          "id": "broker-38e887403f9aecee9eb9dc1f",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T11:03:17-05:00"
-        },
-        {
-          "id": "broker-16b534cda05da2ff347aebee",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T11:26:02-05:00"
-        },
-        {
-          "id": "broker-a5bd9f2aaf513d77c8f44566",
-          "symbol": "EZGO",
-          "opened": "2026-12-02T11:28:26-05:00"
-        }
-      ],
-      "start": "2026-11-30T08:30:06-05:00",
-      "end": "2026-12-02T11:28:26-05:00"
-    },
-    {
       "id": "sec-6b74444b6f5c81e7c8ff",
       "fingerprint": "6b74444b6f5c81e7c8ff8624b4c388ba5d4d8a0308c9e3fbb9d8df2c9fd74791",
       "domain": "sec",
@@ -246,27 +362,6 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "news-96f1b4cf499dfa856296",
-      "fingerprint": "96f1b4cf499dfa8562968f7c0cb6fa26bf9058bf262f6c12428fb6a70619ad18",
-      "domain": "news",
-      "cik": "1862463",
-      "issuerNames": [
-        "Alpha Modus Holdings, Inc."
-      ],
-      "symbols": [
-        "AMOD"
-      ],
-      "entries": [
-        {
-          "id": "broker-bdba5f535acdc23862ad0e8f",
-          "symbol": "AMOD",
-          "opened": "2026-12-02T10:14:35-05:00"
-        }
-      ],
-      "start": "2026-11-30T10:14:35-05:00",
-      "end": "2026-12-02T10:14:35-05:00"
-    },
-    {
       "id": "sec-25ad60491d9e0aedfa3a",
       "fingerprint": "25ad60491d9e0aedfa3a9811b74c95825849b5747e77327abf0831f5e717e221",
       "domain": "sec",
@@ -321,27 +416,6 @@
       "dataset": "DIRECT.BASIC3",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "news-32f0bd99082b1ffba120",
-      "fingerprint": "32f0bd99082b1ffba120a4aefaef022fb4f34622d36d2eafc068d532edeeeff7",
-      "domain": "news",
-      "cik": "1821424",
-      "issuerNames": [
-        "Ucommune International Ltd"
-      ],
-      "symbols": [
-        "UK"
-      ],
-      "entries": [
-        {
-          "id": "broker-ca545abdddcd590f2741a9bf",
-          "symbol": "UK",
-          "opened": "2026-12-02T09:11:20-05:00"
-        }
-      ],
-      "start": "2026-11-30T09:11:20-05:00",
-      "end": "2026-12-02T09:11:20-05:00"
     },
     {
       "id": "sec-6710e33942dfc96c2af6",
@@ -29887,43 +29961,6 @@
       "end": "2026-01-15T10:37:15-05:00"
     },
     {
-      "id": "sec-2ea0d1d7f72f7fdf05b5",
-      "fingerprint": "2ea0d1d7f72f7fdf05b55f0555db267159e7c2ec65ad5d8e4dd6695c39a10b0c",
-      "domain": "sec",
-      "cik": "1534154",
-      "issuerNames": [
-        "authID Inc."
-      ],
-      "symbols": [
-        "AUID"
-      ],
-      "entries": [
-        {
-          "id": "cmmdufgdo084xspybxtpmnwla",
-          "symbol": "AUID",
-          "opened": "2026-01-15T08:42:51-05:00"
-        },
-        {
-          "id": "cmmdufgdo0859spybuv30fg4k",
-          "symbol": "AUID",
-          "opened": "2026-01-15T09:08:32-05:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "AUID",
-          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
-          "filedOn": "2026-03-31"
-        }
-      ]
-    },
-    {
       "id": "prices-989e5eb52b79729361ee",
       "fingerprint": "989e5eb52b79729361eee92137d26efd14bc427d3a06a301616b6b88a6df82b8",
       "domain": "prices",
@@ -56133,8 +56170,8 @@
     }
   ],
   "counts": {
-    "news": 444,
-    "sec": 500,
-    "prices": 783
+    "news": 441,
+    "sec": 501,
+    "prices": 785
   }
 }

@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-16a58e319d1f83b0c162",
+  "estimatedCostUsd": 0.009204357862,
+  "recordCount": 14707,
+  "maximumCostUsd": 1.9490471482310001,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ALDX",
+      "ALXO",
+      "APUS",
+      "BDRX",
+      "CDT",
+      "DKI",
+      "EMBC",
+      "FGL",
+      "GLXG",
+      "IBIO",
+      "JAGX",
+      "JZ",
+      "LGHL",
+      "LVWR",
+      "ONFO",
+      "PDC",
+      "PLAG",
+      "RMSG",
+      "SVRE",
+      "TPST",
+      "UCL",
+      "WHLR",
+      "YFOR",
+      "ZBAO",
+      "ZNB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-24T00:00:00-05:00",
+    "end": "2026-11-25T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

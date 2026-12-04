@@ -50,12 +50,12 @@ class PriceStudyTests(unittest.TestCase):
         self.assertEqual(status(self.root, 'TEST')['status'], 'missing')
         build_ticker(self.root, 'TEST')
         study = status(self.root, 'TEST')['study']
-        self.assertEqual(study['includedSessions'], 2)
-        self.assertEqual(study['missingPreviousClose'], ['2026-12-03'])
-        self.assertEqual([(row['minute'], row['count']) for row in study['minutes']], [(570, 2), (571, 1)])
-        self.assertEqual(float(study['minutes'][0]['mean']), -5)
-        self.assertEqual(float(study['minutes'][0]['median']), -5)
-        self.assertEqual(float(study['minutes'][1]['mean']), 20)
+        self.assertEqual(study['includedSessions'], 3)
+        self.assertEqual(study['reference'], 'first_corrected_chart_close')
+        self.assertEqual([(row['minute'], row['count']) for row in study['minutes']], [(570, 3), (571, 1)])
+        self.assertEqual(float(study['minutes'][0]['mean']), 0)
+        self.assertEqual(float(study['minutes'][0]['median']), 0)
+        self.assertAlmostEqual(float(study['minutes'][1]['mean']), 100 / 11)
         self.assertFalse(build_ticker(self.root, 'TEST'))
 
     def test_interpolates_internal_gaps_without_extrapolation(self):
@@ -64,8 +64,8 @@ class PriceStudyTests(unittest.TestCase):
         rows = {row['minute']: row for row in status(self.root, 'TEST')['study']['minutes']}
         self.assertEqual(rows[571]['count'], 2)
         self.assertEqual(rows[571]['interpolated'], 1)
-        self.assertEqual(float(rows[571]['mean']), 5)
-        self.assertEqual(float(rows[571]['median']), 5)
+        self.assertAlmostEqual(float(rows[571]['mean']), (100 / 11 + 12.5) / 2)
+        self.assertAlmostEqual(float(rows[571]['median']), (100 / 11 + 12.5) / 2)
         self.assertEqual(rows[572]['count'], 1)
         self.assertEqual(rows[572]['interpolated'], 0)
         self.assertNotIn(569, rows)
@@ -85,7 +85,7 @@ class PriceStudyTests(unittest.TestCase):
                 with urllib.request.urlopen(request) as response:
                     result = json.load(response)
                 self.assertEqual(result['studyStatus'], 'current')
-                self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), -15)
+                self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), 0)
         finally:
             server.shutdown()
             server.server_close()
@@ -105,7 +105,7 @@ class PriceStudyTests(unittest.TestCase):
         build_ticker(self.root, 'TEST')
         study = status(self.root, 'TEST')['study']
         self.assertNotIn('2026-12-04', study['missingCharts'])
-        self.assertEqual(study['minutes'][0]['count'], 3)
+        self.assertEqual(study['minutes'][0]['count'], 4)
 
     def test_tampered_output_is_stale(self):
         build_ticker(self.root, 'TEST')
@@ -117,7 +117,7 @@ class PriceStudyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_ticker(self.root, 'TEST', check=True)
         build_ticker(self.root, 'TEST')
-        self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), -5)
+        self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), 0)
 
     def test_correction_and_new_chart_invalidate(self):
         build_ticker(self.root, 'TEST')
@@ -127,14 +127,14 @@ class PriceStudyTests(unittest.TestCase):
         self.write('data/prices/chart-corrections.json', {'corrections':[correction]})
         self.assertEqual(status(self.root, 'TEST')['status'], 'stale')
         build_ticker(self.root, 'TEST')
-        self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), -15)
+        self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), 0)
         chart['bars'][0]['close'] = '111'
         self.write(self.first['file'], chart)
         self.assertEqual(status(self.root, 'TEST')['status'], 'stale')
         build_ticker(self.root, 'TEST')
         result = status(self.root, 'TEST')['study']
         self.assertEqual(len(result['staleCorrections']), 1)
-        self.assertEqual(float(result['minutes'][0]['mean']), -4.5)
+        self.assertEqual(float(result['minutes'][0]['mean']), 0)
 
 
 if __name__ == '__main__':

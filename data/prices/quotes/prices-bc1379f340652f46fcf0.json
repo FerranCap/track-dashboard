@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-bc1379f340652f46fcf0",
+  "estimatedCostUsd": 0.010217607021,
+  "recordCount": 16326,
+  "maximumCostUsd": 0.48589220643599984,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AVTX",
+      "BLMN",
+      "BUUU",
+      "COMP",
+      "EVC",
+      "FLEX",
+      "FLNC",
+      "GLE",
+      "GMM",
+      "GOVX",
+      "GSUN",
+      "HUT",
+      "IFRX",
+      "KALA",
+      "LBGJ",
+      "MNKD",
+      "NNBR",
+      "OCG",
+      "OMEX",
+      "OSG",
+      "OSS",
+      "PMAX",
+      "POM",
+      "SEGG",
+      "SMX",
+      "SPWR",
+      "STFS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-06T00:00:00-04:00",
+    "end": "2026-05-07T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-24a66283ea6327536844",
+  "estimatedCostUsd": 0.006682187319,
+  "recordCount": 10677,
+  "maximumCostUsd": 1.397569239144,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACCL",
+      "AGRZ",
+      "DPU",
+      "FGL",
+      "FTFT",
+      "GSUN",
+      "HPAI",
+      "IRD",
+      "MGN",
+      "ODD",
+      "SNDK",
+      "SUNE",
+      "UFG",
+      "YMAT",
+      "ZTG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-09T00:00:00-04:00",
+    "end": "2026-09-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

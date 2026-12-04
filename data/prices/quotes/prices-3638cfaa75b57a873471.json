@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3638cfaa75b57a873471",
+  "estimatedCostUsd": 0.000548869371,
+  "recordCount": 877,
+  "maximumCostUsd": 1.995283603669,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SDOT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-02T00:00:00-05:00",
+    "end": "2026-12-03T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

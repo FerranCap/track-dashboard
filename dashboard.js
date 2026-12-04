@@ -300,6 +300,7 @@ async function loadData(options = {}){
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const next=await response.json();
     if(!Array.isArray(next.trades)||next.schemaVersion!==2)throw new Error('The JSON format is outdated. Upload the matching data/trades.json or regenerate it via GitHub Actions.');
+    if (window.chrome?.webview) window.chrome.webview.postMessage('dashboard-data-loaded');
     const newsPayload = initialNews?.sourceGeneratedAt && initialNews.sourceGeneratedAt !== next.generatedAt ? await fetchOriginalTradeNews() : initialNews;
     if (typeof updateQueryIndexes === 'function') updateQueryIndexes(queryPayload, next, riskHistory);
     updateIssuerNews(newsPayload, next);
@@ -311,6 +312,7 @@ async function loadData(options = {}){
     $('last-updated').textContent=`Datos generados: ${new Date(next.generatedAt).toLocaleString('es-ES')}`;
     $('source-status').textContent='Datos cargados';
     if(next.unsupportedFiles.length||next.inconsistentIds){$('error').hidden=false;$('error').textContent=`Aviso: ${next.unsupportedFiles.length?`CSV de otro formato (no combinados): ${next.unsupportedFiles.join(', ')}. `:''}${next.inconsistentIds?`${next.inconsistentIds} IDs contradictorios entre exportaciones.`:''}`;}
+    if (window.chrome?.webview) window.chrome.webview.postMessage('dashboard-rendering');
     applyFilters();
     renderDataAudit();
     return true;
@@ -347,4 +349,6 @@ if (typeof ResizeObserver !== 'undefined') {
   });
   document.querySelectorAll('.chart').forEach(element => chartObserver.observe(element));
 }
-loadData();
+loadData().then(success => {
+  if (window.chrome?.webview) window.chrome.webview.postMessage(success ? 'dashboard-ready' : 'dashboard-error');
+});

@@ -189,7 +189,7 @@ class NewsContextTests(unittest.TestCase):
         self.assertIn('omh-20260721-agm-report-date', {article['id'] for article in articles})
         november_inlf = [trade for trade in generated['trades'] if trade['symbol'] == 'INLF' and trade['entryAt'].startswith('2026-11')]
         self.assertTrue(all(not trade['articles'] for trade in november_inlf))
-        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 309)
+        self.assertEqual(sum(link['matchingBasis'] == 'publication_date' for trade in generated['trades'] for link in trade['articles']), 310)
         amod = next(trade for trade in generated['trades'] if trade['tradeId'] == 'broker-bdba5f535acdc23862ad0e8f')
         self.assertEqual(len(amod['articles']), 1)
         self.assertEqual(amod['articles'][0]['matchingBasis'], 'publication_date')

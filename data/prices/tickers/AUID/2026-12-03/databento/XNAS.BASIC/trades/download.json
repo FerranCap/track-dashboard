@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.BASIC",
+  "symbol": "AUID",
+  "date": "2026-12-03",
+  "start": "2026-12-03T05:00:00+00:00",
+  "end": "2026-12-04T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "a5d0e0c7452e6c2912b1d1d8d7945b318af684a947929d1634c21322a682f4c5",
+  "recordCount": 254096,
+  "estimatedCostUsd": "0.068153858185",
+  "downloadedAt": "2026-12-04T12:19:34.066031+00:00"
+}

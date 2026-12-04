@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-a21d97d68e6bd95f766b",
+  "estimatedCostUsd": 0.009063541889,
+  "recordCount": 14482,
+  "maximumCostUsd": 0.7232860326799999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACCL",
+      "APH",
+      "BBCP",
+      "BESS",
+      "BGMS",
+      "BMGL",
+      "BNAI",
+      "CMND",
+      "CRWD",
+      "CTVA",
+      "DAIC",
+      "DSS",
+      "ELOG",
+      "GLXG",
+      "GMHS",
+      "GRAN",
+      "HLP",
+      "HXHX",
+      "JTAI",
+      "LGPS",
+      "MBIO",
+      "MDIA",
+      "MNST",
+      "MRLN",
+      "MTVA",
+      "MU",
+      "OPAD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-05T00:00:00-04:00",
+    "end": "2026-06-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

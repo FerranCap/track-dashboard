@@ -187,7 +187,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
   const current = () => panel.isConnected && panel.priceRequest === token;
   panel.querySelector('.trade-price-retry').onclick = () => { tradePriceCache.clear(); resetChartCorrections(); renderWatchlistPriceChart(panel, trades, spikeEvent); };
   status.textContent = 'Cargando datos de precios…';
-  host.replaceChildren();
+  host.classList?.add('watchlist-chart-loading');
   host.ondblclick = null;
   host.title = '';
   select.disabled = true;
@@ -198,6 +198,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     const session = index.tickers?.[symbol]?.[date];
     const sources = SpikeReviewCalendar.selectSources(session?.sources);
     if (!sources.length) {
+      host.replaceChildren();
       select.innerHTML = '<option>Sin fuentes disponibles</option>';
       status.textContent = 'No hay velas de un minuto guardadas para esta sesión.';
       return;
@@ -221,7 +222,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     const corrected = SpikeReviewCalendar.applyCorrections(payload, correctionState, source.id);
     const { bars, window } = spikeEvent ? spikePriceBars(corrected.payload, symbol, date) : tradePriceBars(corrected.payload, trades, true);
     const executions = spikeEvent ? [] : trades.map(trade => tradePriceFills(executionPayload, trade));
-    if (!bars.length) { status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
+    if (!bars.length) { host.replaceChildren(); status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
     let range = panel.querySelector('.watchlist-chart-range');
     if (!range) {
       range = document.createElement('div');
@@ -285,8 +286,11 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     status.textContent = [fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
   } catch (error) {
     if (!current()) return;
+    host.replaceChildren();
     status.textContent = 'No se pudieron cargar los precios o las correcciones locales. Pulsa Reintentar.';
     console.error('Watchlist price chart:', error);
+  } finally {
+    if (current()) host.classList?.remove('watchlist-chart-loading');
   }
 }
 

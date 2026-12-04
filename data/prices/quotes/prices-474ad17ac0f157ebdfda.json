@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-474ad17ac0f157ebdfda",
+  "estimatedCostUsd": 0.011237114668,
+  "recordCount": 17955,
+  "maximumCostUsd": 0.620474100117,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIB",
+      "AKAN",
+      "AKTX",
+      "ARTL",
+      "CODX",
+      "CPSH",
+      "FEMY",
+      "FJET",
+      "FRGT",
+      "GOVX",
+      "HCWB",
+      "HYLN",
+      "IGC",
+      "KIDZ",
+      "LFS",
+      "MRM",
+      "NXL",
+      "PCLA",
+      "RYOJ",
+      "SDEV",
+      "SPWR",
+      "THH",
+      "TKLF",
+      "UZX",
+      "VCIG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-22T00:00:00-04:00",
+    "end": "2026-05-23T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

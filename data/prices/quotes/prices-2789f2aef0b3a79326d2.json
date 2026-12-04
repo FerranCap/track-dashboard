@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-2789f2aef0b3a79326d2",
+  "estimatedCostUsd": 0.00920060277,
+  "recordCount": 14701,
+  "maximumCostUsd": 1.509944140914,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIXI",
+      "APUS",
+      "BUUU",
+      "CHSN",
+      "DCX",
+      "EZGO",
+      "FOFO",
+      "GRML",
+      "HCWB",
+      "IFBD",
+      "LZMH",
+      "NCPL",
+      "PARA",
+      "PFSA",
+      "PMAX",
+      "SLGB",
+      "SNDK",
+      "SRZN",
+      "STAK",
+      "TNMG",
+      "WETO",
+      "YDES",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-24T00:00:00-04:00",
+    "end": "2026-09-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

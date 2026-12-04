@@ -1,0 +1,40 @@
+{
+  "jobId": "prices-837ca42dc62ad2d077ea",
+  "estimatedCostUsd": 0.008947134018,
+  "recordCount": 14296,
+  "maximumCostUsd": 1.4280812442339998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ADBT",
+      "AIXI",
+      "BNGO",
+      "BUUU",
+      "DXF",
+      "FBDT",
+      "FCHL",
+      "GVH",
+      "IMTE",
+      "IPW",
+      "MEDS",
+      "MYSZ",
+      "NAMI",
+      "NWGL",
+      "OKLO",
+      "PDSB",
+      "PSIG",
+      "PSNYW",
+      "RYDE",
+      "SNDK",
+      "TPST",
+      "TRUG",
+      "VRA",
+      "WAFU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-15T00:00:00-04:00",
+    "end": "2026-09-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "jobId": "prices-f546261369f467ef2da4",
+  "estimatedCostUsd": 0.010128110647,
+  "recordCount": 16183,
+  "maximumCostUsd": 0.8494715392630001,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "APH",
+      "AZTR",
+      "CDT",
+      "CISO",
+      "CRMT",
+      "CRWD",
+      "CTVA",
+      "DFTX",
+      "ECX",
+      "EHGO",
+      "ENTX",
+      "ETS",
+      "FRGT",
+      "FTEK",
+      "GDC",
+      "HQ",
+      "IACQ",
+      "ICCM",
+      "KMRK",
+      "LFS",
+      "MGRX",
+      "MNST",
+      "NXTS",
+      "PAVS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-22T00:00:00-04:00",
+    "end": "2026-06-23T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

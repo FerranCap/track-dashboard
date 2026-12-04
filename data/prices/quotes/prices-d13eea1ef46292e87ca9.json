@@ -1,0 +1,40 @@
+{
+  "jobId": "prices-d13eea1ef46292e87ca9",
+  "estimatedCostUsd": 0.010721415281,
+  "recordCount": 17131,
+  "maximumCostUsd": 1.4757027030019998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AUUD",
+      "AVAT",
+      "BTTC",
+      "CELZ",
+      "CPOP",
+      "CRML",
+      "CUE",
+      "DDC",
+      "FBGL",
+      "GDC",
+      "GLND",
+      "GRML",
+      "INV",
+      "LGHL",
+      "LOBO",
+      "NCPL",
+      "NUR",
+      "QNME",
+      "SLXN",
+      "SNDK",
+      "TOPS",
+      "VEEE",
+      "YCBD",
+      "ZEO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-21T00:00:00-04:00",
+    "end": "2026-09-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

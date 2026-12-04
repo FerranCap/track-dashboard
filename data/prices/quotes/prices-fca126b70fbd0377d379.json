@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-fca126b70fbd0377d379",
+  "estimatedCostUsd": 0.00902223587,
+  "recordCount": 14416,
+  "maximumCostUsd": 1.413371294741,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AENT",
+      "BDRX",
+      "BENF",
+      "CDTG",
+      "FEIM",
+      "FGL",
+      "FTFT",
+      "GSUN",
+      "LBGJ",
+      "MKDW",
+      "NCT",
+      "PCLA",
+      "PMAX",
+      "PMEC",
+      "SNDK",
+      "SURG",
+      "SWRD",
+      "SXTC",
+      "TNON",
+      "UZX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-11T00:00:00-04:00",
+    "end": "2026-09-12T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

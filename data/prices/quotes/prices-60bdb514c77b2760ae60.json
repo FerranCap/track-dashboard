@@ -1,0 +1,30 @@
+{
+  "jobId": "prices-60bdb514c77b2760ae60",
+  "estimatedCostUsd": 0.005762815475,
+  "recordCount": 9208,
+  "maximumCostUsd": 1.419134110216,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGMH",
+      "ELMT",
+      "HAIN",
+      "LHSW",
+      "MATH",
+      "MYSZ",
+      "PDSB",
+      "QNME",
+      "SCNI",
+      "SLGB",
+      "SNDK",
+      "UZX",
+      "VEEA",
+      "VNCE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-14T00:00:00-04:00",
+    "end": "2026-09-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

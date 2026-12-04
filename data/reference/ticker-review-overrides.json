@@ -1487,5 +1487,28 @@
     "security_basis": "The 20-F cover identifies UK as Nasdaq-listed Class A ordinary shares.",
     "vie_basis": "December 2 issuer release explicitly states that no VIE remains after separation; the earlier 20-F describes a China VIE. https://www.prnewswire.com/news-releases/ucommune-acquires-aero-velocity-a-drone-technology--services-business-302955001.html",
     "historical_note": "China operations and VIE historically; December 2026 merger and separation change the issuer profile. Company name change remains subject to approval."
+  },
+  "QXL": {
+    "issuer_name": "Quantum X Labs Inc.",
+    "cik": "797542",
+    "incorporation_country": "United States",
+    "incorporation_jurisdiction": "Delaware",
+    "headquarters_country": "Israel",
+    "operating_country": "",
+    "security_type": "direct_equity",
+    "vie_status": "unknown",
+    "identity_status": "reviewed",
+    "incorporation_status": "reviewed",
+    "operations_status": "unknown",
+    "structure_status": "reviewed",
+    "review_status": "partial",
+    "source_filing_url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226019787/form8-k.htm",
+    "source_filing_date": "2026-04-29",
+    "checked_on": "2026-12-04",
+    "identity_source_url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226019787/form8-k.htm",
+    "security_basis": "SEC filing identifies common stock and ticker QXL.",
+    "operations_basis": "Operating country not independently established.",
+    "vie_basis": "Not independently established.",
+    "notes": "Operations and VIE status remain unverified."
   }
 }

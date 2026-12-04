@@ -1,0 +1,34 @@
+{
+  "jobId": "prices-6162a2aeb2c72c9afcb2",
+  "estimatedCostUsd": 0.006781697273,
+  "recordCount": 10836,
+  "maximumCostUsd": 0.705554485325,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACCL",
+      "APH",
+      "ATPC",
+      "BMGL",
+      "CHSN",
+      "CRWD",
+      "CTVA",
+      "DBGI",
+      "FOFO",
+      "FOXX",
+      "HTCO",
+      "HUBC",
+      "JTAI",
+      "LASE",
+      "MNST",
+      "NAMI",
+      "NCT",
+      "OPAD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-03T00:00:00-04:00",
+    "end": "2026-06-04T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "jobId": "prices-d2f5e12c5cd5b6354420",
+  "estimatedCostUsd": 0.010882258415,
+  "recordCount": 17388,
+  "maximumCostUsd": 1.315823376182,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEON",
+      "AIXI",
+      "AKAN",
+      "AMIX",
+      "APH",
+      "BTCT",
+      "BUUU",
+      "CELU",
+      "CTVA",
+      "DAIC",
+      "DFNS",
+      "EXYN",
+      "GITS",
+      "JEM",
+      "LGCL",
+      "NCPL",
+      "OFAL",
+      "PMI",
+      "PRZO",
+      "PSNYW",
+      "RCON",
+      "REED",
+      "RMSG",
+      "SMTK",
+      "SNDK",
+      "YMT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-25T00:00:00-04:00",
+    "end": "2026-08-26T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

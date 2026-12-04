@@ -6,6 +6,7 @@ import http.server
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import threading
@@ -17,6 +18,7 @@ from build_price_studies import build_ticker, status as price_study_status
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8765
 PROFILE = ROOT / '.cache' / 'desktop-profile'
+NATIVE_PROFILE = ROOT / '.cache' / 'native-profile'
 
 
 class DashboardHandler(http.server.SimpleHTTPRequestHandler):
@@ -25,6 +27,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         request = urlsplit(self.path)
+        if request.path == '/api/desktop-health':
+            self.send_json(200, {'service': 'track-dashboard'})
+            return
         if request.path == '/api/price-study':
             try:
                 symbol = parse_qs(request.query).get('ticker', [''])[0]
@@ -151,18 +156,60 @@ def apply_window_icon(process_id, stop):
 def main():
     if sys.platform != 'win32':
         raise RuntimeError('This launcher currently supports Windows only.')
-    edge = find_edge()
+    server_only = '--server-only' in sys.argv
+    if server_only and '--parent-pid' in sys.argv:
+        parent_pid = int(sys.argv[sys.argv.index('--parent-pid') + 1])
+
+        def watch_parent():
+            kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+            kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+            kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+            handle = kernel32.OpenProcess(0x00100000, False, parent_pid)
+            if not handle:
+                os._exit(1)
+            kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
+            kernel32.CloseHandle(handle)
+            os._exit(0)
+
+        threading.Thread(target=watch_parent, daemon=True).start()
+    edge = None if server_only else find_edge()
     try:
         server = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), DashboardHandler)
     except OSError as exc:
         raise RuntimeError(f'Cannot start the local server on port {PORT}. Close another instance or free the port.') from exc
     server.daemon_threads = True
+    if server_only and not NATIVE_PROFILE.exists():
+        temporary_profile = NATIVE_PROFILE.with_name('native-profile-migrating')
+        try:
+            if temporary_profile.exists():
+                shutil.rmtree(temporary_profile)
+            if PROFILE.exists():
+                temporary_profile.mkdir(parents=True)
+                local_state = PROFILE / 'Local State'
+                if local_state.exists():
+                    shutil.copy2(local_state, temporary_profile / 'Local State')
+                default_profile = PROFILE / 'Default'
+                if default_profile.exists():
+                    shutil.copytree(default_profile, temporary_profile / 'Default', ignore=shutil.ignore_patterns(
+                        'LOCK', 'lockfile', 'Singleton*', 'Cache', 'Code Cache', 'GPUCache', 'Service Worker'))
+            else:
+                temporary_profile.mkdir(parents=True)
+            temporary_profile.rename(NATIVE_PROFILE)
+        except OSError:
+            server.server_close()
+            raise
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
+        if server_only:
+            thread.join()
+            return
         process = subprocess.Popen([
             str(edge), f'--user-data-dir={PROFILE}', '--no-first-run',
-            '--no-default-browser-check', '--disable-background-mode', f'--app=http://127.0.0.1:{PORT}/index.html',
+            '--no-default-browser-check', '--disable-background-mode', '--start-maximized',
+            f'--app=http://127.0.0.1:{PORT}/index.html',
         ])
         icon_stop = threading.Event()
         icon_thread = threading.Thread(target=apply_window_icon, args=(process.pid, icon_stop), daemon=True)

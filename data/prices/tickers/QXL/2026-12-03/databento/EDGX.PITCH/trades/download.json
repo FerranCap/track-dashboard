@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "QXL",
+  "date": "2026-12-03",
+  "start": "2026-12-03T05:00:00+00:00",
+  "end": "2026-12-04T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "4fd00673098d0c9d4e74c2c0548f03bcfe6496540a25859720a7a9c0fa3c4def",
+  "recordCount": 121216,
+  "estimatedCostUsd": "0.032512664795",
+  "downloadedAt": "2026-12-04T12:20:55.368173+00:00"
+}

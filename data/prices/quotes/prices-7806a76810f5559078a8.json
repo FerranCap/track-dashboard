@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-7806a76810f5559078a8",
+  "estimatedCostUsd": 0.007041424513,
+  "recordCount": 11251,
+  "maximumCostUsd": 1.377580255274,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "BIAF",
+      "CHPT",
+      "DBGI",
+      "DSS",
+      "GELS",
+      "GIPR",
+      "GSUN",
+      "PLAG",
+      "SNDK",
+      "SPWR",
+      "TANH",
+      "TLYS",
+      "TWG",
+      "YQ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-03T00:00:00-04:00",
+    "end": "2026-09-04T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

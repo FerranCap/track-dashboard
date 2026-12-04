@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-73f80f6a8ed4b0bbb282",
+  "estimatedCostUsd": 0.010010451078,
+  "recordCount": 15995,
+  "maximumCostUsd": 1.137176096443,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "APH",
+      "APPS",
+      "ASTC",
+      "BJDX",
+      "BLMN",
+      "BURU",
+      "CELZ",
+      "CISS",
+      "CLRO",
+      "CTVA",
+      "DBGI",
+      "GTE",
+      "JDZG",
+      "JLHL",
+      "KLTR",
+      "MGRX",
+      "ONFO",
+      "PAVS",
+      "SKY",
+      "SNDK",
+      "SURG",
+      "VMAR",
+      "XCH",
+      "ZCMD",
+      "ZJYL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-05T00:00:00-04:00",
+    "end": "2026-08-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

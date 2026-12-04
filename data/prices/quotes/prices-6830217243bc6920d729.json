@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-6830217243bc6920d729",
+  "estimatedCostUsd": 0.006894350052,
+  "recordCount": 11016,
+  "maximumCostUsd": 1.361363261942,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BIAF",
+      "FLYE",
+      "GPRO",
+      "GSUN",
+      "GYGY",
+      "KALA",
+      "LIDR",
+      "MIRA",
+      "NWGL",
+      "OLOX",
+      "PETZ",
+      "RDAC",
+      "SNDK",
+      "WETO",
+      "ZEO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-09-01T00:00:00-04:00",
+    "end": "2026-09-02T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

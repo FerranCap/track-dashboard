@@ -1,0 +1,40 @@
+{
+  "jobId": "prices-8a21412cbd60db4531a8",
+  "estimatedCostUsd": 0.008668005466,
+  "recordCount": 13850,
+  "maximumCostUsd": 0.714222490791,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACCL",
+      "AIM",
+      "APH",
+      "BBCP",
+      "BGMS",
+      "CDTG",
+      "CRWD",
+      "CTVA",
+      "CURV",
+      "CXAI",
+      "DXF",
+      "DXST",
+      "EDHL",
+      "GRAN",
+      "HCAT",
+      "INDP",
+      "IOTR",
+      "IQST",
+      "JTAI",
+      "LFS",
+      "LGPS",
+      "MNST",
+      "MRLN",
+      "NTCL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-04T00:00:00-04:00",
+    "end": "2026-06-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "AUID",
+  "date": "2026-12-03",
+  "start": "2026-12-03T05:00:00+00:00",
+  "end": "2026-12-04T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "633fa98693e545c69b4ee933ed98deba9574ba2d2317ccead712256980c0499f",
+  "recordCount": 4795,
+  "estimatedCostUsd": "0.001286119223",
+  "downloadedAt": "2026-12-04T12:19:43.734046+00:00"
+}

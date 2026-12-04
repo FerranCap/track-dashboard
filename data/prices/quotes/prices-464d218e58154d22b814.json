@@ -1,0 +1,43 @@
+{
+  "jobId": "prices-464d218e58154d22b814",
+  "estimatedCostUsd": 0.010356545448,
+  "recordCount": 16548,
+  "maximumCostUsd": 0.550398439174,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "AIIO",
+      "ATYR",
+      "BIYA",
+      "COSM",
+      "DXF",
+      "EDBL",
+      "FCHL",
+      "FCUV",
+      "FENC",
+      "GEMI",
+      "GTBP",
+      "HCWB",
+      "IPHA",
+      "IPWR",
+      "LNKS",
+      "LOBO",
+      "MRNO",
+      "ONEG",
+      "PIII",
+      "POET",
+      "SPWR",
+      "SUPN",
+      "TOPS",
+      "WXM",
+      "YMAT",
+      "YMT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-14T00:00:00-04:00",
+    "end": "2026-05-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

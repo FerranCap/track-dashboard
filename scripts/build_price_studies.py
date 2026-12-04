@@ -47,7 +47,6 @@ def prepare(root, symbol):
     for trade in trades:
         if trade.get('symbol') == symbol:
             dates.add(datetime.fromisoformat(trade['opened'].replace('Z', '+00:00')).astimezone(NY).date().isoformat())
-    references = {}
     source = root / 'data/spikes/events.csv'
     if source.is_file():
         with source.open(encoding='utf-8-sig', newline='') as stream:
@@ -55,7 +54,6 @@ def prepare(root, symbol):
                 if row.get('Ticker') == symbol:
                     date = row['Date']
                     dates.add(date)
-                    references[date] = row.get('Previous_Close', '')
     correction_path = root / 'data/prices/chart-corrections.json'
     corrections = read_json(correction_path).get('corrections', []) if correction_path.exists() else []
     corrections = sorted((item for item in corrections if item.get('symbol') == symbol), key=lambda item: (item['date'], item['source'], item['time']))
@@ -66,7 +64,7 @@ def prepare(root, symbol):
         selected = detailed or [item for item in candidates if item.get('dataset') == 'XNAS.BASIC']
         if len(selected) > 1:
             raise ValueError(f'Ambiguous price sources for {symbol} {date}')
-        item = {'date': date, 'previousClose': references.get(date, ''), 'source': selected[0] if selected else None}
+        item = {'date': date, 'source': selected[0] if selected else None}
         if selected:
             chart_path = (root / selected[0]['file']).resolve()
             if not chart_path.is_relative_to((root / 'data/prices/tickers').resolve()):
@@ -80,18 +78,13 @@ def prepare(root, symbol):
 
 def calculate(root, symbol, sessions, corrections, signature):
     per_minute = {}
-    missing_reference = []
     missing_chart = []
     stale = []
     included = 0
     for item in sessions:
         date, source = item['date'], item['source']
-        previous = valid_price(item['previousClose'])
         if not source or not item.get('sha256'):
             missing_chart.append(date)
-            continue
-        if previous is None:
-            missing_reference.append(date)
             continue
         chart = read_json(root / source['file'])
         if chart.get('symbol') != symbol or chart.get('date') != date or chart.get('dataset') != source['dataset'] or chart.get('interval') != '1m':
@@ -118,8 +111,13 @@ def calculate(root, symbol, sessions, corrections, signature):
             minute = local.hour * 60 + local.minute
             if minute in session_values:
                 raise ValueError('Duplicate local minute in chart')
-            session_values[minute] = (close / previous - 1) * 100
+            session_values[minute] = close
         known = sorted(session_values)
+        if not known:
+            missing_chart.append(date)
+            continue
+        reference = session_values[known[0]]
+        session_values = {minute: (close / reference - 1) * 100 for minute, close in session_values.items()}
         for index, minute in enumerate(known):
             per_minute.setdefault(minute, []).append((session_values[minute], False))
             if index + 1 == len(known):
@@ -139,8 +137,8 @@ def calculate(root, symbol, sessions, corrections, signature):
         median = values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
         rows.append({'minute': minute, 'mean': str(sum(values) / len(values)), 'median': str(median), 'count': len(values), 'interpolated': estimated})
     return {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature, 'unit': 'percent',
-            'reference': 'spike_register_previous_close_unverified', 'sessions': len(sessions), 'includedSessions': included,
-            'missingPreviousClose': missing_reference, 'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows}
+            'reference': 'first_corrected_chart_close', 'sessions': len(sessions), 'includedSessions': included,
+            'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows}
 
 
 def valid_study(data, symbol, signature):
