@@ -492,6 +492,31 @@ function renderComparisons() {
   $('compare-legend').innerHTML = groups.map(group => `<span style="color:${group.color}"><span class="group-color-dot" aria-hidden="true"></span>${group.name}</span>`).join('');
 }
 
+function initializeWatchlistScroll() {
+  const view = document.getElementById('view-watchlist');
+  const panel = view.querySelector('.watchlist-panel');
+  let space = 0;
+  window.addEventListener('wheel', event => {
+    if (!document.body.classList.contains('watchlist-active') || event.ctrlKey || event.defaultPrevented) return;
+    const scroller = event.target.closest('.watchlist-similar-results, textarea');
+    if (scroller && scroller.scrollHeight > scroller.clientHeight &&
+        (event.deltaY < 0 ? scroller.scrollTop > 0 : scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1)) return;
+    if (window.scrollY > 0) return;
+    const baseTop = panel.getBoundingClientRect().top - space;
+    const limit = Math.max(0, window.innerHeight - baseTop - Math.min(panel.offsetHeight, window.innerHeight - baseTop));
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+    const next = Math.max(0, Math.min(limit, space - delta));
+    if (next === space) return;
+    space = next;
+    view.style.setProperty('--watchlist-scroll-space', `${space}px`);
+    event.preventDefault();
+  }, {passive: false});
+  window.addEventListener('hashchange', () => {
+    space = 0;
+    view.style.setProperty('--watchlist-scroll-space', '0px');
+  });
+}
+
 function initializeWorkspace() {
   initializeHotkeys();
   initializeJournal();
@@ -499,6 +524,7 @@ function initializeWorkspace() {
   initializeOptimal();
   initializeGrowthProjection();
   activateView();
+  initializeWatchlistScroll();
   $('data-selection-toggle').addEventListener('click', () => {
     const button = $('data-selection-toggle');
     const expanded = button.getAttribute('aria-expanded') !== 'true';

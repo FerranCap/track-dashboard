@@ -662,3 +662,5 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 @media (max-width: 760px) {
   .sidebar-collapsed .sidebar { display: none; }
 }
+
+.watchlist-active #view-watchlist { padding-top: var(--watchlist-scroll-space, 0px); }
