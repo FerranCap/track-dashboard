@@ -95,7 +95,13 @@ const SpikeReviewCalendar = (() => {
     const nextStart = Math.max(0, Math.min(1000 - nextWidth, focus - nextWidth * anchor));
     return [nextStart, nextStart + nextWidth];
   }
-  return {build, reviewStatus, selectSources, tradedTickers, correctedBar, applyCorrections, adjacentTicker, colorStops, minuteAtPosition, zoomRange};
+  function panRange(start, end, distance, plotWidth) {
+    if (![start, end, distance, plotWidth].every(Number.isFinite) || start < 0 || end > 1000 || end <= start || plotWidth <= 0) return null;
+    const width = end - start;
+    const nextStart = Math.max(0, Math.min(1000 - width, start - distance * width / plotWidth));
+    return [nextStart, nextStart + width];
+  }
+  return {build, reviewStatus, selectSources, tradedTickers, correctedBar, applyCorrections, adjacentTicker, colorStops, minuteAtPosition, zoomRange, panRange};
 })();
 
 if (typeof module !== 'undefined') module.exports = SpikeReviewCalendar;

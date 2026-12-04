@@ -53,12 +53,17 @@ function renderSpikeReviewCalendar() {
   const currentTicker = $('spike-chart-ticker').value.trim().toUpperCase();
   const traded = SpikeReviewCalendar.tradedTickers(dataset?.trades, selectedDate, tradePriceDate);
   const legend = sessions.length && traded ? '<div class="spike-trade-legend"><span class="spike-trade-dot has-trades"></span> Con trade <span class="spike-trade-dot no-trades"></span> Sin trade</div>' : '';
-  selector.innerHTML = legend + sessions.map(session => {
+  const sessionMarkup = legend + sessions.map(session => {
     const labels = [...new Set(session.charts.map(chart => chart.stale ? `${chart.version} pendiente` : chart.version))].join(', ');
     const tradeStatus = traded ? (traded.has(session.ticker) ? 'Con trade' : 'Sin trade') : 'Trades no disponibles';
     const dot = traded ? `<span class="spike-trade-dot ${traded.has(session.ticker) ? 'has-trades' : 'no-trades'}" aria-hidden="true"></span>` : '';
     return `<button type="button" class="secondary" data-review-ticker="${esc(session.ticker)}" aria-pressed="${session.ticker === currentTicker}" aria-label="${esc(session.ticker)} · ${esc(labels)} · ${tradeStatus}" title="${tradeStatus}">${dot}${esc(session.ticker)} · ${esc(labels)}</button>`;
   }).join('');
+  const normalized = value => value.replace(/aria-pressed="(?:true|false)"/g, 'aria-pressed="false"');
+  if (normalized(selector.innerHTML) !== normalized(sessionMarkup)) selector.innerHTML = sessionMarkup;
+  else selector.querySelectorAll('[data-review-ticker]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.reviewTicker === currentTicker));
+  });
 }
 
 function setSpikeReviewState(state) {
@@ -116,6 +121,18 @@ function initializeSpikeReviewCalendar() {
   $('spike-review-session').onclick = event => {
     const button = event.target.closest('[data-review-ticker]');
     if (!button) return;
+    if ($('spike-chart-ticker').value.trim().toUpperCase() === button.dataset.reviewTicker) {
+      $('spike-chart-ticker').value = '';
+      spikeChartGeneration++;
+      $('spike-chart-results').spikeResizeObserver?.disconnect();
+      $('spike-chart-results').replaceChildren();
+      $('spike-chart-tools').hidden = true;
+      $('spike-chart-tools').inert = false;
+      $('spike-chart-tools').removeAttribute('aria-busy');
+      $('spike-chart-status').textContent = 'Selecciona un ticker para abrir la sesión.';
+      renderSpikeReviewCalendar();
+      return;
+    }
     $('spike-chart-ticker').value = button.dataset.reviewTicker;
     renderSpikeReviewCalendar();
     compareSpikeCharts();
@@ -158,14 +175,23 @@ async function compareSpikeCharts() {
   const host = $('spike-chart-results');
   const tools = $('spike-chart-tools');
   host.spikeResizeObserver?.disconnect();
-  tools.hidden = true;
-  host.replaceChildren();
-  if (!ticker || !date) { status.textContent = 'Introduce un ticker y una fecha.'; return; }
-  status.textContent = 'Cargando gráficos…';
+  const hasChart = !tools.hidden;
+  tools.inert = true;
+  tools.setAttribute('aria-busy', 'true');
+  const clearChart = message => {
+    tools.hidden = true;
+    tools.inert = false;
+    tools.removeAttribute('aria-busy');
+    host.replaceChildren();
+    status.textContent = message;
+  };
+  if (!ticker || !date) { clearChart('Introduce un ticker y una fecha.'); return; }
+  if (!hasChart) status.textContent = 'Cargando gráficos…';
   try {
     const index = await fetchPriceFile('data/prices/index.json');
     const sources = SpikeReviewCalendar.selectSources(index.tickers?.[ticker]?.[date]?.sources);
-    if (!sources.length) { status.textContent = `No hay gráficos guardados para ${ticker} el ${date}.`; return; }
+    if (generation !== spikeChartGeneration) return;
+    if (!sources.length) { clearChart(`No hay gráficos guardados para ${ticker} el ${date}.`); return; }
     const results = await Promise.all(sources.map(async source => {
       try {
         const data = await fetchPriceFile(source.file);
@@ -183,7 +209,7 @@ async function compareSpikeCharts() {
     }));
     const allBars = results.flatMap(result => result.bars || []);
     if (generation !== spikeChartGeneration) return;
-    if (!allBars.length) { status.textContent = 'No hay velas disponibles en ese intervalo.'; return; }
+    if (!allBars.length) { clearChart('No hay velas disponibles en ese intervalo.'); return; }
     let corrections = [], reviews = [];
     let latestVersion = null, initialVersion = null, reviewVersions = [];
     let editable = false;
@@ -211,6 +237,8 @@ async function compareSpikeCharts() {
     $('spike-correction-load').disabled = !editable;
     if (editable) $('spike-correction-status').textContent = 'Selecciona la fuente y el minuto que quieres corregir.';
     tools.hidden = false;
+    tools.inert = false;
+    tools.removeAttribute('aria-busy');
     status.textContent = '';
     const matching = (record, source, bar) => record.symbol === ticker && record.date === date && record.source === source.id && record.time === bar.time;
     const validOriginal = (record, bar) => ['open', 'high', 'low', 'close'].every(key => record.original?.[key] === bar.original[key]);
@@ -385,7 +413,40 @@ async function compareSpikeCharts() {
       draw();
     };
     host.addEventListener('wheel', host.spikeWheelHandler, {passive: false});
+    let drag = null, suppressClick = false;
+    host.onpointerdown = event => {
+      if (event.button !== 0 || event.pointerType !== 'mouse') return;
+      const svg = event.target.closest('.trade-candle-svg');
+      const matrix = svg?.getScreenCTM();
+      if (!matrix) return;
+      const left = Number(svg.dataset.plotLeft), right = Number(svg.dataset.plotRight);
+      const point = svg.createSVGPoint();
+      point.x = event.clientX; point.y = event.clientY;
+      const x = point.matrixTransform(matrix.inverse()).x;
+      if (!Number.isFinite(x) || !Number.isFinite(left) || !Number.isFinite(right) || right <= left || x < left || x > right) return;
+      event.preventDefault();
+      drag = {id:event.pointerId, x:event.clientX, width:(right - left) * Math.hypot(matrix.a, matrix.b), start:Number(lower.value), end:Number(upper.value), moved:false};
+      suppressClick = false;
+    };
+    host.onpointermove = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (Math.abs(distance) < 4 && !drag.moved) return;
+      if (!drag.moved) host.setPointerCapture(event.pointerId);
+      drag.moved = true;
+      const range = SpikeReviewCalendar.panRange(drag.start, drag.end, distance, drag.width);
+      if (!range) return;
+      lower.value = Math.round(range[0]); upper.value = Math.round(range[1]);
+      draw();
+    };
+    host.onpointerup = host.onpointercancel = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      suppressClick = drag.moved;
+      drag = null;
+      if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
+    };
     host.onclick = event => {
+      if (suppressClick) { suppressClick = false; return; }
       const svg = event.target.closest('.trade-candle-svg');
       const card = svg?.closest('.spike-chart-card');
       if (!svg || !card || !editable) return;
@@ -414,7 +475,7 @@ async function compareSpikeCharts() {
     host.spikeResizeObserver.observe(host);
     draw();
   } catch (error) {
-    if (generation === spikeChartGeneration) status.textContent = 'No se pudo cargar el índice de precios.';
+    if (generation === spikeChartGeneration) clearChart('No se pudo cargar el índice de precios.');
     console.error('Spike chart comparison:', error);
   }
 }

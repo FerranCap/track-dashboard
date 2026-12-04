@@ -439,7 +439,38 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
       };
     }
     field('load').onclick = () => selectBar(payload.bars.find(bar => tradePriceClock.format(new Date(bar.time * 1000)) === field('time').value)?.time);
+    let drag = null, suppressClick = false;
+    host.onpointerdown = event => {
+      if (event.button !== 0 || event.pointerType !== 'mouse') return;
+      const svg = event.target.closest('.trade-candle-svg'), matrix = svg?.getScreenCTM();
+      if (!matrix) return;
+      const point = svg.createSVGPoint(); point.x = event.clientX; point.y = event.clientY;
+      const x = point.matrixTransform(matrix.inverse()).x;
+      const left = Number(svg.dataset.plotLeft), right = Number(svg.dataset.plotRight);
+      if (!Number.isFinite(x) || !Number.isFinite(left) || !Number.isFinite(right) || right <= left || x < left || x > right) return;
+      event.preventDefault();
+      drag = {id:event.pointerId, x:event.clientX, width:(right - left) * Math.hypot(matrix.a, matrix.b), start:Number(lower.value), end:Number(upper.value), moved:false};
+      suppressClick = false;
+    };
+    host.onpointermove = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (Math.abs(distance) < 4 && !drag.moved) return;
+      if (!drag.moved) host.setPointerCapture(event.pointerId);
+      drag.moved = true;
+      const next = SpikeReviewCalendar.panRange(drag.start, drag.end, distance, drag.width);
+      if (!next) return;
+      lower.value = Math.round(next[0]); upper.value = Math.round(next[1]);
+      updateRange();
+    };
+    host.onpointerup = host.onpointercancel = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      suppressClick = drag.moved;
+      drag = null;
+      if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
+    };
     host.onclick = event => {
+      if (suppressClick) { suppressClick = false; return; }
       if (editor.hidden) return;
       const svg = event.target.closest('.trade-candle-svg'), matrix = svg?.getScreenCTM();
       if (!matrix) return;
