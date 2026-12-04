@@ -50,6 +50,18 @@ function chartCorrectionNotice(result) {
   return [result.applied ? `${result.applied} ${result.applied === 1 ? 'correcci\u00f3n aplicada' : 'correcciones aplicadas'}.` : '', result.pending ? `${result.pending} ${result.pending === 1 ? 'correcci\u00f3n pendiente' : 'correcciones pendientes'} de revisi\u00f3n; se muestran sus velas originales.` : ''].filter(Boolean).join(' ');
 }
 
+function confirmChartRestore() {
+  return new Promise(resolve => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'chart-restore-dialog';
+    dialog.setAttribute('aria-labelledby', 'chart-restore-title');
+    dialog.innerHTML = '<form method="dialog"><h3 id="chart-restore-title">Restaurar vela original</h3><p>¿Seguro que quieres eliminar la corrección y restaurar la vela original?</p><div class="chart-restore-actions"><button class="secondary" value="cancel" autofocus>Cancelar</button><button class="chart-restore-confirm" value="restore">Restaurar original</button></div></form>';
+    dialog.addEventListener('close', () => { const confirmed = dialog.returnValue === 'restore'; dialog.remove(); resolve(confirmed); }, {once: true});
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 function tradePriceDate(trade) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(trade.opened));
 }
@@ -170,9 +182,10 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
 }
 
 function calendarPriceMarkup(index) {
-  const controls = `<div class="trade-price-heading"><label>Fuente<select class="trade-price-source" disabled></select></label><button class="trade-price-retry secondary" type="button" aria-label="Recargar precios" title="Recargar precios"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2.3 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+  const bug = String(index).startsWith('watchlist-') ? '<button class="trade-price-correct secondary" type="button" aria-label="Corregir gráfico" title="Corregir gráfico" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 9h8v5a4 4 0 0 1-8 0V9Zm0 2H5m14 0h-3M5 16h3m8 0h3M9 5l1 2m5-2-1 2M9 9a3 3 0 0 1 6 0m-3 0v9"/></g></svg></button>' : '';
+  const controls = `<div class="trade-price-heading"><label>Fuente<select class="trade-price-source" disabled></select></label><button class="trade-price-retry secondary" type="button" aria-label="Recargar precios" title="Recargar precios"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2.3 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${bug}</div>`;
   const settings = String(index).startsWith('watchlist-') ? controls : `<details class="calendar-price-settings"><summary aria-label="Configuración del gráfico" title="Configuración del gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/><circle cx="12" cy="12" r="7.5"/></g></svg></summary><div class="calendar-price-settings-panel">${controls}</div></details>`;
-  return `<section id="calendar-ticker-price-${index}" class="calendar-ticker-price" aria-label="Velas y ejecuciones del ticker"><div class="trade-price-chart" tabindex="0" role="region" aria-label="Velas de un minuto y todas las ejecuciones del ticker"></div><p class="trade-price-status mini-caption" role="status"></p>${settings}</section>`;
+  return `<section id="calendar-ticker-price-${index}" class="calendar-ticker-price" aria-label="Velas y ejecuciones del ticker"><div class="trade-price-chart" tabindex="0" role="region" aria-label="Velas de un minuto y todas las ejecuciones del ticker"></div><p class="trade-price-status mini-caption" role="status"></p>${settings}${bug ? '<div class="watchlist-correction spike-correction" hidden></div>' : ''}</section>`;
 }
 
 async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
@@ -236,11 +249,12 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     lower.value = '0';
     upper.value = '1000';
     let selectedStart = window.start, selectedEnd = window.end;
+    let preview = null;
     const draw = () => {
       const width = host.clientWidth || panel.clientWidth;
       if (!current() || !width) return;
       panel.priceChartWidth = width;
-      const visibleBars = bars.filter(bar => bar.time >= selectedStart && bar.time < selectedEnd);
+      const visibleBars = bars.filter(bar => bar.time >= selectedStart && bar.time < selectedEnd).map(bar => preview && selected && bar.time === preview.time ? SpikeReviewCalendar.correctedBar({...bar, ...Object.fromEntries(Object.entries(selected.original).map(([key, value]) => [key, Number(value)]))}, preview) : bar);
       const visibleFills = executions.flatMap(item => item.fills).filter(item => item.time >= selectedStart && item.time < selectedEnd);
       const visibleTrades = trades.filter(trade => Date.parse(trade.opened) / 1000 < selectedEnd && Date.parse(trade.closed) / 1000 >= selectedStart);
       const visibleWindow = { ...window, start: selectedStart, end: selectedEnd, intervals: window.intervals.filter(interval => interval.opened < selectedEnd && interval.closed >= selectedStart).map(interval => ({ opened: Math.max(interval.opened, selectedStart), closed: Math.min(interval.closed, selectedEnd) })) };
@@ -273,6 +287,90 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null) {
     lower.onpointerdown = upper.onpointerdown = event => updateRange(event, false);
     lower.onchange = upper.onchange = event => { updateRange(event); timeLabel.hidden = true; };
     lower.onpointerup = upper.onpointerup = lower.onblur = upper.onblur = () => { timeLabel.hidden = true; };
+    const editor = panel.querySelector('.watchlist-correction');
+    const bugButton = panel.querySelector('.trade-price-correct');
+    bugButton.onclick = () => {
+      editor.hidden = !editor.hidden;
+      bugButton.setAttribute('aria-pressed', String(!editor.hidden));
+      if (editor.hidden) { preview = null; draw(); }
+    };
+    editor.innerHTML = `<strong>Corregir vela</strong><div class="spike-correction-controls"><span>Fuente: ${esc(source.label)} · ${esc(source.dataset)}</span><label>Minuto de Nueva York <input class="correction-time" type="time"></label><button class="correction-load" type="button">Seleccionar vela</button></div><div class="correction-fields" hidden><p class="correction-original mini-caption"></p><p class="correction-adjusted mini-caption"></p><label>Máximo <input class="correction-high" type="range" min="0" max="1000"><input class="correction-high-value" type="number" step="any" min="0"></label><label>Mínimo <input class="correction-low" type="range" min="0" max="1000"><input class="correction-low-value" type="number" step="any" min="0"></label><div class="spike-correction-controls"><button class="correction-save" type="button">Guardar corrección</button><button class="correction-restore secondary" type="button">Restaurar original</button></div></div><p class="correction-status mini-caption" role="status">Selecciona una vela en el gráfico o introduce un minuto.</p>`;
+    const field = name => editor.querySelector(`.correction-${name}`);
+    let selected = null;
+    function selectBar(time) {
+      const originalBar = payload.bars.find(bar => bar.time === time);
+      if (!originalBar) { selected = preview = null; field('fields').hidden = true; field('status').textContent = 'No hay una vela para ese minuto y fuente.'; draw(); return; }
+      const original = Object.fromEntries(['open', 'high', 'low', 'close'].map(key => [key, String(originalBar[key])]));
+      selected = {time, original};
+      const saved = correctionState.corrections.find(item => item.symbol === symbol && item.date === date && item.source === source.id && item.time === time);
+      const valid = saved && Object.keys(original).every(key => saved.original?.[key] === original[key]);
+      preview = {time, high: valid ? saved.high : original.high, low: valid ? saved.low : original.low};
+      field('time').value = tradePriceClock.format(new Date(time * 1000));
+      field('original').textContent = `Original: apertura ${original.open} · máximo ${original.high} · mínimo ${original.low} · cierre ${original.close}`;
+      field('status').textContent = saved && !valid ? 'La fuente cambió; corrección pendiente de revisar.' : 'Ajusta los extremos y guarda para conservar el cambio.';
+      field('fields').hidden = false;
+      for (const name of ['high', 'low']) { field(`${name}-value`).value = preview[name]; field(`${name}-value`).setCustomValidity(''); }
+      refreshEditor();
+    }
+    function refreshEditor() {
+      if (!selected || !preview) return;
+      const high = Number(preview.high), low = Number(preview.low), original = selected.original;
+      const upperLimit = Math.max(Number(original.high), high), lowerLimit = Math.min(Number(original.low), low);
+      field('high').value = upperLimit === low ? 1000 : 1000 * (high - low) / (upperLimit - low);
+      field('low').value = high === lowerLimit ? 0 : 1000 * (low - lowerLimit) / (high - lowerLimit);
+      const adjusted = SpikeReviewCalendar.correctedBar({open:Number(original.open), high:Number(original.high), low:Number(original.low), close:Number(original.close)}, preview);
+      field('adjusted').textContent = `Ajustada: apertura ${adjusted.open} · máximo ${preview.high} · mínimo ${preview.low} · cierre ${adjusted.close}`;
+      draw();
+    }
+    for (const name of ['high', 'low']) {
+      const input = field(`${name}-value`), slider = field(name);
+      input.oninput = () => {
+        const value = Number(input.value), valid = input.value !== '' && Number.isFinite(value) && value > 0 && (name === 'high' ? value >= Number(preview.low) : value <= Number(preview.high));
+        input.setCustomValidity(valid ? '' : 'El máximo debe ser mayor o igual que el mínimo, y ambos deben ser positivos.');
+        if (valid) { preview[name] = input.value; refreshEditor(); }
+      };
+      slider.oninput = () => {
+        const high = Number(preview.high), low = Number(preview.low), original = selected.original;
+        const value = name === 'high' ? low + (Math.max(Number(original.high), high) - low) * Number(slider.value) / 1000 : Math.min(Number(original.low), low) + (high - Math.min(Number(original.low), low)) * Number(slider.value) / 1000;
+        input.value = String(Number(value.toPrecision(10))); input.oninput();
+      };
+    }
+    field('load').onclick = () => selectBar(payload.bars.find(bar => tradePriceClock.format(new Date(bar.time * 1000)) === field('time').value)?.time);
+    async function persist(restore) {
+      if (!selected || (!restore && (!field('high-value').reportValidity() || !field('low-value').reportValidity()))) return;
+      try {
+        const response = await fetch('/api/chart-corrections', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({symbol, date, source:source.id, time:selected.time, original:selected.original, high:preview.high, low:preview.low, restore})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'No se pudo guardar');
+        resetChartCorrections();
+        document.querySelectorAll('#view-watchlist .watchlist-study-panel').forEach(study => { if (study.dataset.ticker === symbol) study.dispatchEvent(new Event('price-study-updated')); });
+        await renderWatchlistPriceChart(panel, trades, spikeEvent);
+        if (panel.isConnected) panel.querySelector('.correction-status').textContent = (restore ? 'Vela original restaurada.' : 'Corrección guardada localmente.') + (result.studyStatus === 'stale' ? ' Estudio desactualizado; actualízalo en Watchlist.' : '');
+      } catch (error) { field('status').textContent = `No se guardó: ${error.message}`; }
+    }
+    field('save').onclick = () => persist(false);
+    field('restore').onclick = async () => { if (selected && await confirmChartRestore()) persist(true); };
+    host.onclick = event => {
+      if (editor.hidden) return;
+      const svg = event.target.closest('.trade-candle-svg'), matrix = svg?.getScreenCTM();
+      if (!matrix) return;
+      const point = svg.createSVGPoint(); point.x = event.clientX; point.y = event.clientY;
+      const x = point.matrixTransform(matrix.inverse()).x;
+      const time = SpikeReviewCalendar.minuteAtPosition(x, Number(svg.dataset.plotLeft), Number(svg.dataset.plotRight), Number(svg.dataset.timeStart), Number(svg.dataset.timeEnd));
+      if (time !== null) selectBar(time);
+    };
+    if (host.watchlistWheelHandler) host.removeEventListener('wheel', host.watchlistWheelHandler);
+    host.watchlistWheelHandler = event => {
+      const svg = event.target.closest('.trade-candle-svg'), matrix = svg?.getScreenCTM();
+      if (!matrix || !event.deltaY) return;
+      const point = svg.createSVGPoint(); point.x = event.clientX; point.y = event.clientY;
+      const x = point.matrixTransform(matrix.inverse()).x, left = Number(svg.dataset.plotLeft), right = Number(svg.dataset.plotRight);
+      if (x < left || x > right || right <= left) return;
+      const zoom = SpikeReviewCalendar.zoomRange(Number(lower.value), Number(upper.value), (x - left) / (right - left), event.deltaY, 120000 / (window.end - window.start));
+      if (!zoom) return;
+      event.preventDefault(); lower.value = Math.round(zoom[0]); upper.value = Math.round(zoom[1]); updateRange();
+    };
+    host.addEventListener('wheel', host.watchlistWheelHandler, {passive:false});
     panel.priceChartWidth = 0;
     panel.priceResizeObserver?.disconnect();
     panel.priceResizeObserver = new ResizeObserver(() => { if (host.clientWidth !== panel.priceChartWidth) draw(); });

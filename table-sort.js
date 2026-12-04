@@ -7,7 +7,7 @@ const tableDisclosureStates = new WeakMap();
 
 function prepareCollapsibleTables() {
   document.querySelectorAll('.table-wrap:not([data-editable])').forEach(host => {
-    const rowCount = [...host.querySelectorAll('table > tbody > tr')].length;
+    const rowCount = [...host.querySelectorAll('table > tbody > tr:not(.spike-inline-chart)')].length;
     let state = tableDisclosureStates.get(host);
     if (rowCount <= 10) {
       if (state?.details.isConnected) {
@@ -79,10 +79,10 @@ function applyTableSort(table, state) {
   const body = table.tBodies[0];
   if (!body) return;
   const heading = headers[state.column].dataset.sortLabel;
-  const rows = [...body.rows].map((row, index) => ({ row, index, value: cellSortValue(row.cells[state.column], heading) }));
+  const rows = [...body.rows].filter(row => !row.classList.contains('spike-inline-chart')).map((row, index) => ({ row, detail: row.nextElementSibling?.classList.contains('spike-inline-chart') ? row.nextElementSibling : null, index, value: cellSortValue(row.cells[state.column], heading) }));
   rows.sort((a, b) => compareTableValues(a.value, b.value, state.direction) || a.index - b.index);
   const fragment = document.createDocumentFragment();
-  rows.forEach(({ row }) => fragment.append(row));
+  rows.forEach(({ row, detail }) => { fragment.append(row); if (detail) fragment.append(detail); });
   body.append(fragment);
 }
 
@@ -91,6 +91,7 @@ function prepareSortableTables() {
     if (preparedTables.has(table) || !table.tHead?.rows.length) return;
     preparedTables.add(table);
     [...table.tHead.rows[0].cells].forEach(header => {
+      if (header.hasAttribute('data-no-sort')) return;
       header.dataset.sortLabel = header.textContent.replace(/ⓘ|ℹ/g, '').trim();
       header.tabIndex = 0;
       header.classList.add('sortable-column');

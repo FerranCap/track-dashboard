@@ -10,7 +10,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261204-movements-2">
+  <link rel="stylesheet" href="styles.css?v=20261204-restore-dialog-1">
   <link rel="stylesheet" href="journal.css?v=20261115-journal-entry-13">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -240,7 +240,7 @@
 <label>Orden<select id="spike-filter-sort"><option value="date-desc">Fecha reciente</option><option value="spike-desc">Spike mayor</option><option value="volume-desc">Volumen mayor</option><option value="ticker-asc">Ticker A-Z</option></select></label>
 </div>
 <div id="spike-summary" class="metrics four spike-summary"></div>
-<div class="table-wrap spike-table-wrap"><table id="spike-table"><thead><tr><th>Fecha</th><th>Ticker</th><th>Sesión</th><th class="number">Spike %</th><th class="number">Gap %</th><th class="number">Cierre %</th><th class="number">Volumen</th><th class="number">Cap. fuente</th><th>Trade</th></tr></thead><tbody id="spike-rows"></tbody></table></div>
+<div class="table-wrap spike-table-wrap"><table id="spike-table"><thead><tr><th>Fecha</th><th>Ticker</th><th>Sesión</th><th class="number">Spike %</th><th class="number">Gap %</th><th class="number">Cierre %</th><th class="number">Volumen</th><th class="number">Cap. fuente</th><th data-no-sort aria-label="Corregir gráfico"></th></tr></thead><tbody id="spike-rows"></tbody></table></div>
 <div class="table-footer"><span id="spike-pagination-info"></span><div><button id="spike-prev" class="secondary" type="button">Anterior</button><button id="spike-next" class="secondary" type="button">Siguiente</button></div></div>
 </section>
 <section class="section panel spike-chart-comparison">
@@ -865,12 +865,12 @@
 </div>
 <div id="data-tooltip" class="data-tooltip" role="tooltip" hidden></div>
 <script src="query-data.js?v=20261201-spikes-1" defer></script>
-<script src="trade-price-chart.js?v=20261204-chart-loading-1" defer></script>
+<script src="trade-price-chart.js?v=20261204-restore-dialog-1" defer></script>
 <script src="calendar.js?v=20261128-settings-1" defer></script>
 <script src="consistency.js?v=20261115-pnl-colors-68" defer></script>
 <script src="duration.js?v=20261115-pnl-colors-68" defer></script>
 <script src="studies.js?v=20261115-pnl-colors-68" defer></script>
-<script src="table-sort.js?v=20261204-watchlist-spike-1" defer></script>
+<script src="table-sort.js?v=20261204-spike-inline-correction-1" defer></script>
 <script src="help.js?v=20261127-calendar-focus-1" defer></script>
 <script src="date-fields.js?v=20261115-european-dates-1" defer></script>
 <script src="filters.js?v=20261115-european-dates-14" defer></script>
@@ -887,7 +887,7 @@
 <script src="journal.js?v=20261115-european-dates-14" defer></script>
 <script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
 <script src="spike-review-calendar.js?v=20261203-apply-all-9" defer></script>
-<script src="spikes.js?v=20261204-spike-chart-completeness-1" defer></script>
+<script src="spikes.js?v=20261204-restore-dialog-1" defer></script>
 <script src="workspace.js?v=20261201-data-tab-1" defer>
 </script>
 <script src="dashboard.js?v=20261204-ready-1" defer>

@@ -58,6 +58,20 @@
       "low": "2.348354"
     },
     {
+      "symbol": "KLAC",
+      "date": "2025-12-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1765382280,
+      "original": {
+        "open": "1225.46",
+        "high": "1226.3259",
+        "low": "1145.89",
+        "close": "1224.02"
+      },
+      "high": "1226.3259",
+      "low": "1220.212772"
+    },
+    {
       "symbol": "OMH",
       "date": "2026-12-01",
       "source": "databento:XNAS.BASIC",
@@ -70,6 +84,104 @@
       },
       "high": "12.3452291",
       "low": "10.3152608"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-03",
+      "source": "databento:XNAS.BASIC",
+      "time": 1793741940,
+      "original": {
+        "open": "2.429",
+        "high": "5.1",
+        "low": "2.34",
+        "close": "2.3405"
+      },
+      "high": "2.9886",
+      "low": "2.34"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-12",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794488100,
+      "original": {
+        "open": "0.1237",
+        "high": "0.1251",
+        "low": "0.07",
+        "close": "0.1215"
+      },
+      "high": "0.1251",
+      "low": "0.1076884"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-12",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794488160,
+      "original": {
+        "open": "0.1215",
+        "high": "0.125",
+        "low": "0.07",
+        "close": "0.1231"
+      },
+      "high": "0.125",
+      "low": "0.100085"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-12",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794488340,
+      "original": {
+        "open": "0.1297",
+        "high": "0.1325",
+        "low": "0.07",
+        "close": "0.1301"
+      },
+      "high": "0.1325",
+      "low": "0.095"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-12",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794488760,
+      "original": {
+        "open": "0.1201",
+        "high": "0.1205",
+        "low": "0.07",
+        "close": "0.118"
+      },
+      "high": "0.1205",
+      "low": "0.091311"
+    },
+    {
+      "symbol": "PLAG",
+      "date": "2026-10-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1792440420,
+      "original": {
+        "open": "1",
+        "high": "1",
+        "low": "0.523",
+        "close": "0.5267"
+      },
+      "high": "0.568792",
+      "low": "0.523"
+    },
+    {
+      "symbol": "PLAG",
+      "date": "2026-10-19",
+      "source": "databento:XNAS.BASIC",
+      "time": 1792451940,
+      "original": {
+        "open": "0.5125",
+        "high": "2.0801",
+        "low": "0.5125",
+        "close": "0.5126"
+      },
+      "high": "0.520338",
+      "low": "0.5125"
     },
     {
       "symbol": "RETO",
@@ -128,12 +240,44 @@
       "reviewedAt": "2026-12-03T18:50:19.774978+00:00"
     },
     {
+      "symbol": "KLAC",
+      "date": "2025-12-10",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "e40e04779461b8ad12155b4756a227fa3176a4949dead38c0cd68cfef7293b14",
+      "reviewedAt": "2026-12-04T17:42:12.055515+00:00"
+    },
+    {
       "symbol": "OMH",
       "date": "2026-12-01",
       "source": "databento:XNAS.BASIC",
       "version": "V0.1",
       "sourceSha256": "fe352379f9d8c19f64519f1424ff814a732f04844f82025cf0c695c0ffd9933b",
       "reviewedAt": "2026-12-03T18:51:04.389979+00:00"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-03",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "3df759f34f055734f4fbac7ede8d52009d29e7ed958a6cfd8265df7d4c417a70",
+      "reviewedAt": "2026-12-04T17:39:01.051511+00:00"
+    },
+    {
+      "symbol": "PARA",
+      "date": "2026-11-12",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "d99880b384e6043cb4422c53fa5c0ca89a75377d8bc73802716cfc9000dc6884",
+      "reviewedAt": "2026-12-04T17:40:29.052513+00:00"
+    },
+    {
+      "symbol": "PLAG",
+      "date": "2026-10-19",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "72dcdffe68db8147034cb59cdaf2214f8f50a9e81bff9e7df275a54144735e02",
+      "reviewedAt": "2026-12-04T17:23:45.011897+00:00"
     },
     {
       "symbol": "RETO",

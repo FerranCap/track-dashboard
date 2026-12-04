@@ -357,8 +357,8 @@ async function compareSpikeCharts() {
     });
     host.spikeResizeObserver.observe(host);
     $('spike-correction-save').onclick = () => persist(false);
-    $('spike-correction-restore').onclick = () => {
-      if (selected && window.confirm('\u00bfSeguro que quieres restaurar la vela original?')) persist(true);
+    $('spike-correction-restore').onclick = async () => {
+      if (selected && await confirmChartRestore()) persist(true);
     };
     draw();
   } catch (error) {
@@ -544,7 +544,7 @@ function renderSpikeTable(rows) {
     <td>${esc(event.session)}</td><td class="number">${esc(spikeFormatNumber(event.spikePercentage))}%</td>
     <td class="number">${esc(spikeFormatNumber(event.gapPercentage))}%</td><td class="number">${esc(spikeFormatNumber(event.closePercentage))}%</td>
     <td class="number">${esc(integerFormat.format(event.volume ?? 0))}</td><td class="number">${esc(spikeFormatMoney(event.marketCapSourceUsd))}</td>
-    <td>${event.tradeIds.length ? `<span class="pill">${event.tradeIds.length} ${event.tradeIds.length === 1 ? 'trade' : 'trades'}</span>` : '<span class="muted">Sin trade</span>'}</td>
+    <td><button class="secondary spike-row-correct" type="button" data-spike-correct="${esc(event.id)}" aria-label="Corregir gráfico de ${esc(event.ticker)} ${esc(event.date)}" aria-expanded="false" title="Corregir gráfico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 9h8v5a4 4 0 0 1-8 0V9Zm0 2H5m14 0h-3M5 16h3m8 0h3M9 5l1 2m5-2-1 2M9 9a3 3 0 0 1 6 0m-3 0v9"/></g></svg></button></td>
   </tr>`).join('') : '<tr><td colspan="9">No hay spikes con estos filtros.</td></tr>';
   $('spike-pagination-info').textContent = rows.length
     ? `${spikePage * SPIKE_PAGE_SIZE + 1}–${Math.min((spikePage + 1) * SPIKE_PAGE_SIZE, rows.length)} de ${integerFormat.format(rows.length)}`
@@ -634,6 +634,30 @@ function initializeSpikes() {
   $('spike-prev').addEventListener('click', () => { spikePage--; renderSpikeView(); });
   $('spike-next').addEventListener('click', () => { spikePage++; renderSpikeView(); });
   $('spike-rows').addEventListener('click', event => {
+    const correct = event.target.closest('[data-spike-correct]');
+    if (correct) {
+      const row = correct.closest('tr');
+      const existing = row.nextElementSibling;
+      if (existing?.classList.contains('spike-inline-chart')) {
+        existing.querySelector('.calendar-ticker-price')?.priceResizeObserver?.disconnect();
+        existing.remove(); correct.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      const selected = spikeEventsById.get(correct.dataset.spikeCorrect);
+      if (!selected) return;
+      const detail = document.createElement('tr');
+      detail.className = 'spike-inline-chart';
+      const cell = document.createElement('td');
+      cell.colSpan = 9;
+      cell.innerHTML = calendarPriceMarkup(`watchlist-spike-${selected.id}`);
+      detail.append(cell); row.after(detail);
+      correct.setAttribute('aria-expanded', 'true');
+      const panel = cell.querySelector('.calendar-ticker-price');
+      renderWatchlistPriceChart(panel, [], selected).then(() => {
+        if (panel.isConnected && panel.querySelector('.trade-price-correct').getAttribute('aria-pressed') === 'false') panel.querySelector('.trade-price-correct').click();
+      });
+      return;
+    }
     const button = event.target.closest('[data-spike-select]');
     if (!button) return;
     const selected = spikeEventsById.get(button.dataset.spikeSelect);

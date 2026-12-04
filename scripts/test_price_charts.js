@@ -66,7 +66,10 @@ assert(calendar.indexOf('calendarPriceMarkup(index)') > calendar.indexOf('Curva 
 console.log('Price source isolation, grouped ticker windows, fixed 15-minute margin and real execution markers passed.');
 
 async function checkTickerPanels() {
-  const makeNode = () => ({ textContent: '', innerHTML: '', disabled: false, replaceChildren() { this.innerHTML = ''; }, addEventListener() {} });
+  const makeNode = () => {
+    const children = new Map();
+    return { textContent: '', innerHTML: '', disabled: false, hidden: true, value: '', replaceChildren() { this.innerHTML = ''; }, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector(selector) { if (!children.has(selector)) children.set(selector, makeNode()); return children.get(selector); } };
+  };
   const makePanel = () => {
     const nodes = new Map();
     const handles = [{ value: '0', setAttribute() {} }, { value: '1000', setAttribute() {} }];
