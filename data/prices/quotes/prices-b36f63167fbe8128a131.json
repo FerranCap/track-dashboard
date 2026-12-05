@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-b36f63167fbe8128a131",
+  "estimatedCostUsd": 0.007270485163,
+  "recordCount": 11617,
+  "maximumCostUsd": 0.007270485163,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIFF",
+      "AIIO",
+      "BATL",
+      "BENF",
+      "BURU",
+      "CAPS",
+      "CRWV",
+      "DSS",
+      "FBGL",
+      "FEBO",
+      "IVVD",
+      "LWLG",
+      "MASK",
+      "MRKR",
+      "NCEW",
+      "NFE",
+      "NVO",
+      "OCG",
+      "OMEX",
+      "OPAD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-26T00:00:00-04:00",
+    "end": "2025-08-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

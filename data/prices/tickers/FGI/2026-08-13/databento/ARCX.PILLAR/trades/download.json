@@ -1,0 +1,12 @@
+{
+  "dataset": "ARCX.PILLAR",
+  "symbol": "FGI",
+  "date": "2026-08-13",
+  "start": "2026-08-13T04:00:00+00:00",
+  "end": "2026-08-14T04:00:00+00:00",
+  "schema": "trades",
+  "sha256": "5f92b8f32c22f06144e2c6360ea67c5b94f407be7ca958d9c51d69378bef6d6e",
+  "recordCount": 351368,
+  "estimatedCostUsd": "0.094244241714",
+  "downloadedAt": "2026-12-05T19:29:57.226063+00:00"
+}

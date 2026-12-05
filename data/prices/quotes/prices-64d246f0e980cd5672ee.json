@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-64d246f0e980cd5672ee",
+  "estimatedCostUsd": 0.001448839903,
+  "recordCount": 2315,
+  "maximumCostUsd": 0.001448839903,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MNTS",
+      "RITR",
+      "UOKA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-09T00:00:00-05:00",
+    "end": "2026-02-10T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

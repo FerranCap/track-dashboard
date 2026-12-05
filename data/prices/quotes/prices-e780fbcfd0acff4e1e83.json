@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-e780fbcfd0acff4e1e83",
+  "estimatedCostUsd": 0.001993954182,
+  "recordCount": 3186,
+  "maximumCostUsd": 0.001993954182,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "AMIX",
+      "CETX",
+      "EKSO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-30T00:00:00-05:00",
+    "end": "2025-12-31T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

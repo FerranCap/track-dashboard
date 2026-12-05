@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-f8f6a42aa6035ef69392",
+  "estimatedCostUsd": 0.001520186663,
+  "recordCount": 2429,
+  "maximumCostUsd": 0.001520186663,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RNAZ",
+      "UPC",
+      "XBIO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-08T00:00:00-04:00",
+    "end": "2025-10-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

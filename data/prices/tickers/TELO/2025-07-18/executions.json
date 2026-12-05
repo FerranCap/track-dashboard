@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"TELO","date":"2025-07-18","trades":{"cmmdrwm7g016el3l3we3gkyxc":{"opened":"2025-07-18T09:41:04-04:00","closed":"2025-07-18T09:41:47-04:00","symbol":"TELO","complete":true,"fills":[{"time":1752846064,"side":"SELL","price":"2.9501","quantity":"1","role":"entry"},{"time":1752846107,"side":"BUY","price":"2.87","quantity":"1","role":"exit"}]}}}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-f234193e53907e143712",
+  "estimatedCostUsd": 0.001035153866,
+  "recordCount": 1654,
+  "maximumCostUsd": 0.001035153866,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ATPC",
+      "RUBI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-16T00:00:00-04:00",
+    "end": "2026-07-17T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

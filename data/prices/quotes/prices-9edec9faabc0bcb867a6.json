@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-9edec9faabc0bcb867a6",
+  "estimatedCostUsd": 0.001458227634,
+  "recordCount": 2330,
+  "maximumCostUsd": 0.001458227634,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "JLHL",
+      "RKTO",
+      "VRAX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-09T00:00:00-04:00",
+    "end": "2026-07-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

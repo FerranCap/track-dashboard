@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-f086a105f7a5dbb1ef6a",
+  "estimatedCostUsd": 0.002542823553,
+  "recordCount": 4063,
+  "maximumCostUsd": 0.002542823553,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "COOT",
+      "GNPX",
+      "IBG",
+      "RKDA",
+      "TOVX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-15T00:00:00-04:00",
+    "end": "2025-10-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

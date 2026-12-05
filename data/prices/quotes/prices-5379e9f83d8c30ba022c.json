@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-5379e9f83d8c30ba022c",
+  "estimatedCostUsd": 0.000448107719,
+  "recordCount": 716,
+  "maximumCostUsd": 0.000448107719,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "LIDR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-24T00:00:00-04:00",
+    "end": "2025-07-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

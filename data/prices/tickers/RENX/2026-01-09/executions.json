@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"RENX","date":"2026-01-09","trades":{"cmmdufgde07yuspybo7v4gmv8":{"opened":"2026-01-09T10:31:46-05:00","closed":"2026-01-09T10:32:26-05:00","symbol":"RENX","complete":true,"fills":[{"time":1767972706,"side":"BUY","price":"0.245","quantity":"10","role":"entry"},{"time":1767972746,"side":"SELL","price":"0.242","quantity":"10","role":"exit"}]}}}

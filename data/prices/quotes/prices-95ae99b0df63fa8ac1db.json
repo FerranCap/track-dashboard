@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-95ae99b0df63fa8ac1db",
+  "estimatedCostUsd": 0.001891940832,
+  "recordCount": 3023,
+  "maximumCostUsd": 0.001891940832,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIRE",
+      "DEVS",
+      "PMN",
+      "SABS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-21T00:00:00-04:00",
+    "end": "2025-07-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

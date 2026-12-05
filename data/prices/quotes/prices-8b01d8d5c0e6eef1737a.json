@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-8b01d8d5c0e6eef1737a",
+  "estimatedCostUsd": 0.00111463666,
+  "recordCount": 1781,
+  "maximumCostUsd": 0.00111463666,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GLE",
+      "MSGY",
+      "PLAG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-11T00:00:00-04:00",
+    "end": "2026-08-12T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

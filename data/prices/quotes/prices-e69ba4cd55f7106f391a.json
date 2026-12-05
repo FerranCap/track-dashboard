@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-e69ba4cd55f7106f391a",
+  "estimatedCostUsd": 0.001871287823,
+  "recordCount": 2990,
+  "maximumCostUsd": 0.001871287823,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIM",
+      "ASTC",
+      "BRTX",
+      "LGHL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-27T00:00:00-04:00",
+    "end": "2026-05-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

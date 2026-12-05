@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-9221a5422358aafa947d",
+  "estimatedCostUsd": 0.000834882259,
+  "recordCount": 1334,
+  "maximumCostUsd": 0.000834882259,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AUUD",
+      "SCKT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-10T00:00:00-04:00",
+    "end": "2026-08-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"MTC","date":"2025-11-05","trades":{"cmmdrwmcz05lbl3l39jm5b1a9":{"opened":"2025-11-05T12:25:16-05:00","closed":"2025-11-05T12:31:20-05:00","symbol":"MTC","complete":true,"fills":[{"time":1762363516,"side":"BUY","price":"0.6203","quantity":"1","role":"entry"},{"time":1762363880,"side":"SELL","price":"0.65","quantity":"1","role":"exit"}]}}}

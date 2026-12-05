@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-b3486e1bd1021fccd17f",
+  "estimatedCostUsd": 0.007049560547,
+  "recordCount": 11264,
+  "maximumCostUsd": 0.007049560547,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GAME",
+      "GROV",
+      "HDB",
+      "IGC",
+      "KLAC",
+      "KZIA",
+      "LILAK",
+      "MBIO",
+      "MLI",
+      "MNST",
+      "NCNA",
+      "NFLX",
+      "NOW",
+      "PROK",
+      "REZI",
+      "SBS",
+      "SCAG",
+      "SF",
+      "SNDK",
+      "SNEX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-09T00:00:00-04:00",
+    "end": "2025-07-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

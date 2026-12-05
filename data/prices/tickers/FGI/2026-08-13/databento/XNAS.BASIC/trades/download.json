@@ -1,0 +1,12 @@
+{
+  "dataset": "XNAS.BASIC",
+  "symbol": "FGI",
+  "date": "2026-08-13",
+  "start": "2026-08-13T04:00:00+00:00",
+  "end": "2026-08-14T04:00:00+00:00",
+  "schema": "trades",
+  "sha256": "86690820e1dc7f71b8868a6676088db7fd4e112050f72d48ba1623a6721b9a48",
+  "recordCount": 623579,
+  "estimatedCostUsd": "0.16725692153",
+  "downloadedAt": "2026-12-05T19:29:46.874063+00:00"
+}

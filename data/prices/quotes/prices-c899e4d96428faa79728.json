@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-c899e4d96428faa79728",
+  "estimatedCostUsd": 0.002453327179,
+  "recordCount": 3920,
+  "maximumCostUsd": 0.002453327179,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BDRX",
+      "COCP",
+      "GV",
+      "SKYQ",
+      "VSA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-02T00:00:00-04:00",
+    "end": "2026-04-03T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

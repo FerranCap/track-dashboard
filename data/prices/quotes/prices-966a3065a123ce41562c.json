@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-966a3065a123ce41562c",
+  "estimatedCostUsd": 0.002194851637,
+  "recordCount": 3507,
+  "maximumCostUsd": 0.002194851637,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ABVE",
+      "DARE",
+      "SDST",
+      "SQFT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-14T00:00:00-04:00",
+    "end": "2025-07-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

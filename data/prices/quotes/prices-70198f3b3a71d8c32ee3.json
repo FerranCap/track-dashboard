@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-70198f3b3a71d8c32ee3",
+  "estimatedCostUsd": 0.001879423857,
+  "recordCount": 3003,
+  "maximumCostUsd": 0.001879423857,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CETX",
+      "IBIO",
+      "SUGP",
+      "TWG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-08T00:00:00-05:00",
+    "end": "2025-12-09T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

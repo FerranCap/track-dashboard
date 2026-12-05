@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-d8f6b80a318b1eb036e2",
+  "estimatedCostUsd": 0.001009494066,
+  "recordCount": 1613,
+  "maximumCostUsd": 0.001009494066,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CYCU",
+      "NUWE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-30T00:00:00-04:00",
+    "end": "2026-07-31T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

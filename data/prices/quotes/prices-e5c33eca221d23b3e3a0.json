@@ -1,0 +1,23 @@
+{
+  "jobId": "prices-e5c33eca221d23b3e3a0",
+  "estimatedCostUsd": 0.00259038806,
+  "recordCount": 4139,
+  "maximumCostUsd": 0.00259038806,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SCNI",
+      "SOAR",
+      "SPWR",
+      "SRPT",
+      "SUPN",
+      "TYGO",
+      "ZOOZ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-29T00:00:00-04:00",
+    "end": "2025-07-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-c50ae1842afc34878ee1",
+  "estimatedCostUsd": 0.001463234425,
+  "recordCount": 2338,
+  "maximumCostUsd": 0.001463234425,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "HCAI",
+      "OSRH",
+      "WNW"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-30T00:00:00-04:00",
+    "end": "2026-05-01T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

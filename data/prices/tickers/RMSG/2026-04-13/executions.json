@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"RMSG","date":"2026-04-13","trades":{"cmnzlmeao1a7h8iht83ye0vsb":{"opened":"2026-04-13T12:00:56-04:00","closed":"2026-04-13T12:02:46-04:00","symbol":"RMSG","complete":true,"fills":[{"time":1776096056,"side":"BUY","price":"1.51","quantity":"1","role":"entry"},{"time":1776096166,"side":"SELL","price":"1.53","quantity":"1","role":"exit"}]}}}

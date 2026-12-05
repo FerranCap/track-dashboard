@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-89e84d6034495178324a",
+  "estimatedCostUsd": 0.001182854176,
+  "recordCount": 1890,
+  "maximumCostUsd": 0.001182854176,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ASBP",
+      "IVDA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-02T00:00:00-04:00",
+    "end": "2025-10-03T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

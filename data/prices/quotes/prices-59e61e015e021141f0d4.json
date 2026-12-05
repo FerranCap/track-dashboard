@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-59e61e015e021141f0d4",
+  "estimatedCostUsd": 0.001426935196,
+  "recordCount": 2280,
+  "maximumCostUsd": 0.001426935196,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BKYI",
+      "CODX",
+      "KITT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-27T00:00:00-04:00",
+    "end": "2025-10-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

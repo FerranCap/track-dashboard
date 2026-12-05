@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-e38c13cb0e0580c736d1",
+  "estimatedCostUsd": 0.000838637352,
+  "recordCount": 1340,
+  "maximumCostUsd": 0.000838637352,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AZI",
+      "LAZR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-19T00:00:00-05:00",
+    "end": "2025-12-20T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

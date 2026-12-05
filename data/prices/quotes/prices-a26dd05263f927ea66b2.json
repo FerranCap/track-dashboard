@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-a26dd05263f927ea66b2",
+  "estimatedCostUsd": 0.002320021391,
+  "recordCount": 3707,
+  "maximumCostUsd": 0.002320021391,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CHOW",
+      "HXHX",
+      "PMI",
+      "SGN",
+      "WORX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-12T00:00:00-05:00",
+    "end": "2026-02-13T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

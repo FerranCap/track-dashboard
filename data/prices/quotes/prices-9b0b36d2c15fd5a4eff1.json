@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-9b0b36d2c15fd5a4eff1",
+  "estimatedCostUsd": 0.000827997923,
+  "recordCount": 1323,
+  "maximumCostUsd": 0.000827997923,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BLNE",
+      "STSS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-27T00:00:00-04:00",
+    "end": "2025-08-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

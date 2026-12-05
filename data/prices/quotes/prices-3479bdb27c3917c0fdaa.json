@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-3479bdb27c3917c0fdaa",
+  "estimatedCostUsd": 0.000966310501,
+  "recordCount": 1544,
+  "maximumCostUsd": 0.000966310501,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ELPW",
+      "ENVB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-24T00:00:00-04:00",
+    "end": "2026-04-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

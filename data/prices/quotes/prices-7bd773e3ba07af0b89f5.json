@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-7bd773e3ba07af0b89f5",
+  "estimatedCostUsd": 0.000614583492,
+  "recordCount": 982,
+  "maximumCostUsd": 0.000614583492,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "XMTR",
+      "ZEPP"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-05T00:00:00-04:00",
+    "end": "2025-08-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

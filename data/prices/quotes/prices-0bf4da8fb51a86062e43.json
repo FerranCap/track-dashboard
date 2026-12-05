@@ -1,0 +1,22 @@
+{
+  "jobId": "prices-0bf4da8fb51a86062e43",
+  "estimatedCostUsd": 0.002060294151,
+  "recordCount": 3292,
+  "maximumCostUsd": 0.002060294151,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RAYA",
+      "RCON",
+      "SLXN",
+      "SPWR",
+      "SUPN",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-31T00:00:00-04:00",
+    "end": "2025-08-01T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

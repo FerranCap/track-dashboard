@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-560eadbf560d85096995",
+  "estimatedCostUsd": 0.001171588898,
+  "recordCount": 1872,
+  "maximumCostUsd": 0.001171588898,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PHIO",
+      "RNTX",
+      "THAR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-03T00:00:00-05:00",
+    "end": "2025-11-04T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

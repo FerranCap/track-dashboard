@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-c8394c7da456b8d58408",
+  "estimatedCostUsd": 0.001529574394,
+  "recordCount": 2444,
+  "maximumCostUsd": 0.001529574394,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BATL",
+      "EEIQ",
+      "LNAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-26T00:00:00-04:00",
+    "end": "2026-03-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

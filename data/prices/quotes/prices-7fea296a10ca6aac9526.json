@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-7fea296a10ca6aac9526",
+  "estimatedCostUsd": 0.001649737358,
+  "recordCount": 2636,
+  "maximumCostUsd": 0.001649737358,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AERT",
+      "GPUS",
+      "LASE",
+      "LAWR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-18T00:00:00-04:00",
+    "end": "2025-09-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

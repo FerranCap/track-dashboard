@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-bc9aebc37cf5b3867c24",
+  "estimatedCostUsd": 0.000458747149,
+  "recordCount": 733,
+  "maximumCostUsd": 0.000458747149,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "XTLB",
+      "YAAS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-06-24T00:00:00-04:00",
+    "end": "2025-06-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

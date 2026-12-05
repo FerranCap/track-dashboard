@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-5351b56a2c9911a83a9a",
+  "estimatedCostUsd": 0.001041412354,
+  "recordCount": 1664,
+  "maximumCostUsd": 0.001041412354,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "FCHL",
+      "QUCY"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-13T00:00:00-04:00",
+    "end": "2026-05-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

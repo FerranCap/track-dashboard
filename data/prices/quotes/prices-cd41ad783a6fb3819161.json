@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-cd41ad783a6fb3819161",
+  "estimatedCostUsd": 0.002520292997,
+  "recordCount": 4027,
+  "maximumCostUsd": 0.002520292997,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GLE",
+      "MWYN",
+      "RBNE",
+      "TOP",
+      "WLDS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-10T00:00:00-04:00",
+    "end": "2025-09-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

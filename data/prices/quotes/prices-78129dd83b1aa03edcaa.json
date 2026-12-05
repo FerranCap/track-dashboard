@@ -1,0 +1,26 @@
+{
+  "jobId": "prices-78129dd83b1aa03edcaa",
+  "estimatedCostUsd": 0.003082305193,
+  "recordCount": 4925,
+  "maximumCostUsd": 0.003082305193,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PLRZ",
+      "REZI",
+      "SBS",
+      "SGMT",
+      "SNDK",
+      "SOAR",
+      "URGN",
+      "VNTG",
+      "WBX",
+      "ZDGE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-06-12T00:00:00-04:00",
+    "end": "2025-06-13T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

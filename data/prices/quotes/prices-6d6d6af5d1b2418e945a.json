@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-6d6d6af5d1b2418e945a",
+  "estimatedCostUsd": 0.001022011042,
+  "recordCount": 1633,
+  "maximumCostUsd": 0.001022011042,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CREG",
+      "LNAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-17T00:00:00-04:00",
+    "end": "2026-03-18T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

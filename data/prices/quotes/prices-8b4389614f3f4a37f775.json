@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-8b4389614f3f4a37f775",
+  "estimatedCostUsd": 0.001843124628,
+  "recordCount": 2945,
+  "maximumCostUsd": 0.001843124628,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AMCI",
+      "ARTV",
+      "MASK",
+      "RADX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-15T00:00:00-05:00",
+    "end": "2025-12-16T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-f436582a463c73f8c2fd",
+  "estimatedCostUsd": 0.006721615791,
+  "recordCount": 10740,
+  "maximumCostUsd": 0.006721615791,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MNST",
+      "MPU",
+      "NDRA",
+      "NFLX",
+      "NOW",
+      "OCC",
+      "ORLY",
+      "REZI",
+      "RYDE",
+      "SBS",
+      "SF",
+      "SLNH",
+      "SNDK",
+      "SNEX",
+      "SQNS",
+      "SRFM",
+      "SSP",
+      "SUPN",
+      "UONEK",
+      "WKHS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-08T00:00:00-04:00",
+    "end": "2025-07-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

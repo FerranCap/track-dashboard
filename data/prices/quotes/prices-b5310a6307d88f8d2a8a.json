@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-b5310a6307d88f8d2a8a",
+  "estimatedCostUsd": 0.000871181488,
+  "recordCount": 1392,
+  "maximumCostUsd": 0.000871181488,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TRAW",
+      "YMAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-08T00:00:00-04:00",
+    "end": "2026-05-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

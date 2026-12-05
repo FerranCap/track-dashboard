@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-a1678f4ab5bbd6238d49",
+  "estimatedCostUsd": 0.000891208649,
+  "recordCount": 1424,
+  "maximumCostUsd": 0.000891208649,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MTC",
+      "SMX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-05T00:00:00-05:00",
+    "end": "2025-11-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

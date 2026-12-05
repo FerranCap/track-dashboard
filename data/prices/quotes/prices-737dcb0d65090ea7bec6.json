@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-737dcb0d65090ea7bec6",
+  "estimatedCostUsd": 0.001478254795,
+  "recordCount": 2362,
+  "maximumCostUsd": 0.001478254795,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GSIT",
+      "NERV",
+      "VSEE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-21T00:00:00-04:00",
+    "end": "2025-10-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

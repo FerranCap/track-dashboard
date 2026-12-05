@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-b4b9eac1735a1e0f0e8d",
+  "estimatedCostUsd": 0.001089602709,
+  "recordCount": 1741,
+  "maximumCostUsd": 0.001089602709,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ONMD",
+      "SOPA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-06T00:00:00-04:00",
+    "end": "2025-10-07T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

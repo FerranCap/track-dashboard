@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-8c6456b35cd93f438851",
+  "estimatedCostUsd": 0.00098195672,
+  "recordCount": 1569,
+  "maximumCostUsd": 0.00098195672,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BTCM",
+      "SAFX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-10T00:00:00-04:00",
+    "end": "2025-07-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

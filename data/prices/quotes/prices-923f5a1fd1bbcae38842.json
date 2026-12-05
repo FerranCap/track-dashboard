@@ -1,0 +1,23 @@
+{
+  "jobId": "prices-923f5a1fd1bbcae38842",
+  "estimatedCostUsd": 0.002496510744,
+  "recordCount": 3989,
+  "maximumCostUsd": 0.002496510744,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SKIN",
+      "SOAR",
+      "SUPN",
+      "UFG",
+      "VEEA",
+      "WULF",
+      "XOS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-14T00:00:00-04:00",
+    "end": "2025-08-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

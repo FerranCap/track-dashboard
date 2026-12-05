@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-936a761b2d62c92e5c19",
+  "estimatedCostUsd": 0.000701576471,
+  "recordCount": 1121,
+  "maximumCostUsd": 0.000701576471,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GRAN",
+      "TLIH"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-24T00:00:00-05:00",
+    "end": "2026-02-25T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

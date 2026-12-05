@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"AMIX","date":"2026-08-04","trades":{"cmsexplzt1r7zwvwgp4k49pez":{"opened":"2026-08-04T11:41:42-04:00","closed":"2026-08-04T11:42:30-04:00","symbol":"AMIX","complete":true,"fills":[{"time":1785858102,"side":"BUY","price":"8.99","quantity":"1","role":"entry"},{"time":1785858150,"side":"SELL","price":"9.27","quantity":"1","role":"exit"}]}}}

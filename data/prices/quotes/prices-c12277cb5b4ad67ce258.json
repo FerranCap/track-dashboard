@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-c12277cb5b4ad67ce258",
+  "estimatedCostUsd": 0.000994473696,
+  "recordCount": 1589,
+  "maximumCostUsd": 0.000994473696,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "DRCT",
+      "KUST"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-23T00:00:00-05:00",
+    "end": "2026-01-24T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

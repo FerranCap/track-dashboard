@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-2227e6dc37a74db8cf4f",
+  "estimatedCostUsd": 0.001779288054,
+  "recordCount": 2843,
+  "maximumCostUsd": 0.001779288054,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BTAI",
+      "CWD",
+      "OTRK",
+      "SMXT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-05T00:00:00-04:00",
+    "end": "2025-08-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

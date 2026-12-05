@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-eac0376b1b5a12c6ff2e",
+  "jobFingerprint": "eac0376b1b5a12c6ff2e474ab7b58350bc0beb015f13dff5d4f13abbc44d5c56",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "FLYE"
+  ],
+  "requestedSymbols": [
+    "FLYE"
+  ],
+  "start": "2026-02-06T00:00:00-05:00",
+  "end": "2026-02-07T00:00:00-05:00",
+  "downloadedAt": "2026-12-05T19:52:32.030119+00:00",
+  "rowCount": 535,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/FLYE/2026-02-06/databento/XNAS.BASIC/ohlcv-1m/prices-eac0376b1b5a12c6ff2e-18b0675329f3.dbn.zst",
+  "normalizedFile": "data/prices/tickers/FLYE/2026-02-06/databento/XNAS.BASIC/ohlcv-1m/prices-eac0376b1b5a12c6ff2e-18b0675329f3.parquet",
+  "checksums": {
+    "raw": "8330d3682cd194eb5636c6dcbf0dd08027ec38bfd7b23f42a564436887876f43",
+    "normalized": "4da8b5a1b71c99bac3061d3f9d2109c6fdbf011bb8b51fa11cf9af433066b47a"
+  },
+  "normalizedBytes": 23503,
+  "estimatedCostUsd": 0.000334829092,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

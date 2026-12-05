@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-e9d3cf780075289b758f",
+  "estimatedCostUsd": 0.000974446535,
+  "recordCount": 1557,
+  "maximumCostUsd": 0.000974446535,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "DCX",
+      "SER"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-29T00:00:00-05:00",
+    "end": "2026-01-30T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

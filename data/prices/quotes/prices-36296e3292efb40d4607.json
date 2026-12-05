@@ -1,0 +1,32 @@
+{
+  "jobId": "prices-36296e3292efb40d4607",
+  "estimatedCostUsd": 0.005187660456,
+  "recordCount": 8289,
+  "maximumCostUsd": 0.005187660456,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "NUWE",
+      "OFAL",
+      "OMEX",
+      "OPTT",
+      "PFSA",
+      "PLRZ",
+      "SAGT",
+      "SKIN",
+      "SKYQ",
+      "SLS",
+      "SNAL",
+      "SXTP",
+      "TDTH",
+      "TWG",
+      "ZEPP",
+      "ZKIN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-15T00:00:00-04:00",
+    "end": "2025-07-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

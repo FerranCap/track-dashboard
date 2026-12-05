@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-9d851dc79ad0ac17b066",
+  "estimatedCostUsd": 0.001343071461,
+  "recordCount": 2146,
+  "maximumCostUsd": 0.001343071461,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ASNS",
+      "CANF",
+      "VCIG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-04T00:00:00-05:00",
+    "end": "2026-03-05T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

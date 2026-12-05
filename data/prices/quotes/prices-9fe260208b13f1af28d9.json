@@ -1,0 +1,23 @@
+{
+  "jobId": "prices-9fe260208b13f1af28d9",
+  "estimatedCostUsd": 0.003306984901,
+  "recordCount": 5284,
+  "maximumCostUsd": 0.003306984901,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BTOG",
+      "CAPS",
+      "CTNT",
+      "MYSE",
+      "ONFO",
+      "PBM",
+      "WSHP"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-16T00:00:00-04:00",
+    "end": "2026-04-17T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-f75eba5069404e63a838",
+  "estimatedCostUsd": 0.001980811358,
+  "recordCount": 3165,
+  "maximumCostUsd": 0.001980811358,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MGRX",
+      "NVVE",
+      "SGBX",
+      "TNMG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-13T00:00:00-05:00",
+    "end": "2025-11-14T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

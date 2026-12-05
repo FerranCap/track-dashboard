@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"ONFO","date":"2025-11-18","trades":{"cmmdrwmdu06bwl3l3iya3toky":{"opened":"2025-11-18T08:49:28-05:00","closed":"2025-11-18T08:50:35-05:00","symbol":"ONFO","complete":true,"fills":[{"time":1763473768,"side":"SELL","price":"1.36","quantity":"2","role":"entry"},{"time":1763473835,"side":"BUY","price":"1.29","quantity":"2","role":"exit"}]}}}

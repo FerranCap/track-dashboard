@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-94d226202b85d5dd76d3",
+  "estimatedCostUsd": 0.001439452171,
+  "recordCount": 2300,
+  "maximumCostUsd": 0.001439452171,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MIMI",
+      "PLSM",
+      "VEEE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-13T00:00:00-04:00",
+    "end": "2026-07-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

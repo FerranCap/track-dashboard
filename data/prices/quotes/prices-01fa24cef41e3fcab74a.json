@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-01fa24cef41e3fcab74a",
+  "estimatedCostUsd": 0.001564621925,
+  "recordCount": 2500,
+  "maximumCostUsd": 0.001564621925,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEHL",
+      "CJET",
+      "ENLV",
+      "INHD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-24T00:00:00-05:00",
+    "end": "2025-11-25T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

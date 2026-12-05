@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-a4e640f0501011ec9795",
+  "estimatedCostUsd": 0.001080840826,
+  "recordCount": 1727,
+  "maximumCostUsd": 0.001080840826,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CREG",
+      "RAYA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-10T00:00:00-04:00",
+    "end": "2026-04-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

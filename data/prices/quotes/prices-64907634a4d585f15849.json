@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-64907634a4d585f15849",
+  "estimatedCostUsd": 0.006954431534,
+  "recordCount": 11112,
+  "maximumCostUsd": 0.006954431534,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGMH",
+      "ANAB",
+      "APG",
+      "APH",
+      "APLD",
+      "BAOS",
+      "BKNG",
+      "BN",
+      "BON",
+      "BURU",
+      "CLRB",
+      "CRWD",
+      "CTVA",
+      "CVNA",
+      "HDB",
+      "KLAC",
+      "LNKS",
+      "LOOP",
+      "LVWR",
+      "LYEL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-06-04T00:00:00-04:00",
+    "end": "2025-06-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

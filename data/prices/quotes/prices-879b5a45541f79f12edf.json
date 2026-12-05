@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-879b5a45541f79f12edf",
+  "estimatedCostUsd": 0.001871913671,
+  "recordCount": 2991,
+  "maximumCostUsd": 0.001871913671,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AMZE",
+      "CMCT",
+      "FMFC",
+      "LPTX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-12T00:00:00-05:00",
+    "end": "2025-11-13T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

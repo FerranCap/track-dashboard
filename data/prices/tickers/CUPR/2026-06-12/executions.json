@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"CUPR","date":"2026-06-12","trades":{"cmqt68mfx28unit58wnwcvxtw":{"opened":"2026-06-12T09:51:23-04:00","closed":"2026-06-12T09:51:26-04:00","symbol":"CUPR","complete":true,"fills":[{"time":1781272283,"side":"BUY","price":"7.21","quantity":"20","role":"entry"},{"time":1781272286,"side":"SELL","price":"7.2","quantity":"20","role":"exit"}]}}}

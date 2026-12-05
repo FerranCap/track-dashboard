@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-1a77ffe8f87305bd4f32",
+  "estimatedCostUsd": 0.000785440207,
+  "recordCount": 1255,
+  "maximumCostUsd": 0.000785440207,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AZTR",
+      "RDHL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-20T00:00:00-04:00",
+    "end": "2025-10-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

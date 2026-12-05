@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-e808dc5c16d79a456b76",
+  "estimatedCostUsd": 0.001020759344,
+  "recordCount": 1631,
+  "maximumCostUsd": 0.001020759344,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PAVS",
+      "RBNE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-24T00:00:00-04:00",
+    "end": "2026-03-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

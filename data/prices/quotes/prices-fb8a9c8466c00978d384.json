@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-fb8a9c8466c00978d384",
+  "estimatedCostUsd": 0.0,
+  "recordCount": 0,
+  "maximumCostUsd": 1.399828106166,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VIVK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-13T00:00:00-05:00",
+    "end": "2026-01-14T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

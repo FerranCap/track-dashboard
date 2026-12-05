@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-5f93c3b2a505cfaaa039",
+  "estimatedCostUsd": 0.000353604555,
+  "recordCount": 565,
+  "maximumCostUsd": 0.000353604555,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PROK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-08T00:00:00-04:00",
+    "end": "2025-07-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

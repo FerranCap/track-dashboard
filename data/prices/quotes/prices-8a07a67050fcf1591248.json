@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-8a07a67050fcf1591248",
+  "estimatedCostUsd": 0.001032650471,
+  "recordCount": 1650,
+  "maximumCostUsd": 0.001032650471,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ATRA",
+      "GLE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-07T00:00:00-04:00",
+    "end": "2026-05-08T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

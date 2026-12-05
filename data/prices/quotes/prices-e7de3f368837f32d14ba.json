@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-e7de3f368837f32d14ba",
+  "estimatedCostUsd": 0.001838743687,
+  "recordCount": 2938,
+  "maximumCostUsd": 0.001838743687,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "OPTX",
+      "PCLA",
+      "TIVC",
+      "TRIB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-23T00:00:00-05:00",
+    "end": "2025-12-24T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

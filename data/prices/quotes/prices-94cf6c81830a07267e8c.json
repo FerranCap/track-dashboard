@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-94cf6c81830a07267e8c",
+  "estimatedCostUsd": 0.000807344913,
+  "recordCount": 1290,
+  "maximumCostUsd": 0.000807344913,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BATL",
+      "ONMD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-27T00:00:00-05:00",
+    "end": "2026-02-28T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

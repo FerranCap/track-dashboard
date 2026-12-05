@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-499714d455babf5d88e7",
+  "estimatedCostUsd": 0.001258581877,
+  "recordCount": 2011,
+  "maximumCostUsd": 0.001258581877,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACON",
+      "FLYX",
+      "JTAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-08T00:00:00-05:00",
+    "end": "2026-01-09T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

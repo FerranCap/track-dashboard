@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "FGI",
+  "date": "2026-08-13",
+  "start": "2026-08-13T04:00:00+00:00",
+  "end": "2026-08-14T04:00:00+00:00",
+  "schema": "trades",
+  "sha256": "95654fd85110b75b9d198fb67e0134ceab0eb411c04a1169364d3283d43d2d7c",
+  "recordCount": 7729,
+  "estimatedCostUsd": "0.002073079348",
+  "downloadedAt": "2026-12-05T19:30:04.970064+00:00"
+}

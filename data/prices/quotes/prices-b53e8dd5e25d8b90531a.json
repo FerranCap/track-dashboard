@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-b53e8dd5e25d8b90531a",
+  "estimatedCostUsd": 0.002259939909,
+  "recordCount": 3611,
+  "maximumCostUsd": 0.002259939909,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CMCT",
+      "DLXY",
+      "RCT",
+      "RECT",
+      "RMSG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-13T00:00:00-04:00",
+    "end": "2026-04-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

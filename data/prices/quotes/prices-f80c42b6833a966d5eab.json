@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-f80c42b6833a966d5eab",
+  "estimatedCostUsd": 0.00043746829,
+  "recordCount": 699,
+  "maximumCostUsd": 0.00043746829,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TIVC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-15T00:00:00-04:00",
+    "end": "2025-08-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

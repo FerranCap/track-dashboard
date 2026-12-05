@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"STEC","date":"2025-09-09","trades":{"cmmdrwma2036gl3l3yswf4r2w":{"opened":"2025-09-09T10:56:31-04:00","closed":"2025-09-09T11:19:14-04:00","symbol":"STEC","complete":true,"fills":[{"time":1757429791,"side":"SELL","price":"2.5","quantity":"2","role":"entry"},{"time":1757431154,"side":"BUY","price":"2.08","quantity":"2","role":"exit"}]}}}

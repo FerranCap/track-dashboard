@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-a181b6e53588f4b26307",
+  "estimatedCostUsd": 0.00078856945,
+  "recordCount": 1260,
+  "maximumCostUsd": 0.00078856945,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "KIDZ",
+      "OMH"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-21T00:00:00-04:00",
+    "end": "2026-07-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

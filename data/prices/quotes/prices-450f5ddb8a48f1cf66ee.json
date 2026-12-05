@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-450f5ddb8a48f1cf66ee",
+  "estimatedCostUsd": 0.001117765903,
+  "recordCount": 1786,
+  "maximumCostUsd": 0.001117765903,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "FAT",
+      "VIVS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-30T00:00:00-05:00",
+    "end": "2026-01-31T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

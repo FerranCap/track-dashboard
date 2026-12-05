@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-6b85b573aad5156c2505",
+  "estimatedCostUsd": 0.001204758883,
+  "recordCount": 1925,
+  "maximumCostUsd": 0.001204758883,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ARTL",
+      "GCTK",
+      "SST"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-27T00:00:00-04:00",
+    "end": "2026-03-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-968da79e1ffbf28eb4fe",
+  "estimatedCostUsd": 0.00171983242,
+  "recordCount": 2748,
+  "maximumCostUsd": 0.00171983242,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AMIX",
+      "ANVS",
+      "CYPH",
+      "SGBX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-17T00:00:00-05:00",
+    "end": "2025-11-18T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

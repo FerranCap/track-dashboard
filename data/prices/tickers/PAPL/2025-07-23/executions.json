@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"PAPL","date":"2025-07-23","trades":{"cmmdrwm7k01awl3l3l3y5kpo8":{"opened":"2025-07-23T08:32:10-04:00","closed":"2025-07-23T08:33:32-04:00","symbol":"PAPL","complete":true,"fills":[{"time":1753273930,"side":"BUY","price":"9.74","quantity":"2","role":"entry"},{"time":1753274012,"side":"SELL","price":"10.16","quantity":"2","role":"exit"}]}}}

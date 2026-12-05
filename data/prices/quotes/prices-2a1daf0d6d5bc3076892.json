@@ -1,0 +1,32 @@
+{
+  "jobId": "prices-2a1daf0d6d5bc3076892",
+  "estimatedCostUsd": 0.004986763,
+  "recordCount": 7968,
+  "maximumCostUsd": 0.004986763,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BURU",
+      "CGTX",
+      "COSM",
+      "ENLV",
+      "MNDR",
+      "NFE",
+      "NUAI",
+      "OMEX",
+      "OPTT",
+      "OVID",
+      "SKIN",
+      "SNOA",
+      "SUPN",
+      "VOR",
+      "WBTN",
+      "XPON"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-13T00:00:00-04:00",
+    "end": "2025-08-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

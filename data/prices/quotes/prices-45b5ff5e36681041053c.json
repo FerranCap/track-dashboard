@@ -1,0 +1,33 @@
+{
+  "jobId": "prices-45b5ff5e36681041053c",
+  "estimatedCostUsd": 0.005504339933,
+  "recordCount": 8795,
+  "maximumCostUsd": 0.005504339933,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ALXO",
+      "ASBP",
+      "BURU",
+      "DHY",
+      "ENLV",
+      "GDRX",
+      "LASE",
+      "MB",
+      "MBRX",
+      "MTNB",
+      "NFE",
+      "ONMD",
+      "OPAD",
+      "OPTT",
+      "PPCB",
+      "SPWR",
+      "SUPN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-18T00:00:00-04:00",
+    "end": "2025-08-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

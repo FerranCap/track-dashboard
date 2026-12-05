@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-a75640c21f3928f3d130",
+  "estimatedCostUsd": 0.001189738512,
+  "recordCount": 1901,
+  "maximumCostUsd": 0.001189738512,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ELBM",
+      "GWH"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-13T00:00:00-04:00",
+    "end": "2025-10-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

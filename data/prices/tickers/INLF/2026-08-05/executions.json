@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"INLF","date":"2026-08-05","trades":{"cmsgcx9pj30epwvwgmes6448u":{"opened":"2026-08-05T09:18:45-04:00","closed":"2026-08-05T09:19:57-04:00","symbol":"INLF","complete":true,"fills":[{"time":1785935925,"side":"BUY","price":"6.73","quantity":"1","role":"entry"},{"time":1785935997,"side":"SELL","price":"7.02","quantity":"1","role":"exit"}]}}}

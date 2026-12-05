@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-26cc1d0d4e522c15ea20",
+  "estimatedCostUsd": 0.001333683729,
+  "recordCount": 2131,
+  "maximumCostUsd": 0.001333683729,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CYCU",
+      "ENGN",
+      "TURB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-11T00:00:00-05:00",
+    "end": "2025-11-12T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-59536e45caec03c5e8dc",
+  "estimatedCostUsd": 0.000446856022,
+  "recordCount": 714,
+  "maximumCostUsd": 0.000446856022,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGPU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-22T00:00:00-04:00",
+    "end": "2026-04-23T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-4ae331d2db32412f68fa",
+  "estimatedCostUsd": 0.000357359648,
+  "recordCount": 571,
+  "maximumCostUsd": 0.000357359648,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MTEK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-05T00:00:00-05:00",
+    "end": "2026-03-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

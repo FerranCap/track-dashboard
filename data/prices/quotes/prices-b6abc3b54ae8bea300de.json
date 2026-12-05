@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-b6abc3b54ae8bea300de",
+  "estimatedCostUsd": 0.000717222691,
+  "recordCount": 1146,
+  "maximumCostUsd": 0.000717222691,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ALBT",
+      "SBEV"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-26T00:00:00-05:00",
+    "end": "2026-02-27T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

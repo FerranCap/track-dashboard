@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-bfb0b66e186c6948bb5b",
+  "estimatedCostUsd": 0.002009600401,
+  "recordCount": 3211,
+  "maximumCostUsd": 0.002009600401,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BIYA",
+      "FTEL",
+      "MTC",
+      "WORX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-06T00:00:00-05:00",
+    "end": "2025-11-07T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

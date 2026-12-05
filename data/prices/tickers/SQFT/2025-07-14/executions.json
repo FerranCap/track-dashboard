@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"SQFT","date":"2025-07-14","trades":{"cmmdrwm7b012ql3l3uc6n0m6f":{"opened":"2025-07-14T11:03:45-04:00","closed":"2025-07-14T11:05:16-04:00","symbol":"SQFT","complete":true,"fills":[{"time":1752505425,"side":"BUY","price":"19.9999","quantity":"1","role":"entry"},{"time":1752505516,"side":"SELL","price":"20.51","quantity":"1","role":"exit"}]}}}

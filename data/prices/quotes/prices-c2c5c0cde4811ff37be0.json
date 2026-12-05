@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-c2c5c0cde4811ff37be0",
+  "estimatedCostUsd": 0.000838637352,
+  "recordCount": 1340,
+  "maximumCostUsd": 0.000838637352,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TNMG",
+      "WORX",
+      "XELB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-06T00:00:00-04:00",
+    "end": "2025-08-07T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-cb90e1fd0ec46776e2b2",
+  "estimatedCostUsd": 0.001084595919,
+  "recordCount": 1733,
+  "maximumCostUsd": 0.001084595919,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ARAI",
+      "ONCO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-04-09T00:00:00-04:00",
+    "end": "2026-04-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-1561649158e2038ccd4f",
+  "estimatedCostUsd": 0.002229273319,
+  "recordCount": 3562,
+  "maximumCostUsd": 0.002229273319,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIMD",
+      "BTAI",
+      "IPDN",
+      "RMSG",
+      "SGBX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-06T00:00:00-04:00",
+    "end": "2025-08-07T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-42bb66f7c998416880ec",
+  "estimatedCostUsd": 0.000739753246,
+  "recordCount": 1182,
+  "maximumCostUsd": 0.000739753246,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CGTL",
+      "SPRC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-28T00:00:00-04:00",
+    "end": "2026-05-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-a62913f498cd16f3a458",
+  "estimatedCostUsd": 0.001512050629,
+  "recordCount": 2416,
+  "maximumCostUsd": 0.001512050629,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGRZ",
+      "GMM",
+      "VIVK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-29T00:00:00-04:00",
+    "end": "2026-07-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "jobId": "prices-e92af194133ad94da3bc",
+  "estimatedCostUsd": 0.003084808588,
+  "recordCount": 4929,
+  "maximumCostUsd": 0.003084808588,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SMTK",
+      "SRPT",
+      "SUPN",
+      "TDTH",
+      "TELO",
+      "VWAV",
+      "XXII",
+      "ZURA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-17T00:00:00-04:00",
+    "end": "2025-07-18T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

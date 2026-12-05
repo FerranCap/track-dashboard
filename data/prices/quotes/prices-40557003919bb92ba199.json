@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-40557003919bb92ba199",
+  "estimatedCostUsd": 0.0017555058,
+  "recordCount": 2805,
+  "maximumCostUsd": 0.0017555058,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIRS",
+      "HCWB",
+      "VEEE",
+      "WNW"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-16T00:00:00-04:00",
+    "end": "2026-03-17T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

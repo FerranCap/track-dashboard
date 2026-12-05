@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-e965f0abae9a16076bbd",
+  "estimatedCostUsd": 0.00092124939,
+  "recordCount": 1472,
+  "maximumCostUsd": 0.00092124939,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CMBM",
+      "ERNA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-29T00:00:00-04:00",
+    "end": "2025-10-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

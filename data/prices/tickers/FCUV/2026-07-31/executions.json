@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"FCUV","date":"2026-07-31","trades":{"cms92qnlq0cx49ddi41f2h3ss":{"opened":"2026-07-31T10:08:09-04:00","closed":"2026-07-31T10:13:31-04:00","symbol":"FCUV","complete":true,"fills":[{"time":1785506889,"side":"BUY","price":"13.08","quantity":"1","role":"entry"},{"time":1785507211,"side":"SELL","price":"11.3","quantity":"1","role":"exit"}]}}}

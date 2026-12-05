@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-e5391d93c53f1159321e",
+  "estimatedCostUsd": 0.001663506031,
+  "recordCount": 2658,
+  "maximumCostUsd": 0.001663506031,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BIYA",
+      "MTVA",
+      "QTEX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-22T00:00:00-04:00",
+    "end": "2026-05-23T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

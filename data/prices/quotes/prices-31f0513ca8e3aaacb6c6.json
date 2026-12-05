@@ -1,0 +1,23 @@
+{
+  "jobId": "prices-31f0513ca8e3aaacb6c6",
+  "estimatedCostUsd": 0.002593517303,
+  "recordCount": 4144,
+  "maximumCostUsd": 0.002593517303,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "OPTT",
+      "PFSA",
+      "PMEC",
+      "SER",
+      "STKH",
+      "SUPN",
+      "VRAX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-26T00:00:00-04:00",
+    "end": "2025-08-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-aa2fb38945f2233298a4",
+  "estimatedCostUsd": 0.000593930483,
+  "recordCount": 949,
+  "maximumCostUsd": 0.000593930483,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BOXL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-22T00:00:00-04:00",
+    "end": "2025-09-23T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

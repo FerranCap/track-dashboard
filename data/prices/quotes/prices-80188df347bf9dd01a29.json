@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-80188df347bf9dd01a29",
+  "estimatedCostUsd": 0.000231564045,
+  "recordCount": 370,
+  "maximumCostUsd": 0.000231564045,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ZDAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-20T00:00:00-04:00",
+    "end": "2025-08-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

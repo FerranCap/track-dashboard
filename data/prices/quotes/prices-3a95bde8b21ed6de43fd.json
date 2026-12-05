@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-3a95bde8b21ed6de43fd",
+  "estimatedCostUsd": 0.001730471849,
+  "recordCount": 2765,
+  "maximumCostUsd": 0.001730471849,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CWD",
+      "LGHL",
+      "SOGP",
+      "THAR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-28T00:00:00-04:00",
+    "end": "2025-08-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

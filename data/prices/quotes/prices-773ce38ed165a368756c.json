@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-773ce38ed165a368756c",
+  "estimatedCostUsd": 0.0,
+  "recordCount": 0,
+  "maximumCostUsd": 0.75,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SPRB"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-11T00:00:00-04:00",
+    "end": "2025-07-12T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

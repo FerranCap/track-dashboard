@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-5db257a0811b303334d9",
+  "estimatedCostUsd": 0.001390635967,
+  "recordCount": 2222,
+  "maximumCostUsd": 0.001390635967,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VCIG",
+      "WCT",
+      "YYAI",
+      "ZOOZ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-25T00:00:00-04:00",
+    "end": "2025-07-26T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

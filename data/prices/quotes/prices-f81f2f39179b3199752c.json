@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-f81f2f39179b3199752c",
+  "estimatedCostUsd": 0.002197355032,
+  "recordCount": 3511,
+  "maximumCostUsd": 0.002197355032,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BQ",
+      "DWTX",
+      "POAI",
+      "RDHL",
+      "YCBD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-29T00:00:00-04:00",
+    "end": "2025-09-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

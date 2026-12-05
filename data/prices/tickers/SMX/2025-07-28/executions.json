@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"SMX","date":"2025-07-28","trades":{"cmmdrwm7r01ewl3l3wyj71q4q":{"opened":"2025-07-28T11:09:22-04:00","closed":"2025-07-28T11:10:15-04:00","symbol":"SMX","complete":true,"fills":[{"time":1753715362,"side":"SELL","price":"2.8401","quantity":"2","role":"entry"},{"time":1753715415,"side":"BUY","price":"2.99","quantity":"2","role":"exit"}]}}}

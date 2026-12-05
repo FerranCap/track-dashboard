@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-481ea06c8f174dea5c5a",
+  "estimatedCostUsd": 0.001195371151,
+  "recordCount": 1910,
+  "maximumCostUsd": 0.001195371151,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CPOP",
+      "NAMI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-08-07T00:00:00-04:00",
+    "end": "2026-08-08T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

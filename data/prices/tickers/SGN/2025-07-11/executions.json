@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"SGN","date":"2025-07-11","trades":{"cmmdrwm7800zwl3l3nsvtnz8l":{"opened":"2025-07-11T07:07:41-04:00","closed":"2025-07-11T07:10:13-04:00","symbol":"SGN","complete":true,"fills":[{"time":1752232061,"side":"BUY","price":"3.51","quantity":"1","role":"entry"},{"time":1752232213,"side":"SELL","price":"3.6","quantity":"1","role":"exit"}]}}}

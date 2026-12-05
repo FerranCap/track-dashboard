@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-1991a7fbfd0f38d21f6d",
+  "estimatedCostUsd": 0.002273082733,
+  "recordCount": 3632,
+  "maximumCostUsd": 0.002273082733,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ALP",
+      "MOBX",
+      "QUCY",
+      "SNAL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-14T00:00:00-04:00",
+    "end": "2026-05-15T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

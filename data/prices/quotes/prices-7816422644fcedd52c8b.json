@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-7816422644fcedd52c8b",
+  "estimatedCostUsd": 0.001695424318,
+  "recordCount": 2709,
+  "maximumCostUsd": 0.001695424318,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SSP",
+      "SUGP",
+      "SUPN",
+      "TDTH",
+      "WKHS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-09T00:00:00-04:00",
+    "end": "2025-07-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-fa15b4c92149e98fe8e3",
+  "estimatedCostUsd": 0.001011371613,
+  "recordCount": 1616,
+  "maximumCostUsd": 0.001011371613,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AGMH",
+      "ZOOZ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-19T00:00:00-04:00",
+    "end": "2025-09-20T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

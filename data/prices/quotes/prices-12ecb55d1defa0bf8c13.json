@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-12ecb55d1defa0bf8c13",
+  "estimatedCostUsd": 0.001258581877,
+  "recordCount": 2011,
+  "maximumCostUsd": 0.001258581877,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "JSPR",
+      "PLRZ",
+      "VCIG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-02T00:00:00-05:00",
+    "end": "2025-12-03T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-4bf3f74d4932bd98bf5f",
+  "estimatedCostUsd": 0.001189112663,
+  "recordCount": 1900,
+  "maximumCostUsd": 0.001189112663,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "HUBC",
+      "QTEX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-29T00:00:00-04:00",
+    "end": "2026-05-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

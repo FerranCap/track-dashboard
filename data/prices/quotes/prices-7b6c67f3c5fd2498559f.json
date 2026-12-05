@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-7b6c67f3c5fd2498559f",
+  "estimatedCostUsd": 0.000866174698,
+  "recordCount": 1384,
+  "maximumCostUsd": 0.000866174698,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CETY",
+      "RUBI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-25T00:00:00-05:00",
+    "end": "2025-11-26T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

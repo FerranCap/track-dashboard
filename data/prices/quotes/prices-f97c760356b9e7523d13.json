@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-f97c760356b9e7523d13",
+  "estimatedCostUsd": 0.000938147306,
+  "recordCount": 1499,
+  "maximumCostUsd": 0.000938147306,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ADTX",
+      "VYNE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-17T00:00:00-05:00",
+    "end": "2025-12-18T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-e48f950cb237d73f628c",
+  "estimatedCostUsd": 0.001649111509,
+  "recordCount": 2635,
+  "maximumCostUsd": 0.001649111509,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CUE",
+      "SOBR",
+      "WTO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-01T00:00:00-04:00",
+    "end": "2026-05-02T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

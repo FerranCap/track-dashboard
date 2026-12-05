@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-d02dda9427a9c8bafde1",
+  "estimatedCostUsd": 0.002393871546,
+  "recordCount": 3825,
+  "maximumCostUsd": 0.002393871546,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "HOUR",
+      "OCTO",
+      "SKYQ",
+      "SNTG",
+      "XAIR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-08T00:00:00-04:00",
+    "end": "2025-09-09T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

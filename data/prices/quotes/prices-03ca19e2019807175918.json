@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-03ca19e2019807175918",
+  "estimatedCostUsd": 0.002142906189,
+  "recordCount": 3424,
+  "maximumCostUsd": 0.002142906189,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "GLTO",
+      "MOVE",
+      "SELX",
+      "VCIG",
+      "VERO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-11-10T00:00:00-05:00",
+    "end": "2025-11-11T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

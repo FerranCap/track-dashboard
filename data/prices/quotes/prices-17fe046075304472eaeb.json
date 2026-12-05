@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-17fe046075304472eaeb",
+  "estimatedCostUsd": 0.001200377941,
+  "recordCount": 1918,
+  "maximumCostUsd": 0.001200377941,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "HUBC",
+      "PMI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-02T00:00:00-04:00",
+    "end": "2026-06-03T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

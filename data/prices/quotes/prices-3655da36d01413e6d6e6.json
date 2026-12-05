@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-3655da36d01413e6d6e6",
+  "estimatedCostUsd": 0.001594036818,
+  "recordCount": 2547,
+  "maximumCostUsd": 0.001594036818,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CUPR",
+      "DFNS",
+      "RUBI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-12T00:00:00-04:00",
+    "end": "2026-06-13T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

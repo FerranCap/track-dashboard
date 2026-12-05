@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"ISPC","date":"2025-09-09","trades":{"cmmdrwma50377l3l3idqsdck1":{"opened":"2025-09-09T12:47:13-04:00","closed":"2025-09-09T13:14:55-04:00","symbol":"ISPC","complete":true,"fills":[{"time":1757436433,"side":"SELL","price":"1.4001","quantity":"2","role":"entry"},{"time":1757438095,"side":"BUY","price":"1.645","quantity":"2","role":"exit"}]}}}

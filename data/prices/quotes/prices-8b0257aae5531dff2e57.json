@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-8b0257aae5531dff2e57",
+  "estimatedCostUsd": 0.0,
+  "recordCount": 0,
+  "maximumCostUsd": 1.399828106166,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BURU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-31T00:00:00-04:00",
+    "end": "2026-08-01T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

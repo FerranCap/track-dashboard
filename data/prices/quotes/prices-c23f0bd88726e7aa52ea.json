@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-c23f0bd88726e7aa52ea",
+  "estimatedCostUsd": 0.000665903091,
+  "recordCount": 1064,
+  "maximumCostUsd": 0.000665903091,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "UPXI",
+      "WLFC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-10T00:00:00-04:00",
+    "end": "2025-07-11T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

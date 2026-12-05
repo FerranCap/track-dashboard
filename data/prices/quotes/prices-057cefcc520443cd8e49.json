@@ -1,0 +1,26 @@
+{
+  "jobId": "prices-057cefcc520443cd8e49",
+  "estimatedCostUsd": 0.00348597765,
+  "recordCount": 5570,
+  "maximumCostUsd": 0.00348597765,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PALI",
+      "RNAZ",
+      "SKIN",
+      "SUPN",
+      "UAVS",
+      "VICR",
+      "VLN",
+      "WBUY",
+      "YYAI",
+      "ZOOZ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-23T00:00:00-04:00",
+    "end": "2025-07-24T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

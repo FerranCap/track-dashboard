@@ -1,0 +1,35 @@
+{
+  "jobId": "prices-7a3a925d022384da3bca",
+  "estimatedCostUsd": 0.00654950738,
+  "recordCount": 10465,
+  "maximumCostUsd": 0.00654950738,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "NFLX",
+      "NOW",
+      "NWGL",
+      "PCSA",
+      "PEGA",
+      "POWL",
+      "RBNE",
+      "REZI",
+      "RGC",
+      "SBS",
+      "SF",
+      "SNDK",
+      "SOAR",
+      "TGE",
+      "TMDE",
+      "WLFC",
+      "XAIR",
+      "XTIA",
+      "YIBO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-06-17T00:00:00-04:00",
+    "end": "2025-06-18T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

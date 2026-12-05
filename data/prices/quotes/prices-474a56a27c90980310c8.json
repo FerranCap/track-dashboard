@@ -1,0 +1,19 @@
+{
+  "jobId": "prices-474a56a27c90980310c8",
+  "estimatedCostUsd": 0.001466989517,
+  "recordCount": 2344,
+  "maximumCostUsd": 0.001466989517,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "HOUR",
+      "PAPL",
+      "PRSO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-09-05T00:00:00-04:00",
+    "end": "2025-09-06T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-83fa3ebf26b281202b58",
+  "estimatedCostUsd": 0.001169711351,
+  "recordCount": 1869,
+  "maximumCostUsd": 0.001169711351,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "KUST",
+      "TGHL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-15T00:00:00-04:00",
+    "end": "2026-07-16T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

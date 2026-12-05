@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-cd81dfa7f18753757dd6",
+  "estimatedCostUsd": 0.001580268145,
+  "recordCount": 2525,
+  "maximumCostUsd": 0.001580268145,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "SOWG",
+      "SUGP",
+      "SUPN",
+      "XFOR",
+      "YAAS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-24T00:00:00-04:00",
+    "end": "2025-07-25T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

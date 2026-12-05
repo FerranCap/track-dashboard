@@ -1,0 +1,20 @@
+{
+  "jobId": "prices-7065bb54098a2cc8fe6a",
+  "estimatedCostUsd": 0.001804947853,
+  "recordCount": 2884,
+  "maximumCostUsd": 0.001804947853,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CLNN",
+      "CNSP",
+      "ELPW",
+      "MNDR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-05-04T00:00:00-04:00",
+    "end": "2026-05-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

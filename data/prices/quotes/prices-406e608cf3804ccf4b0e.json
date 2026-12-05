@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-406e608cf3804ccf4b0e",
+  "estimatedCostUsd": 0.001044541597,
+  "recordCount": 1669,
+  "maximumCostUsd": 0.001044541597,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BIAF",
+      "ISPC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-13T00:00:00-04:00",
+    "end": "2026-03-14T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

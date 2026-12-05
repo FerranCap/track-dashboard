@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-0bf1ed8b9efb344665d8",
+  "estimatedCostUsd": 0.001009494066,
+  "recordCount": 1613,
+  "maximumCostUsd": 0.001009494066,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CMCT",
+      "SIDU"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-12-22T00:00:00-05:00",
+    "end": "2025-12-23T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

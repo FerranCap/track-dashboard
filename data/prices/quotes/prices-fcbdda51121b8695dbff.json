@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-fcbdda51121b8695dbff",
+  "estimatedCostUsd": 0.00224429369,
+  "recordCount": 3586,
+  "maximumCostUsd": 0.00224429369,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CYN",
+      "HIND",
+      "IVF",
+      "NUWE",
+      "XHLD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-27T00:00:00-05:00",
+    "end": "2026-01-28T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

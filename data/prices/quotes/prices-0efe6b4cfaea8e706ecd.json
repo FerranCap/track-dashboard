@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-0efe6b4cfaea8e706ecd",
+  "estimatedCostUsd": 0.000859290361,
+  "recordCount": 1373,
+  "maximumCostUsd": 0.000859290361,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MNTS",
+      "VRME"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-01-05T00:00:00-05:00",
+    "end": "2026-01-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

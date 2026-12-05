@@ -1,0 +1,33 @@
+{
+  "jobId": "prices-489d707e0d5c96c4122a",
+  "estimatedCostUsd": 0.005804747343,
+  "recordCount": 9275,
+  "maximumCostUsd": 0.005804747343,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AKAN",
+      "BURU",
+      "CPOP",
+      "CTSO",
+      "EQ",
+      "EZGO",
+      "FDMT",
+      "LOBO",
+      "MBRX",
+      "MWYN",
+      "NAMM",
+      "NFE",
+      "OMEX",
+      "OPAD",
+      "OPTT",
+      "RAYA",
+      "SUPN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-08-01T00:00:00-04:00",
+    "end": "2025-08-02T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

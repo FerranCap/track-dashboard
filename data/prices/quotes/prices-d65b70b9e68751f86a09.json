@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-d65b70b9e68751f86a09",
+  "estimatedCostUsd": 0.000408679247,
+  "recordCount": 653,
+  "maximumCostUsd": 0.000408679247,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PALI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-10-01T00:00:00-04:00",
+    "end": "2025-10-02T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

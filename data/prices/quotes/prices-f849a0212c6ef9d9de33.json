@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-f849a0212c6ef9d9de33",
+  "estimatedCostUsd": 0.001058936119,
+  "recordCount": 1692,
+  "maximumCostUsd": 0.001058936119,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "MEIP",
+      "TELO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-07-18T00:00:00-04:00",
+    "end": "2025-07-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

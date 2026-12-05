@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-a5d5a803b4431c00d2a9",
+  "estimatedCostUsd": 0.001135289669,
+  "recordCount": 1814,
+  "maximumCostUsd": 0.001135289669,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ADVB",
+      "GMM"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-07-20T00:00:00-04:00",
+    "end": "2026-07-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

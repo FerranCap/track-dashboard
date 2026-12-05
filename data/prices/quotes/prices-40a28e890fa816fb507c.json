@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-40a28e890fa816fb507c",
+  "estimatedCostUsd": 0.000878691673,
+  "recordCount": 1404,
+  "maximumCostUsd": 0.000878691673,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ABTS",
+      "AIOS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-20T00:00:00-05:00",
+    "end": "2026-02-21T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

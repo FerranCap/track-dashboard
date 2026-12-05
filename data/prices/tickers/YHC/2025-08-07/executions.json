@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"YHC","date":"2025-08-07","trades":{"cmmdrwm8901r1l3l3obym5f30":{"opened":"2025-08-07T08:58:34-04:00","closed":"2025-08-07T08:59:01-04:00","symbol":"YHC","complete":true,"fills":[{"time":1754571514,"side":"BUY","price":"1.96","quantity":"10","role":"entry"},{"time":1754571541,"side":"SELL","price":"2.07","quantity":"10","role":"exit"}]}}}

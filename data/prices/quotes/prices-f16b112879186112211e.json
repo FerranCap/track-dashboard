@@ -1,0 +1,18 @@
+{
+  "jobId": "prices-f16b112879186112211e",
+  "estimatedCostUsd": 0.00097194314,
+  "recordCount": 1553,
+  "maximumCostUsd": 0.00097194314,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "FATN",
+      "GXAI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-02-03T00:00:00-05:00",
+    "end": "2026-02-04T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}
