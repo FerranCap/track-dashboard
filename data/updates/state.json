@@ -1476,6 +1476,152 @@
         "sec-filing-d575531a2682c8ef52d22e76"
       ],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-92a6c78c8e4255f53fdb": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:15:53.775819+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001534154.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:15:53.254819+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+          "sha256": "f0422da8e358ab4fb337f65d69dd5bc45fe5e0fbbaed43aa4356af8d2a5ad2f5",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-a8a5351f1c76d4419db5f7b1"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-fc78b13bc48e79f0baad": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:18:15.634819+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000797542.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:18:15.087819+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226019787/form8-k.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:18:15.121819+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-7f80dddbba31ec94edda": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:18:18.020819+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001806904.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:18:16.881819+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+          "sha256": "3160aee3394a5d09435fefb15045d51264cf516a16f52996d27143382ca99bca",
+          "fetchedAt": null,
+          "sourceAgeUnverified": true,
+          "access": "legacy_cache",
+          "attempts": 0
+        }
+      ],
+      "candidateIds": [
+        "sec-filing-b8a87ac3fbc42809d3969551"
+      ],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-25ad60491d9e0aedfa3a": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:18:19.879819+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821424.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:18:19.349819+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026033208/ea0282756-20f_ucommune.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:18:19.377819+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-2f36648ceab87cb68b14": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:43:28.617820+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001862463.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:43:28.055822+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1862463/000149315226048084/form424b5.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:43:28.132823+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-598e9aa82dd8328ed26a": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-05T14:43:33.797821+00:00",
+      "receipts": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
+          "attempts": 2,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-06T14:43:33.751820+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }
 }

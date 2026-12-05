@@ -632,6 +632,453 @@
           "description": "The company paused further ATM sales. No new sales were to be initiated during the pause, but the agreement remained active and could resume. The November 5 share-count observation follows this event."
         }
       ]
+    },
+    "AUID": {
+      "cik": "1534154",
+      "securityType": "direct_equity",
+      "marketCapMethod": "single_common_class",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed the 2025 Form 10-K cover for non-affiliate value and outstanding shares, and the 2026 Q3 Form 10-Q for later share count and material financing disclosures. Historical float and intervening conversion activity are not fully reconciled.",
+      "limitations": [
+        "The June 2025 public float value is a non-affiliate market value, not a share count. Dividing by the stated price gives an approximate non-affiliate share count, not verified tradable float.",
+        "The September 30, 2026 outstanding share count is reported, but later conversions of convertible debentures and other issuances may change it. The filing describes substantial potential dilution; unissued conversion and warrant shares are excluded.",
+        "No later public float share count was established; the June 2025 estimate is not current for December 2026 trades."
+      ],
+      "filings": {
+        "auid-2025-10k": {
+          "accession": "0001213900-26-037459",
+          "form": "10-K",
+          "filedOn": "2026-03-31",
+          "acceptedAt": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/0001213900-26-037459-index.html"
+        },
+        "auid-2026-q3": {
+          "accession": "0001213900-26-118954",
+          "form": "10-Q",
+          "filedOn": "2026-11-18",
+          "acceptedAt": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026118954/ea0308929-10q_authid.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026118954/0001213900-26-118954-index.html"
+        }
+      },
+      "observations": [
+        {
+          "id": "auid-public-float-value-20250630",
+          "metric": "publicFloatValue",
+          "value": 63478476,
+          "unit": "USD",
+          "asOf": "2025-06-30",
+          "basis": "reported",
+          "filingId": "auid-2025-10k",
+          "evidence": "Form 10-K cover reports USD 63,478,476 held by non-affiliates as of June 30, 2025, using the USD 5.34 average bid/ask price."
+        },
+        {
+          "id": "auid-float-shares-est-20250630",
+          "metric": "floatShares",
+          "value": 11887355.056179775,
+          "unit": "shares",
+          "asOf": "2025-06-30",
+          "basis": "estimated",
+          "filingId": "auid-2025-10k",
+          "evidence": "Approximate non-affiliate shares = reported non-affiliate value / stated USD 5.34 price. Not a verified tradable float.",
+          "calculation": {
+            "publicFloatValue": 63478476,
+            "price": 5.34,
+            "priceAsOf": "2025-06-30"
+          }
+        },
+        {
+          "id": "auid-shares-20260325",
+          "metric": "sharesOutstanding",
+          "value": 16132487,
+          "unit": "shares",
+          "asOf": "2026-03-25",
+          "basis": "reported",
+          "filingId": "auid-2025-10k",
+          "evidence": "Form 10-K cover reports 16,132,487 common shares outstanding at March 25, 2026."
+        },
+        {
+          "id": "auid-shares-20260930",
+          "metric": "sharesOutstanding",
+          "value": 16720339,
+          "unit": "shares",
+          "asOf": "2026-09-30",
+          "basis": "reported",
+          "filingId": "auid-2026-q3",
+          "evidence": "Form 10-Q reports 16,720,339 common shares outstanding at September 30, 2026."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-09-30",
+          "type": "issued_shares_and_warrants",
+          "filingId": "auid-2026-q3",
+          "affectsShareBasis": true,
+          "description": "Quarterly report describes equity and debt financings, including 587,852 fee shares issued in the April 2026 debenture offering and 750,000 backstop warrants. The September 30 outstanding count is reported separately; warrants and conversion capacity are not counted as issued shares."
+        },
+        {
+          "asOf": "2026-10-06",
+          "type": "convertible_debentures_and_warrants",
+          "filingId": "auid-2026-q3",
+          "affectsShareBasis": true,
+          "description": "Subsequent event: USD 1.35 million convertible debentures at USD 0.386 conversion price and warrants for 1.8 million shares. Conversion shares and warrants are potential dilution, not issued outstanding shares; actual later conversion activity remains unreconciled."
+        }
+      ]
+    },
+    "AMOD": {
+      "cik": "1862463",
+      "securityType": "direct_equity",
+      "marketCapMethod": "quoted_class_only",
+      "quotedShareClass": "Class A",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed the 2026 Q3 Form 10-Q cover and capital transaction disclosures for the Class A security. Public float and subsequent share changes after the November 16, 2026 count are not reviewed.",
+      "limitations": [
+        "The reported count is Class A only; it is not a float count. Class B is a separate class and was reported as zero at September 30, 2026.",
+        "The September PIPE issued a large block of Class A shares and warrants. The warrants and remaining convertible instruments are not added to issued shares.",
+        "The filing describes later share activity but does not establish a public float share count."
+      ],
+      "filings": {
+        "amod-2026-q3": {
+          "accession": "0001493152-26-052578",
+          "form": "10-Q",
+          "filedOn": "2026-11-18",
+          "acceptedAt": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1862463/000149315226052578/form10-q.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1862463/000149315226052578/0001493152-26-052578-index.html"
+        }
+      },
+      "observations": [
+        {
+          "id": "amod-class-a-shares-20261116",
+          "metric": "sharesOutstanding",
+          "value": 63915726,
+          "unit": "shares",
+          "asOf": "2026-11-16",
+          "basis": "reported",
+          "shareClass": "Class A",
+          "filingId": "amod-2026-q3",
+          "evidence": "Form 10-Q cover reports 63,915,726 Class A common shares issued and outstanding as of November 16, 2026."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-09-30",
+          "type": "issued_shares_and_warrants",
+          "filingId": "amod-2026-q3",
+          "affectsShareBasis": true,
+          "description": "Closed bitcoin-backed private placement: issued 51,621,560 Class A shares and warrants for an additional 51,621,560 Class A shares. Only issued shares are included in outstanding totals; warrants are excluded."
+        }
+      ]
+    },
+    "QXL": {
+      "cik": "797542",
+      "securityType": "direct_equity",
+      "marketCapMethod": "single_common_class",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed the September 2026 Form 10-Q for reported common shares outstanding and share issuance activity. Public float and post-November 18 share changes are not reviewed.",
+      "limitations": [
+        "The reported common share count is not a float count; no public float share count was established.",
+        "The latest reported count is as of November 18, 2026. Later changes are not reconciled."
+      ],
+      "filings": {
+        "qxl-2026-q3": {
+          "accession": "0001493152-26-053069",
+          "form": "10-Q",
+          "filedOn": "2026-11-18",
+          "acceptedAt": "2026-11-18T16:16:02-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226053069/form10-q.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/797542/000149315226053069/0001493152-26-053069-index.htm"
+        }
+      },
+      "observations": [
+        {
+          "id": "qxl-shares-20260930",
+          "metric": "sharesOutstanding",
+          "value": 21867826,
+          "unit": "shares",
+          "asOf": "2026-09-30",
+          "basis": "reported",
+          "filingId": "qxl-2026-q3",
+          "evidence": "Form 10-Q balance sheet reports 21,867,826 common shares issued and outstanding as of September 30, 2026."
+        },
+        {
+          "id": "qxl-shares-20261118",
+          "metric": "sharesOutstanding",
+          "value": 22125921,
+          "unit": "shares",
+          "asOf": "2026-11-18",
+          "basis": "reported",
+          "filingId": "qxl-2026-q3",
+          "evidence": "Form 10-Q cover reports 22,125,921 common shares issued and outstanding on November 18, 2026."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-09-15",
+          "type": "issued_shares",
+          "filingId": "qxl-2026-q3",
+          "affectsShareBasis": true,
+          "description": "The Form 10-Q reports 50,000 common shares issued to a consultant on September 15, 2026. Shares issued under the 2026 private placement and other exercises are reflected in the later reported total; unexercised warrants are not included."
+        }
+      ]
+    },
+    "EZGO": {
+      "cik": "1806904",
+      "securityType": "direct_equity",
+      "marketCapMethod": "single_common_class",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed SEC filings for an ATM issuance count, reverse share splits, and a December 2026 PIPE. Current shares outstanding and public float after the December PIPE are not established.",
+      "limitations": [
+        "The May 14, 2026 count predates a 1-for-150 reverse split effective May 19, 2026 and is retained on its then-reported basis; do not compare it directly with later post-split counts.",
+        "The issuer reported approximately 1,768,650 shares after a further 1-for-3 reverse split effective November 5, 2026. This is approximate and predates the December 1, 2026 issuance of 2,500,000 shares.",
+        "The December issuance makes the November count stale; ATM and other intervening activity are not fully reconciled. No recent public float share count was established."
+      ],
+      "filings": {
+        "ezgo-2026-may-6k": {
+          "accession": "0001213900-26-060570",
+          "form": "6-K",
+          "filedOn": "2026-05-22",
+          "acceptedAt": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026060570/ea0291868-6k_ezgo.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026060570/0001213900-26-060570-index.htm"
+        },
+        "ezgo-2026-may-reverse-split": {
+          "accession": "0001213900-26-057847",
+          "form": "6-K",
+          "filedOn": "2026-05-15",
+          "acceptedAt": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026057847/ea0291176-6k_ezgotech.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026057847/0001213900-26-057847-index.htm"
+        },
+        "ezgo-2026-nov-6k": {
+          "accession": "0001213900-26-116407",
+          "form": "6-K",
+          "filedOn": "2026-11-05",
+          "acceptedAt": "2026-11-05T16:30:02-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026116407/ea0310466-6k_ezgo.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026116407/0001213900-26-116407-index.htm"
+        },
+        "ezgo-2026-dec-6k": {
+          "accession": "0001213900-26-125713",
+          "form": "6-K",
+          "filedOn": "2026-12-02",
+          "acceptedAt": "2026-12-02T08:00:16-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026125713/ea0314052-6k_ezgo.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026125713/0001213900-26-125713-index.htm"
+        }
+      },
+      "observations": [
+        {
+          "id": "ezgo-shares-20260514-presplit",
+          "metric": "sharesOutstanding",
+          "value": 345884745,
+          "unit": "shares",
+          "asOf": "2026-05-14",
+          "basis": "reported",
+          "filingId": "ezgo-2026-may-6k",
+          "evidence": "Form 6-K reports 345,884,745 ordinary shares issued and outstanding as of May 14, 2026, following 325,000,000 ATM shares issued. Count is on the then-current basis before the later 1-for-150 reverse split."
+        },
+        {
+          "id": "ezgo-shares-20261105-postsplit-est",
+          "metric": "sharesOutstanding",
+          "value": 1768650,
+          "unit": "shares",
+          "asOf": "2026-11-05",
+          "basis": "reported",
+          "precision": "approximate_as_reported",
+          "filingId": "ezgo-2026-nov-6k",
+          "evidence": "Issuer reported the post-1-for-3 split amount as approximately 1,768,650 shares, reduced from 5,305,950. This rounded estimate predates the December 1 PIPE."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-05-19",
+          "type": "reverse_split",
+          "filingId": "ezgo-2026-may-reverse-split",
+          "affectsShareBasis": true,
+          "description": "A 1-for-150 reverse share split took effect May 19, 2026. The issuer reported that approximately 345,884,745 pre-split shares became 2,305,899 post-split shares; fractional shares rounded. Share counts before this date use the pre-split basis."
+        },
+        {
+          "asOf": "2026-11-05",
+          "type": "reverse_split",
+          "filingId": "ezgo-2026-nov-6k",
+          "affectsShareBasis": true,
+          "description": "A further 1-for-3 reverse share split took effect November 5, 2026. The issuer reported approximately 1,768,650 shares after this split."
+        },
+        {
+          "asOf": "2026-12-01",
+          "type": "issued_shares",
+          "filingId": "ezgo-2026-dec-6k",
+          "affectsShareBasis": true,
+          "description": "Closed a PIPE and issued 2,500,000 ordinary shares at USD 0.33 per share for USD 825,000 gross proceeds. This is subsequent to the approximate November 5 count; total shares outstanding after the PIPE and other activity are not reported here."
+        }
+      ]
+    },
+    "OMH": {
+      "cik": "1944902",
+      "securityType": "direct_equity",
+      "marketCapMethod": "quoted_class_only",
+      "quotedShareClass": "Class A",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed the December 1, 2026 Form 424B5 for current Class A and Class B counts and the July 2026 public float disclosure, together with the August 2026 1-for-50 consolidation. Subsequent resale-facility sales and tradable float are not reconciled.",
+      "limitations": [
+        "The July public float disclosure is a pre-consolidation count and uses a historical high closing price. It is not a current tradable float or a share count on the December trade dates.",
+        "The December 1 prospectus reports issued Class A and Class B shares, but Class B has 100 votes per share and is not the quoted security. Class A market capitalization references must not be presented as total issuer equity value.",
+        "The issuer has an active equity purchase facility and prior sales under it; the latest reported outstanding count can change. Registered resale capacity is not itself issued shares."
+      ],
+      "filings": {
+        "omh-2026-424b5": {
+          "accession": "0001213900-26-125231",
+          "form": "424B5",
+          "filedOn": "2026-12-01",
+          "acceptedAt": "2026-12-01T09:00:14-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026125231/ea0314041-424b5_ohmyswift.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026125231/0001213900-26-125231-index.htm"
+        }
+      },
+      "observations": [
+        {
+          "id": "omh-public-float-value-20260724-presplit",
+          "metric": "publicFloatValue",
+          "value": 77104759,
+          "unit": "USD",
+          "asOf": "2026-07-24",
+          "basis": "reported",
+          "shareClass": "Class A",
+          "filingId": "omh-2026-424b5",
+          "evidence": "Form 424B5 reports approximate public float value of USD 77,104,759 based on 75,592,901 Class A shares, all held by non-affiliates, and a USD 1.02 closing price. The count and price precede the 1-for-50 consolidation and the price is the highest close within the stated lookback period."
+        },
+        {
+          "id": "omh-float-shares-20260724-presplit",
+          "metric": "floatShares",
+          "value": 75592901,
+          "unit": "shares",
+          "asOf": "2026-07-24",
+          "basis": "reported",
+          "shareClass": "Class A",
+          "filingId": "omh-2026-424b5",
+          "evidence": "Form 424B5 states 75,592,901 Class A shares were outstanding and all 75,592,901 were held by non-affiliates as of July 24, 2026. Pre-1-for-50-consolidation basis; not current tradable float."
+        },
+        {
+          "id": "omh-class-a-shares-20261201",
+          "metric": "sharesOutstanding",
+          "value": 35311893,
+          "unit": "shares",
+          "asOf": "2026-12-01",
+          "basis": "reported",
+          "shareClass": "Class A",
+          "filingId": "omh-2026-424b5",
+          "evidence": "Form 424B5 reports 35,311,893 Class A ordinary shares issued and outstanding as of the prospectus supplement date."
+        },
+        {
+          "id": "omh-class-b-shares-20261201",
+          "metric": "sharesOutstanding",
+          "value": 16831,
+          "unit": "shares",
+          "asOf": "2026-12-01",
+          "basis": "reported",
+          "shareClass": "Class B",
+          "filingId": "omh-2026-424b5",
+          "evidence": "Form 424B5 reports 16,831 Class B ordinary shares issued and outstanding as of the prospectus supplement date; each Class B share has 100 votes."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-08-31",
+          "type": "reverse_split",
+          "filingId": "omh-2026-424b5",
+          "affectsShareBasis": true,
+          "description": "A 1-for-50 share consolidation became effective August 31, 2026. July 24 public-float shares and price are explicitly pre-consolidation; the December 1 share counts are later reported totals."
+        },
+        {
+          "asOf": "2026-10-07",
+          "type": "equity_purchase_facility",
+          "filingId": "omh-2026-424b5",
+          "affectsShareBasis": true,
+          "description": "The issuer entered an equity purchase agreement for up to USD 40 million in Class A shares over 24 months and had sold approximately USD 3.456 million under it as of the prospectus supplement. Shares sold before December 1 are reflected in the reported share count; later sales are not reconciled."
+        }
+      ]
+    },
+    "UK": {
+      "cik": "1821424",
+      "securityType": "direct_equity",
+      "marketCapMethod": "unreviewed",
+      "coverage": "partial",
+      "reviewedOn": "2026-12-05",
+      "scope": "Reviewed the 2025 Form 20-F for dated multi-class share counts and the December 2, 2026 Form 6-K for the Aero merger and contingent securities. A post-merger common share count and public float are not established.",
+      "limitations": [
+        "The February 28, 2026 Class A figure includes shares legally issued under the 2020 Plan that the filing says are not deemed issued for accounting purposes; the count is retained as stated with that caveat.",
+        "The November 30 merger introduced pre-funded warrants covering 130,425,284 Class A shares and 6,560,404 Series C preferred shares. They are not outstanding common shares until the defined Change in Control Time, which is subject to shareholder and Nasdaq approvals.",
+        "The issuer divested its former operating business and the merger materially changes its capital structure. No market capitalization estimate or current public float is supported by this limited review."
+      ],
+      "filings": {
+        "uk-2025-20f": {
+          "accession": "0001213900-26-033208",
+          "form": "20-F",
+          "filedOn": "2026-03-24",
+          "acceptedAt": "2026-03-24T06:58:37-04:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026033208/ea0282756-20f_ucommune.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026033208/0001213900-26-033208-index.htm"
+        },
+        "uk-2026-merger-6k": {
+          "accession": "0001213900-26-125734",
+          "form": "6-K",
+          "filedOn": "2026-12-02",
+          "acceptedAt": "2026-12-02T09:05:04-05:00",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/ea0313873-6k_ucommune.htm",
+          "indexUrl": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/0001213900-26-125734-index.htm"
+        }
+      },
+      "observations": [
+        {
+          "id": "uk-class-a-shares-20260228",
+          "metric": "sharesOutstanding",
+          "value": 4436543,
+          "unit": "shares",
+          "asOf": "2026-02-28",
+          "basis": "reported",
+          "shareClass": "Class A ordinary shares",
+          "filingId": "uk-2025-20f",
+          "evidence": "Form 20-F share ownership calculation uses 4,436,543 Class A ordinary shares. The filing states 2,223,568 shares reserved for the 2020 Plan were legally issued but not deemed issued from an accounting perspective."
+        },
+        {
+          "id": "uk-class-b-shares-20260228",
+          "metric": "sharesOutstanding",
+          "value": 119387,
+          "unit": "shares",
+          "asOf": "2026-02-28",
+          "basis": "reported",
+          "shareClass": "Class B ordinary shares",
+          "filingId": "uk-2025-20f",
+          "evidence": "Form 20-F share ownership calculation reports 119,387 Class B ordinary shares as of February 28, 2026."
+        },
+        {
+          "id": "uk-series-a-preferred-20260228",
+          "metric": "sharesOutstanding",
+          "value": 11800,
+          "unit": "shares",
+          "asOf": "2026-02-28",
+          "basis": "reported",
+          "shareClass": "Series A preferred shares",
+          "filingId": "uk-2025-20f",
+          "evidence": "Form 20-F reports 11,800 Series A preferred shares issued and outstanding as of February 28, 2026; these are not ordinary shares."
+        }
+      ],
+      "events": [
+        {
+          "asOf": "2026-11-30",
+          "type": "merger_consideration_warrants",
+          "filingId": "uk-2026-merger-6k",
+          "affectsShareBasis": true,
+          "description": "Ucommune completed its merger with Aero as a wholly owned subsidiary and transferred its legacy operating business. Former Aero holders received rights to pre-funded warrants initially covering 130,425,284 Class A ordinary shares and 6,560,404 Series C convertible preferred shares. The warrants are exercisable at the later Change in Control Time after shareholder approval and Nasdaq listing approval; these underlying shares are not counted as issued common shares before exercise."
+        }
+      ]
     }
   }
 }

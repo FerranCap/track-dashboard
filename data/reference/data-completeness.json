@@ -3938,31 +3938,48 @@
       "AEHL",
       "AKAN",
       "AMD",
+      "AMOD",
+      "AUID",
       "BENF",
+      "EZGO",
+      "OMH",
       "PAAI",
+      "QXL",
       "RETO",
+      "UK",
       "WETO"
     ],
     "floatShares": [
       "AMD",
+      "AUID",
       "BENF",
+      "OMH",
       "PAAI"
     ],
     "publicFloatValue": [
       "AMD",
+      "AUID",
       "BENF",
+      "OMH",
       "PAAI"
     ],
     "marketCap": [
       "AMD",
+      "QXL",
       "WETO"
     ],
     "capitalEvents": [
       "AEHL",
       "AKAN",
       "AMD",
+      "AMOD",
+      "AUID",
       "BENF",
+      "EZGO",
+      "OMH",
+      "QXL",
       "RETO",
+      "UK",
       "WETO"
     ],
     "news": [

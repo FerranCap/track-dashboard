@@ -526,10 +526,10 @@
   },
   "5931e14a067bb9f66f984495ff697d788abafdac0063939893708b345b870983": {
     "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026120786/ea0312333-posam1_ohmyswift.htm",
-    "attempts": 1,
-    "status": 403,
-    "failureType": "HTTPError",
-    "retryAfter": "2026-12-03T13:23:47.137186+00:00"
+    "attempts": 2,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:43:33.751820+00:00"
   },
   "b8103012af09a4c4f72b4eeea041be01a7c3481b8b2c639662e03d5c6ea12363": {
     "url": "https://finviz.com/stock?t=TPST",
@@ -624,5 +624,77 @@
     "sourceAgeUnverified": true,
     "access": "legacy_cache",
     "attempts": 0
+  },
+  "177a7fb69654e8d3e07411ad00e6ef5bdd6bdd0a6adfd8e6e6fd546a5f7c9c4b": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001534154.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:15:53.254819+00:00"
+  },
+  "93efa949b5906d6f071af106c1afa41b671a80c068950e2c2a0375f54dd630ab": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+    "sha256": "f0422da8e358ab4fb337f65d69dd5bc45fe5e0fbbaed43aa4356af8d2a5ad2f5",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "964e7c559dc566ecc1dd30c606e9549daedc892d3a374b1ad0564499f8935fab": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000797542.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:18:15.087819+00:00"
+  },
+  "256003e28b6e866bdc18154b87657e8f7fc9564ff4883a1484eb552c1f686ead": {
+    "url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226019787/form8-k.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:18:15.121819+00:00"
+  },
+  "0b33e59070c58f36353279c2f3fe4d772aea960971f7ba457d109dd460c34e30": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001806904.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:18:16.881819+00:00"
+  },
+  "003e6a2c36302c5518089c89a5a1406b8836f3f1482792603620c1f405b16187": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+    "sha256": "3160aee3394a5d09435fefb15045d51264cf516a16f52996d27143382ca99bca",
+    "fetchedAt": null,
+    "sourceAgeUnverified": true,
+    "access": "legacy_cache",
+    "attempts": 0
+  },
+  "b444888147fea7332b1d2f9ebfe28139cbe978c7f82b278055d9db3183bc775b": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821424.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:18:19.349819+00:00"
+  },
+  "c59d5ddb81f5224e33ed0c3c9fbd5e2d0aabab81445b26d5fdfee46744869667": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026033208/ea0282756-20f_ucommune.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:18:19.377819+00:00"
+  },
+  "873a30b85dd4ce7260e880cfb70ff560c9b1ecec47dfa4162572b2984bb6ddaf": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001862463.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:43:28.055822+00:00"
+  },
+  "ba8cb804dafaa55d218f9952cd05429f823a65dd0911f0165a8cd0dfba741190": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1862463/000149315226048084/form424b5.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-06T14:43:28.132823+00:00"
   }
 }

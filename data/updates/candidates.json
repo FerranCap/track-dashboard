@@ -3586,5 +3586,162 @@
       ]
     },
     "reviewedOn": "2026-12-03"
+  },
+  "sec-filing-a8a5351f1c76d4419db5f7b1": {
+    "id": "sec-filing-a8a5351f1c76d4419db5f7b1",
+    "domain": "sec",
+    "symbols": [
+      "AUID"
+    ],
+    "cik": "1534154",
+    "entries": [
+      {
+        "id": "cmmdufgdo084xspybxtpmnwla",
+        "symbol": "AUID",
+        "opened": "2026-01-15T08:42:51-05:00"
+      },
+      {
+        "id": "cmmdufgdo0859spybuv30fg4k",
+        "symbol": "AUID",
+        "opened": "2026-01-15T09:08:32-05:00"
+      },
+      {
+        "id": "broker-ea8c81c37f79a73da758e373",
+        "symbol": "AUID",
+        "opened": "2026-12-03T10:04:00-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-92a6c78c8e4255f53fdb"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2026-03-31",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+      "filedOn": "2026-03-31",
+      "operations": [
+        "users. We sell our platform primarily through our direct sales team, which consists of inside sales and field sales professionals based in the United States. To power our efforts, we have built a team of subject matter experts in the identity space, and applied a regimented sales execution strategy, allowing us to win against competitors with comparable pr",
+        "e, and technical writing. Our employees are located primarily in the United States, with additional employees and sub-contractors based in Europe, India and Latin America. We intend to continue to invest in our technology to strengthen and expand our platform to stay ahead of our competition and meet the evolving needs of our current and prospective custom",
+        " risks, any of which could adversely reduce our future international sales and increase our losses . ● We are exposed to risks in operating in foreign markets, which may make operating in those markets difficult and thereby force us to curtail our business operations. 6 ● Cyber-attacks, breaches of network or information technology security, presentation attac",
+        "ur future international sales and increase our losses . ● We are exposed to risks in operating in foreign markets, which may make operating in those markets difficult and thereby force us to curtail our business operations. 6 ● Cyber-attacks, breaches of network or information technology security, presentation attacks, natural disasters, pandemics, or terroris",
+        "ut limitation) export controls and other security regulation by government agencies. As indicated in, “We are exposed to risks in operating in foreign markets”below, the imposition of sanctions on particular countries, entities or individuals would prevent us from doing business with such countries, entities or individuals. If our existing and proposed product"
+      ],
+      "security": [
+        "3 (Address of principal executive offices) Registrant’s telephone number, including area code: 516 - 274-8700 Title of each class Trading Symbol: Name of each exchange on which registered Common Stock par value $0.0001 per share AUID The Nasdaq Stock Market, LLC Securities registered pursuant to Section 12(g) of the Exchange Act: Common Stock, $.0001 par value p"
+      ],
+      "capital": [
+        " recently completed second fiscal quarter, the market value of our common stock held by non-affiliates was $ 63,478,476 which is based on the average bid and ask price of such common equity, as of the last practical business day of the registrant’s most recently completed second fiscal quarter of $5.34. Indicate the numb",
+        " most recently completed second fiscal quarter of $5.34. Indicate the number of shares outstanding of each of the registrant’s classes of common stock as of the latest practicable date. Class Outstanding at March 25, 2026 Common Stock, par value $0.0001 16,132,487 shares Documents incorporated by reference: None TABL",
+        ") Net loss Per Share - Basic and Diluted $ ( 1.38 ) $ ( 1.40 ) Weighted Average Shares Outstanding - Basic and Diluted 13,007,045 10,202,371 See notes to consolidated financial statements. F- 5 authID INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF COMPREHENSIVE LOSS For the Year Ended December 31, 2025 2024 Net los",
+        " loss available to common shareholders by the weighted average number of common shares outstanding during the period. Diluted EPS gives effect to all dilutive potential common shares outstanding during the period including stock options, using the treasury stock method, and convertible notes and stock warrants, using",
+        "ng during the period. Diluted EPS gives effect to all dilutive potential common shares outstanding during the period including stock options, using the treasury stock method, and convertible notes and stock warrants, using the if-converted method. In computing diluted EPS, the average stock price for the period is us"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "b3842e69b81bdc776a67d1e1eaeb47a267d6c97986afd68e527ca9de4ab4cb1d",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+      "sha256": "f0422da8e358ab4fb337f65d69dd5bc45fe5e0fbbaed43aa4356af8d2a5ad2f5",
+      "fetchedAt": null
+    }
+  },
+  "sec-filing-b8a87ac3fbc42809d3969551": {
+    "id": "sec-filing-b8a87ac3fbc42809d3969551",
+    "domain": "sec",
+    "symbols": [
+      "EZGO"
+    ],
+    "cik": "1806904",
+    "entries": [
+      {
+        "id": "cmovqt5kb048h112jubl0x81y",
+        "symbol": "EZGO",
+        "opened": "2026-05-06T07:40:58-04:00"
+      },
+      {
+        "id": "broker-ce8f974b8559dd95dd5d3875",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T08:30:06-05:00"
+      },
+      {
+        "id": "broker-f64e8468153fc93e2a699b21",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T08:52:25-05:00"
+      },
+      {
+        "id": "broker-3957b440500f1d50dbc24164",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T09:16:34-05:00"
+      },
+      {
+        "id": "broker-e86943e422fbebc6ec965f52",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T09:33:18-05:00"
+      },
+      {
+        "id": "broker-a77aaae1a85becb40f40243d",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T10:17:15-05:00"
+      },
+      {
+        "id": "broker-38e887403f9aecee9eb9dc1f",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:03:17-05:00"
+      },
+      {
+        "id": "broker-16b534cda05da2ff347aebee",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:26:02-05:00"
+      },
+      {
+        "id": "broker-a5bd9f2aaf513d77c8f44566",
+        "symbol": "EZGO",
+        "opened": "2026-12-02T11:28:26-05:00"
+      }
+    ],
+    "jobIds": [
+      "sec-7f80dddbba31ec94edda"
+    ],
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+    "headline": "Targeted SEC filing excerpts",
+    "publicationDate": "2025-12-30",
+    "publishedAt": null,
+    "excerpt": "",
+    "proposal": {
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+      "filedOn": "2025-12-30",
+      "operations": [
+        "re ” beginning on page 49 for certain risks related to the contractual arrangements with the VIE. 1 In addition, as EZGO conducts substantially all of its operations in China through its subsidiaries in China, it is subject to legal and operational risks associated with having substantially all of its operations in China, which risks could result in a material change in its operatio",
+        "of its operations in China through its subsidiaries in China, it is subject to legal and operational risks associated with having substantially all of its operations in China, which risks could result in a material change in its operations and/or the value of the securities EZGO is registering for sale or could significantly limit or completely hinder its ability to offer or continue to offer its securities to investors and cause the value of its securiti",
+        "stablishes a specific, accountable framework to make possible complete inspections and investigations by the PCAOB of audit firms based in mainland China and Hong Kong, as required under U.S. law. The SOP Agreement remains unpublished and is subject to further explanation and implementation. Pursuant to the fact sheet with respect to the SOP Agreement disc",
+        "n December 16, 2021, which found that the PCAOB is unable to inspect or investigate completely registered public accounting firms headquartered in mainland China or Hong Kong, a Special Administrative Region of the PRC, because of a position taken by one or more authorities in the PRC or Hong Kong. In addition, the PCAOB’s report identified the specific registe",
+        "mplete access to audit work papers and other information so that it may inspect and investigate PCAOB-registered accounting firms headquartered in China and Hong Kong. On December 15, 2022, the PCAOB announced that it was able to secure complete access to inspect and investigate PCAOB-registered public accounting firms headquartered in mainland China and Hong K"
+      ],
+      "security": [
+        "ss of Company Contact Person) Securities registered or to be registered pursuant to Section 12(b) of the Act: Title of each class Trading symbol Name of each exchange on which registered Ordinary shares, no par value EZGO Nasdaq Capital Market Securities registered or to be registered pursuant to Section 12(g) of the Act: None (Title of Class) Securities for whi",
+        "TION OF SECURITIES OTHER THAN EQUITY SECURITIES A Debt Securities. None. B Warrants and Rights. None. C Other Securities. None. D American Depositary Shares. None. 128 PART II ITEM 13. DEFAULTS, DIVIDEND ARREARAGES AND DELINQUENCIES We do not have any material defaults, dividend arrearages or delinquencies. ITEM 14. MATERIAL MODIFICATIONS TO THE RIGHTS OF SECURITY HOLDERS A"
+      ],
+      "capital": [
+        "ceed 4.99% (or, at the election of the holder, 9.99%) of the number of Ordinary Shares outstanding immediately after giving effect to the exercise, as such percentage ownership is determined in accordance with the terms of the Exchange Warrants (as amended pursuant to the Side Letter Agreements). Within three busines",
+        "s of shares beneficially owned in the table below are based on 884,745 Ordinary Shares outstanding as of December 29, 2025. The following table sets forth information with respect to the beneficial ownership of our common shares as of January 17, 2025 by: ● each of our directors and executive officers; and ● each per",
+        "share: Basic and diluted* $ ( 147.84 ) $ ( 69.88 ) $ ( 38.40 ) Weighted average shares outstanding: Basic and diluted* 45,882 104,245 226,354 * Giving retroactive effect to the 40 to 1 reverse share split on April 12, 2024 and 25 to 1 reverse share split on November 7, 2025 (Note 19). The accompanying notes are an in",
+        "ttributable to ordinary shareholders by the weighted average number of ordinary shares outstanding for the period. Diluted loss per share is calculated by dividing net loss attributable to ordinary shareholders as adjusted for the effect of dilutive ordinary equivalent shares, if any, by the weighted average number o",
+        "ny, by the weighted average number of ordinary and dilutive ordinary equivalent shares outstanding during the period. Potentially dilutive shares are excluded from the computation if their effect is antidilutive. F- 23 EZGO TECHNOLOGIES LTD. NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (In U.S. dollars except for numbe"
+      ]
+    },
+    "reasons": [
+      "review_excerpts_in_filing_context_before_classifying_or_calculating"
+    ],
+    "evidenceHash": "09238072a11e4c1cd3a359c1b7a84f87d212d1749bac8a16a434863a20a23ae5",
+    "receipt": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+      "sha256": "3160aee3394a5d09435fefb15045d51264cf516a16f52996d27143382ca99bca",
+      "fetchedAt": null
+    }
   }
 }

@@ -19,7 +19,7 @@ class SecCapitalTests(unittest.TestCase):
     def test_reviewed_coverage_preserves_pilot_and_akan(self):
         symbols = list(dict.fromkeys(t['symbol'] for t in sorted(self.dataset['trades'], key=lambda t: t['opened'], reverse=True) if t['date'] <= '2026-11-25' and t['symbol'] != 'QQQ'))
         self.assertTrue(set(symbols[:2]) <= set(self.history['issuers']))
-        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO', 'AEHL', 'WETO'})
+        self.assertEqual(set(self.history['issuers']), {'AMD', 'BENF', 'AKAN', 'PAAI', 'RETO', 'AEHL', 'WETO', 'AUID', 'AMOD', 'QXL', 'EZGO', 'OMH', 'UK'})
         akan = self.history['issuers']['AKAN']
         self.assertEqual([(x['shareClass'], x['value']) for x in akan['observations']],
                          [('Common Shares', 540841), ('Class B Special Shares', 244814)])

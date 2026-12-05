@@ -4,8 +4,8 @@
   "tradeFingerprint": "3acc5f0818029a2db45cd02475a69504557e8304394c33e9e71261163d08ea7f",
   "jobs": [
     {
-      "id": "sec-92a6c78c8e4255f53fdb",
-      "fingerprint": "92a6c78c8e4255f53fdbc97cb6f5f92c86daffbe9d5d2115a77d1fe1dc37f144",
+      "id": "sec-35ee98292d790fe7be4f",
+      "fingerprint": "35ee98292d790fe7be4fd5481a78bf59c1fea3a475f219b3eceb3f1f8090d830",
       "domain": "sec",
       "cik": "1534154",
       "issuerNames": [
@@ -32,10 +32,7 @@
         }
       ],
       "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "operating_country"
       ],
       "filingEvidence": [
         {
@@ -70,8 +67,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-fc78b13bc48e79f0baad",
-      "fingerprint": "fc78b13bc48e79f0baadc6054aa1c41bab35e4f1deb1377962c41dfeb6e8c9ff",
+      "id": "sec-eb9945631c013d3c7c57",
+      "fingerprint": "eb9945631c013d3c7c57fdbf011177c16c54eb2b663939026ea956752914e946",
       "domain": "sec",
       "cik": "797542",
       "issuerNames": [
@@ -115,8 +112,7 @@
       "missingFields": [
         "floatShares",
         "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
@@ -176,8 +172,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-7f80dddbba31ec94edda",
-      "fingerprint": "7f80dddbba31ec94edda116e5e6eacac02a2b7790b4a06194386aca1b40fd118",
+      "id": "sec-7730785d38258a9e432c",
+      "fingerprint": "7730785d38258a9e432c27f1846be8b77350cffa44d3051903ea2228834f7c27",
       "domain": "sec",
       "cik": "1806904",
       "issuerNames": [
@@ -235,8 +231,7 @@
       ],
       "missingFields": [
         "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
@@ -306,8 +301,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-6b74444b6f5c81e7c8ff",
-      "fingerprint": "6b74444b6f5c81e7c8ff8624b4c388ba5d4d8a0308c9e3fbb9d8df2c9fd74791",
+      "id": "sec-2f36648ceab87cb68b14",
+      "fingerprint": "2f36648ceab87cb68b14afd2b5cdb3fdaa22f1d13dae3c90248fd133ae22fbd5",
       "domain": "sec",
       "cik": "1862463",
       "issuerNames": [
@@ -326,8 +321,7 @@
       "missingFields": [
         "floatShares",
         "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
@@ -362,8 +356,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-25ad60491d9e0aedfa3a",
-      "fingerprint": "25ad60491d9e0aedfa3a9811b74c95825849b5747e77327abf0831f5e717e221",
+      "id": "sec-cd0215991ab5b994667c",
+      "fingerprint": "cd0215991ab5b994667c52a90d6f149ea14aa60bf90399c59ca2602433c70fa1",
       "domain": "sec",
       "cik": "1821424",
       "issuerNames": [
@@ -382,8 +376,7 @@
       "missingFields": [
         "floatShares",
         "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "publicFloatValue"
       ],
       "filingEvidence": [
         {
@@ -418,8 +411,8 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-6710e33942dfc96c2af6",
-      "fingerprint": "6710e33942dfc96c2af64c30b930d1805ea4f9e57b941da3a8ee85657f53fa44",
+      "id": "sec-598e9aa82dd8328ed26a",
+      "fingerprint": "598e9aa82dd8328ed26a77f53cbf295a8c53a672d1854016b188f6eaafb9c885",
       "domain": "sec",
       "cik": "1944902",
       "issuerNames": [
@@ -481,10 +474,7 @@
         }
       ],
       "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
+        "operating_country"
       ],
       "filingEvidence": [
         {
