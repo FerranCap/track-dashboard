@@ -54,8 +54,7 @@ function buildWatchlistSimilarityIndex(source, issuers = new Map(), contexts = n
       return { trade, profile, country: watchlistSearchCountry(profile.incorporation_country),
         day: watchlistSearchDay(trade.opened), issuer: sameIssuer ? issuer : null,
         float: sameIssuer ? item.float : null,
-        marketCap: sameIssuer && validEstimate ? item.marketCap : null,
-        partialMarketCap: sameIssuer && validEstimate ? item.partialMarketCap : null };
+        marketCap: sameIssuer && validEstimate ? item.marketCap : null };
     });
   }
   const records = [];
@@ -72,8 +71,7 @@ function buildWatchlistSimilarityIndex(source, issuers = new Map(), contexts = n
       && context.marketCapEstimate?.price === trade.entryPrice ? context.marketCapEstimate : null;
     const marketCap = estimate?.scope === 'issuer_common_equity' && Number.isFinite(estimate.value) && estimate.value > 0 ? estimate : null;
     records.push({ trade, profile, country: watchlistSearchCountry(profile.incorporation_country),
-      day: watchlistSearchDay(trade.opened), issuer: sameIssuer ? issuer : null, float, marketCap,
-      partialMarketCap: estimate?.scope === 'quoted_class' ? estimate : null });
+      day: watchlistSearchDay(trade.opened), issuer: sameIssuer ? issuer : null, float, marketCap });
   }
   return records;
 }
@@ -137,14 +135,14 @@ function watchlistSimilarStats(trades) {
 }
 
 function watchlistSimilarReference(record) {
-  const { trade, issuer, float, marketCap, partialMarketCap } = record;
+  const { trade, issuer, float, marketCap } = record;
   const source = item => {
     const filing = issuer?.filings?.[item?.filingId];
     return filing ? `${secCapitalDate(item.asOf)} · presentado ${secCapitalDate(filing.filedOn)} · ${secCapitalLink(filing)}` : 'Sin fuente comparable';
   };
-  const estimate = marketCap || partialMarketCap;
+  const estimate = marketCap;
   const shareObservation = issuer?.observations.find(item => item.id === estimate?.sharesObservationId);
-  return `<li><strong>${esc(record.day?.split('-').reverse().join('/') || trade.date)} · ${esc(trade.opened.slice(11, 19))} NY · ${trade.side === 'BUY' ? 'Long' : 'Short'}</strong><p>Float: ${float ? `${esc(secCapitalAmount(float.value, 'shares'))} · ${float.basis === 'estimated' ? 'Estimado' : 'Declarado'}<br>${source(float)}` : 'Sin dato comparable disponible antes de entrar'}.</p><p>${partialMarketCap ? 'Valor estimado de la clase cotizada (excluye otras clases; no se usa como Mk total)' : 'Capitalización estimada a la entrada'}: ${estimate ? `${esc(secCapitalAmount(estimate.value, 'USD'))}<br>Acciones: ${source(shareObservation)} · antigüedad ${estimate.shareCountAgeDays} días` : 'Sin dato comparable'}.</p></li>`;
+  return `<li><strong>${esc(record.day?.split('-').reverse().join('/') || trade.date)} · ${esc(trade.opened.slice(11, 19))} NY · ${trade.side === 'BUY' ? 'Long' : 'Short'}</strong><p>Float: ${float ? `${esc(secCapitalAmount(float.value, 'shares'))} · ${float.basis === 'estimated' ? 'Estimado' : 'Declarado'}<br>${source(float)}` : 'Sin dato comparable disponible antes de entrar'}.</p><p>Capitalización estimada a la entrada: ${estimate ? `${esc(secCapitalAmount(estimate.value, 'USD'))}<br>Acciones: ${source(shareObservation)} · antigüedad ${estimate.shareCountAgeDays} días` : 'Sin dato comparable'}.</p></li>`;
 }
 
 function watchlistSimilarNews(group) {

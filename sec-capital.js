@@ -64,10 +64,8 @@ function issuerSecCapitalCell(profile, rows) {
   }).join('');
   const latest = rows.filter(trade => trade.symbol === profile.symbol).sort((a, b) => b.opened.localeCompare(a.opened))[0];
   const context = latest && secCapitalTrades.get(latest.id);
-  const estimate = context?.marketCapEstimate;
-  const estimateLabel = estimate?.scope === 'quoted_class'
-    ? `Valor estimado de ${esc(estimate.shareClass)} a la entrada (excluye otras clases)`
-    : 'Capitalización estimada a la entrada';
+  const estimate = context?.marketCapEstimate?.scope === 'issuer_common_equity' ? context.marketCapEstimate : null;
+  const estimateLabel = 'Capitalización estimada a la entrada';
   const reference = latest ? `<div class="sec-capital-reference"><strong>Última entrada en los filtros: ${esc(latest.opened.slice(0, 10).split('-').reverse().join('/'))} · ${esc(latest.opened.slice(11, 19))} NY</strong>${estimate
     ? `<p>${estimateLabel}: <strong>${esc(secCapitalAmount(estimate.value, 'USD'))}</strong></p><p>${esc(secCapitalAmount(estimate.shares, 'shares'))} del ${secCapitalDate(estimate.sharesAsOf)} × precio medio de entrada ${esc(secCapitalAmount(estimate.price, 'USD'))}. Antigüedad: ${estimate.shareCountAgeDays} días.</p><p class="warning">Estimación con el último recuento revisado publicado antes de entrar. Los cambios de acciones entre ambas fechas no están completamente conciliados.</p>`
     : `<p>${issuer.securityType === 'ETF' ? 'Capitalización empresarial y float: no asignados a un ETF. Consulta participaciones y patrimonio en el historial; no se han conciliado las creaciones y reembolsos hasta la entrada.' : 'Sin estimación de capitalización disponible para esta entrada.'}</p>`}</div>` : '';

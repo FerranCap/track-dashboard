@@ -238,8 +238,7 @@ def artifacts(root, cached_manifest=None):
             if estimate and estimate.get('price') != t.get('entryPrice'): estimate = None
             if not same: estimate = None
             ticker_similarity.append({'tradeId': t['id'], 'symbol': symbol, 'opened': t['opened'], 'float': float_item,
-                                      'marketCap': estimate if estimate and estimate.get('scope') == 'issuer_common_equity' else None,
-                                      'partialMarketCap': estimate if estimate and estimate.get('scope') == 'quoted_class' else None})
+                                      'marketCap': estimate if estimate and estimate.get('scope') == 'issuer_common_equity' else None})
         similarity.extend(ticker_similarity)
         r_trades = [{**trade, '_classificationPnl': trade['pnl'], 'pnl': trade_rows[trade['id']]['pnlR']} for trade in subset if trade_rows[trade['id']]['pnlR'] is not None]
         generated[ticker_name] = {'schemaVersion': 1, 'tradeSignature': ticker_signatures[symbol], 'symbol': symbol, 'profile': profile,

@@ -15,7 +15,7 @@ CAPITAL_FIELDS = {
     'sharesOutstanding': 'sharesOutstanding', 'floatShares': 'floatShares',
     'publicFloatValue': 'publicFloatValue', 'marketCap': 'marketCap',
 }
-FIELDS = [*PROFILE_FIELDS, *CAPITAL_FIELDS, 'quotedClassValue', 'capitalEvents', 'news', 'prices1m']
+FIELDS = [*PROFILE_FIELDS, *CAPITAL_FIELDS, 'capitalEvents', 'news', 'prices1m']
 UNKNOWN = {'', 'unknown', 'unverified', 'n/a', 'n/d', 'sin confirmar', 'sin clasificar', '—', '-'}
 
 
@@ -96,7 +96,7 @@ def build_inventory(dataset, capital, news, prices):
         issuer = capital.get('issuers', {}).get(trade['symbol'], {})
         if str(issuer.get('cik')).lstrip('0') != str(profiles.get(trade['symbol'], {}).get('cik')).lstrip('0'):
             continue
-        key = {'issuer_common_equity': 'marketCap', 'quoted_class': 'quotedClassValue'}.get(estimate.get('scope'))
+        key = {'issuer_common_equity': 'marketCap'}.get(estimate.get('scope'))
         if key:
             present[key].add(trade['symbol'])
     for context in news.get('trades', []):

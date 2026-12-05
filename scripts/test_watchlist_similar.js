@@ -93,7 +93,7 @@ assert.equal(run('findWatchlistSimilar({ticker:"WATCH"}, numericSearch, syntheti
 
 // Partial class values must not be compared with total issuer market cap.
 assert.equal(run('index.filter(r => r.trade.symbol === "BENF").every(r => r.marketCap === null)'), true);
-assert.equal(run('index.some(r => r.trade.symbol === "BENF" && r.partialMarketCap)'), true);
+assert.equal(run('index.some(r => r.trade.symbol === "BENF" && r.marketCap === null)'), true);
 assert.equal(run('index.some(r => r.trade.symbol === "AMD" && r.marketCap)'), true);
 
 // Shared percentage settings are applied independently to each ticker's values.

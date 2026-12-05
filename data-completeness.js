@@ -12,7 +12,6 @@ const dataCompletenessFields = [
   ['floatShares', 'Float · acciones', 'Al menos un float en acciones, declarado o estimado, con fuente SEC.'],
   ['publicFloatValue', 'Public float · valor en USD', 'Valor monetario declarado del capital en manos de no afiliados.'],
   ['marketCap', 'Capitalización total', 'Al menos una capitalización total declarada o estimada. Excluye valores limitados a una clase.'],
-  ['quotedClassValue', 'Valor de la clase cotizada', 'Existe una estimación de valor limitada a la clase cotizada, separada de la capitalización total.'],
   ['capitalEvents', 'Eventos de capital y dilución', 'Existe al menos un evento documentado: emisión, split, warrants u otra dilución potencial.'],
   ['news', 'Noticias', 'Al menos una entrada con contexto investigado o una noticia curada vinculada. Una revisión sin noticias encontradas también cuenta como dato.'],
   ['prices1m', 'Histórico de precios · 1 minuto', 'Existe al menos una sesión con velas de un minuto en el proyecto.'],

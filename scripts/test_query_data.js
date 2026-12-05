@@ -20,7 +20,7 @@ const run = code => vm.runInContext(code, context);
 run('dataset = source; sessionRiskHistory = risk; updateSecCapital(capital, source);');
 run('globalThis.originalRecords = buildWatchlistSimilarityIndex(source, secCapitalIssuers, secCapitalTrades);');
 run('updateQueryIndexes(indexes, source, risk); globalThis.preparedRecords = buildWatchlistSimilarityIndex(source, secCapitalIssuers, secCapitalTrades);');
-const normalized = rows => JSON.parse(JSON.stringify(rows.map(row => ({ id: row.trade.id, country: row.country, day: row.day, float: row.float, marketCap: row.marketCap, partialMarketCap: row.partialMarketCap }))));
+const normalized = rows => JSON.parse(JSON.stringify(rows.map(row => ({ id: row.trade.id, country: row.country, day: row.day, float: row.float, marketCap: row.marketCap }))));
 const prepared = normalized(context.preparedRecords), original = normalized(context.originalRecords);
 for (let i = 0; i < original.length; i++) assert.deepEqual(prepared[i], original[i], `Prepared similarity differs for ${original[i].id}`);
 run('globalThis.preparedR = displayPnlRows(source.trades, "r", risk); queryTradeIndex = null; globalThis.originalR = displayPnlRows(source.trades, "r", risk);');

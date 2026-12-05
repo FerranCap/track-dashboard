@@ -20,7 +20,7 @@ assert.match(amd, /28 días/);
 assert.match(amd, /2026-11-25|25\/11\/2026/);
 assert.match(amd, /target="_blank" rel="noopener noreferrer"/);
 const benf = run('issuerSecCapitalCell(dataset.tickerProfiles.BENF, dataset.trades)');
-assert.match(benf, /Valor estimado de Class A/);
+assert.doesNotMatch(benf, /Valor estimado de Class A/);
 assert.match(benf, /Class B/);
 assert.match(benf, /reverse-split/);
 assert.match(run('issuerSecCapitalCell(dataset.tickerProfiles.QQQ, dataset.trades)'), /Sin revisar/);
