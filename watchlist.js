@@ -71,6 +71,16 @@ function initializeWatchlist() {
   let activeWebLink = null;
   let entries = [];
   let storageReadable = true;
+  const localService = location.hostname === '127.0.0.1' && location.port === '8765';
+
+  function localWatchlistRequest(method, payload) {
+    const request = new XMLHttpRequest();
+    request.open(method, '/api/watchlist', false);
+    if (payload) request.setRequestHeader('Content-Type', 'application/json');
+    request.send(payload ? JSON.stringify(payload) : null);
+    if (request.status !== 200) throw new Error('Watchlist service unavailable');
+    return JSON.parse(request.responseText);
+  }
 
   function getSimilarityRecords() {
     if (similaritySource !== dataset) {
@@ -151,11 +161,13 @@ function initializeWatchlist() {
     header.append(handle);
   });
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    const local = localService ? localWatchlistRequest('GET').entries : null;
+    const saved = local ?? JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (!Array.isArray(saved) || saved.some(entry => !entry || typeof entry.ticker !== 'string' || !entry.ticker.trim())) {
       throw new Error('Invalid watchlist data');
     }
     entries = saved;
+    if (localService && local === null) localWatchlistRequest('POST', { entries });
   } catch {
     storageReadable = false;
     status.textContent = 'No se pudo leer la lista guardada. Recarga antes de editarla.';
@@ -163,7 +175,8 @@ function initializeWatchlist() {
 
   function save() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(entries));
+      if (localService) localWatchlistRequest('POST', { entries });
+      else localStorage.setItem(storageKey, JSON.stringify(entries));
       status.textContent = '';
     } catch {
       status.textContent = 'No se pudo guardar. Mantén esta pestaña abierta para conservar los cambios.';
@@ -394,7 +407,207 @@ function initializeWatchlist() {
           openWebPanel(link, linksRow, entry.ticker);
         });
       }
-      linksCell.append(dilutionLink, document.createTextNode(' '), finvizLink, document.createTextNode(' '), yahooLink, document.createTextNode(' '), quantLink);
+      const linksBar = document.createElement('div');
+      linksBar.className = 'watchlist-links-bar';
+      linksBar.append(dilutionLink, finvizLink, yahooLink, quantLink);
+      const captureButton = document.createElement('button');
+      captureButton.type = 'button';
+      captureButton.className = 'watchlist-capture-action';
+      captureButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+      captureButton.setAttribute('aria-label', `Capturar pantalla para ${entry.ticker}`);
+      captureButton.disabled = !localService || !storageReadable;
+      captureButton.title = localService ? 'Capturar la pantalla principal' : 'Disponible en la aplicación local';
+      const showCapture = document.createElement('button');
+      showCapture.type = 'button';
+      showCapture.className = 'watchlist-capture-action';
+      showCapture.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      showCapture.setAttribute('aria-label', `Ver última captura de ${entry.ticker}`);
+      showCapture.title = 'Ver última captura';
+      showCapture.disabled = true;
+      const deleteCapture = document.createElement('button');
+      deleteCapture.type = 'button';
+      deleteCapture.className = 'watchlist-capture-action watchlist-capture-delete';
+      deleteCapture.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>';
+      deleteCapture.setAttribute('aria-label', `Borrar última captura de ${entry.ticker}`);
+      deleteCapture.title = 'Borrar última captura';
+      deleteCapture.disabled = true;
+      const captureProgress = document.createElement('span');
+      captureProgress.className = 'watchlist-capture-progress';
+      captureProgress.hidden = true;
+      captureProgress.setAttribute('role', 'progressbar');
+      captureProgress.setAttribute('aria-label', `Procesando captura de ${entry.ticker}`);
+      captureProgress.setAttribute('aria-valuemin', '0');
+      captureProgress.setAttribute('aria-valuemax', '100');
+      const progressFill = document.createElement('span');
+      progressFill.className = 'watchlist-capture-progress-fill';
+      captureProgress.append(progressFill);
+      let progressHideTimer = null;
+      const progressPhases = { capture: 'Capturando pantalla', ticker: 'Leyendo ticker', chart: 'Interpretando gráfico', done: 'Captura procesada', pending: 'Gráfico pendiente', error: 'Error al capturar' };
+      const updateCaptureProgress = (value, phase) => {
+        progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, value / 100))})`;
+        captureProgress.setAttribute('aria-valuenow', String(value));
+        captureProgress.setAttribute('aria-valuetext', progressPhases[phase] || 'Preparando captura');
+        captureProgress.title = progressPhases[phase] || 'Preparando captura';
+      };
+      const setCaptureAvailable = (available, tickerStatus, detectedTicker) => {
+        showCapture.disabled = !available;
+        deleteCapture.disabled = !available;
+        captureButton.classList.toggle('has-capture', available);
+        const mismatch = available && tickerStatus === 'mismatch';
+        const unverified = available && tickerStatus !== 'match' && !mismatch;
+        for (const button of [captureButton, showCapture]) {
+          button.classList.toggle('ticker-mismatch', mismatch);
+          button.classList.toggle('ticker-unverified', unverified);
+        }
+        const detail = mismatch ? `Ticker detectado: ${detectedTicker}; esperado: ${entry.ticker}`
+          : unverified ? 'Ticker de la captura sin verificar' : available ? 'Ticker leído coincide con la entrada' : 'Sin captura guardada';
+        captureButton.title = `Capturar pantalla · ${detail}`;
+        showCapture.title = `Ver última captura · ${detail}`;
+      };
+      if (localService) fetch(`/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&status=1`)
+        .then(response => { if (!response.ok) throw new Error('Status unavailable'); return response.json(); })
+        .then(result => setCaptureAvailable(result.available === true, result.tickerStatus, result.detectedTicker))
+        .catch(() => { status.textContent = `No se pudo comprobar la captura de ${entry.ticker}.`; });
+      const capturePanel = document.createElement('div');
+      capturePanel.hidden = true;
+      const captureImage = document.createElement('img');
+      captureImage.alt = `Última captura guardada para ${entry.ticker}`;
+      captureImage.style.maxWidth = '100%';
+      captureImage.style.height = 'auto';
+      const captureInfo = document.createElement('p');
+      captureImage.addEventListener('error', () => { captureInfo.textContent = 'No hay ninguna captura disponible para este ticker.'; });
+      const generatedChart = document.createElement('canvas');
+      generatedChart.width = 1200;
+      generatedChart.height = 360;
+      generatedChart.style.maxWidth = '100%';
+      generatedChart.setAttribute('aria-label', `Gráfico estimado de un minuto para ${entry.ticker}`);
+      const generatedInfo = document.createElement('p');
+      capturePanel.append(captureInfo, captureImage, generatedInfo, generatedChart);
+      const drawEstimatedBars = (bars, calibration) => {
+        const calibratedLayout = Number.isFinite(calibration?.width) && Number.isFinite(calibration?.height)
+          && calibration.width >= 200 && calibration.width <= 10000 && calibration.height >= 200 && calibration.height <= 10000
+          && Number.isFinite(calibration?.priceTopY) && Number.isFinite(calibration?.priceBottomY)
+          && Number.isFinite(calibration?.volumeTopY) && Number.isFinite(calibration?.volumeBottomY)
+          && calibration.priceTopY < calibration.priceBottomY && calibration.priceBottomY < calibration.volumeTopY
+          && calibration.volumeTopY < calibration.volumeBottomY && calibration.volumeBottomY < calibration.height;
+        generatedChart.width = calibratedLayout ? calibration.width : 1200;
+        generatedChart.height = calibratedLayout ? calibration.height : 360;
+        const ctx = generatedChart.getContext('2d');
+        const width = generatedChart.width, height = generatedChart.height;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#0d1421'; ctx.fillRect(0, 0, width, height);
+        const values = bars.flatMap(bar => [Number(bar.high), Number(bar.low)]).filter(Number.isFinite);
+        const calibratedPrices = Number.isFinite(calibration?.priceTop) && Number.isFinite(calibration?.priceBottom) && calibration.priceTop > calibration.priceBottom;
+        const high = calibratedPrices ? calibration.priceTop : Math.max(...values);
+        const low = calibratedPrices ? calibration.priceBottom : Math.min(...values);
+        const span = high - low || 1;
+        const volume = Number.isFinite(calibration?.volumeTop) && calibration.volumeTop > 0
+          ? calibration.volumeTop : Math.max(1, ...bars.map(bar => Number(bar.volume) || 0));
+        const left = calibratedLayout ? 0 : 58, right = calibratedLayout ? width - 53 : width - 12;
+        const top = calibratedLayout ? calibration.priceTopY : 18, bottom = calibratedLayout ? calibration.priceBottomY : 250;
+        const volTop = calibratedLayout ? calibration.volumeTopY : 267, volBottom = calibratedLayout ? calibration.volumeBottomY : 332;
+        const minute = value => { const [hour, part] = value.split(':').map(Number); return hour * 60 + part; };
+        const calibratedTime = Number.isFinite(calibration?.firstX) && Number.isFinite(calibration?.firstMinute)
+          && Number.isFinite(calibration?.pixelsPerMinute) && calibration.pixelsPerMinute > 0
+          && Number.isFinite(calibration?.width);
+        const firstMinute = calibratedTime ? calibration.firstMinute - calibration.firstX / calibration.pixelsPerMinute : minute(bars[0].time);
+        const minuteCount = calibratedTime ? (calibration.width - 53) / calibration.pixelsPerMinute
+          : Math.max(1, minute(bars[bars.length - 1].time) - firstMinute + 1);
+        const x = index => left + (minute(bars[index].time) - firstMinute + (calibratedTime ? 0 : .5)) * (right - left) / minuteCount;
+        const y = price => bottom - (price - low) / span * (bottom - top);
+        bars.forEach((bar, index) => {
+          const open = Number(bar.open), close = Number(bar.close);
+          const color = close >= open ? '#29d17e' : '#f05b62';
+          ctx.strokeStyle = color; ctx.fillStyle = color;
+          ctx.beginPath(); ctx.moveTo(x(index), y(Number(bar.high))); ctx.lineTo(x(index), y(Number(bar.low))); ctx.stroke();
+          const candleWidth = Math.max(1, Math.min(7, (right - left) / minuteCount * .65));
+          ctx.fillRect(x(index) - candleWidth / 2, Math.min(y(open), y(close)), candleWidth, Math.max(1, Math.abs(y(open) - y(close))));
+          if (bar.volume !== null) ctx.fillRect(x(index) - candleWidth / 2, volBottom - Number(bar.volume) / volume * (volBottom - volTop), candleWidth, Number(bar.volume) / volume * (volBottom - volTop));
+        });
+      };
+      const displayCapture = () => {
+        capturePanel.hidden = false;
+        captureInfo.textContent = '';
+        captureImage.src = `/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&v=${Date.now()}`;
+        generatedChart.hidden = true;
+        generatedInfo.textContent = 'Preparando gráfico estimado…';
+        fetch(`/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&bars=1`).then(response => {
+          if (!response.ok) throw new Error('Chart unavailable');
+          return response.json();
+        }).then(result => {
+          if (!Array.isArray(result.bars) || !result.bars.length) throw new Error('Chart pending');
+          drawEstimatedBars(result.bars, result.calibration);
+          generatedChart.hidden = false;
+          generatedInfo.textContent = '';
+        }).catch(() => { generatedInfo.textContent = 'Gráfico pendiente: no se pudo verificar el ticker o interpretar los ejes.'; });
+      };
+      showCapture.addEventListener('click', () => {
+        if (!capturePanel.hidden) capturePanel.hidden = true;
+        else displayCapture();
+      });
+      captureButton.addEventListener('click', async () => {
+        captureButton.disabled = true;
+        clearTimeout(progressHideTimer);
+        captureProgress.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!captureProgress.hidden) captureProgress.classList.add('is-visible');
+        }));
+        updateCaptureProgress(0, 'start');
+        let polling = true;
+        const pollProgress = async () => {
+          if (!polling) return;
+          try {
+            const response = await fetch(`/api/watchlist-capture-progress?ticker=${encodeURIComponent(entry.ticker)}`);
+            if (response.ok && polling) {
+              const state = await response.json();
+              if (polling && state.phase !== 'idle') updateCaptureProgress(state.value, state.phase);
+            }
+          } catch {}
+          if (polling) setTimeout(pollProgress, 300);
+        };
+        setTimeout(pollProgress, 300);
+        try {
+          const response = await fetch('/api/watchlist-capture', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ticker: entry.ticker })
+          });
+          if (!response.ok) throw new Error('Capture failed');
+          const result = await response.json();
+          updateCaptureProgress(100, result.barsStatus === 'ready' ? 'done' : 'pending');
+          setCaptureAvailable(true, result.tickerStatus, result.detectedTicker);
+          capturePanel.hidden = true;
+          captureImage.removeAttribute('src');
+        } catch {
+          updateCaptureProgress(100, 'error');
+          status.textContent = `No se pudo capturar la pantalla para ${entry.ticker}.`;
+        } finally {
+          polling = false;
+          captureButton.disabled = false;
+          progressHideTimer = setTimeout(() => {
+            captureProgress.classList.remove('is-visible');
+            progressHideTimer = setTimeout(() => { captureProgress.hidden = true; }, 220);
+          }, 800);
+        }
+      });
+      deleteCapture.addEventListener('click', async () => {
+        deleteCapture.disabled = true;
+        try {
+          const response = await fetch('/api/watchlist-capture', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ticker: entry.ticker, action: 'delete' })
+          });
+          if (!response.ok) throw new Error('Delete failed');
+          const result = await response.json();
+          setCaptureAvailable(result.available, result.tickerStatus, result.detectedTicker);
+          capturePanel.hidden = true;
+          captureImage.removeAttribute('src');
+        } catch {
+          deleteCapture.disabled = false;
+          status.textContent = `No se pudo borrar la captura de ${entry.ticker}.`;
+        }
+      });
+      linksBar.append(captureButton, showCapture, deleteCapture, captureProgress);
+      linksCell.append(linksBar, capturePanel);
       linksRow.append(tickerSpacer, linksCell);
       body.append(linksRow);
       const similar = previousSimilarityPanels.get(entry.ticker) || createWatchlistSimilarPanel(entry, {

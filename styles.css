@@ -410,6 +410,26 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-web-hint{padding:0 12px 8px;font-size:10px;color:#91a4be}
 .watchlist-web-frame{display:block;width:100%;min-width:0;height:calc(100dvh - 100px);min-height:450px;border:0;background:#fff}
 .watchlist-link[aria-expanded=true]{background:#284168;border-color:#8bbaff;color:#fff}
+.watchlist-links-bar{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.watchlist-capture-action{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:24px;padding:4px;border:1px solid #477d70;border-radius:5px;background:#193b36;color:#a6e4cc;cursor:pointer}
+.watchlist-capture-action:hover:not(:disabled){background:#28564b;color:#fff}
+.watchlist-capture-action:focus-visible{outline:2px solid #a6e4cc;outline-offset:2px}
+.watchlist-capture-action:disabled{background:#252b34;border-color:#424b57;color:#68717c;opacity:.65;cursor:not-allowed}
+.watchlist-capture-action.has-capture{box-shadow:inset 0 -3px #68d69d}
+.watchlist-capture-delete:not(:disabled){background:#432b30;border-color:#86535c;color:#f0b5b9}
+.watchlist-capture-delete:hover:not(:disabled){background:#693a42;border-color:#ba707b;color:#fff}
+.watchlist-capture-delete:focus-visible{outline-color:#f0b5b9}
+.watchlist-capture-action.ticker-mismatch:not(:disabled){background:#4b3b19;border-color:#c49a42;color:#ffe29a}
+.watchlist-capture-action.ticker-mismatch:hover:not(:disabled){background:#695323;color:#fff4ce}
+.watchlist-capture-action.ticker-mismatch:focus-visible{outline-color:#ffe29a}
+.watchlist-capture-action.ticker-mismatch.has-capture{box-shadow:inset 0 -3px #e6b958}
+.watchlist-capture-action.ticker-unverified.has-capture{box-shadow:inset 0 -3px #98a5b4}
+.watchlist-capture-action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.watchlist-capture-progress{display:inline-flex;width:88px;height:6px;margin-left:6px;overflow:hidden;border-radius:4px;background:#303e50;opacity:0;transform:scaleX(0);transform-origin:left center;transition:transform .2s ease-out,opacity .2s ease-out}
+.watchlist-capture-progress[hidden]{display:none}
+.watchlist-capture-progress.is-visible{opacity:1;transform:scaleX(1)}
+.watchlist-capture-progress-fill{display:block;width:100%;height:100%;background:#68d69d;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){.watchlist-capture-progress,.watchlist-capture-progress-fill{transition:none}}
 .watchlist-active.watchlist-web-open{overflow-y:auto}
 
 .watchlist-table .watchlist-entry>th{text-align:center}

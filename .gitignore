@@ -6,5 +6,6 @@ data/updates/**/*.tmp
 .cache/desktop-profile/
 .cache/native-profile/
 .cache/native-profile-migrating/
+.cache/watchlist/
 desktop-app/
 Track Dashboard.lnk
