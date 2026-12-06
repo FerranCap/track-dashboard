@@ -1,5 +1,101 @@
 'use strict';
 
+function studyVerticalTransform(originalLow, originalHigh, low, high, top, bottom) {
+  const scale = (originalHigh - originalLow) / (high - low);
+  const offset = top + (high - originalHigh) * (bottom - top) / (high - low) - scale * top;
+  return { scale, offset };
+}
+
+function enableStudyNavigation(container, first, last, left, right, top, bottom, points) {
+  const svg = container.querySelector('.watchlist-study-svg');
+  if (!svg || last <= first || typeof SpikeReviewCalendar === 'undefined') return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const clip = document.createElementNS(ns, 'clipPath');
+  const clipId = `study-clip-${Math.random().toString(36).slice(2)}`;
+  clip.id = clipId;
+  const rect = document.createElementNS(ns, 'rect');
+  for (const [key, value] of Object.entries({ x: left, y: top, width: right - left, height: bottom - top })) rect.setAttribute(key, value);
+  clip.append(rect);
+  const defs = document.createElementNS(ns, 'defs');
+  defs.append(clip);
+  svg.prepend(defs);
+  const wrapper = document.createElementNS(ns, 'g');
+  wrapper.setAttribute('clip-path', `url(#${clipId})`);
+  const content = document.createElementNS(ns, 'g');
+  wrapper.append(content);
+  const children = [...svg.children];
+  const background = children.find(node => node.tagName.toLowerCase() === 'rect');
+  for (const node of children) {
+    const tag = node.tagName.toLowerCase();
+    if (node === defs || node === background || tag === 'text' || (tag === 'line' && node.getAttribute('y1') === node.getAttribute('y2'))) continue;
+    content.append(node);
+  }
+  svg.append(wrapper);
+  const ticks = [...svg.querySelectorAll('text')].filter(node => Number(node.getAttribute('y')) === 282);
+  const yTicks = [...svg.querySelectorAll('text')].filter(node => Number(node.getAttribute('x')) === 5);
+  let axis;
+  try { axis = JSON.parse(svg.dataset.axis); } catch { return; }
+  const originalLow = axis.yMin, originalHigh = axis.yMax;
+  content.querySelectorAll('path, polyline, line, circle').forEach(node => node.setAttribute('vector-effect', 'non-scaling-stroke'));
+  let start = 0, end = 1000, drag = null;
+  const render = () => {
+    const scale = 1000 / (end - start);
+    const firstVisible = first + (last - first) * start / 1000;
+    const lastVisible = first + (last - first) * end / 1000;
+    const visible = points.filter(point => point.minute >= firstVisible && point.minute <= lastVisible);
+    let low = originalLow, high = originalHigh;
+    if (visible.length && (start !== 0 || end !== 1000)) {
+      const bounds = visible.reduce(([min, max], point) => [Math.min(min, point.min), Math.max(max, point.max)], [Infinity, -Infinity]);
+      const padding = Math.max((bounds[1] - bounds[0]) * .08, .1);
+      low = bounds[0] - padding; high = bounds[1] + padding;
+    }
+    const { scale: yScale, offset: yOffset } = studyVerticalTransform(originalLow, originalHigh, low, high, top, bottom);
+    content.setAttribute('transform', `translate(${left - scale * (left + (right - left) * start / 1000)} ${yOffset}) scale(${scale} ${yScale})`);
+    ticks.forEach((tick, index) => {
+      const minute = Math.round(first + (last - first) * (start + (end - start) * index / Math.max(1, ticks.length - 1)) / 1000);
+      tick.textContent = `${String(Math.floor(minute / 60) % 24).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+    });
+    yTicks.forEach(tick => {
+      const y = Number(tick.getAttribute('y')) - 3;
+      const value = high - (y - top) / (bottom - top) * (high - low);
+      tick.textContent = `${value.toFixed(2)} %`;
+    });
+    svg.dataset.axis = JSON.stringify({ ...axis, xMin: firstVisible, xMax: lastVisible, yMin: low, yMax: high });
+  };
+  const position = event => {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return null;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    return { x: point.matrixTransform(matrix.inverse()).x, width: (right - left) * Math.hypot(matrix.a, matrix.b) };
+  };
+  svg.addEventListener('wheel', event => {
+    const point = position(event);
+    if (!point || point.x < left || point.x > right || !event.deltaY) return;
+    const range = SpikeReviewCalendar.zoomRange(start, end, (point.x - left) / (right - left), event.deltaY, 1000 * 2 / (last - first));
+    if (!range) return;
+    event.preventDefault();
+    [start, end] = range;
+    render();
+  }, { passive: false });
+  svg.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || event.pointerType !== 'mouse') return;
+    const point = position(event);
+    if (!point || point.x < left || point.x > right) return;
+    drag = { id: event.pointerId, x: event.clientX, width: point.width, start, end };
+    svg.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  svg.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const range = SpikeReviewCalendar.panRange(drag.start, drag.end, event.clientX - drag.x, drag.width);
+    if (range) { [start, end] = range; render(); }
+  });
+  const stop = event => { if (drag?.id === event.pointerId) drag = null; };
+  svg.addEventListener('pointerup', stop);
+  svg.addEventListener('pointercancel', stop);
+}
+
 function movementsChart(study) {
   const sessions = (study.movements || []).map(session => ({...session, points: session.points.map(([minute, value]) => [minute, Number(value)]).filter(([minute, value]) => Number.isInteger(minute) && Number.isFinite(value))})).filter(session => session.points.length);
   const points = sessions.flatMap(session => session.points);
@@ -100,6 +196,14 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
       container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)} · Huecos interiores interpolados (estimaciones)</p>${movementsChart(study)}`;
     } else {
       container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
+    }
+    const points = kind === 'movements'
+      ? (study.movements || []).flatMap(session => session.points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value)})))
+      : study.minutes.filter(row => row.count > 0).map(row => ({minute: row.minute, min: Number(row[kind]), max: Number(row[kind])}));
+    const validPoints = points.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.min) && Number.isFinite(point.max));
+    if (validPoints.length) {
+      const bounds = validPoints.reduce(([min, max], point) => [Math.min(min, point.minute), Math.max(max, point.minute)], [Infinity, -Infinity]);
+      enableStudyNavigation(container, bounds[0], bounds[1], 70, 980, 18, 265, validPoints);
     }
     finishLoading.progress?.(1);
   } catch (error) {

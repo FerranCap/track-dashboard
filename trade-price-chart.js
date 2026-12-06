@@ -516,7 +516,8 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     const available = bars.filter(bar => minutes.has(bar.time)).length;
     const fallback = sourceId !== preferredSource ? `Fuente elegida no disponible; se usa ${source.label} · ${source.dataset}.` : '';
     const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
-    status.textContent = [percentNote, fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
+    status.textContent = [incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
+    host.title = [percentNote, fallback].filter(Boolean).join(' ');
     finishLoading.progress?.(1);
     if (panel.closest('.spike-inline-chart')) { host.title = [host.title, status.textContent].filter(Boolean).join('\n'); status.hidden = true; }
   } catch (error) {

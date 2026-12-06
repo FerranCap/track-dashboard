@@ -277,7 +277,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     raise ValueError('Invalid study request')
                 if type(config.get('whole')) is not bool or type(config.get('sameTicker')) is not bool:
                     raise ValueError('Invalid study options')
-                for key, lower, upper in (('minutes', 2, 600), ('horizon', 1, 120), ('limit', 1, 100), ('timeWindow', 0, 720)):
+                for key, lower, upper in (('minutes', 2, 600), ('limit', 1, 100), ('timeWindow', 0, 720)):
                     if type(config.get(key)) is not int or not lower <= config[key] <= upper:
                         raise ValueError('Invalid study setting')
                 job = payload.get('job')

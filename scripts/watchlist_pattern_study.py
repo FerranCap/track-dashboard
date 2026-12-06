@@ -7,12 +7,14 @@ import sys
 import os
 import hashlib
 import tempfile
+from bisect import bisect_right
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
+PREVIOUS_ALGORITHM_SHA256 = '61ccb408bea481545fc98ac9857c481d99dca8af9b6027206c7163c9909ea4ee'
 
 
 def minute(clock):
@@ -41,6 +43,7 @@ class StudyStale(ValueError):
 def write_checkpoint(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = dict(payload)
+    payload.pop('checksum', None)
     payload['checksum'] = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
     temporary = None
     try:
@@ -89,7 +92,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     offsets = sorted(set(round(i * (length - 1) / min(19, length - 1)) for i in range(min(20, length))))
     reference = values[start]
     query = [(values[start + i] / reference - 1) * 100 for i in offsets]
-    horizon = config['horizon']
+    horizon_limit = max(0, 19 * 60 + 59 - end)
     index = json.loads((root / 'data/prices/index.json').read_text(encoding='utf-8'))['tickers']
     corrections_file = root / 'data/prices/chart-corrections.json'
     corrections = json.loads(corrections_file.read_text(encoding='utf-8')).get('corrections', []) if corrections_file.exists() else []
@@ -121,14 +124,18 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
             write_checkpoint(checkpoint, {'version': 1, 'symbol': symbol, 'config': config, 'state': 'preparing',
                                           'processed': 0, 'total': total_sessions})
         fingerprint = hashlib.sha256()
+        previous_fingerprint = hashlib.sha256()
         def components():
             return (Path(__file__).read_bytes(), path.read_bytes(), image.read_bytes(), metadata.read_bytes(),
                     (root / 'data/prices/index.json').read_bytes(),
                     corrections_file.read_bytes() if corrections_file.exists() else b'')
         initial_components = [hashlib.sha256(component).digest() for component in components()]
-        for component_hash in initial_components:
+        for component_index, component_hash in enumerate(initial_components):
             fingerprint.update(component_hash)
-        fingerprint.update(json.dumps(config, sort_keys=True, separators=(',', ':')).encode())
+            previous_fingerprint.update(bytes.fromhex(PREVIOUS_ALGORITHM_SHA256) if component_index == 0 else component_hash)
+        encoded_config = json.dumps(config, sort_keys=True, separators=(',', ':')).encode()
+        fingerprint.update(encoded_config)
+        previous_fingerprint.update(encoded_config)
         verified = 0
         if stage:
             stage('prepare', 0, total_sessions)
@@ -153,15 +160,25 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                 except OSError:
                     checksum = None
                 snapshots[(ticker, date)] = checksum
-                fingerprint.update(json.dumps([ticker, date, selected[0]['id'], checksum], separators=(',', ':')).encode())
+                encoded_source = json.dumps([ticker, date, selected[0]['id'], checksum], separators=(',', ':')).encode()
+                fingerprint.update(encoded_source)
+                previous_fingerprint.update(encoded_source)
         if stage:
             stage('prepare', total_sessions, total_sessions)
         digest = fingerprint.hexdigest()
-        if saved and saved.get('fingerprint') and saved['fingerprint'] != digest:
+        previous_digest = previous_fingerprint.hexdigest()
+        if saved and saved.get('fingerprint') and saved['fingerprint'] not in (digest, previous_digest):
             raise StudyStale('La captura o los datos históricos han cambiado; reinicia el estudio para usar las fuentes actuales.')
-        if saved and saved.get('fingerprint') == digest:
+        if saved and saved.get('fingerprint') in (digest, previous_digest):
             if saved.get('state') == 'complete':
-                return saved['result']
+                result = saved['result']
+                if saved['fingerprint'] == previous_digest:
+                    result = dict(result, observed=[{'minute': m, 'price': values[m]} for m in sorted(values)
+                                                    if m <= end and math.isfinite(values[m]) and values[m] > 0],
+                                  currentPrice=values[end])
+                    write_checkpoint(checkpoint, {'version': 1, 'symbol': symbol, 'config': config, 'state': 'complete',
+                                                  'fingerprint': digest, 'processed': total_sessions, 'total': total_sessions, 'result': result})
+                return result
             processed = saved.get('processed', 0)
             if type(processed) is not int or not 0 <= processed <= total_sessions or saved.get('total') != total_sessions:
                 raise StudyStale('El avance guardado no es válido; reinicia el estudio.')
@@ -248,7 +265,9 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                     begin = finish - length + 1
                     if config['timeWindow'] and abs(finish - end) > config['timeWindow']:
                         continue
-                    if runs.get(finish + horizon, 0) < length + horizon:
+                    last_future = min(19 * 60 + 59, finish + horizon_limit)
+                    next_index = bisect_right(ordered, finish)
+                    if runs.get(finish, 0) < length or next_index == len(ordered) or ordered[next_index] > last_future:
                         continue
                     base = by_minute[begin]
                     error = sum(((by_minute[begin + offset] / base - 1) * 100 - q) ** 2 for offset, q in zip(offsets, query)) / len(offsets)
@@ -257,9 +276,12 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                 if best:
                     error, begin, finish = best
                     base, current = by_minute[begin], by_minute[finish]
-                    future = [100 * (by_minute[m] / current - 1) for m in range(finish + 1, finish + horizon + 1)]
+                    last_future = ordered[bisect_right(ordered, min(19 * 60 + 59, finish + horizon_limit)) - 1]
+                    future = [100 * (by_minute[m] / current - 1) if m in by_minute else None
+                              for m in range(finish + 1, last_future + 1)]
+                    available = [value for value in future if value is not None]
                     matches.append({'symbol': ticker, 'date': date, 'source': selected['dataset'], 'endMinute': finish,
-                                    'distance': math.sqrt(error), 'change': future[-1], 'high': max(future), 'low': min(future),
+                                    'distance': math.sqrt(error), 'change': available[-1], 'high': max(available), 'low': min(available),
                                     'pattern': [100 * (by_minute[begin + o] / base - 1) for o in offsets],
                                     'future': [0] + future})
                     eligible += 1
@@ -303,8 +325,12 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
         progress(total_sessions, total_sessions)
     total = eligible
     matches = matches[:config['limit']]
+    horizon = max((len(match['future']) - 1 for match in matches), default=0)
     changes = [m['change'] for m in matches]
     result = {'query': query, 'offsets': offsets, 'length': length, 'horizon': horizon, 'matches': matches,
+            'observed': [{'minute': m, 'price': values[m]} for m in sorted(values)
+                         if m <= end and math.isfinite(values[m]) and values[m] > 0],
+            'currentPrice': values[end],
             'eligibleSessions': total, 'tickers': len({m['symbol'] for m in matches}), 'staleSkipped': skipped_stale,
             'summary': None if not changes else {'median': statistics.median(changes), 'p25': percentile(changes, .25), 'p75': percentile(changes, .75),
                                                    'positive': sum(v > 0 for v in changes)}}
