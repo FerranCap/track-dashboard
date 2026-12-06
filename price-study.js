@@ -65,16 +65,24 @@ function priceStudyChart(study, kind) {
 async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const token = Symbol('study');
   container.studyRequest = token;
+  const button = container.parentElement?.querySelector(`.watchlist-study-button[data-study="${kind}"]`);
+  const finishLoading = typeof beginWatchlistLoading === 'function'
+    ? beginWatchlistLoading(button, typeof watchlistTickerButton === 'function' ? watchlistTickerButton(container) : null) : () => {};
+  finishLoading.progress?.(0);
   if (!container.studyData || rebuild) container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
   try {
+    if (typeof requestAnimationFrame === 'function') await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    if (container.studyRequest !== token || !container.isConnected) return;
     let result = container.studyData && !rebuild ? {status: 'current', study: container.studyData} : null;
     if (!result) {
       const response = rebuild
         ? await fetch('/api/price-study', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ticker})})
         : await fetch(`/api/price-study?ticker=${encodeURIComponent(ticker)}`, {cache:'no-store'});
+      finishLoading.progress?.(1 / 3);
       result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Estudio no disponible');
     }
+    finishLoading.progress?.(2 / 3);
     if (container.studyRequest !== token || !container.isConnected) return;
     if (result.status !== 'current') {
       container.innerHTML = `<p class="watchlist-study-stale">${result.status === 'stale' ? 'Estudio desactualizado por cambios en los datos.' : 'Estudio todavía no generado.'}</p><button class="secondary watchlist-study-rebuild" type="button">Actualizar estudio</button>`;
@@ -93,8 +101,11 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
     } else {
       container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
     }
+    finishLoading.progress?.(1);
   } catch (error) {
     if (container.studyRequest === token && container.isConnected) container.innerHTML = `<p class="watchlist-study-stale">No se pudo cargar el estudio: ${esc(error.message)}</p>`;
+  } finally {
+    finishLoading();
   }
 }
 async function checkPriceStudyStatus(container, ticker) {

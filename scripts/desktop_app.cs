@@ -18,6 +18,12 @@ internal sealed class DashboardWindow : Form
     private readonly LoadingPanel loading;
     private readonly Form loadingOverlay;
     private bool transitioning;
+    private bool closingSafely;
+    private bool allowClose;
+    private TaskCompletionSource<bool> closeFlush;
+    private Form closePopup;
+    private Label closeMessage;
+    private string closeStage;
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
@@ -37,6 +43,7 @@ internal sealed class DashboardWindow : Form
         LocationChanged += delegate { PositionLoadingOverlay(); };
         Resize += delegate { PositionLoadingOverlay(); };
         Shown += Start;
+        FormClosing += CloseSafely;
         FormClosed += delegate { StopServer(); };
     }
 
@@ -88,8 +95,11 @@ internal sealed class DashboardWindow : Form
             await browser.EnsureCoreWebView2Async(environment);
             browser.CoreWebView2.WebMessageReceived += delegate(object messageSender, CoreWebView2WebMessageReceivedEventArgs message)
             {
-                if (!message.Source.StartsWith("http://127.0.0.1:8765/", StringComparison.Ordinal) || loading.IsDisposed) return;
+                if (!message.Source.StartsWith("http://127.0.0.1:8765/", StringComparison.Ordinal)) return;
                 string value = message.TryGetWebMessageAsString();
+                if (value == "dashboard-close-save-ok") { if (closeFlush != null) closeFlush.TrySetResult(true); return; }
+                if (value == "dashboard-close-save-failed") { if (closeFlush != null) closeFlush.TrySetResult(false); return; }
+                if (loading.IsDisposed) return;
                 if (value == "dashboard-data-loaded") loading.SetProgress(3, "Procesando los datos...");
                 else if (value == "dashboard-rendering") loading.SetProgress(4, "Preparando el panel...");
                 else if (value == "dashboard-ready")
@@ -181,6 +191,92 @@ internal sealed class DashboardWindow : Form
         try { if (!server.HasExited) server.Kill(); }
         catch (InvalidOperationException) { }
         server.Dispose();
+    }
+
+    private void SetCloseStage(string text)
+    {
+        closeStage = text;
+        if (closeMessage != null && !closeMessage.IsDisposed) closeMessage.Text = text;
+    }
+
+    private void ShowClosePopup()
+    {
+        if (!closingSafely || IsDisposed || closePopup != null) return;
+        closePopup = new Form();
+        closePopup.Text = "Cerrando Track Dashboard";
+        closePopup.StartPosition = FormStartPosition.CenterParent;
+        closePopup.FormBorderStyle = FormBorderStyle.FixedDialog;
+        closePopup.ControlBox = false;
+        closePopup.ShowInTaskbar = false;
+        closePopup.ClientSize = new Size(420, 108);
+        closePopup.BackColor = Color.FromArgb(22, 33, 51);
+        closeMessage = new Label();
+        closeMessage.Text = closeStage;
+        closeMessage.ForeColor = Color.FromArgb(220, 232, 245);
+        closeMessage.SetBounds(18, 16, 384, 40);
+        var progress = new ProgressBar();
+        progress.SetBounds(18, 68, 384, 12);
+        progress.Style = ProgressBarStyle.Marquee;
+        progress.MarqueeAnimationSpeed = 25;
+        closePopup.Controls.Add(closeMessage);
+        closePopup.Controls.Add(progress);
+        closePopup.Show(this);
+    }
+
+    private void CloseClosePopup()
+    {
+        if (closePopup == null) return;
+        closePopup.Close();
+        closePopup.Dispose();
+        closePopup = null;
+        closeMessage = null;
+    }
+
+    private async void CloseSafely(object sender, FormClosingEventArgs e)
+    {
+        if (allowClose || server == null || server.HasExited) return;
+        e.Cancel = true;
+        if (closingSafely) return;
+        closingSafely = true;
+        browser.Enabled = false;
+        string previousTitle = Text;
+        Text = "Track Dashboard · Guardando y terminando procesos...";
+        SetCloseStage("Guardando cambios de la Watchlist...");
+        var showPopup = new Timer { Interval = 350 };
+        showPopup.Tick += delegate { showPopup.Stop(); ShowClosePopup(); };
+        showPopup.Start();
+        try
+        {
+            if (browser.CoreWebView2 != null)
+            {
+                closeFlush = new TaskCompletionSource<bool>();
+                await browser.CoreWebView2.ExecuteScriptAsync("Promise.resolve().then(() => window.trackFlushWatchlist ? window.trackFlushWatchlist() : true).then(ok => chrome.webview.postMessage(ok ? 'dashboard-close-save-ok' : 'dashboard-close-save-failed')).catch(() => chrome.webview.postMessage('dashboard-close-save-failed')); void 0;");
+                Task finished = await Task.WhenAny(closeFlush.Task, Task.Delay(TimeSpan.FromSeconds(15)));
+                if (finished != closeFlush.Task || !await closeFlush.Task)
+                    throw new Exception("No se ha podido confirmar que la Watchlist esté guardada. La aplicación permanecerá abierta.");
+            }
+            SetCloseStage("Guardando el avance de los estudios y terminando las operaciones activas...");
+            using (var client = new WebClient { Proxy = null })
+            {
+                client.Headers["Origin"] = "http://127.0.0.1:8765";
+                client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                await client.UploadStringTaskAsync("http://127.0.0.1:8765/api/desktop-drain", "POST", "{}");
+            }
+            allowClose = true;
+            showPopup.Stop();
+            CloseClosePopup();
+            Close();
+        }
+        catch (Exception ex)
+        {
+            showPopup.Stop();
+            CloseClosePopup();
+            MessageBox.Show(this, ex.Message, "No se pudo cerrar con seguridad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            browser.Enabled = true;
+            Text = previousTitle;
+            closingSafely = false;
+        }
+        finally { showPopup.Stop(); showPopup.Dispose(); CloseClosePopup(); closeFlush = null; }
     }
 
     [STAThread]

@@ -234,6 +234,19 @@ function calendarPriceMarkup(index) {
 
 async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessionEvent = spikeEvent) {
   if (!panel || (!trades.length && !spikeEvent)) return;
+  const sessionContainer = panel.closest('.watchlist-session-chart');
+  const studyCell = panel.closest('.watchlist-trade-details');
+  const sessionIndex = sessionContainer?.dataset?.sessionIndex;
+  const sessionButton = sessionIndex != null ? studyCell?.querySelector?.(`.watchlist-session-button[data-session-index="${sessionIndex}"]`) : null;
+  const finishLoading = typeof beginWatchlistLoading === 'function'
+    ? beginWatchlistLoading(sessionButton, typeof watchlistTickerButton === 'function' ? watchlistTickerButton(panel) : null) : () => {};
+  let loadedParts = 0;
+  finishLoading.progress?.(0);
+  const countPart = promise => Promise.resolve(promise).then(value => {
+    loadedParts++;
+    finishLoading.progress?.(loadedParts / 5);
+    return value;
+  });
   const select = panel.querySelector('.trade-price-source');
   const status = panel.querySelector('.trade-price-status');
   const host = panel.querySelector('.trade-price-chart');
@@ -250,7 +263,9 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
   host.title = '';
   select.disabled = true;
   try {
-    const index = await fetchPriceFile('data/prices/index.json');
+    if (typeof requestAnimationFrame === 'function') await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    if (!current()) return;
+    const index = await countPart(fetchPriceFile('data/prices/index.json'));
     if (!current()) return;
     if (index.schemaVersion !== 1 || index.interval !== '1m') throw new Error('Invalid price index');
     const session = index.tickers?.[symbol]?.[date];
@@ -274,7 +289,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     };
     host.title = sources.length > 1 ? 'Doble clic para cambiar de fuente' : '';
     const source = sources.find(item => item.id === sourceId);
-    const [payload, executionPayload, correctionState] = await Promise.all([fetchPriceFile(source.file), spikeEvent ? Promise.resolve(null) : fetchPriceFile(session.executionsFile).catch(() => null), fetchChartCorrections()]);
+    const [payload, executionPayload, correctionState] = await Promise.all([countPart(fetchPriceFile(source.file)), countPart(spikeEvent ? Promise.resolve(null) : fetchPriceFile(session.executionsFile).catch(() => null)), countPart(fetchChartCorrections())]);
     if (!current()) return;
     if (payload.dataset !== source.dataset || payload.provider !== source.provider) throw new Error('Price source mismatch');
     const corrected = SpikeReviewCalendar.applyCorrections(payload, correctionState, source.id);
@@ -502,6 +517,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     const fallback = sourceId !== preferredSource ? `Fuente elegida no disponible; se usa ${source.label} · ${source.dataset}.` : '';
     const incomplete = available < minutes.size || !executions.every(item => item.complete) ? `Datos incompletos: ${available}/${minutes.size} minutos operados con vela${executions.every(item => item.complete) ? '' : '; faltan ejecuciones'}.` : '';
     status.textContent = [percentNote, fallback, incomplete, chartCorrectionNotice(corrected)].filter(Boolean).join(' ');
+    finishLoading.progress?.(1);
     if (panel.closest('.spike-inline-chart')) { host.title = [host.title, status.textContent].filter(Boolean).join('\n'); status.hidden = true; }
   } catch (error) {
     if (!current()) return;
@@ -510,6 +526,7 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     console.error('Watchlist price chart:', error);
   } finally {
     if (current()) host.classList?.remove('watchlist-chart-loading');
+    finishLoading();
   }
 }
 

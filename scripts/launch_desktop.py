@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
 from build_price_studies import build_ticker, status as price_study_status
+from watchlist_pattern_study import study_key
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8765
@@ -26,12 +27,27 @@ WATCHLIST_FILE = ROOT / '.cache' / 'watchlist' / 'entries.json'
 WATCHLIST_LOCK = threading.Lock()
 CAPTURE_PROGRESS = {}
 CAPTURE_PROGRESS_LOCK = threading.Lock()
+PATTERN_PROGRESS = {}
+PATTERN_PROGRESS_LOCK = threading.Lock()
+ACTIVE_STUDY_KEYS = set()
+REQUEST_CONDITION = threading.Condition()
+ACTIVE_REQUESTS = 0
+DRAINING = False
 TICKER_PATTERN = r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?'
 
 
 def set_capture_progress(ticker, phase, value):
     with CAPTURE_PROGRESS_LOCK:
         CAPTURE_PROGRESS[ticker] = {'phase': phase, 'value': value}
+
+
+def pause_pattern_jobs():
+    with PATTERN_PROGRESS_LOCK:
+        for job in PATTERN_PROGRESS.values():
+            try:
+                job['cancel'].write_text('pause', encoding='utf-8')
+            except OSError:
+                pass
 
 
 def capture_ticker_status(image, expected):
@@ -95,8 +111,53 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def handle_one_request(self):
+        global ACTIVE_REQUESTS
+        with REQUEST_CONDITION:
+            ACTIVE_REQUESTS += 1
+        try:
+            super().handle_one_request()
+        finally:
+            with REQUEST_CONDITION:
+                ACTIVE_REQUESTS -= 1
+                REQUEST_CONDITION.notify_all()
+
     def do_GET(self):
+        if DRAINING:
+            self.send_json(503, {'error': 'Application is closing'})
+            return
         request = urlsplit(self.path)
+        if request.path == '/api/watchlist-pattern-checkpoint':
+            ticker = parse_qs(request.query).get('ticker', [''])[0]
+            if not re.fullmatch(TICKER_PATTERN, ticker):
+                self.send_json(400, {'error': 'Invalid ticker'})
+                return
+            directory = WATCHLIST_FILE.parent / 'studies'
+            candidates = []
+            for path in directory.glob('*.json') if directory.exists() else []:
+                try:
+                    state = json.loads(path.read_text(encoding='utf-8'))
+                    if state.get('symbol') == ticker and state.get('version') == 1:
+                        candidates.append((path.stat().st_mtime_ns, state))
+                except (OSError, ValueError, TypeError):
+                    continue
+            state = max(candidates, key=lambda item: item[0])[1] if candidates else None
+            self.send_json(200, {'checkpoint': None if state is None else {key: state.get(key) for key in ('config', 'state', 'processed', 'total')}})
+            return
+        if request.path == '/api/watchlist-pattern-progress':
+            job = parse_qs(request.query).get('job', [''])[0]
+            if not re.fullmatch(r'[a-f0-9]{32}', job):
+                self.send_json(400, {'error': 'Invalid job'})
+                return
+            with PATTERN_PROGRESS_LOCK:
+                item = PATTERN_PROGRESS.get(job)
+                path = item['progress'] if item else None
+                try:
+                    state = json.loads(path.read_text(encoding='utf-8')) if path and path.exists() else {'current': 0, 'total': None}
+                except (OSError, ValueError):
+                    state = {'current': 0, 'total': None}
+            self.send_json(200, state)
+            return
         if request.path == '/api/watchlist-capture-progress':
             ticker = parse_qs(request.query).get('ticker', [''])[0]
             if not re.fullmatch(TICKER_PATTERN, ticker):
@@ -180,7 +241,11 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path not in ('/api/chart-corrections', '/api/price-study', '/api/watchlist', '/api/watchlist-capture'):
+        global DRAINING
+        if DRAINING:
+            self.send_json(503, {'error': 'Application is closing'})
+            return
+        if self.path not in ('/api/chart-corrections', '/api/price-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -194,6 +259,64 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
+            if self.path == '/api/desktop-drain':
+                with REQUEST_CONDITION:
+                    if DRAINING:
+                        self.send_json(503, {'error': 'Application is closing'})
+                        return
+                    DRAINING = True
+                    pause_pattern_jobs()
+                    while ACTIVE_REQUESTS > 1:
+                        REQUEST_CONDITION.wait()
+                self.send_json(200, {'drained': True})
+                return
+            if self.path == '/api/watchlist-pattern':
+                ticker = payload.get('ticker')
+                config = payload.get('config')
+                if not isinstance(ticker, str) or not re.fullmatch(TICKER_PATTERN, ticker) or not isinstance(config, dict):
+                    raise ValueError('Invalid study request')
+                if type(config.get('whole')) is not bool or type(config.get('sameTicker')) is not bool:
+                    raise ValueError('Invalid study options')
+                for key, lower, upper in (('minutes', 2, 600), ('horizon', 1, 120), ('limit', 1, 100), ('timeWindow', 0, 720)):
+                    if type(config.get(key)) is not int or not lower <= config[key] <= upper:
+                        raise ValueError('Invalid study setting')
+                job = payload.get('job')
+                if not isinstance(job, str) or not re.fullmatch(r'[a-f0-9]{32}', job):
+                    raise ValueError('Invalid job')
+                restart = payload.get('restart', False)
+                if type(restart) is not bool:
+                    raise ValueError('Invalid restart setting')
+                key = study_key(ticker, config)
+                with tempfile.TemporaryDirectory(prefix='watchlist-study-') as directory:
+                    progress_path = Path(directory) / 'progress.json'
+                    cancel_path = Path(directory) / 'cancel'
+                    with REQUEST_CONDITION:
+                        with PATTERN_PROGRESS_LOCK:
+                            if job in PATTERN_PROGRESS or key in ACTIVE_STUDY_KEYS:
+                                raise ValueError('Este estudio ya se está ejecutando.')
+                            ACTIVE_STUDY_KEYS.add(key)
+                            PATTERN_PROGRESS[job] = {'progress': progress_path, 'cancel': cancel_path}
+                            if DRAINING:
+                                try:
+                                    cancel_path.write_text('pause', encoding='utf-8')
+                                except OSError:
+                                    pass
+                    try:
+                        worker = subprocess.run([sys.executable, str(ROOT / 'scripts/watchlist_pattern_study.py')],
+                                                input=json.dumps({'ticker': ticker, 'config': config, 'progressFile': str(progress_path),
+                                                                  'cancelFile': str(cancel_path), 'restart': restart}).encode('utf-8'),
+                                                capture_output=True, timeout=1800,
+                                                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                    finally:
+                        with PATTERN_PROGRESS_LOCK:
+                            PATTERN_PROGRESS.pop(job, None)
+                            ACTIVE_STUDY_KEYS.discard(key)
+                try:
+                    result = json.loads(worker.stdout.decode('utf-8'))
+                except (ValueError, UnicodeDecodeError):
+                    raise ValueError('No se pudo completar el estudio.')
+                self.send_json(400 if worker.returncode else 200, result)
+                return
             if self.path == '/api/watchlist-capture':
                 ticker = payload.get('ticker')
                 if not isinstance(ticker, str) or not re.fullmatch(TICKER_PATTERN, ticker):
@@ -281,6 +404,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.send_json(400, {'error': str(exc)})
 
     def do_HEAD(self):
+        if DRAINING:
+            self.send_error(503)
+            return
         parts = Path(unquote(urlsplit(self.path).path).replace('\\', '/')).parts
         if any(part.startswith('.') for part in parts if part not in ('/', '')):
             self.send_error(404)
@@ -344,6 +470,7 @@ def apply_window_icon(process_id, stop):
 
 
 def main():
+    global DRAINING
     if sys.platform != 'win32':
         raise RuntimeError('This launcher currently supports Windows only.')
     server_only = '--server-only' in sys.argv
@@ -351,6 +478,7 @@ def main():
         parent_pid = int(sys.argv[sys.argv.index('--parent-pid') + 1])
 
         def watch_parent():
+            global DRAINING
             kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
             kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
             kernel32.OpenProcess.restype = wintypes.HANDLE
@@ -358,9 +486,21 @@ def main():
             kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
             handle = kernel32.OpenProcess(0x00100000, False, parent_pid)
             if not handle:
+                with REQUEST_CONDITION:
+                    DRAINING = True
+                    pause_pattern_jobs()
+                    while ACTIVE_REQUESTS:
+                        REQUEST_CONDITION.wait()
                 os._exit(1)
-            kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
-            kernel32.CloseHandle(handle)
+            try:
+                kernel32.WaitForSingleObject(handle, 0xFFFFFFFF)
+            finally:
+                kernel32.CloseHandle(handle)
+            with REQUEST_CONDITION:
+                DRAINING = True
+                pause_pattern_jobs()
+                while ACTIVE_REQUESTS:
+                    REQUEST_CONDITION.wait()
             os._exit(0)
 
         threading.Thread(target=watch_parent, daemon=True).start()
@@ -410,6 +550,11 @@ def main():
         finally:
             icon_stop.set()
             icon_thread.join()
+            with REQUEST_CONDITION:
+                DRAINING = True
+                pause_pattern_jobs()
+                while ACTIVE_REQUESTS:
+                    REQUEST_CONDITION.wait()
     finally:
         server.shutdown()
         server.server_close()

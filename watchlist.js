@@ -1,8 +1,50 @@
 'use strict';
 
 let updateWatchlistTradeStats = () => {};
+const watchlistLoadingTokens = new WeakMap();
 
-function initializeWatchlist() {
+function beginWatchlistLoading(...buttons) {
+  const active = buttons.filter(Boolean);
+  const token = Symbol('loading');
+  for (const button of active) {
+    let tokens = watchlistLoadingTokens.get(button);
+    if (!tokens) { tokens = new Map(); watchlistLoadingTokens.set(button, tokens); }
+    tokens.set(token, null);
+    button.classList.add('watchlist-button-loading');
+    button.setAttribute('aria-busy', 'true');
+  }
+  const refresh = button => {
+    const tokens = watchlistLoadingTokens.get(button);
+    const value = tokens?.size === 1 ? tokens.values().next().value : null;
+    button.classList.toggle('watchlist-button-determinate', Number.isFinite(value));
+    if (Number.isFinite(value)) button.style.setProperty('--watchlist-progress', String(value));
+    else button.style.removeProperty('--watchlist-progress');
+  };
+  const finish = () => {
+    for (const button of active) {
+      const tokens = watchlistLoadingTokens.get(button);
+      if (!tokens) continue;
+      tokens.delete(token);
+      if (!tokens.size) { button.classList.remove('watchlist-button-loading'); button.removeAttribute('aria-busy'); }
+      refresh(button);
+    }
+  };
+  finish.progress = value => {
+    for (const button of active) {
+      const tokens = watchlistLoadingTokens.get(button);
+      if (tokens?.has(token)) { tokens.set(token, Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null); refresh(button); }
+    }
+  };
+  for (const button of active) refresh(button);
+  return finish;
+}
+
+function watchlistTickerButton(element) {
+  const row = element.closest('.watchlist-trade-details');
+  return row ? document.querySelector(`.watchlist-trades-toggle[aria-controls="${row.id}"]`) : null;
+}
+
+async function initializeWatchlist() {
   const storageKey = 'track-watchlist-v1';
   const maxTickers = 20;
   const fields = [
@@ -73,13 +115,12 @@ function initializeWatchlist() {
   let storageReadable = true;
   const localService = location.hostname === '127.0.0.1' && location.port === '8765';
 
-  function localWatchlistRequest(method, payload) {
-    const request = new XMLHttpRequest();
-    request.open(method, '/api/watchlist', false);
-    if (payload) request.setRequestHeader('Content-Type', 'application/json');
-    request.send(payload ? JSON.stringify(payload) : null);
-    if (request.status !== 200) throw new Error('Watchlist service unavailable');
-    return JSON.parse(request.responseText);
+  async function localWatchlistRequest(method, payload) {
+    const options = { method };
+    if (payload !== undefined) { options.headers = { 'Content-Type': 'application/json' }; options.body = payload; }
+    const response = await fetch('/api/watchlist', options);
+    if (!response.ok) throw new Error('Watchlist service unavailable');
+    return response.json();
   }
 
   function getSimilarityRecords() {
@@ -161,24 +202,55 @@ function initializeWatchlist() {
     header.append(handle);
   });
   try {
-    const local = localService ? localWatchlistRequest('GET').entries : null;
+    const local = localService ? (await localWatchlistRequest('GET')).entries : null;
     const saved = local ?? JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (!Array.isArray(saved) || saved.some(entry => !entry || typeof entry.ticker !== 'string' || !entry.ticker.trim())) {
       throw new Error('Invalid watchlist data');
     }
     entries = saved;
-    if (localService && local === null) localWatchlistRequest('POST', { entries });
+    if (localService && local === null) await localWatchlistRequest('POST', JSON.stringify({ entries }));
   } catch {
     storageReadable = false;
     status.textContent = 'No se pudo leer la lista guardada. Recarga antes de editarla.';
   }
 
+  let saveQueue = Promise.resolve();
+  let saveFailed = false;
+  let pendingSaves = 0;
+  window.addEventListener('beforeunload', event => {
+    if (pendingSaves || saveFailed) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  });
+  window.trackFlushWatchlist = async () => {
+    await saveQueue;
+    if (saveFailed && localService) {
+      try {
+        await localWatchlistRequest('POST', JSON.stringify({ entries }));
+        saveFailed = false;
+      } catch {}
+    }
+    return !saveFailed;
+  };
   function save() {
     try {
-      if (localService) localWatchlistRequest('POST', { entries });
-      else localStorage.setItem(storageKey, JSON.stringify(entries));
-      status.textContent = '';
+      if (localService) {
+        const snapshot = JSON.stringify({ entries });
+        pendingSaves++;
+        saveQueue = saveQueue.catch(() => {}).then(async () => {
+          await localWatchlistRequest('POST', snapshot);
+          saveFailed = false;
+          status.textContent = '';
+        }).catch(() => { saveFailed = true; status.textContent = 'No se pudo guardar. Mantén esta pestaña abierta para conservar los cambios.'; })
+          .finally(() => { pendingSaves--; });
+      } else {
+        localStorage.setItem(storageKey, JSON.stringify(entries));
+        saveFailed = false;
+        status.textContent = '';
+      }
     } catch {
+      saveFailed = true;
       status.textContent = 'No se pudo guardar. Mantén esta pestaña abierta para conservar los cambios.';
     }
   }
@@ -442,12 +514,15 @@ function initializeWatchlist() {
       progressFill.className = 'watchlist-capture-progress-fill';
       captureProgress.append(progressFill);
       let progressHideTimer = null;
+      let tickerCaptureProgress = null;
       const progressPhases = { capture: 'Capturando pantalla', ticker: 'Leyendo ticker', chart: 'Interpretando gráfico', done: 'Captura procesada', pending: 'Gráfico pendiente', error: 'Error al capturar' };
       const updateCaptureProgress = (value, phase) => {
         progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, value / 100))})`;
         captureProgress.setAttribute('aria-valuenow', String(value));
         captureProgress.setAttribute('aria-valuetext', progressPhases[phase] || 'Preparando captura');
         captureProgress.title = progressPhases[phase] || 'Preparando captura';
+        const completedPhases = { start: 0, capture: 0, ticker: 1 / 3, chart: 2 / 3, done: 1, pending: 1 };
+        tickerCaptureProgress?.(Object.hasOwn(completedPhases, phase) ? completedPhases[phase] : null);
       };
       const setCaptureAvailable = (available, tickerStatus, detectedTicker) => {
         showCapture.disabled = !available;
@@ -526,6 +601,7 @@ function initializeWatchlist() {
         });
       };
       const displayCapture = () => {
+        const finishLoading = beginWatchlistLoading(showCapture, expand);
         capturePanel.hidden = false;
         captureInfo.textContent = '';
         captureImage.src = `/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&v=${Date.now()}`;
@@ -539,13 +615,16 @@ function initializeWatchlist() {
           drawEstimatedBars(result.bars, result.calibration);
           generatedChart.hidden = false;
           generatedInfo.textContent = '';
-        }).catch(() => { generatedInfo.textContent = 'Gráfico pendiente: no se pudo verificar el ticker o interpretar los ejes.'; });
+        }).catch(() => { generatedInfo.textContent = 'Gráfico pendiente: no se pudo verificar el ticker o interpretar los ejes.'; })
+          .finally(finishLoading);
       };
       showCapture.addEventListener('click', () => {
         if (!capturePanel.hidden) capturePanel.hidden = true;
         else displayCapture();
       });
       captureButton.addEventListener('click', async () => {
+        const finishLoading = beginWatchlistLoading(expand);
+        tickerCaptureProgress = finishLoading.progress;
         captureButton.disabled = true;
         clearTimeout(progressHideTimer);
         captureProgress.hidden = false;
@@ -582,14 +661,17 @@ function initializeWatchlist() {
           status.textContent = `No se pudo capturar la pantalla para ${entry.ticker}.`;
         } finally {
           polling = false;
+          tickerCaptureProgress = null;
           captureButton.disabled = false;
           progressHideTimer = setTimeout(() => {
             captureProgress.classList.remove('is-visible');
             progressHideTimer = setTimeout(() => { captureProgress.hidden = true; }, 220);
           }, 800);
+          finishLoading();
         }
       });
       deleteCapture.addEventListener('click', async () => {
+        const finishLoading = beginWatchlistLoading(expand, deleteCapture);
         deleteCapture.disabled = true;
         try {
           const response = await fetch('/api/watchlist-capture', {
@@ -604,6 +686,8 @@ function initializeWatchlist() {
         } catch {
           deleteCapture.disabled = false;
           status.textContent = `No se pudo borrar la captura de ${entry.ticker}.`;
+        } finally {
+          finishLoading();
         }
       });
       linksBar.append(captureButton, showCapture, deleteCapture, captureProgress);
@@ -642,7 +726,27 @@ function initializeWatchlist() {
         }
         detailRow.hidden = !opening;
         expand.setAttribute('aria-expanded', String(opening));
-        if (opening) updateWatchlistTradeStats();
+        if (opening) {
+          const finishLoading = beginWatchlistLoading(expand);
+          requestAnimationFrame(() => setTimeout(() => {
+            if (!expand.isConnected || detailRow.hidden) { finishLoading(); return; }
+            try {
+              updateWatchlistTradeStats(entry.ticker);
+              const item = tradeDetails.get(entry.ticker);
+              const requests = [watchlistSpikeRequest, watchlistPriceIndexRequest, item?.preparedPromise].filter(Boolean);
+              if (!requests.length) finishLoading.progress(1);
+              let completed = 0;
+              for (const request of requests) Promise.resolve(request).finally(() => {
+                completed++;
+                finishLoading.progress(completed / requests.length);
+              }).catch(() => {});
+              Promise.allSettled(requests).finally(finishLoading);
+            } catch (error) {
+              finishLoading();
+              console.error('Watchlist ticker:', error);
+            }
+          }, 0));
+        }
         requestAnimationFrame(fitRows);
       });
       tradeDetails.set(entry.ticker, { row: detailRow, cell: detailCell, button: expand, index, signature: '' });
@@ -651,7 +755,7 @@ function initializeWatchlist() {
     requestAnimationFrame(fitRows);
   }
 
-  updateWatchlistTradeStats = () => {
+  updateWatchlistTradeStats = (onlyTicker = null) => {
     if (dataset && watchlistSpikeSource !== dataset && !watchlistSpikeRequest && typeof fetchSpikeIndex === 'function') {
       const source = dataset;
       watchlistSpikeSource = source;
@@ -676,6 +780,7 @@ function initializeWatchlist() {
     for (const { control, entry } of countryControls) populateOptions(control, options, entry.country);
     for (const item of similarityPanels.values()) item.refresh();
     for (const [ticker, item] of tradeDetails) {
+      if (onlyTicker && ticker !== onlyTicker) continue;
       const history = dataset && typeof indexedTickerTrades === 'function' ? indexedTickerTrades(ticker, dataset) : (dataset?.trades || []).filter(trade => trade.symbol.toUpperCase() === ticker.toUpperCase());
       const tickerSpikes = watchlistSpikeSource === dataset ? watchlistSpikeEvents.filter(event => event.ticker === ticker) : [];
       item.button.hidden = false;
@@ -687,11 +792,11 @@ function initializeWatchlist() {
       if (history.length && !item.row.hidden && !item.preparedRequested && typeof fetchGenerated === 'function') {
         item.preparedRequested = true;
         const originalDataset = dataset;
-        fetchGenerated(`tickers/${ticker}.json`).then(prepared => {
+        item.preparedPromise = fetchGenerated(`tickers/${ticker}.json`).then(prepared => {
           if (dataset !== originalDataset || tradeDetails.get(ticker) !== item) return;
           if (prepared?.schemaVersion === 1 && prepared.symbol === ticker && typeof queryTradeIndex !== 'undefined' && queryTradeIndex?.tickerSignatures?.[ticker] === prepared.tradeSignature) item.prepared = prepared;
-          if (!item.row.hidden) updateWatchlistTradeStats();
-        });
+          if (!item.row.hidden) updateWatchlistTradeStats(ticker);
+        }).finally(() => { item.preparedPromise = null; });
       }
       const rows = displayPnlRows(history);
       const preparedStats = typeof queryTradeIndex !== 'undefined' && queryTradeIndex && item.prepared
@@ -751,13 +856,13 @@ function initializeWatchlist() {
         ];
         return `<tr>${values.map(value => `<td>${esc(value)}</td>`).join('')}</tr>`;
       }).join('');
-      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes" open><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table" data-default-sort-column="3" data-default-sort-direction="descending"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
+      const spikeMarkup = tickerSpikes.length ? `<details class="watchlist-spikes"><summary aria-label="Mostrar u ocultar la tabla de spikes"><span class="watchlist-spike-open-icon" aria-hidden="true">▼</span><span class="watchlist-spike-closed-icon" aria-hidden="true">▶</span><span class="watchlist-spike-collapsed-label">Spikes</span></summary><div class="watchlist-spike-table-wrap"><table class="watchlist-spike-table" data-default-sort-column="3" data-default-sort-direction="descending"><thead><tr>${spikeHeaders.map(([header, description]) => `<th title="${esc(description)}">${esc(header)}</th>`).join('')}</tr></thead><tbody>${spikeRows}</tbody></table></div></details>` : '';
       const sessionDates = [...new Set([...tradeDates, ...spikeDates])];
       const sessions = sessionDates.map(date => ({ date, spike: spikeDates.includes(date) && !tradeDates.includes(date) }))
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = sessions.length ? `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento"><span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>` : '';
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false">Gráficos similares</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
@@ -797,13 +902,14 @@ function initializeWatchlist() {
           studyPanel.hidden = !opening;
           studyPanel.dataset.kind = button.dataset.study;
           button.setAttribute('aria-pressed', String(opening));
-          if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
+          if (opening && button.dataset.study === 'similar') { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
+          else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;
         }));
         studyPanel.addEventListener('price-study-updated', () => {
           studyPanel.studyData = null;
           checkPriceStudyStatus(studyPanel, ticker);
-          if (!studyPanel.hidden && studyPanel.dataset.kind) showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
+          if (!studyPanel.hidden && studyPanel.dataset.kind && studyPanel.dataset.kind !== 'similar') showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
         });
       }
       if (!item.row.hidden) item.cell.querySelectorAll('.watchlist-session-chart').forEach(container => {
