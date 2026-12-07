@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-05T20:41:00.176679+00:00",
-  "totalBytes": 1571475064,
+  "generatedAt": "2026-12-07T00:30:55.858295+00:00",
+  "totalBytes": 1577283420,
   "directories": {
-    "generated": 14812534,
+    "generated": 20620468,
     "hotkeys": 13678,
     "news": 3679075,
     "price-studies": 461244687,
@@ -18,14 +18,25 @@
   },
   "subdirectories": {
     "pricesTickers": 1073490267,
+    "pricesBars": 0,
+    "pricesComparisons": 1336,
+    "pricesManifests": 0,
+    "pricesQuotes": 682470,
+    "pricesRaw": 0,
+    "updatesCache": 4539908,
     "generatedTickers": 4464251,
-    "generatedSessions": 407302
+    "generatedNews": 1789226,
+    "generatedNewsTickers": 1789226,
+    "generatedSessions": 407302,
+    "generatedMetrics": 5484558
   },
   "files": {
     "tradeExports": 2991378,
     "trades": 1315959,
     "journal": 42725,
     "sessionRisk": 794,
+    "symbolCountries": 3,
+    "storageSizes": 1484,
     "spikeEvents": 1812471,
     "tickerProfiles": 556306,
     "dataCompleteness": 69554,
@@ -35,9 +46,13 @@
     "newsResearch": 758691,
     "tradeContext": 2153241,
     "priceIndex": 3360683,
-    "queryManifest": 242904,
+    "priceCorrections": 22419,
+    "queryManifest": 566280,
     "tradeIndex": 461334,
     "spikeIndex": 6260683,
+    "newsIndex": 947904,
+    "similarityIndex": 208181,
+    "tickerSummary": 30749,
     "updatePacket": 2621,
     "hotkeysV14": 3648
   }

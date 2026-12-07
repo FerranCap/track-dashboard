@@ -4,6 +4,7 @@ import ctypes
 from ctypes import wintypes
 import http.server
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -17,6 +18,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
 from build_price_studies import build_ticker, status as price_study_status
+from build_query_data import refresh_ticker_metrics
 from watchlist_pattern_study import study_key
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,7 +144,13 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 except (OSError, ValueError, TypeError):
                     continue
             state = max(candidates, key=lambda item: item[0])[1] if candidates else None
-            self.send_json(200, {'checkpoint': None if state is None else {key: state.get(key) for key in ('config', 'state', 'processed', 'total')}})
+            checkpoint = None if state is None else {key: state.get(key) for key in ('config', 'state', 'processed', 'total')}
+            if state and state.get('state') == 'complete':
+                contents = {key: value for key, value in state.items() if key != 'checksum'}
+                checksum = hashlib.sha256(json.dumps(contents, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
+                if checksum == state.get('checksum') and isinstance(state.get('result'), dict):
+                    checkpoint['result'] = state['result']
+            self.send_json(200, {'checkpoint': checkpoint})
             return
         if request.path == '/api/watchlist-pattern-progress':
             job = parse_qs(request.query).get('job', [''])[0]
@@ -280,6 +288,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 for key, lower, upper in (('minutes', 2, 600), ('limit', 1, 100), ('timeWindow', 0, 720)):
                     if type(config.get(key)) is not int or not lower <= config[key] <= upper:
                         raise ValueError('Invalid study setting')
+                minimum = config.get('minimumDollarMillions', 0)
+                if type(minimum) not in (int, float) or not 0 <= minimum <= 1_000_000:
+                    raise ValueError('Invalid minimum dollar volume')
                 job = payload.get('job')
                 if not isinstance(job, str) or not re.fullmatch(r'[a-f0-9]{32}', job):
                     raise ValueError('Invalid job')
@@ -397,6 +408,11 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 state['studyStatus'] = 'current'
             except (ValueError, OSError, KeyError, TypeError):
                 state['studyStatus'] = 'stale'
+            try:
+                refresh_ticker_metrics(ROOT, payload.get('symbol'))
+                state['volumeStatus'] = 'current'
+            except (ValueError, OSError, KeyError, TypeError):
+                state['volumeStatus'] = 'stale'
             self.send_json(200, state)
         except (ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
             if capture_ticker:

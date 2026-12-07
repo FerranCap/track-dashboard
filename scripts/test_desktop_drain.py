@@ -2,6 +2,7 @@ import http.client
 import json
 import threading
 import time
+import tempfile
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -9,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import launch_desktop as app
+from watchlist_pattern_study import write_checkpoint
 
 
 class DrainHandler(app.DashboardHandler):
@@ -25,6 +27,36 @@ class DrainHandler(app.DashboardHandler):
 
 
 class DesktopDrainTest(unittest.TestCase):
+    def test_completed_checkpoint_returns_only_integrity_checked_result(self):
+        app.DRAINING = False
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            checkpoint = base / 'studies' / 'study.json'
+            state = {'version': 1, 'symbol': 'TEST', 'config': {}, 'state': 'complete',
+                     'processed': 1, 'total': 1, 'result': {'matches': [], 'observed': []}}
+            write_checkpoint(checkpoint, state)
+            server = ThreadingHTTPServer(('127.0.0.1', 0), app.DashboardHandler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with patch.object(app, 'WATCHLIST_FILE', base / 'entries.json'):
+                    def get_checkpoint():
+                        connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+                        connection.request('GET', '/api/watchlist-pattern-checkpoint?ticker=TEST')
+                        response = connection.getresponse()
+                        data = json.loads(response.read())['checkpoint']
+                        connection.close()
+                        return data
+                    self.assertEqual(get_checkpoint()['result'], state['result'])
+                    tampered = json.loads(checkpoint.read_text())
+                    tampered['result']['matches'] = ['modified']
+                    checkpoint.write_text(json.dumps(tampered))
+                    self.assertNotIn('result', get_checkpoint())
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(3)
+
     def test_waits_for_active_request_and_rejects_new_work(self):
         app.DRAINING = False
         DrainHandler.started.clear()

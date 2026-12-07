@@ -11,10 +11,12 @@ from bisect import bisect_right
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from build_session_volume import ALGORITHM as VOLUME_ALGORITHM, correction_hash, encoded
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
 PREVIOUS_ALGORITHM_SHA256 = '61ccb408bea481545fc98ac9857c481d99dca8af9b6027206c7163c9909ea4ee'
+VOLUME_FILTER_PREDECESSOR_SHA256 = '9430fdcd0e304f29421272b97d8cdb6404cd1cc32a36d9de738bf2de861b98e1'
 
 
 def minute(clock):
@@ -101,6 +103,9 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
         overrides.setdefault((item['symbol'], item['date'], item['source']), []).append(item)
     matches = []
     skipped_stale = 0
+    skipped_volume = 0
+    missing_volume = 0
+    minimum_dollars = config.get('minimumDollarMillions', 0) * 1_000_000
     eligible = 0
     total_sessions = sum(len(sessions) for ticker, sessions in index.items() if not config['sameTicker'] or ticker == symbol)
     processed = 0
@@ -108,6 +113,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     snapshots = {}
     initial_components = None
     saved = None
+    volume_cache = {}
     if checkpoint:
         if checkpoint.exists() and not restart:
             try:
@@ -125,6 +131,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                                           'processed': 0, 'total': total_sessions})
         fingerprint = hashlib.sha256()
         previous_fingerprint = hashlib.sha256()
+        predecessor_fingerprint = hashlib.sha256()
         def components():
             return (Path(__file__).read_bytes(), path.read_bytes(), image.read_bytes(), metadata.read_bytes(),
                     (root / 'data/prices/index.json').read_bytes(),
@@ -133,9 +140,11 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
         for component_index, component_hash in enumerate(initial_components):
             fingerprint.update(component_hash)
             previous_fingerprint.update(bytes.fromhex(PREVIOUS_ALGORITHM_SHA256) if component_index == 0 else component_hash)
+            predecessor_fingerprint.update(bytes.fromhex(VOLUME_FILTER_PREDECESSOR_SHA256) if component_index == 0 else component_hash)
         encoded_config = json.dumps(config, sort_keys=True, separators=(',', ':')).encode()
         fingerprint.update(encoded_config)
         previous_fingerprint.update(encoded_config)
+        predecessor_fingerprint.update(encoded_config)
         verified = 0
         if stage:
             stage('prepare', 0, total_sessions)
@@ -163,16 +172,19 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                 encoded_source = json.dumps([ticker, date, selected[0]['id'], checksum], separators=(',', ':')).encode()
                 fingerprint.update(encoded_source)
                 previous_fingerprint.update(encoded_source)
+                predecessor_fingerprint.update(encoded_source)
         if stage:
             stage('prepare', total_sessions, total_sessions)
         digest = fingerprint.hexdigest()
         previous_digest = previous_fingerprint.hexdigest()
-        if saved and saved.get('fingerprint') and saved['fingerprint'] not in (digest, previous_digest):
+        predecessor_digest = predecessor_fingerprint.hexdigest() if not minimum_dollars else None
+        compatible_digests = (digest, previous_digest, predecessor_digest)
+        if saved and saved.get('fingerprint') and saved['fingerprint'] not in compatible_digests:
             raise StudyStale('La captura o los datos históricos han cambiado; reinicia el estudio para usar las fuentes actuales.')
-        if saved and saved.get('fingerprint') in (digest, previous_digest):
+        if saved and saved.get('fingerprint') in compatible_digests:
             if saved.get('state') == 'complete':
                 result = saved['result']
-                if saved['fingerprint'] == previous_digest:
+                if saved['fingerprint'] != digest:
                     result = dict(result, observed=[{'minute': m, 'price': values[m]} for m in sorted(values)
                                                     if m <= end and math.isfinite(values[m]) and values[m] > 0],
                                   currentPrice=values[end])
@@ -185,6 +197,8 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
             matches = saved.get('matches', [])
             eligible = saved.get('eligible', 0)
             skipped_stale = saved.get('skippedStale', 0)
+            skipped_volume = saved.get('skippedVolume', 0)
+            missing_volume = saved.get('missingVolume', 0)
             if not isinstance(matches, list) or type(eligible) is not int or type(skipped_stale) is not int or eligible < len(matches) or skipped_stale < 0:
                 raise StudyStale('El avance guardado no es válido; reinicia el estudio.')
 
@@ -192,7 +206,8 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
         if checkpoint:
             write_checkpoint(checkpoint, {'version': 1, 'symbol': symbol, 'config': config, 'state': state,
                                           'fingerprint': digest, 'processed': processed, 'total': total_sessions,
-                                          'eligible': eligible, 'skippedStale': skipped_stale, 'matches': matches})
+                                          'eligible': eligible, 'skippedStale': skipped_stale, 'skippedVolume': skipped_volume,
+                                          'missingVolume': missing_volume, 'matches': matches})
 
     if progress:
         progress(processed, total_sessions)
@@ -200,6 +215,16 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     for ticker, sessions in index.items():
         if config['sameTicker'] and ticker != symbol:
             continue
+        if minimum_dollars and ticker not in volume_cache:
+            try:
+                cached = json.loads((root / 'data/generated/metrics' / f'{ticker}.json').read_text(encoding='utf-8'))
+                checksum = cached.pop('contentSha256', None)
+                if (checksum != hashlib.sha256(encoded(cached)).hexdigest() or cached.get('symbol') != ticker
+                        or cached.get('algorithm') != VOLUME_ALGORITHM):
+                    cached = {}
+            except (OSError, ValueError, TypeError):
+                cached = {}
+            volume_cache[ticker] = cached.get('sessions', {})
         for date, entry in sessions.items():
             if position < processed:
                 position += 1
@@ -222,6 +247,19 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
             if not file.is_relative_to((root / 'data/prices/tickers').resolve()):
                 continue
             try:
+                if minimum_dollars:
+                    cached = volume_cache[ticker].get(date, {})
+                    inputs = cached.get('inputs', {})
+                    chart_hash = snapshots.get((ticker, date)) if checkpoint else hashlib.sha256(file.read_bytes()).hexdigest()
+                    changes = overrides.get((ticker, date, selected['id']), [])
+                    if (inputs.get('source') == selected and chart_hash is not None
+                            and inputs.get('chartSha256') == chart_hash
+                            and inputs.get('correctionsSha256') == correction_hash(changes)):
+                        if cached.get('status') == 'estimated':
+                            cached_dollars = float(cached['usd'])
+                            if math.isfinite(cached_dollars) and cached_dollars < minimum_dollars:
+                                skipped_volume += 1
+                                continue
                 content = file.read_bytes()
                 if checkpoint and hashlib.sha256(content).hexdigest() != snapshots.get((ticker, date)):
                     raise StudyStale('Un gráfico histórico ha cambiado durante el estudio; reinícialo.')
@@ -239,6 +277,8 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                     continue
                 changes = {c['time']: c for c in changes}
                 by_minute = {}
+                dollar_volume = 0
+                volume_valid = bool(chart['bars'])
                 for bar in chart['bars']:
                     ts = datetime.fromtimestamp(bar['time'], NY)
                     if ts.date().isoformat() != date:
@@ -248,11 +288,24 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                     if correction:
                         close = max(float(correction['low']), min(float(correction['high']), close))
                     if not math.isfinite(close) or close <= 0:
+                        volume_valid = False
                         continue
+                    volume = bar.get('volume')
+                    if type(volume) is not int or volume < 0:
+                        volume_valid = False
+                    else:
+                        dollar_volume += close * volume
                     m = ts.hour * 60 + ts.minute
                     if m in by_minute:
                         raise ValueError('Duplicate minute')
                     by_minute[m] = close
+                if minimum_dollars:
+                    if not volume_valid or not math.isfinite(dollar_volume):
+                        missing_volume += 1
+                        continue
+                    if dollar_volume < minimum_dollars:
+                        skipped_volume += 1
+                        continue
                 best = None
                 ordered = sorted(by_minute)
                 runs = {}
@@ -332,6 +385,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                          if m <= end and math.isfinite(values[m]) and values[m] > 0],
             'currentPrice': values[end],
             'eligibleSessions': total, 'tickers': len({m['symbol'] for m in matches}), 'staleSkipped': skipped_stale,
+            'volumeSkipped': skipped_volume, 'volumeMissing': missing_volume,
             'summary': None if not changes else {'median': statistics.median(changes), 'p25': percentile(changes, .25), 'p75': percentile(changes, .75),
                                                    'positive': sum(v > 0 for v in changes)}}
     if checkpoint:

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 from query_freshness import marker, sync_source_marker, version_path
 from build_storage_sizes import build as build_storage_sizes
 from build_price_studies import build as build_price_studies
+from build_session_volume import build as build_session_volume, ALGORITHM as METRICS_ALGORITHM
 
 ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
@@ -109,6 +110,24 @@ def spike_index(root, trades, news):
 
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
+
+
+def metrics_dependency(data):
+    inputs = {date: row['inputs'] for date, row in data['sessions'].items()}
+    return digest(encode([METRICS_ALGORITHM, data['symbol'], inputs]))
+
+
+def refresh_ticker_metrics(root, symbol):
+    build_session_volume(root=root, symbol=symbol)
+    manifest_path = root / 'data/generated/manifest.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    name = f'metrics/{symbol}.json'
+    raw = (root / 'data/generated' / name).read_bytes()
+    manifest['files'][name] = digest(raw)
+    manifest['dependencies'][name] = metrics_dependency(json.loads(raw))
+    temp = manifest_path.with_name(manifest_path.name + '.tmp')
+    temp.write_bytes(encode(manifest))
+    temp.replace(manifest_path)
 
 
 def instant(value):
@@ -257,7 +276,15 @@ def artifacts(root, cached_manifest=None):
         name = f'sessions/{day}.json'
         generated[name] = cached(name, subset) or {'schemaVersion': 1, 'date': day, 'tradeIds': ids, 'statistics': stats(subset),
             'tickers': {symbol: {'tradeIds': [t['id'] for t in subset if t['symbol'] == symbol], 'statistics': stats([t for t in subset if t['symbol'] == symbol])} for symbol in symbols}}
+    metric_payloads = {}
+    for path in sorted((root / 'data/generated/metrics').glob('*.json')):
+        name = f'metrics/{path.name}'
+        raw = path.read_bytes()
+        value = json.loads(raw)
+        dependencies[name] = metrics_dependency(value)
+        metric_payloads[name] = raw
     payloads = {name: encode(value) for name, value in generated.items()}
+    payloads.update(metric_payloads)
     manifest = {'schemaVersion': 1, 'inputs': {name: digest((root / name).read_bytes()) for name in INPUTS if (root / name).is_file()}, 'dependencies': dependencies,
                 'files': {name: digest(value) for name, value in sorted(payloads.items())}}
     payloads['manifest.json'] = encode(manifest)
@@ -266,6 +293,7 @@ def artifacts(root, cached_manifest=None):
 
 def build(root=ROOT, check=False):
     target = root / 'data/generated'
+    build_session_volume(root=root, check=check)
     for name in ('data/news/trade-context.json', 'data/sec/trade-capital.json'):
         source = root / name
         if check:

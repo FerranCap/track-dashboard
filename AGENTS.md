@@ -2,6 +2,16 @@
 
 Codigo siempre en ingles. Comentarios breves y sin emoticonos.
 
+## Data folder tree
+
+When adding, moving, renaming or removing folders or important files under
+`data/`, update the folder tree in the Datos tab to reflect the new hierarchy.
+Keep its descriptions and nested size measurements accurate; update
+`scripts/build_storage_sizes.py` as needed, regenerate the inventory with
+`python scripts/build_storage_sizes.py`, and verify that displayed entries
+resolve to the corresponding existing paths and size values. Group large sets
+of per-ticker or per-session files so the tree remains readable.
+
 ## High-quality direct-feed charts
 
 For daily trade imports, automatically use `scripts/update_session_prices.py` to preflight and download the four-feed charts for all traded tickers on that New York session date, with a combined maximum of USD 0.70 per session. The broker importer invokes it automatically; Quant and other import workflows must invoke it after the trade rebuild with the actual traded symbols. Its preflight covers all missing feeds and tickers before any download and reuses checksum-verified raw downloads; existing one-minute bars cannot substitute for trade records. Account for prior cached source costs for the session when retrying, never exceed the cumulative ceiling, and leave costs above the ceiling, missing data or failed preflights explicitly pending. Do not download surrounding days. The separate explicit single-ticker `scripts/high_quality_prices.py` workflow remains available with its own authorized ceiling. After the batch, run `python scripts/build_price_charts.py`, `python scripts/build_data_completeness.py`, `python scripts/build_query_data.py`, `python scripts/build_query_data.py --check` and applicable tests.

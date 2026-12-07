@@ -31,14 +31,25 @@ def build(root=ROOT):
     directories = {path.name: directory_size(path, root) for path in sorted(data.iterdir()) if path.is_dir()}
     subdirectories = {
         'pricesTickers': directory_size(data / 'prices' / 'tickers', root),
+        'pricesBars': directory_size(data / 'prices' / 'bars', root),
+        'pricesComparisons': directory_size(data / 'prices' / 'comparisons', root),
+        'pricesManifests': directory_size(data / 'prices' / 'manifests', root),
+        'pricesQuotes': directory_size(data / 'prices' / 'quotes', root),
+        'pricesRaw': directory_size(data / 'prices' / 'raw', root),
+        'updatesCache': directory_size(data / 'updates' / 'cache', root),
         'generatedTickers': directory_size(data / 'generated' / 'tickers', root),
+        'generatedNews': directory_size(data / 'generated' / 'news', root),
+        'generatedNewsTickers': directory_size(data / 'generated' / 'news' / 'tickers', root),
         'generatedSessions': directory_size(data / 'generated' / 'sessions', root),
+        'generatedMetrics': directory_size(data / 'generated' / 'metrics', root),
     }
     files = {
         'tradeExports': sum(path.stat().st_size for path in [*data.glob('*.csv'), *(data / 'trades').glob('*.csv')] if path.is_file()),
         'trades': (data / 'trades.json').stat().st_size if (data / 'trades.json').is_file() else 0,
         'journal': (data / 'journal.json').stat().st_size if (data / 'journal.json').is_file() else 0,
         'sessionRisk': (data / 'session-risk.json').stat().st_size if (data / 'session-risk.json').is_file() else 0,
+        'symbolCountries': file_size(data / 'symbol-countries.json'),
+        'storageSizes': 0,
         'spikeEvents': file_size(data / 'spikes/events.csv'),
         'tickerProfiles': file_size(data / 'reference/ticker-profiles.csv'),
         'dataCompleteness': file_size(data / 'reference/data-completeness.json'),
@@ -48,9 +59,13 @@ def build(root=ROOT):
         'newsResearch': file_size(data / 'news/research.json'),
         'tradeContext': file_size(data / 'news/trade-context.json'),
         'priceIndex': file_size(data / 'prices/index.json'),
+        'priceCorrections': file_size(data / 'prices/chart-corrections.json'),
         'queryManifest': file_size(data / 'generated/manifest.json'),
         'tradeIndex': file_size(data / 'generated/trade-index.json'),
         'spikeIndex': file_size(data / 'generated/spike-index.json'),
+        'newsIndex': file_size(data / 'generated/news-index.json'),
+        'similarityIndex': file_size(data / 'generated/similarity-index.json'),
+        'tickerSummary': file_size(data / 'generated/ticker-summary.json'),
         'updatePacket': file_size(data / 'updates/review-packet.json'),
         'hotkeysV14': file_size(data / 'hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk'),
     }
@@ -69,12 +84,14 @@ def build(root=ROOT):
     target = root / OUTPUT
     for _ in range(10):
         serialized = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
-        measured_total = base_bytes + len(serialized.encode('utf-8'))
-        if measured_total == result['totalBytes']:
+        own_size = len(serialized.encode('utf-8'))
+        measured_total = base_bytes + own_size
+        if measured_total == result['totalBytes'] and own_size == result['files']['storageSizes']:
             break
         result['totalBytes'] = measured_total
+        result['files']['storageSizes'] = own_size
     serialized = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
-    target.write_text(serialized, encoding='utf-8')
+    target.write_bytes(serialized.encode('utf-8'))
     return result
 
 

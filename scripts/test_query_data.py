@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_query_data import ROOT, artifacts, build, encode, read
+from build_query_data import ROOT, artifacts, build, encode, read, refresh_ticker_metrics, digest
 
 
 class QueryDataTests(unittest.TestCase):
@@ -76,6 +76,28 @@ class QueryDataTests(unittest.TestCase):
             inputs['data/trades.json']['trades'][0]['symbol'] = '../escape'
             (root / 'data/trades.json').write_bytes(encode(inputs['data/trades.json']))
             with self.assertRaises(ValueError): artifacts(root)
+
+    def test_ticker_metrics_refresh_updates_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            inputs = self.fixture(root)
+            chart_path = root / 'data/prices/tickers/A/chart.json'
+            chart_path.parent.mkdir(parents=True)
+            chart = {'symbol': 'A', 'date': '2026-11-24', 'dataset': 'XNAS.BASIC', 'interval': '1m',
+                     'bars': [{'time': 1795532400, 'open': '1', 'high': '1', 'low': '1', 'close': '1', 'volume': 10}]}
+            chart_path.write_bytes(encode(chart))
+            inputs['data/prices/index.json']['tickers'] = {'A': {'2026-11-24': {'sources': [
+                {'id': 'nasdaq', 'dataset': 'XNAS.BASIC', 'file': 'data/prices/tickers/A/chart.json'}]}}}
+            (root / 'data/prices/index.json').write_bytes(encode(inputs['data/prices/index.json']))
+            build(root)
+            name = 'metrics/A.json'
+            old = read(root, 'data/generated/manifest.json')['files'][name]
+            chart['bars'][0]['volume'] = 20
+            chart_path.write_bytes(encode(chart))
+            refresh_ticker_metrics(root, 'A')
+            manifest = read(root, 'data/generated/manifest.json')
+            self.assertNotEqual(manifest['files'][name], old)
+            self.assertEqual(manifest['files'][name], digest((root / 'data/generated' / name).read_bytes()))
 
     def test_incremental_isolation_matches_full_rebuild(self):
         with tempfile.TemporaryDirectory() as temporary:

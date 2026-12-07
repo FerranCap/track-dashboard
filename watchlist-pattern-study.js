@@ -96,11 +96,34 @@ function patternStudyChart(result) {
 }
 
 function showWatchlistPatternStudy(panel, ticker) {
-  panel.innerHTML = `<div class="pattern-study-header"><h4>Rango Estadístico · ${esc(ticker)}</h4><details class="pattern-study-settings"><summary aria-label="Configuración del estudio" title="Configuración del estudio">⚙</summary><form class="pattern-study-form"><label><input name="whole" type="checkbox" checked> Comparar el gráfico entero</label><label class="pattern-minutes" hidden>Últimos minutos <input name="minutes" type="number" min="2" max="600" step="1" value="10"></label><label>Máximo de sesiones <input name="limit" type="number" min="1" max="100" step="1" value="99"></label><label>Diferencia máxima de hora (minutos; 0 = cualquiera) <input name="timeWindow" type="number" min="0" max="720" step="1" value="0"></label><label><input name="sameTicker" type="checkbox"> Solo este ticker</label><button type="submit">Apply</button></form></details></div><div class="pattern-study-results" role="status">Configura el estudio y pulsa Apply.</div>`;
+  panel.innerHTML = `<div class="pattern-study-header"><h4>Rango Estadístico · ${esc(ticker)}</h4><details class="pattern-study-settings"><summary aria-label="Configuración del estudio" title="Configuración del estudio">⚙</summary><form class="pattern-study-form"><label><input name="whole" type="checkbox" checked> Comparar el gráfico entero</label><label class="pattern-minutes" hidden>Últimos minutos <input name="minutes" type="number" min="2" max="600" step="1" value="10"></label><label>Máximo de sesiones <input name="limit" type="number" min="1" max="100" step="1" value="99"></label><label>Diferencia máxima de hora (minutos; 0 = cualquiera) <input name="timeWindow" type="number" min="0" max="720" step="1" value="0"></label><label>Millones de USD negociados en la sesión (mínimo) <input name="minimumDollarMillions" type="number" min="0" max="1000000" step="any" value="5"></label><label><input name="sameTicker" type="checkbox"> Solo este ticker</label><button type="submit">Apply</button></form></details></div><div class="pattern-study-results" role="status">Configura el estudio y pulsa Apply.</div>`;
   const form = panel.querySelector('form');
   const results = panel.querySelector('.pattern-study-results');
   const whole = form.elements.whole;
   const minutesLabel = panel.querySelector('.pattern-minutes');
+  const renderResult = (result, verifying = false) => {
+    const volumeNote = result.volumeSkipped !== undefined && Number(form.elements.minimumDollarMillions.value) > 0
+      ? `<p class="mini-caption">Filtro de volumen: ${result.volumeSkipped} sesiones por debajo del mínimo y ${result.volumeMissing} sin volumen utilizable. Estimación: suma del cierre de cada vela multiplicado por su volumen disponible; la cobertura puede ser parcial.</p>` : '';
+    if (!result.matches.length) {
+      results.textContent = verifying ? 'Resultado guardado sin sesiones comparables; comprobando las fuentes…' : 'No se encontraron sesiones con suficientes velas consecutivas y evolución posterior para estos filtros.';
+      results.insertAdjacentHTML('beforeend', volumeNote);
+      if (verifying) results.insertAdjacentHTML('beforeend', '<span class="pattern-study-verifying"></span>');
+      return;
+    }
+    const sampleNote = result.matches.length < 10 ? ' Muestra pequeña: interpreta las proporciones con cautela.' : '';
+    results.innerHTML = `<p class="mini-caption">${result.matches.length} sesiones de ${result.tickers} tickers · ${result.eligibleSessions} sesiones con datos suficientes · un caso por sesión · ${result.staleSkipped} sesiones omitidas por correcciones desactualizadas.${sampleNote}</p>${patternStudyChart(result)}`;
+    results.insertAdjacentHTML('beforeend', volumeNote);
+    const observed = result.observed.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.price) && point.price > 0);
+    if (observed.length) {
+      const currentMinute = observed[observed.length - 1].minute;
+      const points = observed.map(point => ({minute: point.minute, min: (point.price / result.currentPrice - 1) * 100, max: (point.price / result.currentPrice - 1) * 100}));
+      for (const band of patternStudyBandData(result.matches, result.currentPrice, result.horizon)) {
+        if (band) points.push({minute: currentMinute + band.step, min: band.min, max: band.max});
+      }
+      enableStudyNavigation(results, observed[0].minute, currentMinute + result.horizon, 74, 970, 18, 260, points);
+    }
+    if (verifying) results.insertAdjacentHTML('afterbegin', '<p class="mini-caption pattern-study-verifying">Resultado guardado; comprobando si las fuentes han cambiado…</p>');
+  };
   let edited = false;
   let restartNext = false;
   form.addEventListener('input', () => { edited = true; });
@@ -109,14 +132,16 @@ function showWatchlistPatternStudy(panel, ticker) {
     .then(result => {
       const saved = result?.checkpoint;
       if (!saved || edited || !results.isConnected || panel.hidden || panel.dataset.kind !== 'similar' || !saved.config) return;
-      for (const key of ['minutes', 'limit', 'timeWindow']) {
-        if (Number.isInteger(saved.config[key])) form.elements[key].value = String(saved.config[key]);
+      for (const key of ['minutes', 'limit', 'timeWindow', 'minimumDollarMillions']) {
+        if (Number.isFinite(saved.config[key])) form.elements[key].value = String(saved.config[key]);
       }
+      if (!Number.isFinite(saved.config.minimumDollarMillions)) form.elements.minimumDollarMillions.value = '0';
       whole.checked = saved.config.whole === true;
       form.elements.sameTicker.checked = saved.config.sameTicker === true;
       minutesLabel.hidden = whole.checked;
       if (saved.state === 'complete') {
-        results.textContent = 'Comprobando el estudio guardado…';
+        if (saved.result && Array.isArray(saved.result.matches) && Array.isArray(saved.result.observed)) renderResult(saved.result, true);
+        else results.textContent = 'Comprobando el estudio guardado…';
         form.requestSubmit();
       } else {
         results.textContent = `Estudio guardado: ${saved.processed || 0} de ${saved.total || 0} sesiones revisadas. Pulsa Apply para continuar.`;
@@ -130,6 +155,8 @@ function showWatchlistPatternStudy(panel, ticker) {
     panel.querySelector('.pattern-study-settings').open = false;
     const config = { whole: whole.checked, minutes: Number(form.elements.minutes.value),
       limit: Number(form.elements.limit.value), timeWindow: Number(form.elements.timeWindow.value), sameTicker: form.elements.sameTicker.checked };
+    const minimumDollarMillions = Number(form.elements.minimumDollarMillions.value);
+    if (minimumDollarMillions > 0) config.minimumDollarMillions = minimumDollarMillions;
     const restart = restartNext;
     restartNext = false;
     const button = form.querySelector('button');
@@ -162,7 +189,7 @@ function showWatchlistPatternStudy(panel, ticker) {
     };
     setTimeout(pollProgress, 300);
     button.disabled = true;
-    results.textContent = 'Buscando sesiones comparables…';
+    if (!results.querySelector('.pattern-study-verifying')) results.textContent = 'Buscando sesiones comparables…';
     try {
       await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
       if (!panel.isConnected || !results.isConnected) return;
@@ -184,21 +211,7 @@ function showWatchlistPatternStudy(panel, ticker) {
       completed = true;
       updateProgress(1, 1, 'done');
       if (!panel.isConnected || panel.dataset.kind !== 'similar' || !results.isConnected) return;
-      if (!result.matches.length) {
-        results.textContent = 'No se encontraron sesiones con suficientes velas consecutivas y evolución posterior para estos filtros.';
-        return;
-      }
-      const sampleNote = result.matches.length < 10 ? ' Muestra pequeña: interpreta las proporciones con cautela.' : '';
-      results.innerHTML = `<p class="mini-caption">${result.matches.length} sesiones de ${result.tickers} tickers · ${result.eligibleSessions} sesiones con datos suficientes · un caso por sesión · ${result.staleSkipped} sesiones omitidas por correcciones desactualizadas.${sampleNote}</p>${patternStudyChart(result)}`;
-      const observed = result.observed.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.price) && point.price > 0);
-      if (observed.length) {
-        const currentMinute = observed[observed.length - 1].minute;
-        const points = observed.map(point => ({minute: point.minute, min: (point.price / result.currentPrice - 1) * 100, max: (point.price / result.currentPrice - 1) * 100}));
-        for (const band of patternStudyBandData(result.matches, result.currentPrice, result.horizon)) {
-          if (band) points.push({minute: currentMinute + band.step, min: band.min, max: band.max});
-        }
-        enableStudyNavigation(results, observed[0].minute, currentMinute + result.horizon, 74, 970, 18, 260, points);
-      }
+      renderResult(result);
     } catch (error) {
       if (panel.isConnected && results.isConnected) results.textContent = error.message || 'No se pudo completar el estudio.';
     } finally {

@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from watchlist_pattern_study import run, StudyPaused, StudyStale, write_checkpoint, PREVIOUS_ALGORITHM_SHA256
+from build_session_volume import build as build_volume
 
 
 class WatchlistPatternStudyTest(unittest.TestCase):
@@ -44,6 +45,70 @@ class WatchlistPatternStudyTest(unittest.TestCase):
         self.assertEqual(result['currentPrice'], 12)
         self.assertEqual(result['observed'][-1], {'minute': 572, 'price': 12})
         self.assertEqual(progress, [(0, 1), (1, 1)])
+
+    def test_minimum_dollar_volume_and_missing_values(self):
+        path = self.folder / 'chart.json'
+        chart = json.loads(path.read_text())
+        dollars = sum(float(bar['close']) * bar['volume'] for bar in chart['bars'])
+        included = run('TEST', dict(self.config, minimumDollarMillions=dollars / 1_000_000), self.root)
+        self.assertEqual(len(included['matches']), 1)
+        excluded = run('TEST', dict(self.config, minimumDollarMillions=(dollars + 1) / 1_000_000), self.root)
+        self.assertEqual((len(excluded['matches']), excluded['volumeSkipped'], excluded['volumeMissing']), (0, 1, 0))
+        del chart['bars'][0]['volume']
+        path.write_text(json.dumps(chart))
+        missing = run('TEST', dict(self.config, minimumDollarMillions=0.00001), self.root)
+        self.assertEqual((len(missing['matches']), missing['volumeSkipped'], missing['volumeMissing']), (0, 0, 1))
+        self.assertEqual(len(run('TEST', self.config, self.root)['matches']), 1)
+
+    def test_volume_filter_result_is_restored_from_checkpoint(self):
+        checkpoint = self.root / '.cache/watchlist/studies/volume.json'
+        config = dict(self.config, minimumDollarMillions=0.00001)
+        first = run('TEST', config, self.root, checkpoint=checkpoint)
+        self.assertEqual(first, run('TEST', config, self.root, checkpoint=checkpoint))
+
+    def test_precomputed_volume_matches_fallback_and_invalidates_on_change(self):
+        config = dict(self.config, minimumDollarMillions=0.001)
+        expected = run('TEST', config, self.root)
+        self.assertEqual(build_volume(root=self.root)['changed'], 1)
+        self.assertEqual(run('TEST', config, self.root), expected)
+        self.assertEqual(build_volume(root=self.root, check=True)['changed'], 0)
+        path = self.folder / 'chart.json'
+        chart = json.loads(path.read_text())
+        for bar in chart['bars']:
+            bar['volume'] = 100_000
+        path.write_text(json.dumps(chart))
+        self.assertEqual(len(run('TEST', config, self.root)['matches']), 1)
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            build_volume(root=self.root, check=True)
+        build_volume(root=self.root)
+        self.assertEqual(len(run('TEST', config, self.root)['matches']), 1)
+
+    def test_precomputed_volume_rejects_stale_correction(self):
+        build_volume(root=self.root)
+        path = self.folder / 'chart.json'
+        chart = json.loads(path.read_text())
+        correction = {'symbol': 'TEST', 'date': '2026-01-02', 'source': 'databento:XNAS.BASIC',
+                      'time': chart['bars'][0]['time'], 'original': {'close': 'wrong'}, 'high': '10', 'low': '10'}
+        (self.root / 'data/prices/chart-corrections.json').write_text(json.dumps({'corrections': [correction]}))
+        config = dict(self.config, minimumDollarMillions=0.001)
+        self.assertEqual(run('TEST', config, self.root)['staleSkipped'], 1)
+        build_volume(root=self.root)
+        data = json.loads((self.root / 'data/generated/metrics/TEST.json').read_text())
+        self.assertEqual(data['sessions']['2026-01-02']['status'], 'pending')
+        self.assertEqual(run('TEST', config, self.root)['staleSkipped'], 1)
+
+    def test_trade_and_spike_sessions_without_charts_are_pending(self):
+        (self.root / 'data/trades.json').write_text(json.dumps({'trades': [
+            {'symbol': 'TEST', 'date': '2026-01-03'}]}))
+        spikes = self.root / 'data/spikes/events.csv'
+        spikes.parent.mkdir(parents=True)
+        spikes.write_text('Date,Ticker\n2026-01-03,TEST\n2026-01-04,OTHER\n')
+        build_volume(root=self.root)
+        test = json.loads((self.root / 'data/generated/metrics/TEST.json').read_text())
+        other = json.loads((self.root / 'data/generated/metrics/OTHER.json').read_text())
+        self.assertEqual(test['sessions']['2026-01-03']['status'], 'pending')
+        self.assertEqual(other['sessions']['2026-01-04']['status'], 'pending')
+        self.assertEqual(len(test['sessions']), 2)
 
     def test_missing_minute_is_not_interpolated(self):
         image = self.root / '.cache/watchlist/captures/TEST/capture.bars.json'
