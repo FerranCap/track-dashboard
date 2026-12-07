@@ -1,0 +1,14 @@
+{
+  "status": "downloaded",
+  "date": "2026-12-04",
+  "symbols": [
+    "MIRA",
+    "PLAG"
+  ],
+  "estimatedCostUsd": "0.090259820223",
+  "maximumCostUsd": "0.70",
+  "quotes": {
+    "MIRA": "0.041226089001",
+    "PLAG": "0.049033731222"
+  }
+}

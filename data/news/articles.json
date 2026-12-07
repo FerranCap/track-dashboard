@@ -11948,6 +11948,54 @@
         "Same-day date match only; publication before the trade entry is not established. The publisher?s claims and its observation time are not independent proof of a catalyst.",
         "The current page includes the session close; its content as it existed before entry is not verified."
       ]
+    },
+    {
+      "id": "mira-20261204-mira55-release",
+      "eventId": "mira-20261204-mira55",
+      "symbol": "MIRA",
+      "issuerName": "MIRA Pharmaceuticals, Inc.",
+      "issuerCik": "1904286",
+      "headline": "MIRA Pharmaceuticals Reports Favorable Human Blood Stability and Metabolism Results for MIRA-55, Its Oral Non-Opioid Drug Candidate for Inflammatory Pain",
+      "publishedAt": "2026-12-04T08:00:00-05:00",
+      "timePrecision": "minute",
+      "publisher": "GlobeNewswire",
+      "author": "MIRA Pharmaceuticals, Inc.",
+      "kind": "issuer_release",
+      "category": "clinical_development",
+      "summary": "The issuer reports favorable laboratory stability and metabolism results for its investigational MIRA-55. These laboratory results do not establish clinical efficacy.",
+      "url": "https://www.globenewswire.com/news-release/2026/12/04/3415485/0/en/mira-pharmaceuticals-reports-favorable-human-blood-stability-and-metabolism-results-for-mira-55-its-oral-non-opioid-drug-candidate-for-inflammatory-pain.html",
+      "sourceUrls": [
+        "https://www.sec.gov/Archives/edgar/data/1904286/000149315226055248/form8-k.htm"
+      ],
+      "timestampEvidence": "GlobeNewswire states December 4 at 08:00 ET.",
+      "verificationStatus": "verified_publication",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "id": "plag-20261203-conference-release",
+      "eventId": "plag-20261203-conference",
+      "symbol": "PLAG",
+      "issuerName": "Planet Green Holdings Corp.",
+      "issuerCik": "1117057",
+      "headline": "Planet Green Holdings Corp. to Present on the Emerging Growth Conference on December 10, 2026",
+      "publishedAt": null,
+      "publicationDate": "2026-12-03",
+      "timePrecision": "day",
+      "matchingBasis": "publication_date",
+      "publisher": "PR Newswire",
+      "author": "Planet Green Holdings Corp.",
+      "kind": "issuer_release",
+      "category": "corporate_update",
+      "summary": "The issuer announced an invitation to present at the Emerging Growth Conference on December 10.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1117057/000121390026126226/ea0314402-8k_planet.htm",
+      "sourceUrls": [
+        "https://marketchameleon.com/Overview/PLAG/PressReleases/"
+      ],
+      "timestampEvidence": "SEC filing identifies December 3 as the release date; the time zone of the indexed clock was not established.",
+      "verificationStatus": "verified_date",
+      "contentAsOfEntryVerified": false,
+      "checkedOn": "2026-12-07"
     }
   ]
 }

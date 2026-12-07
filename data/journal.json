@@ -1405,6 +1405,38 @@
       "sizeBefore": 5.8582407327294135,
       "sizeAfter": 5.8582407327294135,
       "sizeAdded": 0
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-07"
+      },
+      "status": "evaluated",
+      "date": "2026-12-04",
+      "rest": 5,
+      "energy": 5,
+      "stress": 5,
+      "wellbeing": 5,
+      "expectations": 5,
+      "confidence": 5,
+      "fundamentalAnalysis": 5,
+      "fundamentalTracking": 5,
+      "volume": 5,
+      "managementLevels": 5,
+      "riskReward": 5,
+      "technicalTracking": 5,
+      "exitDiscipline": 5,
+      "entryDiscipline": 5,
+      "sizing": 0,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 4.444444444444445,
+      "comment": "Bien ejecutado, algo que ajustar en cuanto a confianza en el estudio, pero me apruebo el día realmente. Pongo mala nota porque es sesión de recapacitar y reenfocar el método.",
+      "errorScore": 10,
+      "sizeBefore": 5.8582407327294135,
+      "sizeAfter": 5.8582407327294135,
+      "sizeAdded": 0
     }
   ]
 }

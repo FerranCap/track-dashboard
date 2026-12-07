@@ -178,7 +178,7 @@ def main():
     current_symbols = {item['ticker'] for item in json.loads((CACHE/'company_tickers.json').read_text(encoding='utf-8')).values()}
     aliases = json.loads((REFERENCE/'ticker-identities.json').read_text(encoding='utf-8'))
     previous_path = REFERENCE / 'ticker-profiles.csv'
-    if selected and previous_path.exists():
+    if previous_path.exists():
         with previous_path.open(encoding='utf-8', newline='') as stream:
             previous = {row['symbol']: row for row in csv.DictReader(stream)}
     else:
@@ -190,6 +190,8 @@ def main():
             continue
         record = CACHE / f'{symbol}-record.json'
         if not record.exists():
+            if symbol in previous:
+                rows.append(previous[symbol])
             continue
         row = json.loads(record.read_text(encoding='utf-8'))
         row['identity_status'] = 'current_ticker_match' if symbol in current_symbols else 'historical_ticker_lookup'

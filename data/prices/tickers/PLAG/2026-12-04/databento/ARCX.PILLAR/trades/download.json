@@ -1,0 +1,12 @@
+{
+  "dataset": "ARCX.PILLAR",
+  "symbol": "PLAG",
+  "date": "2026-12-04",
+  "start": "2026-12-04T05:00:00+00:00",
+  "end": "2026-12-05T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "568343fad00f32b2c8275b63e1124e1412434b29ad7a50cd7853b49459654c4f",
+  "recordCount": 57680,
+  "estimatedCostUsd": "0.015470981598",
+  "downloadedAt": "2026-12-07T11:13:07.628848+00:00"
+}

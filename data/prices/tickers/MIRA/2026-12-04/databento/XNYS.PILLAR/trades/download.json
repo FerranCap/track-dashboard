@@ -1,0 +1,12 @@
+{
+  "dataset": "XNYS.PILLAR",
+  "symbol": "MIRA",
+  "date": "2026-12-04",
+  "start": "2026-12-04T05:00:00+00:00",
+  "end": "2026-12-05T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "350a05752abfa71b85863bcba986cb0da1336e9aef403a305a1c16d6ddc245b8",
+  "recordCount": 2658,
+  "estimatedCostUsd": "0.000712931156",
+  "downloadedAt": "2026-12-07T11:12:36.120311+00:00"
+}

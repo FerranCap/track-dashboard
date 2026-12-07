@@ -1,0 +1,12 @@
+{
+  "dataset": "EDGX.PITCH",
+  "symbol": "PLAG",
+  "date": "2026-12-04",
+  "start": "2026-12-04T05:00:00+00:00",
+  "end": "2026-12-05T05:00:00+00:00",
+  "schema": "trades",
+  "sha256": "03349319ac0f4715bc6e38a9d54d9969695e4ab3c0601918e7012bec09dd2b91",
+  "recordCount": 6803,
+  "estimatedCostUsd": "0.001824706793",
+  "downloadedAt": "2026-12-07T11:13:14.708855+00:00"
+}
