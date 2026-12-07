@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-07T11:31:01.404446+00:00",
-  "totalBytes": 1584003048,
+  "generatedAt": "2026-12-07T13:14:40.075844+00:00",
+  "totalBytes": 1590062136,
   "directories": {
-    "generated": 20645559,
+    "generated": 20645616,
     "hotkeys": 13678,
     "news": 3690144,
     "prices": 1084174791,
@@ -12,7 +12,7 @@
     "research": 445294,
     "sec": 138125,
     "spikes": 1994120,
-    "studies": 461303334,
+    "studies": 467362261,
     "trades": 2997982,
     "updates": 6461258
   },
@@ -29,34 +29,35 @@
     "generatedNewsTickers": 1794805,
     "generatedSessions": 408492,
     "generatedMetrics": 5485192,
-    "studiesPrecalculated": 461303334
+    "studiesPrecalculated": 461303334,
+    "studiesStatistics": 6058927
   },
   "cache": {
-    "totalBytes": 2775743852,
+    "totalBytes": 2738683761,
     "directories": {
       "browser-test": 122464933,
       "desktop-profile": 239114294,
       "edge-query-test": 23555514,
       "js-test": 838817,
-      "native-profile": 78945001,
+      "native-profile": 79034237,
       "node": 85119640,
       "python-deps": 597458106,
       "spikes": 1816647,
       "ticker-research": 1588847287,
-      "watchlist": 37244626
+      "watchlist": 95299
     },
-    "watchlistCaptures": 124330,
-    "watchlistStudies": 37086790,
-    "watchlistEntries": 325,
+    "watchlistCaptures": 61736,
+    "watchlistStudies": 281,
+    "watchlistEntries": 101,
     "rootFiles": 338987
   },
   "files": {
     "tradeExports": 2997982,
     "trades": 1318406,
     "journal": 43734,
-    "sessionRisk": 794,
+    "sessionRisk": 873,
     "symbolCountries": 3,
-    "storageSizes": 2022,
+    "storageSizes": 2047,
     "spikeEvents": 1812471,
     "tickerProfiles": 556936,
     "dataCompleteness": 69687,
@@ -68,7 +69,7 @@
     "priceIndex": 3361349,
     "priceCorrections": 22419,
     "queryManifest": 566826,
-    "tradeIndex": 462599,
+    "tradeIndex": 462656,
     "spikeIndex": 6260904,
     "newsIndex": 952223,
     "similarityIndex": 208697,

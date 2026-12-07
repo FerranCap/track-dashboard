@@ -20,13 +20,16 @@ class SessionRiskTests(unittest.TestCase):
             {'effectiveDate': '2026-11-30', 'risk': 175.7472219818824},
             {'effectiveDate': '2026-12-02', 'risk': 99.59009245640003},
             {'effectiveDate': '2026-12-03', 'risk': 70.29888879275296},
+            {'effectiveDate': '2026-12-07', 'risk': 58.582407327294135},
         ])
         dates = [date.fromisoformat(entry['effectiveDate']) for entry in history]
         self.assertEqual(dates, sorted(set(dates)))
         self.assertTrue(all(entry['risk'] > 0 for entry in history))
         journal = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'journal.json').read_text(encoding='utf-8'))
-        latest = next(session for session in reversed(journal['sessions']) if session['status'] == 'evaluated' and session['date'] < '2026-12-03')
-        self.assertAlmostEqual(history[-1]['risk'], 12 * latest['sizeAfter'])
+        prior = next(session for session in reversed(journal['sessions']) if session['status'] == 'evaluated' and session['date'] < '2026-12-03')
+        latest = next(session for session in reversed(journal['sessions']) if session['status'] == 'evaluated' and session['date'] < '2026-12-07')
+        self.assertAlmostEqual(history[-2]['risk'], 12 * prior['sizeAfter'])
+        self.assertAlmostEqual(history[-1]['risk'], 10 * latest['sizeAfter'])
 
 
 if __name__ == '__main__':

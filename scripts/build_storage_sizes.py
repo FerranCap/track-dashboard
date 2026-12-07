@@ -43,6 +43,7 @@ def build(root=ROOT):
         'generatedSessions': directory_size(data / 'generated' / 'sessions', root),
         'generatedMetrics': directory_size(data / 'generated' / 'metrics', root),
         'studiesPrecalculated': directory_size(data / 'studies' / 'precalculated', root),
+        'studiesStatistics': directory_size(data / 'studies' / 'statistics', root),
     }
     cache = root / '.cache'
     cache_directories = {path.name: directory_size(path, root) for path in sorted(cache.iterdir()) if path.is_dir() and not path.is_symlink()} if cache.is_dir() else {}

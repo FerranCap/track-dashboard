@@ -119,7 +119,10 @@ async function initializeWatchlist() {
     const options = { method };
     if (payload !== undefined) { options.headers = { 'Content-Type': 'application/json' }; options.body = payload; }
     const response = await fetch('/api/watchlist', options);
-    if (!response.ok) throw new Error('Watchlist service unavailable');
+    if (!response.ok) {
+      const detail = await response.json().catch(() => ({}));
+      throw new Error(detail.error || 'Watchlist service unavailable');
+    }
     return response.json();
   }
 
@@ -428,9 +431,23 @@ async function initializeWatchlist() {
       remove.textContent = '\u2212';
       remove.setAttribute('aria-label', `Eliminar ${entry.ticker}`);
       remove.disabled = !storageReadable;
-      remove.addEventListener('click', () => {
-        entries.splice(index, 1);
-        save();
+      remove.addEventListener('click', async () => {
+        if (!localService) {
+          entries.splice(index, 1);
+          save();
+          render();
+          return;
+        }
+        body.querySelectorAll('button, input, textarea, select').forEach(control => { control.disabled = true; });
+        document.getElementById('watchlist-add').disabled = true;
+        try {
+          if (!await window.trackFlushWatchlist()) throw new Error('No se pudieron guardar los cambios pendientes.');
+          await localWatchlistRequest('POST', JSON.stringify({ action: 'remove', ticker: entry.ticker }));
+          entries = entries.filter(item => item.ticker !== entry.ticker);
+          status.textContent = '';
+        } catch (error) {
+          status.textContent = error.message || 'No se pudo eliminar el ticker y su caché.';
+        }
         render();
       });
       actionCell.append(remove);

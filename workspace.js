@@ -2,6 +2,7 @@
 
 const VIEW_DETAILS = {
   watchlist: ['Watchlist', ''],
+  statistics: ['Estadística', ''],
   hotkeys: ['Hotkeys', 'Configura tus botones y genera el archivo para DAS Trader.'],
   journal: ['Diario', ''],
   general: ['General', 'Actividad y resultados, de un vistazo.'],
@@ -115,7 +116,7 @@ function activateView() {
   $('page-description').textContent = VIEW_DETAILS[active][1];
   document.title = `${VIEW_DETAILS[active][0]} | Track`;
   document.body.classList.toggle('watchlist-active', active === 'watchlist');
-  $('data-selection').hidden = ['data-home', 'data', 'compare', 'watchlist', 'hotkeys', 'spikes'].includes(active);
+  $('data-selection').hidden = ['data-home', 'data', 'compare', 'watchlist', 'hotkeys', 'spikes', 'statistics'].includes(active);
   if (dataset && typeof renderActiveView === 'function') renderActiveView();
   refreshCharts();
 }

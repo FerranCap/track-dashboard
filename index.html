@@ -40,8 +40,8 @@
 <span>Diario</span>
 </a>
 </div>
-<div class="nav-group" role="group" aria-labelledby="nav-studies">
-<div id="nav-studies" class="nav-caption">ESTUDIOS</div>
+<div class="nav-group" role="group" aria-labelledby="nav-analysis">
+<div id="nav-analysis" class="nav-caption">ANÁLISIS</div>
 <a href="#risk" data-view="risk">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7zM12 8v5m0 3v1"/>
@@ -114,6 +114,13 @@
 </a>
 </div>
 -->
+<div class="nav-group" role="group" aria-labelledby="nav-studies">
+<div id="nav-studies" class="nav-caption">ESTUDIOS</div>
+<a href="#statistics" data-view="statistics">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17v-5m6 5V7m6 10V4"/></svg>
+<span>Estadística</span>
+</a>
+</div>
 <div class="nav-group" role="group" aria-labelledby="nav-data">
 <a id="nav-data" class="nav-caption nav-caption-link" href="#data-home" data-view="data-home">DATOS</a>
 <a href="#data" data-view="data">
@@ -445,6 +452,15 @@
 </section>
 
 </div>
+<div id="view-statistics" class="view" aria-labelledby="page-title" hidden>
+<p id="market-statistics-status" class="mini-caption" role="status">Cargando estudios preparados...</p>
+<p class="mini-caption">Universo: sesiones del registro de spikes, no todo el mercado. Precios de barras de un minuto corregidas; DIRECT.BASIC3 cuando está disponible y XNAS.BASIC en los demás casos. El cierre anterior procede del registro de spikes y no es un cierre oficial verificado. Las barras no cubren todos los mercados ni garantizan que se observe cada operación.</p>
+<section class="panel"><div class="panel-head"><div><h2>Extensión en premarket y cierre</h2><small>Máximo observado entre 04:00 y 09:30 respecto al cierre anterior; rangos con límite inferior incluido.</small></div></div><div id="market-statistics-bands"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Comportamiento reciente</h2><small>Semanas de lunes a domingo. Las cuatro últimas semanas con calendario completo o parcial respecto a la fecha de la sesión más reciente.</small></div></div><div id="market-statistics-weeks"></div><div id="market-statistics-week-table"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Últimos meses</h2><small>Medianas mensuales de las sesiones disponibles.</small></div></div><div id="market-statistics-months"></div><div id="market-statistics-month-table"></div></section>
+<p class="mini-caption">La apertura usa la barra de las 09:30 y el cierre la de las 15:59, hora de Nueva York; sin esa barra el valor queda pendiente. Los máximos son los observados en barras disponibles, que pueden ser incompletas. Las cifras de cada columna incluyen solo sesiones con los datos necesarios; n indica su muestra. Los períodos con muestras pequeñas pueden variar mucho.</p>
+</div>
+
 <div id="view-hotkeys" class="view" aria-labelledby="page-title" hidden>
 <p id="hotkeys-status" class="mini-caption" role="status" aria-live="polite">Cargando tus hotkeysâ€¦</p>
 <div class="hotkeys-workspace">
@@ -599,7 +615,8 @@
 <div class="storage-map-row storage-map-nested" data-storage-row="files.priceCorrections" data-storage-kind="source" title="Fuente de datos"><code class="storage-tree-path"><span class="storage-category-label">Fuente de datos: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">chart-corrections.json</span></code><span>Correcciones de gr&#225;ficos</span><div class="storage-map-weight"><strong data-storage-value="files.priceCorrections">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.priceIndex" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">index.json</span></code><span>Indice de charts por ticker y sesion; generado</span><div class="storage-map-weight"><strong data-storage-value="files.priceIndex">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-folder" data-storage-row="directories.studies" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">studies/</span></code><span>Estudios reconstruibles</span><div class="storage-map-weight"><strong data-storage-value="directories.studies">Calculando&#8230;</strong></div></div>
-<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.studiesPrecalculated" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">precalculated/</span></code><span>Estudios de movimiento por ticker</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.studiesPrecalculated">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.studiesPrecalculated" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">precalculated/</span></code><span>Estudios de movimiento por ticker</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.studiesPrecalculated">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="subdirectories.studiesStatistics" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">statistics/</span></code><span>Estadísticas precalculadas por sesión y periodo</span><div class="storage-map-weight"><strong data-storage-value="subdirectories.studiesStatistics">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-folder" data-storage-row="directories.generated" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">generated/</span></code><span>Capa reconstruible para consultas</span><div class="storage-map-weight"><strong data-storage-value="directories.generated">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.queryManifest" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">manifest.json</span></code><span>Hashes y dependencias de entradas y salidas</span><div class="storage-map-weight"><strong data-storage-value="files.queryManifest">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.tradeIndex" data-storage-kind="generated" title="Generado"><code class="storage-tree-path"><span class="storage-category-label">Generado: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">trade-index.json</span></code><span>Consultas de trades</span><div class="storage-map-weight"><strong data-storage-value="files.tradeIndex">Calculando&#8230;</strong></div></div>
@@ -919,11 +936,12 @@
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
 <script src="watchlist-pattern-study.js?v=20261207-contrast-bands-1" defer></script>
 <script src="price-study.js?v=20261207-cached-display-1" defer></script>
-<script src="watchlist.js?v=20261207-study-height-1" defer></script>
+<script src="watchlist.js?v=20261207-remove-cache-1" defer></script>
 <script src="journal.js?v=20261204-axis-hover-1" defer></script>
-<script src="hotkeys.js?v=20261203-daily-stop-12" defer></script>
+<script src="hotkeys.js?v=20261207-daily-stop-10" defer></script>
 <script src="spike-review-calendar.js?v=20261204-chart-pan-1" defer></script>
 <script src="spikes.js?v=20261204-chart-selection-1" defer></script>
+<script src="market-statistics.js?v=1" defer></script>
 <script src="workspace.js?v=20261204-watchlist-scroll-5" defer>
 </script>
 <script src="dashboard.js?v=20261204-axis-hover-1" defer>

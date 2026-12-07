@@ -5,6 +5,8 @@ and `python scripts/update_data.py run --limit 5`. See the
 [update workflow](data/updates/README.md) for persistent queues/cache, bounded
 review packets, reviewed promotion, SEC facts and cost-checked Databento jobs.
 
+Estadistica usa `data/studies/statistics/`, una capa reconstruible a partir de las sesiones del registro de spikes, el cierre anterior observado en ese registro y las barras locales de un minuto. Prefiere DIRECT.BASIC3 y usa XNAS.BASIC como alternativa. Los maximos son los observados en barras disponibles; el cierre exige la barra de las 15:59 y la apertura la de las 09:30, hora de Nueva York. Correcciones invalidas dejan la sesion pendiente. Los resumenes contienen las muestras por metrica y se actualizan con `python scripts/build_query_data.py`; `python scripts/build_query_data.py --check` valida su vigencia. No representan todos los valores del mercado ni un cierre oficial verificado.
+
 ## Aplicacion local para Windows
 
 Abre `desktop-app/Track Dashboard.exe` o su acceso directo. Necesitas Python 3 y Microsoft Edge WebView2 Runtime instalados. La aplicacion abre una ventana propia y ejecuta en segundo plano un servicio disponible solo en este ordenador; al cerrar la ventana se detiene. Si el puerto 8765 esta ocupado, cierra la otra instancia o libera ese puerto. Para reconstruir el ejecutable en este equipo, ejecuta `powershell -ExecutionPolicy Bypass -File scripts/build_desktop.ps1`; utiliza las bibliotecas WebView2 instaladas con Git y Visual Studio.
@@ -140,7 +142,7 @@ The Hotkeys status shows the source update date (November 23, 2026), including a
 
 Browser configuration remains under `track-das-hotkeys-v12` to preserve edits. Saved v12 trading scripts using EDGAL migrate once to the conditional routing rule, preserving sizing, shortcuts, labels, prices, and custom routes. The saved `routingVersion` marker prevents repeat migration. Older v11 storage remains untouched. Generating or updating this project does not install the file in DAS or publish the website.
 
-The v14 defaults use `$RiskMultiplier=8` for C and Entry C, and `12` for B and Entry B. Shares equal `$RiskScale * $RiskMultiplier / ABS($StopPrice - $EntryPrice)`, using Bid for long entries and Ask for short entries. Saved browser settings adopt these four multipliers once, marked by `riskDefaultsVersion`, preserving other parameters and later multiplier edits. The read-only daily stop reference displays `17 * RiskScale` for the next session.
+The v14 defaults use `$RiskMultiplier=8` for C and Entry C, and `12` for B and Entry B. Shares equal `$RiskScale * $RiskMultiplier / ABS($StopPrice - $EntryPrice)`, using Bid for long entries and Ask for short entries. Saved browser settings adopt these four multipliers once, marked by `riskDefaultsVersion`, preserving other parameters and later multiplier edits. The read-only daily stop reference displays `10 * RiskScale` from 2026-12-07; historical risk values retain their effective multipliers.
 
 Entry B and Entry C always use an entry factor of 1 for long and short positions. The factor controls are removed; loading saved settings and saving scripts removes legacy numeric entry factors without changing the B/C risk multipliers.
 

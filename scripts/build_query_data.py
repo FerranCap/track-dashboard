@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 from query_freshness import marker, sync_source_marker, version_path
 from build_storage_sizes import build as build_storage_sizes
 from build_price_studies import build as build_price_studies
+from build_market_statistics import build as build_market_statistics
 from build_session_volume import build as build_session_volume, ALGORITHM as METRICS_ALGORITHM
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -321,6 +322,7 @@ def build(root=ROOT, check=False):
             if not check: path.unlink()
     if check and changed: raise ValueError(f'Generated artifacts stale: {len(changed)} file(s)')
     build_price_studies(root=root, check=check)
+    build_market_statistics(root=root, check=check)
     if not check:
         build_storage_sizes(root)
     return {'files': len(expected), 'changed': len(changed)}

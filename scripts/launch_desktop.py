@@ -32,6 +32,7 @@ CAPTURE_PROGRESS_LOCK = threading.Lock()
 PATTERN_PROGRESS = {}
 PATTERN_PROGRESS_LOCK = threading.Lock()
 ACTIVE_STUDY_KEYS = set()
+ACTIVE_CAPTURES = set()
 VERIFIED_STUDIES = {}
 STUDY_GENERATION = 0
 REQUEST_CONDITION = threading.Condition()
@@ -45,6 +46,66 @@ def invalidate_pattern_studies():
     with PATTERN_PROGRESS_LOCK:
         STUDY_GENERATION += 1
         VERIFIED_STUDIES.clear()
+
+
+def remove_watchlist_cache(ticker):
+    """Remove only local captures and pattern checkpoints owned by a ticker."""
+    if not re.fullmatch(TICKER_PATTERN, ticker):
+        raise ValueError('Invalid ticker')
+    cache_path = WATCHLIST_FILE.parent
+    cache = cache_path.resolve()
+    if cache_path.is_symlink() or not cache.is_relative_to(ROOT.resolve()):
+        raise ValueError('Invalid watchlist cache path')
+    captures = cache / 'captures'
+    if captures.is_symlink():
+        raise ValueError('Invalid capture path')
+    target = captures / ticker
+    if target.is_symlink() or not target.resolve().is_relative_to(captures.resolve()):
+        raise ValueError('Invalid capture path')
+    if target.exists():
+        shutil.rmtree(target)
+    studies = cache / 'studies'
+    if studies.is_symlink():
+        raise ValueError('Invalid study path')
+    keys = set()
+    if studies.is_dir():
+        for path in studies.glob('*.json'):
+            if path.is_symlink() or not re.fullmatch(r'[a-f0-9]{64}\.json', path.name):
+                continue
+            try:
+                state = json.loads(path.read_text(encoding='utf-8'))
+                if state.get('symbol') == ticker:
+                    keys.add(path.stem)
+            except (OSError, ValueError, TypeError, AttributeError):
+                continue
+        for folder in studies.glob('*-parts'):
+            if folder.is_symlink() or not re.fullmatch(r'[a-f0-9]{64}-parts', folder.name) or not folder.is_dir():
+                continue
+            parts = list(folder.glob('*.json'))
+            try:
+                if parts and all(not part.is_symlink() and json.loads(part.read_text(encoding='utf-8')).get('symbol') == ticker for part in parts):
+                    keys.add(folder.name[:-6])
+            except (OSError, ValueError, TypeError, AttributeError):
+                continue
+        for key in keys:
+            file = studies / (key + '.json')
+            folder = studies / (key + '-parts')
+            if file.is_symlink() or folder.is_symlink():
+                raise ValueError('Invalid study path')
+            if file.exists():
+                try:
+                    if json.loads(file.read_text(encoding='utf-8')).get('symbol') != ticker:
+                        continue
+                except (OSError, ValueError, TypeError, AttributeError):
+                    continue
+            if not file.resolve().is_relative_to(studies.resolve()) or not folder.resolve().is_relative_to(studies.resolve()):
+                raise ValueError('Invalid study path')
+            file.unlink(missing_ok=True)
+            if folder.exists():
+                shutil.rmtree(folder)
+    invalidate_pattern_studies()
+    with CAPTURE_PROGRESS_LOCK:
+        CAPTURE_PROGRESS.pop(ticker, None)
 
 
 def set_capture_progress(ticker, phase, value):
@@ -203,31 +264,32 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 ticker = parse_qs(request.query).get('ticker', [''])[0]
                 if not re.fullmatch(TICKER_PATTERN, ticker):
                     raise ValueError('Invalid ticker')
-                folder = WATCHLIST_FILE.parent / 'captures' / ticker
-                images = sorted(folder.glob('*.png'), reverse=True) if folder.exists() else []
-                if parse_qs(request.query).get('status') == ['1']:
-                    state = {'available': bool(images)}
-                    if images:
-                        state.update(capture_ticker_status(images[0], ticker))
-                        state.update(capture_bars(images[0], state))
-                    self.send_json(200, state)
-                    return
-                if parse_qs(request.query).get('bars') == ['1']:
-                    state = capture_ticker_status(images[0], ticker) if images else {}
-                    if not images or capture_bars(images[0], state)['barsStatus'] != 'ready':
-                        self.send_json(200, {'barsStatus': 'pending'})
-                    else:
-                        self.send_json(200, json.loads(images[0].with_suffix('.bars.json').read_text(encoding='utf-8')))
-                    return
-                if not images:
-                    self.send_json(200, {'available': False})
-                    return
-                image = images[0].read_bytes()
-                self.send_response(200)
-                self.send_header('Content-Type', 'image/png')
-                self.send_header('Content-Length', str(len(image)))
-                self.end_headers()
-                self.wfile.write(image)
+                with WATCHLIST_LOCK:
+                    folder = WATCHLIST_FILE.parent / 'captures' / ticker
+                    images = sorted(folder.glob('*.png'), reverse=True) if folder.exists() else []
+                    if parse_qs(request.query).get('status') == ['1']:
+                        state = {'available': bool(images)}
+                        if images:
+                            state.update(capture_ticker_status(images[0], ticker))
+                            state.update(capture_bars(images[0], state))
+                        self.send_json(200, state)
+                        return
+                    if parse_qs(request.query).get('bars') == ['1']:
+                        state = capture_ticker_status(images[0], ticker) if images else {}
+                        if not images or capture_bars(images[0], state)['barsStatus'] != 'ready':
+                            self.send_json(200, {'barsStatus': 'pending'})
+                        else:
+                            self.send_json(200, json.loads(images[0].with_suffix('.bars.json').read_text(encoding='utf-8')))
+                        return
+                    if not images:
+                        self.send_json(200, {'available': False})
+                        return
+                    image = images[0].read_bytes()
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'image/png')
+                    self.send_header('Content-Length', str(len(image)))
+                    self.end_headers()
+                    self.wfile.write(image)
             except (OSError, ValueError) as exc:
                 self.send_json(400, {'error': str(exc)})
             return
@@ -317,13 +379,16 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 with tempfile.TemporaryDirectory(prefix='watchlist-study-') as directory:
                     progress_path = Path(directory) / 'progress.json'
                     cancel_path = Path(directory) / 'cancel'
-                    with REQUEST_CONDITION:
+                    with WATCHLIST_LOCK, REQUEST_CONDITION:
+                        entries = json.loads(WATCHLIST_FILE.read_text(encoding='utf-8')) if WATCHLIST_FILE.exists() else []
+                        if not any(entry.get('ticker', '').upper() == ticker for entry in entries):
+                            raise ValueError('Ticker not in watchlist')
                         with PATTERN_PROGRESS_LOCK:
                             if job in PATTERN_PROGRESS or key in ACTIVE_STUDY_KEYS:
                                 raise ValueError('Este estudio ya se está ejecutando.')
                             ACTIVE_STUDY_KEYS.add(key)
                             generation = STUDY_GENERATION
-                            PATTERN_PROGRESS[job] = {'progress': progress_path, 'cancel': cancel_path}
+                            PATTERN_PROGRESS[job] = {'progress': progress_path, 'cancel': cancel_path, 'ticker': ticker}
                             if DRAINING:
                                 try:
                                     cancel_path.write_text('pause', encoding='utf-8')
@@ -376,9 +441,12 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                             state.update(capture_bars(images[1], state))
                         self.send_json(200, state)
                         return
+                    if ticker in ACTIVE_CAPTURES:
+                        raise ValueError('Capture already in progress')
+                    ACTIVE_CAPTURES.add(ticker)
+                    capture_ticker = ticker
                     name = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.png'
                     target = folder / name
-                capture_ticker = ticker
                 set_capture_progress(ticker, 'capture', 10)
                 result = subprocess.run(
                     ['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
@@ -396,6 +464,31 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_json(200, state)
                 return
             if self.path == '/api/watchlist':
+                if payload.get('action') == 'remove':
+                    ticker = payload.get('ticker')
+                    if not isinstance(ticker, str) or not re.fullmatch(TICKER_PATTERN, ticker):
+                        raise ValueError('Invalid ticker')
+                    with WATCHLIST_LOCK:
+                        current = json.loads(WATCHLIST_FILE.read_text(encoding='utf-8')) if WATCHLIST_FILE.exists() else []
+                        if not any(entry.get('ticker', '').upper() == ticker for entry in current):
+                            raise ValueError('Ticker not in watchlist')
+                        with PATTERN_PROGRESS_LOCK:
+                            busy = any(job.get('ticker') == ticker for job in PATTERN_PROGRESS.values())
+                        if busy or ticker in ACTIVE_CAPTURES:
+                            raise ValueError('Espera a que termine la captura o el estudio de este ticker.')
+                        remove_watchlist_cache(ticker)
+                        remaining = [entry for entry in current if entry.get('ticker', '').upper() != ticker]
+                        temporary = None
+                        try:
+                            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=WATCHLIST_FILE.parent, delete=False) as file:
+                                temporary = file.name
+                                json.dump(remaining, file, ensure_ascii=False, indent=2)
+                            os.replace(temporary, WATCHLIST_FILE)
+                        finally:
+                            if temporary and os.path.exists(temporary):
+                                os.unlink(temporary)
+                    self.send_json(200, {'saved': True})
+                    return
                 entries = payload.get('entries')
                 if not isinstance(entries, list) or len(entries) > 20 or any(
                     not isinstance(entry, dict) or not isinstance(entry.get('ticker'), str)
@@ -445,6 +538,10 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             if capture_ticker:
                 set_capture_progress(capture_ticker, 'error', 100)
             self.send_json(400, {'error': str(exc)})
+        finally:
+            if capture_ticker:
+                with WATCHLIST_LOCK:
+                    ACTIVE_CAPTURES.discard(capture_ticker)
 
     def do_HEAD(self):
         if DRAINING:

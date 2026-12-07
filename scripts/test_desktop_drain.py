@@ -142,7 +142,8 @@ class DesktopDrainTest(unittest.TestCase):
 
         study = threading.Thread(target=run_study)
         try:
-            with patch.object(app.subprocess, 'run', side_effect=worker):
+            with tempfile.TemporaryDirectory() as directory, patch.object(app.subprocess, 'run', side_effect=worker), patch.object(app, 'WATCHLIST_FILE', Path(directory) / 'entries.json'):
+                app.WATCHLIST_FILE.write_text(json.dumps([{'ticker': 'TEST'}]), encoding='utf-8')
                 study.start()
                 self.assertTrue(started.wait(2))
                 connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)

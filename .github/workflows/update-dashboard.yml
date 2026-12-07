@@ -46,7 +46,9 @@ jobs:
         run: |
           mkdir -p site/data/reference site/data/news site/data/hotkeys site/data/sec
           cp index.html sidebar.js axis-hover.js dashboard.js query-data.js workspace.js filters.js news.js help.js table-sort.js consistency.js calendar.js duration.js studies.js spikes.js styles.css site/
-          cp trade-price-chart.js site/
+          cp trade-price-chart.js market-statistics.js site/
+          mkdir -p site/data/studies/statistics
+          cp data/studies/statistics/summaries.json site/data/studies/statistics/
           python scripts/build_price_charts.py --package site
           cp projection.js swing.js optimal.js watchlist.js watchlist-similar.js sec-capital.js data-completeness.js data-architecture.js site/
           cp journal.js journal.css site/
