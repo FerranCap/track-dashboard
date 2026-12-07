@@ -14,7 +14,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 NY = ZoneInfo('America/New_York')
-OUTPUT = Path('data/price-studies')
+OUTPUT = Path('data/studies/precalculated')
+# Change this version when the calculation or its input semantics change.
+ALGORITHM_VERSION = 'movement-study-v1-first-available-close'
 
 
 def encoded(value):
@@ -76,7 +78,7 @@ def prepare(root, symbol, inputs=None):
                 raise ValueError('Invalid price chart path')
             item['sha256'] = hashlib.sha256(chart_path.read_bytes()).hexdigest() if chart_path.is_file() else None
         sessions.append(item)
-    signature = hashlib.sha256(encoded({'algorithm': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    signature = hashlib.sha256(encoded({'algorithm': ALGORITHM_VERSION,
                                          'symbol': symbol, 'sessions': sessions, 'corrections': corrections})).hexdigest()
     return sessions, corrections, signature
 
@@ -159,6 +161,19 @@ def valid_study(data, symbol, signature):
         return False
     recorded = data.get('contentSha256')
     return isinstance(recorded, str) and hashlib.sha256(encoded({key: value for key, value in data.items() if key != 'contentSha256'})).hexdigest() == recorded
+
+
+def cached_study(root, symbol):
+    symbol = safe_symbol(symbol)
+    path = root / OUTPUT / f'{symbol}.json'
+    try:
+        data = read_json(path)
+        fingerprint = data.get('fingerprint') if isinstance(data, dict) else None
+        if isinstance(fingerprint, str) and valid_study(data, symbol, fingerprint):
+            return {'status': 'unverified', 'symbol': symbol, 'study': data}
+    except (OSError, ValueError, TypeError):
+        pass
+    return {'status': 'missing', 'symbol': symbol}
 
 
 def status(root, symbol):

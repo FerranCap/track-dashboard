@@ -34,9 +34,7 @@ async function loadArchitectureStorage() {
       const bytes = Number(storageValue(payload, key));
       row.textContent = formatStorageBytes(bytes);
     }
-    const generated = new Date(payload.generatedAt);
-    const updated = Number.isFinite(generated.getTime()) ? generated.toLocaleString('es-ES') : 'fecha no disponible';
-    status.textContent = `Medición en disco del repositorio · actualizado ${updated}. Las filas anidadas ya están incluidas en el tamaño de su carpeta principal. prices/ cuenta los originales DBN y Parquet del repositorio; la web publica los charts e índices necesarios.`;
+    status.textContent = '';
   } catch (error) {
     for (const row of document.querySelectorAll('[data-storage-value]')) row.textContent = 'No disponible';
     status.textContent = 'No hay una medición de tamaño disponible. Ejecuta python scripts/build_storage_sizes.py.';

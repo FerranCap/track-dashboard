@@ -862,7 +862,7 @@ async function initializeWatchlist() {
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false">Rango Estadístico</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
@@ -897,19 +897,21 @@ async function initializeWatchlist() {
         checkPriceStudyStatus(studyPanel, ticker);
         item.cell.querySelectorAll('.watchlist-study-button').forEach(button => button.addEventListener('click', () => {
           const opening = studyPanel.hidden || studyPanel.dataset.kind !== button.dataset.study;
+          const switching = opening && !studyPanel.hidden;
+          studyPanel.style.minHeight = switching ? `${studyPanel.getBoundingClientRect().height}px` : '';
           item.cell.querySelectorAll('.watchlist-session-chart').forEach(chart => { chart.hidden = true; });
           item.cell.querySelectorAll('.watchlist-session-button, .watchlist-study-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
           studyPanel.hidden = !opening;
           studyPanel.dataset.kind = button.dataset.study;
           button.setAttribute('aria-pressed', String(opening));
-          if (opening && button.dataset.study === 'similar') { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
+          if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
           else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;
         }));
         studyPanel.addEventListener('price-study-updated', () => {
-          studyPanel.studyData = null;
+          studyPanel.studyDataStatus = 'stale';
           checkPriceStudyStatus(studyPanel, ticker);
-          if (!studyPanel.hidden && studyPanel.dataset.kind && studyPanel.dataset.kind !== 'similar') showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
+          if (!studyPanel.hidden && studyPanel.dataset.kind && !['similar', 'followups'].includes(studyPanel.dataset.kind)) showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
         });
       }
       if (!item.row.hidden) item.cell.querySelectorAll('.watchlist-session-chart').forEach(container => {
@@ -928,7 +930,7 @@ async function initializeWatchlist() {
         button.addEventListener('click', () => {
           const opening = container.hidden;
           const study = item.cell.querySelector('.watchlist-study-panel');
-          if (study) { study.hidden = true; study.studyRequest = null; }
+          if (study) { study.hidden = true; study.studyRequest = null; study.style.minHeight = ''; }
           item.cell.querySelectorAll('.watchlist-study-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
           item.cell.querySelectorAll('.watchlist-session-chart').forEach(chart => { chart.hidden = true; });
           item.cell.querySelectorAll('.watchlist-session-button').forEach(control => control.setAttribute('aria-pressed', 'false'));

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-07T00:30:55.858295+00:00",
-  "totalBytes": 1577283420,
+  "generatedAt": "2026-12-07T10:53:48.978733+00:00",
+  "totalBytes": 1577283958,
   "directories": {
     "generated": 20620468,
     "hotkeys": 13678,
     "news": 3679075,
-    "price-studies": 461244687,
     "prices": 1077562732,
     "reference": 771896,
     "research": 445294,
     "sec": 138125,
     "spikes": 1994120,
+    "studies": 461244687,
     "trades": 2991378,
     "updates": 6461002
   },
@@ -28,7 +28,27 @@
     "generatedNews": 1789226,
     "generatedNewsTickers": 1789226,
     "generatedSessions": 407302,
-    "generatedMetrics": 5484558
+    "generatedMetrics": 5484558,
+    "studiesPrecalculated": 461244687
+  },
+  "cache": {
+    "totalBytes": 2775714891,
+    "directories": {
+      "browser-test": 122464933,
+      "desktop-profile": 239114294,
+      "edge-query-test": 23555514,
+      "js-test": 838817,
+      "native-profile": 78916040,
+      "node": 85119640,
+      "python-deps": 597458106,
+      "spikes": 1816647,
+      "ticker-research": 1588847287,
+      "watchlist": 37244626
+    },
+    "watchlistCaptures": 124330,
+    "watchlistStudies": 37086790,
+    "watchlistEntries": 325,
+    "rootFiles": 338987
   },
   "files": {
     "tradeExports": 2991378,
@@ -36,7 +56,7 @@
     "journal": 42725,
     "sessionRisk": 794,
     "symbolCountries": 3,
-    "storageSizes": 1484,
+    "storageSizes": 2022,
     "spikeEvents": 1812471,
     "tickerProfiles": 556306,
     "dataCompleteness": 69554,

@@ -5,7 +5,7 @@ import hashlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from watchlist_pattern_study import run, StudyPaused, StudyStale, write_checkpoint, PREVIOUS_ALGORITHM_SHA256
+from watchlist_pattern_study import run, run_parallel, StudyPaused, StudyStale, write_checkpoint, PREVIOUS_ALGORITHM_SHA256, COMPATIBLE_SOURCE_SHA256
 from build_session_volume import build as build_volume
 
 
@@ -31,7 +31,7 @@ class WatchlistPatternStudyTest(unittest.TestCase):
         source = {'id': 'databento:XNAS.BASIC', 'dataset': 'XNAS.BASIC', 'file': str((self.folder / 'chart.json').relative_to(self.root))}
         index = {'tickers': {'TEST': {'2026-01-02': {'sources': [source]}}}}
         (self.root / 'data/prices/index.json').write_text(json.dumps(index))
-        self.config = {'whole': True, 'minutes': 10, 'limit': 20, 'timeWindow': 0, 'sameTicker': False}
+        self.config = {'whole': True, 'minutes': 10, 'limit': 20, 'timeWindow': 0, 'sameTicker': False, 'minimumDollarMillions': 0}
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -41,12 +41,57 @@ class WatchlistPatternStudyTest(unittest.TestCase):
         result = run('TEST', self.config, self.root, progress=lambda current, total: progress.append((current, total)))
         self.assertEqual(len(result['matches']), 1)
         self.assertAlmostEqual(result['matches'][0]['distance'], 0)
+        self.assertEqual(len(result['matches'][0]['history']), 3)
+        self.assertAlmostEqual(result['matches'][0]['history'][-1], 20)
         self.assertAlmostEqual(result['summary']['median'], 10)
         self.assertEqual(result['currentPrice'], 12)
         self.assertEqual(result['observed'][-1], {'minute': 572, 'price': 12})
         self.assertEqual(progress, [(0, 1), (1, 1)])
 
+    def test_parallel_results_match_serial_and_resume(self):
+        index_path = self.root / 'data/prices/index.json'
+        index = json.loads(index_path.read_text())
+        chart = json.loads((self.folder / 'chart.json').read_text())
+        for ticker in ('OTHER', 'THIRD'):
+            path = self.root / f'data/prices/tickers/{ticker}/2026-01-02/chart.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(dict(chart, symbol=ticker)))
+            index['tickers'][ticker] = {'2026-01-02': {'sources': [{'id': 'databento:XNAS.BASIC',
+                'dataset': 'XNAS.BASIC', 'file': str(path.relative_to(self.root))}]}}
+        index_path.write_text(json.dumps(index))
+        checkpoint = self.root / '.cache/watchlist/studies/parallel.json'
+        expected = run('TEST', self.config, self.root)
+        actual = run_parallel('TEST', self.config, self.root, checkpoint=checkpoint, workers=2)
+        self.assertEqual(actual, expected)
+        self.assertEqual(run_parallel('TEST', self.config, self.root, checkpoint=checkpoint, workers=2), expected)
+        cancel = self.root / 'cancel'
+        cancel.write_text('pause')
+        with self.assertRaises(StudyPaused):
+            run_parallel('TEST', self.config, self.root, checkpoint=checkpoint, cancel_file=cancel, workers=2)
+        paused = json.loads(checkpoint.read_text())
+        self.assertEqual(paused['state'], 'running')
+        self.assertEqual(paused['result'], expected)
+
+    def test_initial_price_filter_uses_each_candidate_start(self):
+        path = self.folder / 'chart.json'
+        chart = json.loads(path.read_text())
+        for bar in chart['bars']:
+            for key in ('open', 'high', 'low', 'close'):
+                bar[key] = str(float(bar[key]) * 1.25)
+        path.write_text(json.dumps(chart))
+        self.assertEqual(len(run('TEST', dict(self.config, priceMarginPercent=25), self.root)['matches']), 1)
+        self.assertEqual(len(run('TEST', dict(self.config, priceMarginPercent=24.9), self.root)['matches']), 0)
+        self.assertEqual(len(run('TEST', dict(self.config, priceMarginPercent=0), self.root)['matches']), 1)
+        self.assertEqual(len(run('TEST', dict(self.config, priceMarginPercent=None), self.root)['matches']), 1)
+        first = dict(chart['bars'][0], time=chart['bars'][0]['time'] - 60, open='5', high='5', low='5', close='5')
+        chart['bars'].insert(0, first)
+        path.write_text(json.dumps(chart))
+        self.assertEqual(len(run('TEST', dict(self.config, priceMarginPercent=25), self.root)['matches']), 1)
+
     def test_minimum_dollar_volume_and_missing_values(self):
+        default_config = {key: value for key, value in self.config.items() if key != 'minimumDollarMillions'}
+        default_result = run('TEST', default_config, self.root)
+        self.assertEqual((len(default_result['matches']), default_result['volumeSkipped']), (0, 1))
         path = self.folder / 'chart.json'
         chart = json.loads(path.read_text())
         dollars = sum(float(bar['close']) * bar['volume'] for bar in chart['bars'])
@@ -230,6 +275,23 @@ class WatchlistPatternStudyTest(unittest.TestCase):
         saved['fingerprint'] = digest.hexdigest()
         saved['result'].pop('observed')
         saved['result'].pop('currentPrice')
+        write_checkpoint(checkpoint, saved)
+        self.assertEqual(run('TEST', self.config, self.root, checkpoint=checkpoint), original)
+
+    def test_equivalent_source_version_is_reused(self):
+        checkpoint = self.root / '.cache/watchlist/studies/compatible.json'
+        original = run('TEST', self.config, self.root, checkpoint=checkpoint)
+        image = self.root / '.cache/watchlist/captures/TEST/capture.png'
+        digest = hashlib.sha256()
+        digest.update(bytes.fromhex(COMPATIBLE_SOURCE_SHA256[0]))
+        for component in (image.with_suffix('.bars.json').read_bytes(), image.read_bytes(), image.with_suffix('.json').read_bytes(),
+                          (self.root / 'data/prices/index.json').read_bytes(), b''):
+            digest.update(hashlib.sha256(component).digest())
+        digest.update(json.dumps(self.config, sort_keys=True, separators=(',', ':')).encode())
+        checksum = hashlib.sha256((self.folder / 'chart.json').read_bytes()).hexdigest()
+        digest.update(json.dumps(['TEST', '2026-01-02', 'databento:XNAS.BASIC', checksum], separators=(',', ':')).encode())
+        saved = json.loads(checkpoint.read_text())
+        saved['fingerprint'] = digest.hexdigest()
         write_checkpoint(checkpoint, saved)
         self.assertEqual(run('TEST', self.config, self.root, checkpoint=checkpoint), original)
 

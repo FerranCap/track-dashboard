@@ -42,7 +42,11 @@ def build(root=ROOT):
         'generatedNewsTickers': directory_size(data / 'generated' / 'news' / 'tickers', root),
         'generatedSessions': directory_size(data / 'generated' / 'sessions', root),
         'generatedMetrics': directory_size(data / 'generated' / 'metrics', root),
+        'studiesPrecalculated': directory_size(data / 'studies' / 'precalculated', root),
     }
+    cache = root / '.cache'
+    cache_directories = {path.name: directory_size(path, root) for path in sorted(cache.iterdir()) if path.is_dir() and not path.is_symlink()} if cache.is_dir() else {}
+    cache_files = sum(file_size(path) for path in cache.iterdir() if path.is_file() and not path.is_symlink()) if cache.is_dir() else 0
     files = {
         'tradeExports': sum(path.stat().st_size for path in [*data.glob('*.csv'), *(data / 'trades').glob('*.csv')] if path.is_file()),
         'trades': (data / 'trades.json').stat().st_size if (data / 'trades.json').is_file() else 0,
@@ -79,6 +83,14 @@ def build(root=ROOT):
         'totalBytes': base_bytes,
         'directories': directories,
         'subdirectories': subdirectories,
+        'cache': {
+            'totalBytes': sum(cache_directories.values()) + cache_files,
+            'directories': cache_directories,
+            'watchlistCaptures': directory_size(cache / 'watchlist' / 'captures', root),
+            'watchlistStudies': directory_size(cache / 'watchlist' / 'studies', root),
+            'watchlistEntries': file_size(cache / 'watchlist' / 'entries.json'),
+            'rootFiles': cache_files,
+        },
         'files': files,
     }
     target = root / OUTPUT

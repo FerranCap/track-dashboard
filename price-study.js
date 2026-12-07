@@ -158,6 +158,39 @@ function priceStudyChart(study, kind) {
   return svg + '</svg>';
 }
 
+function renderSavedPriceStudy(container, ticker, kind, study, status) {
+const issues = [];
+if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin gráfico`);
+if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length} correcciones pendientes; se usa la vela original`);
+const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
+if (kind === 'movements') {
+  container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)} · Huecos interiores interpolados (estimaciones)</p>${movementsChart(study)}`;
+} else {
+  container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
+}
+const points = kind === 'movements'
+  ? (study.movements || []).flatMap(session => session.points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value)})))
+  : study.minutes.filter(row => row.count > 0).map(row => ({minute: row.minute, min: Number(row[kind]), max: Number(row[kind])}));
+const validPoints = points.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.min) && Number.isFinite(point.max));
+if (validPoints.length) {
+  const bounds = validPoints.reduce(([min, max], point) => [Math.min(min, point.minute), Math.max(max, point.minute)], [Infinity, -Infinity]);
+  enableStudyNavigation(container, bounds[0], bounds[1], 70, 980, 18, 265, validPoints);
+}
+  if (status !== 'current') {
+    const notice = document.createElement('p');
+    notice.className = 'watchlist-study-stale price-study-notice';
+    notice.textContent = status === 'stale' ? 'Estudio guardado desactualizado por cambios en los datos.' : 'Estudio guardado; comprobando las fuentes...';
+    container.prepend(notice);
+    if (status === 'stale') {
+      const button = document.createElement('button');
+      button.className = 'secondary watchlist-study-rebuild';
+      button.textContent = 'Actualizar estudio';
+      button.onclick = () => showPriceStudy(container, ticker, kind, true);
+      notice.append(' ', button);
+    }
+  }
+}
+
 async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const token = Symbol('study');
   container.studyRequest = token;
@@ -165,12 +198,25 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const finishLoading = typeof beginWatchlistLoading === 'function'
     ? beginWatchlistLoading(button, typeof watchlistTickerButton === 'function' ? watchlistTickerButton(container) : null) : () => {};
   finishLoading.progress?.(0);
-  if (!container.studyData || rebuild) container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
+  if (container.studyData) renderSavedPriceStudy(container, ticker, kind, container.studyData, rebuild ? 'unverified' : (container.studyDataStatus || 'unverified'));
+  else container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
   try {
     if (typeof requestAnimationFrame === 'function') await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
     if (container.studyRequest !== token || !container.isConnected) return;
-    let result = container.studyData && !rebuild ? {status: 'current', study: container.studyData} : null;
+    let result = container.studyData && !rebuild && container.studyDataStatus === 'current' ? {status: 'current', study: container.studyData} : null;
     if (!result) {
+      if (!container.studyData) {
+        const cachedResponse = await fetch(`/api/price-study?ticker=${encodeURIComponent(ticker)}&cached=1`, {cache:'no-store'});
+        if (cachedResponse.ok) {
+          const cached = await cachedResponse.json();
+          if (container.studyRequest !== token || !container.isConnected) return;
+          if (cached.study) {
+            container.studyData = cached.study;
+            container.studyDataStatus = 'unverified';
+            renderSavedPriceStudy(container, ticker, kind, cached.study, 'unverified');
+          }
+        }
+      }
       const response = rebuild
         ? await fetch('/api/price-study', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ticker})})
         : await fetch(`/api/price-study?ticker=${encodeURIComponent(ticker)}`, {cache:'no-store'});
@@ -181,33 +227,26 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
     finishLoading.progress?.(2 / 3);
     if (container.studyRequest !== token || !container.isConnected) return;
     if (result.status !== 'current') {
+      if (container.studyData) {
+        container.studyDataStatus = 'stale';
+        renderSavedPriceStudy(container, ticker, kind, container.studyData, 'stale');
+        return;
+      }
       container.innerHTML = `<p class="watchlist-study-stale">${result.status === 'stale' ? 'Estudio desactualizado por cambios en los datos.' : 'Estudio todavía no generado.'}</p><button class="secondary watchlist-study-rebuild" type="button">Actualizar estudio</button>`;
       container.querySelector('.watchlist-study-rebuild').onclick = () => showPriceStudy(container, ticker, kind, true);
       return;
     }
-    const study = result.study;
-    container.studyData = study;
+    container.studyData = result.study;
+    container.studyDataStatus = 'current';
+    renderSavedPriceStudy(container, ticker, kind, result.study, 'current');
     checkPriceStudyStatus(container, ticker);
-    const issues = [];
-    if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin gráfico`);
-    if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length} correcciones pendientes; se usa la vela original`);
-    const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
-    if (kind === 'movements') {
-      container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)} · Huecos interiores interpolados (estimaciones)</p>${movementsChart(study)}`;
-    } else {
-      container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
-    }
-    const points = kind === 'movements'
-      ? (study.movements || []).flatMap(session => session.points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value)})))
-      : study.minutes.filter(row => row.count > 0).map(row => ({minute: row.minute, min: Number(row[kind]), max: Number(row[kind])}));
-    const validPoints = points.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.min) && Number.isFinite(point.max));
-    if (validPoints.length) {
-      const bounds = validPoints.reduce(([min, max], point) => [Math.min(min, point.minute), Math.max(max, point.minute)], [Infinity, -Infinity]);
-      enableStudyNavigation(container, bounds[0], bounds[1], 70, 980, 18, 265, validPoints);
-    }
     finishLoading.progress?.(1);
   } catch (error) {
-    if (container.studyRequest === token && container.isConnected) container.innerHTML = `<p class="watchlist-study-stale">No se pudo cargar el estudio: ${esc(error.message)}</p>`;
+    if (container.studyRequest === token && container.isConnected) {
+      const notice = container.querySelector('.price-study-notice');
+      if (notice) notice.textContent = `No se pudo comprobar el estudio guardado: ${error.message}`;
+      else container.innerHTML = `<p class="watchlist-study-stale">No se pudo cargar el estudio: ${esc(error.message)}</p>`;
+    }
   } finally {
     finishLoading();
   }
@@ -222,7 +261,8 @@ async function checkPriceStudyStatus(container, ticker) {
     if (!response.ok) throw new Error('Unavailable');
     const result = await response.json();
     if (!container.isConnected || container.studyStatusRequest !== request) return;
-    if (result.status !== 'current') container.studyData = null;
+    container.studyDataStatus = result.status;
+    if (result.status === 'current' && result.study) container.studyData = result.study;
     label.textContent = result.status === 'current' ? '' : result.status === 'stale' ? 'Estudio desactualizado' : 'Estudio pendiente de generar';
     label.classList.toggle('is-stale', result.status !== 'current');
   } catch {

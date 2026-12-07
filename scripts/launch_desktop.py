@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
-from build_price_studies import build_ticker, status as price_study_status
+from build_price_studies import build_ticker, cached_study, status as price_study_status
 from build_query_data import refresh_ticker_metrics
 from watchlist_pattern_study import study_key
 
@@ -32,10 +32,19 @@ CAPTURE_PROGRESS_LOCK = threading.Lock()
 PATTERN_PROGRESS = {}
 PATTERN_PROGRESS_LOCK = threading.Lock()
 ACTIVE_STUDY_KEYS = set()
+VERIFIED_STUDIES = {}
+STUDY_GENERATION = 0
 REQUEST_CONDITION = threading.Condition()
 ACTIVE_REQUESTS = 0
 DRAINING = False
 TICKER_PATTERN = r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?'
+
+
+def invalidate_pattern_studies():
+    global STUDY_GENERATION
+    with PATTERN_PROGRESS_LOCK:
+        STUDY_GENERATION += 1
+        VERIFIED_STUDIES.clear()
 
 
 def set_capture_progress(ticker, phase, value):
@@ -145,11 +154,15 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     continue
             state = max(candidates, key=lambda item: item[0])[1] if candidates else None
             checkpoint = None if state is None else {key: state.get(key) for key in ('config', 'state', 'processed', 'total')}
-            if state and state.get('state') == 'complete':
+            if state:
                 contents = {key: value for key, value in state.items() if key != 'checksum'}
                 checksum = hashlib.sha256(json.dumps(contents, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
                 if checksum == state.get('checksum') and isinstance(state.get('result'), dict):
                     checkpoint['result'] = state['result']
+                    with PATTERN_PROGRESS_LOCK:
+                        key = study_key(ticker, state['config'])
+                        checkpoint['verifiedThisRun'] = state.get('state') == 'complete' and VERIFIED_STUDIES.get(key) == checksum
+                        checkpoint['active'] = key in ACTIVE_STUDY_KEYS
             self.send_json(200, {'checkpoint': checkpoint})
             return
         if request.path == '/api/watchlist-pattern-progress':
@@ -224,7 +237,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if request.path == '/api/price-study':
             try:
                 symbol = parse_qs(request.query).get('ticker', [''])[0]
-                self.send_json(200, price_study_status(ROOT, symbol))
+                self.send_json(200, cached_study(ROOT, symbol) if parse_qs(request.query).get('cached') == ['1'] else price_study_status(ROOT, symbol))
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 self.send_json(400, {'error': str(exc)})
             return
@@ -288,9 +301,12 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 for key, lower, upper in (('minutes', 2, 600), ('limit', 1, 100), ('timeWindow', 0, 720)):
                     if type(config.get(key)) is not int or not lower <= config[key] <= upper:
                         raise ValueError('Invalid study setting')
-                minimum = config.get('minimumDollarMillions', 0)
+                minimum = config.setdefault('minimumDollarMillions', 5)
                 if type(minimum) not in (int, float) or not 0 <= minimum <= 1_000_000:
                     raise ValueError('Invalid minimum dollar volume')
+                margin = config.setdefault('priceMarginPercent', 25)
+                if margin is not None and (type(margin) not in (int, float) or not 0 <= margin <= 10000):
+                    raise ValueError('Invalid price margin')
                 job = payload.get('job')
                 if not isinstance(job, str) or not re.fullmatch(r'[a-f0-9]{32}', job):
                     raise ValueError('Invalid job')
@@ -306,6 +322,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                             if job in PATTERN_PROGRESS or key in ACTIVE_STUDY_KEYS:
                                 raise ValueError('Este estudio ya se está ejecutando.')
                             ACTIVE_STUDY_KEYS.add(key)
+                            generation = STUDY_GENERATION
                             PATTERN_PROGRESS[job] = {'progress': progress_path, 'cancel': cancel_path}
                             if DRAINING:
                                 try:
@@ -326,12 +343,21 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     result = json.loads(worker.stdout.decode('utf-8'))
                 except (ValueError, UnicodeDecodeError):
                     raise ValueError('No se pudo completar el estudio.')
+                if not worker.returncode and not result.get('paused'):
+                    try:
+                        state = json.loads((WATCHLIST_FILE.parent / 'studies' / (key + '.json')).read_text(encoding='utf-8'))
+                        with PATTERN_PROGRESS_LOCK:
+                            if generation == STUDY_GENERATION and state.get('state') == 'complete':
+                                VERIFIED_STUDIES[key] = state.get('checksum')
+                    except (OSError, ValueError, TypeError):
+                        pass
                 self.send_json(400 if worker.returncode else 200, result)
                 return
             if self.path == '/api/watchlist-capture':
                 ticker = payload.get('ticker')
                 if not isinstance(ticker, str) or not re.fullmatch(TICKER_PATTERN, ticker):
                     raise ValueError('Invalid ticker')
+                invalidate_pattern_studies()
                 with WATCHLIST_LOCK:
                     entries = json.loads(WATCHLIST_FILE.read_text(encoding='utf-8'))
                     if not any(entry.get('ticker', '').upper() == ticker for entry in entries):
@@ -394,6 +420,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 build_ticker(ROOT, symbol)
                 self.send_json(200, price_study_status(ROOT, symbol))
                 return
+            invalidate_pattern_studies()
             if payload.get('action') == 'reset':
                 reset_chart(payload)
             elif payload.get('action') == 'batch':

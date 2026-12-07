@@ -650,6 +650,10 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-study-panel .watchlist-movements-legend {
   font-size: 8px;
 }
+.pattern-study-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;padding:5px 0;color:#bdcce1;font-size:11px}
+.pattern-study-legend span{display:inline-flex;align-items:center;gap:5px}
+.pattern-study-legend i{width:12px;height:8px;border-radius:2px;background:var(--legend-color)}
+.pattern-study-volume-info{cursor:help;color:#a6b9ce}
 .watchlist-correction .correction-fields > label { grid-template-columns: 75px minmax(100px, 1fr) 120px; align-items: center; margin: 10px 0; }
 .watchlist-correction[hidden] { display: none; }
 .spike-row-correct { width: 28px; height: 28px; padding: 5px; }

@@ -14,7 +14,7 @@ import chart_corrections
 import launch_desktop
 from zoneinfo import ZoneInfo
 
-from build_price_studies import build_ticker, status
+from build_price_studies import build_ticker, cached_study, status
 
 
 class PriceStudyTests(unittest.TestCase):
@@ -117,6 +117,7 @@ class PriceStudyTests(unittest.TestCase):
         index['tickers']['TEST']['2026-12-04'] = {'sources': [source]}
         self.write('data/prices/index.json', index)
         self.assertEqual(status(self.root, 'TEST')['status'], 'stale')
+        self.assertEqual(cached_study(self.root, 'TEST')['status'], 'unverified')
         build_ticker(self.root, 'TEST')
         study = status(self.root, 'TEST')['study']
         self.assertNotIn('2026-12-04', study['missingCharts'])
@@ -124,15 +125,26 @@ class PriceStudyTests(unittest.TestCase):
 
     def test_tampered_output_is_stale(self):
         build_ticker(self.root, 'TEST')
-        target = self.root / 'data/price-studies/TEST.json'
+        target = self.root / 'data/studies/precalculated/TEST.json'
         data = json.loads(target.read_text(encoding='utf-8'))
         data['minutes'][0]['mean'] = '999'
         target.write_text(json.dumps(data), encoding='utf-8')
         self.assertEqual(status(self.root, 'TEST')['status'], 'stale')
+        self.assertEqual(cached_study(self.root, 'TEST')['status'], 'missing')
         with self.assertRaises(ValueError):
             build_ticker(self.root, 'TEST', check=True)
         build_ticker(self.root, 'TEST')
         self.assertEqual(float(status(self.root, 'TEST')['study']['minutes'][0]['mean']), 0)
+
+    def test_freshness_does_not_depend_on_builder_source_file(self):
+        build_ticker(self.root, 'TEST')
+        original = Path.read_bytes
+        def guarded(path):
+            if path.name == 'build_price_studies.py':
+                raise AssertionError('Freshness must not hash the builder source')
+            return original(path)
+        with patch.object(Path, 'read_bytes', guarded):
+            self.assertEqual(status(self.root, 'TEST')['status'], 'current')
 
     def test_correction_and_new_chart_invalidate(self):
         build_ticker(self.root, 'TEST')

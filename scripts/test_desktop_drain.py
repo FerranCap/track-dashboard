@@ -48,6 +48,15 @@ class DesktopDrainTest(unittest.TestCase):
                         connection.close()
                         return data
                     self.assertEqual(get_checkpoint()['result'], state['result'])
+                    self.assertFalse(get_checkpoint()['verifiedThisRun'])
+                    checksum = json.loads(checkpoint.read_text())['checksum']
+                    app.VERIFIED_STUDIES[app.study_key('TEST', {})] = checksum
+                    self.assertTrue(get_checkpoint()['verifiedThisRun'])
+                    app.invalidate_pattern_studies()
+                    self.assertFalse(get_checkpoint()['verifiedThisRun'])
+                    write_checkpoint(checkpoint, dict(state, state='running'))
+                    self.assertEqual(get_checkpoint()['result'], state['result'])
+                    self.assertFalse(get_checkpoint()['verifiedThisRun'])
                     tampered = json.loads(checkpoint.read_text())
                     tampered['result']['matches'] = ['modified']
                     checkpoint.write_text(json.dumps(tampered))

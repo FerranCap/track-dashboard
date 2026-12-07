@@ -7,6 +7,7 @@ import sys
 import os
 import hashlib
 import tempfile
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from bisect import bisect_right
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NY = ZoneInfo('America/New_York')
 PREVIOUS_ALGORITHM_SHA256 = '61ccb408bea481545fc98ac9857c481d99dca8af9b6027206c7163c9909ea4ee'
 VOLUME_FILTER_PREDECESSOR_SHA256 = '9430fdcd0e304f29421272b97d8cdb6404cd1cc32a36d9de738bf2de861b98e1'
+# Change this version when matching or result semantics change.
+ALGORITHM_VERSION = b'pattern-study-v3-volume-initial-price-full-history'
+COMPATIBLE_SOURCE_SHA256 = (
+    'b5afe06b0214ed87d81f57d03257586c573911535e0abf982ad6151bfaa94e3f',
+    'cfd0a5e8977476343b083697597cc6d4b4a806ea0d91d4d2f063150c79e50824',
+)
 
 
 def minute(clock):
@@ -65,7 +72,7 @@ def study_key(symbol, config):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=None, restart=False, stage=None):
+def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=None, restart=False, stage=None, ticker_filter=None):
     folder = root / '.cache/watchlist/captures' / symbol
     files = sorted(folder.glob('*.png'), reverse=True)
     if not files:
@@ -96,6 +103,8 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     query = [(values[start + i] / reference - 1) * 100 for i in offsets]
     horizon_limit = max(0, 19 * 60 + 59 - end)
     index = json.loads((root / 'data/prices/index.json').read_text(encoding='utf-8'))['tickers']
+    if ticker_filter is not None:
+        index = {ticker: sessions for ticker, sessions in index.items() if ticker in ticker_filter}
     corrections_file = root / 'data/prices/chart-corrections.json'
     corrections = json.loads(corrections_file.read_text(encoding='utf-8')).get('corrections', []) if corrections_file.exists() else []
     overrides = {}
@@ -105,7 +114,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     skipped_stale = 0
     skipped_volume = 0
     missing_volume = 0
-    minimum_dollars = config.get('minimumDollarMillions', 0) * 1_000_000
+    minimum_dollars = config.get('minimumDollarMillions', 5) * 1_000_000
     eligible = 0
     total_sessions = sum(len(sessions) for ticker, sessions in index.items() if not config['sameTicker'] or ticker == symbol)
     processed = 0
@@ -132,8 +141,9 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
         fingerprint = hashlib.sha256()
         previous_fingerprint = hashlib.sha256()
         predecessor_fingerprint = hashlib.sha256()
+        compatible_fingerprints = [hashlib.sha256() for _ in COMPATIBLE_SOURCE_SHA256]
         def components():
-            return (Path(__file__).read_bytes(), path.read_bytes(), image.read_bytes(), metadata.read_bytes(),
+            return (ALGORITHM_VERSION, path.read_bytes(), image.read_bytes(), metadata.read_bytes(),
                     (root / 'data/prices/index.json').read_bytes(),
                     corrections_file.read_bytes() if corrections_file.exists() else b'')
         initial_components = [hashlib.sha256(component).digest() for component in components()]
@@ -141,10 +151,14 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
             fingerprint.update(component_hash)
             previous_fingerprint.update(bytes.fromhex(PREVIOUS_ALGORITHM_SHA256) if component_index == 0 else component_hash)
             predecessor_fingerprint.update(bytes.fromhex(VOLUME_FILTER_PREDECESSOR_SHA256) if component_index == 0 else component_hash)
+            for legacy, source_hash in zip(compatible_fingerprints, COMPATIBLE_SOURCE_SHA256):
+                legacy.update(bytes.fromhex(source_hash) if component_index == 0 else component_hash)
         encoded_config = json.dumps(config, sort_keys=True, separators=(',', ':')).encode()
         fingerprint.update(encoded_config)
         previous_fingerprint.update(encoded_config)
         predecessor_fingerprint.update(encoded_config)
+        for legacy in compatible_fingerprints:
+            legacy.update(encoded_config)
         verified = 0
         if stage:
             stage('prepare', 0, total_sessions)
@@ -173,12 +187,14 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                 fingerprint.update(encoded_source)
                 previous_fingerprint.update(encoded_source)
                 predecessor_fingerprint.update(encoded_source)
+                for legacy in compatible_fingerprints:
+                    legacy.update(encoded_source)
         if stage:
             stage('prepare', total_sessions, total_sessions)
         digest = fingerprint.hexdigest()
         previous_digest = previous_fingerprint.hexdigest()
         predecessor_digest = predecessor_fingerprint.hexdigest() if not minimum_dollars else None
-        compatible_digests = (digest, previous_digest, predecessor_digest)
+        compatible_digests = (digest, previous_digest, predecessor_digest, *(legacy.hexdigest() for legacy in compatible_fingerprints))
         if saved and saved.get('fingerprint') and saved['fingerprint'] not in compatible_digests:
             raise StudyStale('La captura o los datos históricos han cambiado; reinicia el estudio para usar las fuentes actuales.')
         if saved and saved.get('fingerprint') in compatible_digests:
@@ -318,6 +334,10 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                     begin = finish - length + 1
                     if config['timeWindow'] and abs(finish - end) > config['timeWindow']:
                         continue
+                    margin = config.get('priceMarginPercent', 25)
+                    base = by_minute.get(begin)
+                    if margin and (base is None or abs(base / reference - 1) > margin / 100 + 1e-12):
+                        continue
                     last_future = min(19 * 60 + 59, finish + horizon_limit)
                     next_index = bisect_right(ordered, finish)
                     if runs.get(finish, 0) < length or next_index == len(ordered) or ordered[next_index] > last_future:
@@ -336,6 +356,7 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
                     matches.append({'symbol': ticker, 'date': date, 'source': selected['dataset'], 'endMinute': finish,
                                     'distance': math.sqrt(error), 'change': available[-1], 'high': max(available), 'low': min(available),
                                     'pattern': [100 * (by_minute[begin + o] / base - 1) for o in offsets],
+                                    'history': [100 * (by_minute[m] / base - 1) for m in range(begin, finish + 1)],
                                     'future': [0] + future})
                     eligible += 1
                     matches.sort(key=lambda item: item['distance'])
@@ -394,6 +415,97 @@ def run(symbol, config, root=ROOT, progress=None, checkpoint=None, cancelled=Non
     return result
 
 
+def _run_partition(args):
+    symbol, config, root, tickers, checkpoint, cancel_file, restart = args
+    return run(symbol, config, root=Path(root), ticker_filter=set(tickers),
+               checkpoint=Path(checkpoint), restart=restart,
+               cancelled=lambda: cancel_file is not None and Path(cancel_file).exists())
+
+
+def run_parallel(symbol, config, root=ROOT, checkpoint=None, cancel_file=None, restart=False, stage=None, workers=None):
+    index = json.loads((root / 'data/prices/index.json').read_text(encoding='utf-8'))['tickers']
+    tickers = [ticker for ticker in index if not config['sameTicker'] or ticker == symbol]
+    if not tickers:
+        return run(symbol, config, root=root, checkpoint=checkpoint, restart=restart)
+    workers = max(1, min(workers or (os.cpu_count() or 1), len(tickers), 16))
+    # Contiguous groups preserve the original order when distances are equal.
+    groups = []
+    target = max(1, math.ceil(sum(len(index[t]) for t in tickers) / (workers * 4)))
+    group, size = [], 0
+    for ticker in tickers:
+        group.append(ticker)
+        size += len(index[ticker])
+        if size >= target:
+            groups.append(group)
+            group, size = [], 0
+    if group:
+        groups.append(group)
+    total = sum(len(index[t]) for t in tickers)
+    directory = checkpoint.parent / (checkpoint.stem + '-parts')
+    directory.mkdir(parents=True, exist_ok=True)
+    tasks = []
+    for group in groups:
+        name = hashlib.sha256(json.dumps(group, separators=(',', ':')).encode()).hexdigest()
+        tasks.append((symbol, config, str(root), group, str(directory / (name + '.json')), str(cancel_file) if cancel_file else None, restart))
+    previous_result = None
+    if checkpoint and checkpoint.exists():
+        try:
+            previous = json.loads(checkpoint.read_text(encoding='utf-8'))
+            contents = {key: value for key, value in previous.items() if key != 'checksum'}
+            checksum = hashlib.sha256(json.dumps(contents, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
+            if (previous.get('checksum') == checksum and previous.get('symbol') == symbol
+                    and previous.get('config') == config and isinstance(previous.get('result'), dict)):
+                previous_result = previous['result']
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+    def save_running(processed):
+        if checkpoint:
+            payload = {'version': 1, 'symbol': symbol, 'config': config, 'state': 'running', 'processed': processed, 'total': total}
+            if previous_result is not None:
+                payload['result'] = previous_result
+            write_checkpoint(checkpoint, payload)
+    save_running(0)
+    results = [None] * len(tasks)
+    processed = 0
+    if stage:
+        stage('scan', 0, total)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(_run_partition, task): i for i, task in enumerate(tasks)}
+        for future in as_completed(futures):
+            i = futures[future]
+            results[i] = future.result()
+            processed += sum(len(index[t]) for t in groups[i])
+            if stage:
+                stage('scan', processed, total)
+            save_running(processed)
+        verified = 0
+        if stage:
+            stage('verify', 0, total)
+        verification_tasks = [task[:-1] + (False,) for task in tasks]
+        futures = {pool.submit(_run_partition, task): i for i, task in enumerate(verification_tasks)}
+        for future in as_completed(futures):
+            i = futures[future]
+            if future.result() != results[i]:
+                raise StudyStale('Las fuentes han cambiado durante el estudio; reinícialo.')
+            verified += sum(len(index[t]) for t in groups[i])
+            if stage:
+                stage('verify', verified, total)
+    if cancel_file and Path(cancel_file).exists():
+        raise StudyPaused()
+    matches = sorted((match for result in results for match in result['matches']), key=lambda match: match['distance'])[:config['limit']]
+    changes = [match['change'] for match in matches]
+    result = dict(results[0], matches=matches, horizon=max((len(match['future']) - 1 for match in matches), default=0),
+                  eligibleSessions=sum(item['eligibleSessions'] for item in results), tickers=len({m['symbol'] for m in matches}),
+                  staleSkipped=sum(item['staleSkipped'] for item in results), volumeSkipped=sum(item['volumeSkipped'] for item in results),
+                  volumeMissing=sum(item['volumeMissing'] for item in results),
+                  summary=None if not changes else {'median': statistics.median(changes), 'p25': percentile(changes, .25),
+                                                     'p75': percentile(changes, .75), 'positive': sum(v > 0 for v in changes)})
+    if checkpoint:
+        write_checkpoint(checkpoint, {'version': 1, 'symbol': symbol, 'config': config, 'state': 'complete',
+                                      'processed': total, 'total': total, 'result': result})
+    return result
+
+
 if __name__ == '__main__':
     try:
         request = json.load(sys.stdin)
@@ -409,9 +521,9 @@ if __name__ == '__main__':
                 pass
         checkpoint = ROOT / '.cache/watchlist/studies' / (study_key(request['ticker'], request['config']) + '.json')
         cancel_path = Path(request['cancelFile']) if request.get('cancelFile') else None
-        print(json.dumps(run(request['ticker'], request['config'], progress=report, checkpoint=checkpoint,
-                             cancelled=lambda: cancel_path is not None and cancel_path.exists(), restart=request.get('restart') is True,
-                             stage=lambda phase, current, total: report(current, total, phase))))
+        print(json.dumps(run_parallel(request['ticker'], request['config'], checkpoint=checkpoint, cancel_file=cancel_path,
+                                      restart=request.get('restart') is True,
+                                      stage=lambda phase, current, total: report(current, total, phase))))
     except StudyPaused:
         print(json.dumps({'paused': True}))
     except StudyStale as error:

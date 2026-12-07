@@ -21,10 +21,22 @@ assert.deepStrictEqual([tied[1].lower, tied[1].central, tied[1].upper], [0, 3, 0
 const missing = context.patternStudyBandData([{future: [0, 1]}, {future: [0]}], 10, 2);
 assert.strictEqual(missing[1].count, 1);
 assert.strictEqual(missing[2], null);
+const anchored = context.patternStudyBandData([{future: [0, 10]}], 120, 1, 100);
+assert(Math.abs(anchored[0].median - 20) < 1e-9);
+assert(Math.abs(anchored[1].median - 32) < 1e-9);
 const chart = context.patternStudyChart({ observed: [{minute: 570, price: 99}, {minute: 571, price: 100}], currentPrice: 100, horizon: 1, matches });
 assert(chart.includes('<svg'));
 assert(chart.includes('Extremo inferior: 25.0 %'));
 assert(chart.includes('extremo superior: 25.0 %'));
-assert(chart.includes('-10.00 %'));
+assert(chart.includes('-9.09 %'));
 assert(!chart.includes('$'));
+const legend = context.patternStudyLegend();
+for (const label of ['10 % extremo inferior', '15 % inferior', '50 % central', '15 % superior', '10 % extremo superior', 'Captura']) assert(legend.includes(label));
+assert(!legend.includes('Mediana'));
+assert(!chart.includes('stroke="#d5ecff"'));
+const followup = context.patternFollowupChart({observed: [{minute: 570, price: 10}, {minute: 571, price: 12}],
+  length: 2, horizon: 2, matches: [{history: [0, 20], future: [0, null, 10]}]});
+assert(followup.svg.includes('stroke="#ffffff"'));
+assert(followup.points.some(point => Math.abs(point.min - 32) < 1e-9));
+assert(!followup.points.some(point => point.minute === 572));
 console.log('Statistical bands, ties and missing data: OK');
