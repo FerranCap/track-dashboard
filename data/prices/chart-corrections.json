@@ -478,6 +478,118 @@
       "low": "0.5125"
     },
     {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762347600,
+      "original": {
+        "open": "1.6",
+        "high": "1.68",
+        "low": "1.1002",
+        "close": "1.29"
+      },
+      "high": "1.3999566",
+      "low": "1.207213106"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762347720,
+      "original": {
+        "open": "1.0803",
+        "high": "1.6599",
+        "low": "1.0803",
+        "close": "1.3199"
+      },
+      "high": "1.3938636",
+      "low": "1.220776493"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762347840,
+      "original": {
+        "open": "1.3103",
+        "high": "1.67",
+        "low": "1.29",
+        "close": "1.3"
+      },
+      "high": "1.43326",
+      "low": "1.29"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762347900,
+      "original": {
+        "open": "1.29",
+        "high": "1.66",
+        "low": "1.29",
+        "close": "1.31"
+      },
+      "high": "1.44244",
+      "low": "1.29"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762348020,
+      "original": {
+        "open": "1.31",
+        "high": "1.67",
+        "low": "1.3",
+        "close": "1.31"
+      },
+      "high": "1.4258",
+      "low": "1.3"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762348140,
+      "original": {
+        "open": "1.2903",
+        "high": "1.67",
+        "low": "1.29",
+        "close": "1.3"
+      },
+      "high": "1.3926",
+      "low": "1.29"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762350720,
+      "original": {
+        "open": "1.2199",
+        "high": "1.7199",
+        "low": "1.2102",
+        "close": "1.23"
+      },
+      "high": "1.2774804",
+      "low": "1.2102"
+    },
+    {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "time": 1762377480,
+      "original": {
+        "open": "1.6403",
+        "high": "1.6697",
+        "low": "1.11",
+        "close": "1.11"
+      },
+      "high": "1.1335074",
+      "low": "1.11"
+    },
+    {
       "symbol": "RETO",
       "date": "2026-11-30",
       "source": "databento:XNAS.BASIC",
@@ -730,6 +842,48 @@
       "high": "238.96",
       "low": "238.88",
       "method": "volatility_median"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2025-09-11",
+      "source": "databento:XNAS.BASIC",
+      "time": 1757593560,
+      "original": {
+        "open": "1.09",
+        "high": "1.65",
+        "low": "1.09",
+        "close": "1.11"
+      },
+      "high": "1.19192",
+      "low": "1.09"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2026-10-12",
+      "source": "databento:XNAS.BASIC",
+      "time": 1791839940,
+      "original": {
+        "open": "15.53",
+        "high": "41.48",
+        "low": "15.14",
+        "close": "15.3914"
+      },
+      "high": "16.3253",
+      "low": "15.14"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2026-10-14",
+      "source": "databento:XNAS.BASIC",
+      "time": 1792008480,
+      "original": {
+        "open": "0.2121",
+        "high": "0.8749",
+        "low": "0.2",
+        "close": "0.2172"
+      },
+      "high": "0.2735641",
+      "low": "0.2"
     }
   ],
   "reviews": [
@@ -854,6 +1008,14 @@
       "reviewedAt": "2026-12-04T17:23:45.011897+00:00"
     },
     {
+      "symbol": "RDHL",
+      "date": "2025-11-05",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "83c6c65e973a36da7bae5d20d7eb69d4b7ea31dec1bdfbeb31e27e426b2278e8",
+      "reviewedAt": "2026-12-07T14:08:20.811437+00:00"
+    },
+    {
       "symbol": "RETO",
       "date": "2026-11-30",
       "source": "databento:XNAS.BASIC",
@@ -868,6 +1030,30 @@
       "version": "V0.1",
       "sourceSha256": "05b9525a51dff10217d496ee745f9a30eca44909f83a0bfe25e574c1e86f8292",
       "reviewedAt": "2026-12-03T18:39:25.643143+00:00"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2025-09-11",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "af1d7b80c8fc35a9cc775aad31e7df698a288b0e2aeb28ca5e564d9c5920bb95",
+      "reviewedAt": "2026-12-07T17:24:08.900390+00:00"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2026-10-12",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "65da0faa47317177ee161bca6b92c166d83de46247c75d476a9d7199def1077d",
+      "reviewedAt": "2026-12-07T17:24:32.655472+00:00"
+    },
+    {
+      "symbol": "WFF",
+      "date": "2026-10-14",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "45ba8cacc937573f7d3456ed1abbaca6e995aca53ac1d4e2420d5168d859effd",
+      "reviewedAt": "2026-12-07T18:37:36.330641+00:00"
     }
   ]
 }

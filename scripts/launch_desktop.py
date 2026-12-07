@@ -13,7 +13,11 @@ import sys
 import threading
 import tempfile
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
@@ -26,6 +30,7 @@ PORT = 8765
 PROFILE = ROOT / '.cache' / 'desktop-profile'
 NATIVE_PROFILE = ROOT / '.cache' / 'native-profile'
 WATCHLIST_FILE = ROOT / '.cache' / 'watchlist' / 'entries.json'
+ALPACA_CREDENTIALS = ROOT / '.cache' / 'alpaca' / 'credentials.bin'
 WATCHLIST_LOCK = threading.Lock()
 CAPTURE_PROGRESS = {}
 CAPTURE_PROGRESS_LOCK = threading.Lock()
@@ -39,6 +44,66 @@ REQUEST_CONDITION = threading.Condition()
 ACTIVE_REQUESTS = 0
 DRAINING = False
 TICKER_PATTERN = r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?'
+
+
+class DataBlob(ctypes.Structure):
+    _fields_ = [('size', wintypes.DWORD), ('data', ctypes.POINTER(ctypes.c_ubyte))]
+
+
+def protect_alpaca_credentials(key, secret):
+    raw = json.dumps({'key': key, 'secret': secret}).encode('utf-8')
+    buffer = (ctypes.c_ubyte * len(raw)).from_buffer_copy(raw)
+    source = DataBlob(len(raw), buffer)
+    encrypted = DataBlob()
+    if not ctypes.windll.crypt32.CryptProtectData(ctypes.byref(source), None, None, None, None, 1, ctypes.byref(encrypted)):
+        raise OSError('Could not protect credentials')
+    try:
+        return ctypes.string_at(encrypted.data, encrypted.size)
+    finally:
+        ctypes.windll.kernel32.LocalFree(encrypted.data)
+
+
+def read_alpaca_credentials():
+    raw = ALPACA_CREDENTIALS.read_bytes()
+    buffer = (ctypes.c_ubyte * len(raw)).from_buffer_copy(raw)
+    source = DataBlob(len(raw), buffer)
+    decrypted = DataBlob()
+    if not ctypes.windll.crypt32.CryptUnprotectData(ctypes.byref(source), None, None, None, None, 1, ctypes.byref(decrypted)):
+        raise OSError('Could not read credentials')
+    try:
+        return json.loads(ctypes.string_at(decrypted.data, decrypted.size).decode('utf-8'))
+    finally:
+        ctypes.windll.kernel32.LocalFree(decrypted.data)
+
+
+def fetch_alpaca_session(ticker):
+    if not re.fullmatch(TICKER_PATTERN, ticker):
+        raise ValueError('Invalid ticker')
+    credentials = read_alpaca_credentials()
+    now = datetime.now(ZoneInfo('America/New_York'))
+    start = now.replace(hour=4, minute=0, second=0, microsecond=0)
+    if now < start:
+        return {'date': now.date().isoformat(), 'bars': [], 'updatedAt': now.isoformat()}
+    params = {'symbols': ticker, 'timeframe': '1Min', 'start': start.astimezone(timezone.utc).isoformat(),
+              'end': now.astimezone(timezone.utc).isoformat(), 'feed': 'iex', 'limit': 10000, 'adjustment': 'raw'}
+    bars = []
+    for _ in range(10):
+        request = Request('https://data.alpaca.markets/v2/stocks/bars?' + urlencode(params),
+                          headers={'APCA-API-KEY-ID': credentials['key'], 'APCA-API-SECRET-KEY': credentials['secret']})
+        with urlopen(request, timeout=15) as response:
+            data = json.load(response)
+        for bar in data.get('bars', {}).get(ticker, []):
+            timestamp = datetime.fromisoformat(bar['t'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
+            if timestamp.date() == now.date():
+                bars.append({'time': timestamp.strftime('%H:%M'), 'open': bar['o'], 'high': bar['h'],
+                             'low': bar['l'], 'close': bar['c'], 'volume': bar['v']})
+        token = data.get('next_page_token')
+        if not token:
+            break
+        params['page_token'] = token
+    else:
+        raise ValueError('Too many pages')
+    return {'date': now.date().isoformat(), 'bars': bars, 'updatedAt': datetime.now(ZoneInfo('America/New_York')).isoformat()}
 
 
 def invalidate_pattern_studies():
@@ -249,6 +314,30 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 state = CAPTURE_PROGRESS.get(ticker, {'phase': 'idle', 'value': 0}).copy()
             self.send_json(200, state)
             return
+        if request.path == '/api/alpaca-session':
+            if self.headers.get('Host') != f'127.0.0.1:{PORT}' or self.headers.get('X-Track-Local') != '1':
+                self.send_error(403)
+                return
+            ticker = parse_qs(request.query).get('ticker', [''])[0]
+            try:
+                self.send_json(200, fetch_alpaca_session(ticker))
+            except FileNotFoundError:
+                self.send_json(400, {'error': 'Alpaca credentials missing'})
+            except HTTPError as exc:
+                self.send_json(502, {'error': f'Alpaca returned HTTP {exc.code}'})
+            except (OSError, ValueError, KeyError, TypeError, URLError):
+                self.send_json(502, {'error': 'Alpaca data unavailable'})
+            return
+        if request.path == '/api/alpaca-credentials':
+            if self.headers.get('Host') != f'127.0.0.1:{PORT}' or self.headers.get('X-Track-Local') != '1':
+                self.send_error(403)
+                return
+            try:
+                credentials = read_alpaca_credentials() if ALPACA_CREDENTIALS.is_file() else None
+                self.send_json(200, {'credentials': credentials})
+            except (OSError, ValueError):
+                self.send_json(500, {'error': 'Could not read credentials'})
+            return
         if request.path == '/api/watchlist':
             try:
                 with WATCHLIST_LOCK:
@@ -319,6 +408,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         body = json.dumps(value).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
+        self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -328,7 +418,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/chart-corrections', '/api/price-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -342,6 +432,22 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
+            if self.path == '/api/alpaca-credentials':
+                key, secret = payload.get('key'), payload.get('secret')
+                if not all(isinstance(value, str) and 1 <= len(value) <= 256 and value.isascii() and not any(c.isspace() for c in value) for value in (key, secret)):
+                    raise ValueError('Invalid credentials')
+                encrypted = protect_alpaca_credentials(key, secret)
+                ALPACA_CREDENTIALS.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=ALPACA_CREDENTIALS.parent, delete=False) as file:
+                    name = file.name
+                    file.write(encrypted)
+                try:
+                    os.replace(name, ALPACA_CREDENTIALS)
+                finally:
+                    if os.path.exists(name):
+                        os.unlink(name)
+                self.send_json(200, {'configured': True})
+                return
             if self.path == '/api/desktop-drain':
                 with REQUEST_CONDITION:
                     if DRAINING:

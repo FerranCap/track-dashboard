@@ -9,3 +9,5 @@ data/updates/**/*.tmp
 .cache/watchlist/
 desktop-app/
 Track Dashboard.lnk
+
+.cache/alpaca/

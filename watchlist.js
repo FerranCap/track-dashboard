@@ -69,6 +69,44 @@ async function initializeWatchlist() {
   const headers = [...table.tHead.rows[0].cells];
   const layoutKey = 'track-watchlist-columns-v6';
   const tradeDetails = new Map();
+  const liveLevelsKey = 'track-watchlist-live-levels-v1';
+  let liveLevels = {};
+  try { liveLevels = JSON.parse(localStorage.getItem(liveLevelsKey)) || {}; } catch {}
+  if (!liveLevels || typeof liveLevels !== 'object' || Array.isArray(liveLevels)) liveLevels = {};
+  const saveLiveLevels = () => { try { localStorage.setItem(liveLevelsKey, JSON.stringify(liveLevels)); } catch {} };
+  const liveAlerts = new Map();
+  let liveAudio = null;
+  function enableLiveAudio() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      liveAudio ||= new Audio();
+      if (liveAudio.state === 'suspended') liveAudio.resume().catch(() => {});
+    } catch (error) { console.error('Live alert audio unavailable:', error); }
+  }
+  function playLiveAlert(ticker) {
+    try {
+      if (!liveAudio || liveAudio.state !== 'running') throw new Error('Audio unavailable');
+      const start = liveAudio.currentTime;
+      for (const [offset, frequency] of [[0, 880], [0.2, 1100]]) {
+        const tone = liveAudio.createOscillator();
+        const gain = liveAudio.createGain();
+        tone.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.0001, start + offset);
+        gain.gain.exponentialRampToValueAtTime(1, start + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.17);
+        tone.connect(gain); gain.connect(liveAudio.destination);
+        tone.start(start + offset); tone.stop(start + offset + 0.18);
+      }
+    } catch (error) { console.error('Live alert audio failed:', error); }
+    if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+      const message = new SpeechSynthesisUtterance(ticker.split('').join(' '));
+      message.lang = 'es-ES';
+      message.volume = 1;
+      message.rate = 0.7;
+      window.speechSynthesis.speak(message);
+    }
+  }
   const countryControls = [];
   const similarityPanels = new Map();
   let watchlistSpikeSource = null;
@@ -433,7 +471,7 @@ async function initializeWatchlist() {
       remove.disabled = !storageReadable;
       remove.addEventListener('click', async () => {
         if (!localService) {
-          entries.splice(index, 1);
+          entries = entries.filter(item => item !== entry);
           save();
           render();
           return;
@@ -456,7 +494,40 @@ async function initializeWatchlist() {
       const linksRow = document.createElement('tr');
       linksRow.className = 'watchlist-links-row';
       const tickerSpacer = document.createElement('td');
-      tickerSpacer.setAttribute('aria-hidden', 'true');
+      const orderControls = document.createElement('div');
+      orderControls.className = 'watchlist-order-controls';
+      for (const [direction, label, symbol] of [[-1, 'Subir', '\u25b2'], [1, 'Bajar', '\u25bc']]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = symbol;
+        button.dataset.direction = String(direction);
+        button.setAttribute('aria-label', `${label} ${entry.ticker} en la lista`);
+        button.title = `${label} ${entry.ticker}`;
+        button.addEventListener('click', () => {
+          const current = entries.indexOf(entry);
+          const target = current + direction;
+          if (current < 0 || target < 0 || target >= entries.length) return;
+          [entries[current], entries[target]] = [entries[target], entries[current]];
+          const rows = [...body.children];
+          const start = rows.indexOf(row);
+          let end = start + 1;
+          while (end < rows.length && !rows[end].classList.contains('watchlist-entry')) end++;
+          const group = rows.slice(start, end);
+          const nextEntry = direction < 0
+            ? rows.slice(0, start).findLast(item => item.classList.contains('watchlist-entry'))
+            : rows.slice(end + 1).find(item => item.classList.contains('watchlist-entry')) || null;
+          for (const item of group) body.insertBefore(item, nextEntry);
+          body.querySelectorAll('.watchlist-order-controls').forEach((controls, position) => {
+            controls.querySelector('[data-direction="-1"]').disabled = !storageReadable || position === 0;
+            controls.querySelector('[data-direction="1"]').disabled = !storageReadable || position === entries.length - 1;
+          });
+          save();
+          if (!button.disabled) button.focus();
+        });
+        button.disabled = !storageReadable || (direction < 0 ? index === 0 : index === entries.length - 1);
+        orderControls.append(button);
+      }
+      tickerSpacer.append(orderControls);
       const linksCell = document.createElement('td');
       linksCell.colSpan = fields.length + 1;
       const dilutionLink = document.createElement('a');
@@ -575,29 +646,31 @@ async function initializeWatchlist() {
       generatedChart.setAttribute('aria-label', `Gráfico estimado de un minuto para ${entry.ticker}`);
       const generatedInfo = document.createElement('p');
       capturePanel.append(captureInfo, captureImage, generatedInfo, generatedChart);
-      const drawEstimatedBars = (bars, calibration) => {
+      const drawEstimatedBars = (bars, calibration, chart = generatedChart) => {
         const calibratedLayout = Number.isFinite(calibration?.width) && Number.isFinite(calibration?.height)
           && calibration.width >= 200 && calibration.width <= 10000 && calibration.height >= 200 && calibration.height <= 10000
           && Number.isFinite(calibration?.priceTopY) && Number.isFinite(calibration?.priceBottomY)
           && Number.isFinite(calibration?.volumeTopY) && Number.isFinite(calibration?.volumeBottomY)
           && calibration.priceTopY < calibration.priceBottomY && calibration.priceBottomY < calibration.volumeTopY
           && calibration.volumeTopY < calibration.volumeBottomY && calibration.volumeBottomY < calibration.height;
-        generatedChart.width = calibratedLayout ? calibration.width : 1200;
-        generatedChart.height = calibratedLayout ? calibration.height : 360;
-        const ctx = generatedChart.getContext('2d');
-        const width = generatedChart.width, height = generatedChart.height;
+        chart.width = calibratedLayout ? calibration.width : 1200;
+        chart.height = calibratedLayout ? calibration.height : chart === generatedChart ? 360 : 620;
+        const ctx = chart.getContext('2d');
+        const width = chart.width, height = chart.height;
         ctx.clearRect(0, 0, width, height);
         ctx.fillStyle = '#0d1421'; ctx.fillRect(0, 0, width, height);
         const values = bars.flatMap(bar => [Number(bar.high), Number(bar.low)]).filter(Number.isFinite);
         const calibratedPrices = Number.isFinite(calibration?.priceTop) && Number.isFinite(calibration?.priceBottom) && calibration.priceTop > calibration.priceBottom;
-        const high = calibratedPrices ? calibration.priceTop : Math.max(...values);
-        const low = calibratedPrices ? calibration.priceBottom : Math.min(...values);
+        const observedHigh = Math.max(...values), observedLow = Math.min(...values);
+        const padding = chart === generatedChart ? 0 : Math.max((observedHigh - observedLow) * 0.07, observedHigh * 0.005);
+        const high = calibratedPrices ? calibration.priceTop : observedHigh + padding;
+        const low = calibratedPrices ? calibration.priceBottom : Math.max(observedLow * 0.01, observedLow - padding);
         const span = high - low || 1;
         const volume = Number.isFinite(calibration?.volumeTop) && calibration.volumeTop > 0
           ? calibration.volumeTop : Math.max(1, ...bars.map(bar => Number(bar.volume) || 0));
         const left = calibratedLayout ? 0 : 58, right = calibratedLayout ? width - 53 : width - 12;
-        const top = calibratedLayout ? calibration.priceTopY : 18, bottom = calibratedLayout ? calibration.priceBottomY : 250;
-        const volTop = calibratedLayout ? calibration.volumeTopY : 267, volBottom = calibratedLayout ? calibration.volumeBottomY : 332;
+        const top = calibratedLayout ? calibration.priceTopY : 18, bottom = calibratedLayout ? calibration.priceBottomY : chart === generatedChart ? 250 : 590;
+        const volTop = calibratedLayout ? calibration.volumeTopY : chart === generatedChart ? 267 : 500, volBottom = calibratedLayout ? calibration.volumeBottomY : chart === generatedChart ? 332 : 592;
         const minute = value => { const [hour, part] = value.split(':').map(Number); return hour * 60 + part; };
         const calibratedTime = Number.isFinite(calibration?.firstX) && Number.isFinite(calibration?.firstMinute)
           && Number.isFinite(calibration?.pixelsPerMinute) && calibration.pixelsPerMinute > 0
@@ -607,6 +680,14 @@ async function initializeWatchlist() {
           : Math.max(1, minute(bars[bars.length - 1].time) - firstMinute + 1);
         const x = index => left + (minute(bars[index].time) - firstMinute + (calibratedTime ? 0 : .5)) * (right - left) / minuteCount;
         const y = price => bottom - (price - low) / span * (bottom - top);
+        if (chart !== generatedChart) chart.priceScale = { low, high, top, bottom, height };
+        if (chart !== generatedChart) {
+          ctx.fillStyle = '#b9c6d6'; ctx.font = '12px sans-serif';
+          ctx.fillText(high.toFixed(2), 4, top + 5);
+          ctx.fillText(low.toFixed(2), 4, bottom);
+          ctx.fillText(bars[0].time, left, height - 8);
+          ctx.textAlign = 'right'; ctx.fillText(bars[bars.length - 1].time, right, height - 8); ctx.textAlign = 'left';
+        }
         bars.forEach((bar, index) => {
           const open = Number(bar.open), close = Number(bar.close);
           const color = close >= open ? '#29d17e' : '#f05b62';
@@ -614,8 +695,31 @@ async function initializeWatchlist() {
           ctx.beginPath(); ctx.moveTo(x(index), y(Number(bar.high))); ctx.lineTo(x(index), y(Number(bar.low))); ctx.stroke();
           const candleWidth = Math.max(1, Math.min(7, (right - left) / minuteCount * .65));
           ctx.fillRect(x(index) - candleWidth / 2, Math.min(y(open), y(close)), candleWidth, Math.max(1, Math.abs(y(open) - y(close))));
-          if (bar.volume !== null) ctx.fillRect(x(index) - candleWidth / 2, volBottom - Number(bar.volume) / volume * (volBottom - volTop), candleWidth, Number(bar.volume) / volume * (volBottom - volTop));
+          if (chart === generatedChart && bar.volume !== null) ctx.fillRect(x(index) - candleWidth / 2, volBottom - Number(bar.volume) / volume * (volBottom - volTop), candleWidth, Number(bar.volume) / volume * (volBottom - volTop));
         });
+        if (chart !== generatedChart) {
+          for (const level of (Array.isArray(liveLevels[entry.ticker]) ? liveLevels[entry.ticker] : [])) {
+            if (!Number.isFinite(level) || level < low || level > high) continue;
+            const currentPrice = Number(lastBars[lastBars.length - 1]?.close);
+            const levelColor = Number.isFinite(currentPrice) && currentPrice > 0
+              ? level > currentPrice ? '#42d99a' : level < currentPrice ? '#ff7185' : '#ffc857'
+              : '#ffc857';
+            ctx.strokeStyle = levelColor; ctx.setLineDash([6, 4]); ctx.beginPath();
+            ctx.moveTo(left, y(level)); ctx.lineTo(right, y(level)); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = levelColor; ctx.fillText(level.toFixed(4), left + 4, y(level) - 4);
+          }
+          if (Number.isFinite(chart.hoverY) && chart.hoverY >= top && chart.hoverY <= bottom) {
+            const price = low + (bottom - chart.hoverY) / (bottom - top) * (high - low);
+            ctx.strokeStyle = '#a6d1ff'; ctx.setLineDash([4, 4]); ctx.beginPath();
+            ctx.moveTo(left, chart.hoverY); ctx.lineTo(right, chart.hoverY); ctx.stroke(); ctx.setLineDash([]);
+            const label = price.toFixed(4);
+            ctx.font = 'bold 13px sans-serif';
+            const labelWidth = ctx.measureText(label).width + 12;
+            const labelY = Math.max(top, Math.min(bottom - 20, chart.hoverY - 10));
+            ctx.fillStyle = '#31577d'; ctx.fillRect(right - labelWidth, labelY, labelWidth, 20);
+            ctx.fillStyle = '#fff'; ctx.fillText(label, right - labelWidth + 6, labelY + 14);
+          }
+        }
       };
       const displayCapture = () => {
         const finishLoading = beginWatchlistLoading(showCapture, expand);
@@ -707,8 +811,191 @@ async function initializeWatchlist() {
           finishLoading();
         }
       });
+      const alpacaButton = document.createElement('button');
+      alpacaButton.type = 'button';
+      alpacaButton.className = 'watchlist-capture-action';
+      alpacaButton.textContent = 'IEX';
+      alpacaButton.title = 'Activar seguimiento en vivo con Alpaca IEX';
+      alpacaButton.setAttribute('aria-pressed', 'false');
+      alpacaButton.disabled = !localService;
+      const alpacaPanel = document.createElement('div');
+      alpacaPanel.className = 'watchlist-live-panel';
+      alpacaPanel.hidden = true;
+      const alpacaStatus = document.createElement('p');
+      alpacaStatus.setAttribute('role', 'status');
+      const alpacaChart = document.createElement('canvas');
+      alpacaChart.style.maxWidth = '100%';
+      alpacaChart.setAttribute('aria-label', `Velas IEX de hoy para ${entry.ticker}. Haz clic para a\u00f1adir un nivel.`);
+      const levelList = document.createElement('div');
+      levelList.className = 'watchlist-live-levels';
+      const minimizeLive = document.createElement('button');
+      minimizeLive.type = 'button';
+      minimizeLive.className = 'watchlist-live-minimize';
+      minimizeLive.textContent = 'Minimizar gr\u00e1fico';
+      minimizeLive.hidden = true;
+      minimizeLive.setAttribute('aria-expanded', 'true');
+      const liveContent = document.createElement('div');
+      liveContent.append(alpacaStatus, alpacaChart, levelList);
+      alpacaPanel.append(liveContent);
+      minimizeLive.addEventListener('click', () => {
+        liveContent.hidden = !liveContent.hidden;
+        minimizeLive.textContent = liveContent.hidden ? 'Mostrar gr\u00e1fico' : 'Minimizar gr\u00e1fico';
+        minimizeLive.setAttribute('aria-expanded', String(!liveContent.hidden));
+      });
+      let alpacaTimer = null;
+      let alpacaRequest = 0;
+      let previousPrice = null;
+      let lastBars = [];
+      let lastDate = null;
+      let windowSize = null;
+      let windowStart = 0;
+      let followLatest = true;
+      let drag = null;
+      let dragged = false;
+      function drawLiveChart() {
+        if (!lastBars.length) return;
+        const count = Math.min(lastBars.length, windowSize || lastBars.length);
+        windowStart = followLatest ? lastBars.length - count : Math.max(0, Math.min(windowStart, lastBars.length - count));
+        drawEstimatedBars(lastBars.slice(windowStart, windowStart + count), null, alpacaChart);
+      }
+      function zoomLive(factor, anchor = 0.5) {
+        if (!lastBars.length) return;
+        const count = Math.min(lastBars.length, windowSize || lastBars.length);
+        const next = Math.min(lastBars.length, Math.max(Math.min(5, lastBars.length), Math.round(count * factor)));
+        windowStart = Math.max(0, Math.min(lastBars.length - next, Math.round(windowStart + anchor * (count - next))));
+        windowSize = next === lastBars.length ? null : next;
+        followLatest = windowStart + next >= lastBars.length;
+        drawLiveChart();
+      }
+      alpacaChart.addEventListener('wheel', event => {
+        if (!lastBars.length) return;
+        event.preventDefault();
+        const bounds = alpacaChart.getBoundingClientRect();
+        const anchor = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        zoomLive(event.deltaY < 0 ? 0.7 : 1.4, anchor);
+      }, { passive: false });
+      alpacaChart.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !lastBars.length) return;
+        dragged = false;
+        drag = { x: event.clientX, start: windowStart, count: Math.min(lastBars.length, windowSize || lastBars.length) };
+        alpacaChart.setPointerCapture(event.pointerId);
+      });
+      const levels = () => Array.isArray(liveLevels[entry.ticker]) ? liveLevels[entry.ticker].filter(value => Number.isFinite(value) && value > 0) : [];
+      const updateAlert = () => {
+        const alert = liveAlerts.get(entry.ticker);
+        const message = alert?.message;
+        expand.setAttribute('aria-label', message ? `${message} Pulsa para reconocer la alerta` : `Ver estad\u00edsticas de ${entry.ticker}`);
+        row.classList.toggle('watchlist-price-alert', !!message);
+        linksRow.classList.toggle('watchlist-price-alert', !!message);
+        for (const target of [row, linksRow]) {
+          target.classList.toggle('watchlist-alert-up', alert?.direction === 'up');
+          target.classList.toggle('watchlist-alert-down', alert?.direction === 'down');
+        }
+        expand.classList.toggle('watchlist-price-alert-button', !!message);
+      };
+      updateAlert();
+      const drawLiveLevels = () => {
+        levelList.replaceChildren();
+        levels().sort((a, b) => a - b).forEach(level => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = `${level} USD`;
+          const currentPrice = Number(lastBars[lastBars.length - 1]?.close);
+          const position = Number.isFinite(currentPrice) && currentPrice > 0
+            ? level > currentPrice ? 'above' : level < currentPrice ? 'below' : '' : '';
+          if (position) button.classList.add(`watchlist-level-${position}`);
+          const positionLabel = position === 'above' ? ' por encima del precio' : position === 'below' ? ' por debajo del precio' : '';
+          button.setAttribute('aria-label', `Eliminar nivel ${level} USD de ${entry.ticker}${positionLabel}`);
+          button.addEventListener('click', () => {
+            liveLevels[entry.ticker] = levels().filter(value => value !== level);
+            saveLiveLevels(); drawLiveLevels();
+          });
+          levelList.append(button);
+        });
+        if (lastBars.length) drawLiveChart();
+      };
+      const addLevel = value => {
+        const level = Number(value);
+        if (!Number.isFinite(level) || level <= 0) return;
+        liveLevels[entry.ticker] = [...new Set([...levels(), level])];
+        saveLiveLevels(); drawLiveLevels();
+      };
+      alpacaChart.addEventListener('pointermove', event => {
+        const bounds = alpacaChart.getBoundingClientRect();
+        if (!bounds.height || !lastBars.length) return;
+        if (drag && Math.abs(event.clientX - drag.x) > 3) dragged = true;
+        if (drag && dragged) {
+          windowStart = Math.max(0, Math.min(lastBars.length - drag.count, Math.round(drag.start - (event.clientX - drag.x) / bounds.width * drag.count)));
+          followLatest = windowStart + drag.count >= lastBars.length;
+        }
+        alpacaChart.hoverY = (event.clientY - bounds.top) * alpacaChart.height / bounds.height;
+        drawLiveChart();
+      });
+      alpacaChart.addEventListener('pointerleave', () => {
+        alpacaChart.hoverY = null;
+        if (lastBars.length) drawLiveChart();
+      });
+      alpacaChart.addEventListener('pointerup', () => { drag = null; });
+      alpacaChart.addEventListener('pointercancel', () => { drag = null; dragged = false; });
+      alpacaChart.addEventListener('click', event => {
+        if (dragged) { dragged = false; return; }
+        const scale = alpacaChart.priceScale;
+        if (!scale) return;
+        const bounds = alpacaChart.getBoundingClientRect();
+        const y = (event.clientY - bounds.top) * scale.height / bounds.height;
+        if (y < scale.top || y > scale.bottom) return;
+        addLevel(Number((scale.low + (scale.bottom - y) / (scale.bottom - scale.top) * (scale.high - scale.low)).toFixed(4)));
+      });
+      drawLiveLevels();
+      async function refreshAlpaca() {
+        const request = ++alpacaRequest;
+        try {
+          const response = await fetch(`/api/alpaca-session?ticker=${encodeURIComponent(entry.ticker)}`, { cache: 'no-store', headers: { 'X-Track-Local': '1' } });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Datos no disponibles');
+          if (alpacaPanel.hidden || !alpacaPanel.isConnected || request !== alpacaRequest) return;
+          if (!Array.isArray(result.bars)) throw new Error('Respuesta de precios inv\u00e1lida');
+          if (lastDate !== result.date) { previousPrice = null; lastDate = result.date; windowSize = null; followLatest = true; }
+          lastBars = result.bars;
+          alpacaChart.hidden = !lastBars.length;
+          if (lastBars.length) {
+            const price = Number(lastBars[lastBars.length - 1].close);
+            if (Number.isFinite(price) && price > 0) {
+              const pending = liveAlerts.get(entry.ticker)?.levels || [];
+              const crossed = previousPrice === null ? [] : levels().filter(level => !pending.includes(level) &&
+                ((previousPrice < level && price >= level) || (previousPrice > level && price <= level)));
+              if (crossed.length) {
+                const triggered = [...new Set([...pending, ...crossed])];
+                const direction = price > previousPrice ? 'up' : 'down';
+                const priorDirection = liveAlerts.get(entry.ticker)?.direction;
+                liveAlerts.set(entry.ticker, { levels: triggered, direction: priorDirection && priorDirection !== direction ? 'mixed' : direction, message: `${entry.ticker}: cruce de ${triggered.join(', ')} USD (\u00faltimo ${price} USD).` });
+                updateAlert();
+                playLiveAlert(entry.ticker);
+              }
+              previousPrice = price;
+            }
+            drawLiveLevels();
+          }
+          alpacaStatus.textContent = lastBars.length ? '' : 'Sin velas disponibles para hoy.';
+        } catch (error) {
+          if (!alpacaPanel.hidden && request === alpacaRequest) alpacaStatus.textContent = `Alpaca IEX: ${error.message}. Reintentando; los cruces pueden no detectarse.`;
+        }
+        if (!alpacaPanel.hidden && alpacaPanel.isConnected && request === alpacaRequest) alpacaTimer = setTimeout(refreshAlpaca, 5000);
+      }
+      alpacaButton.addEventListener('click', () => {
+        if (alpacaPanel.hidden) enableLiveAudio();
+        alpacaPanel.hidden = !alpacaPanel.hidden;
+        alpacaButton.setAttribute('aria-pressed', String(!alpacaPanel.hidden));
+        alpacaButton.classList.toggle('is-live', !alpacaPanel.hidden);
+        minimizeLive.hidden = alpacaPanel.hidden;
+        clearTimeout(alpacaTimer);
+        alpacaRequest++;
+        previousPrice = null;
+        if (!alpacaPanel.hidden) { alpacaStatus.textContent = 'Consultando Alpaca IEX...'; refreshAlpaca(); }
+      });
+      linksBar.append(alpacaButton, minimizeLive);
       linksBar.append(captureButton, showCapture, deleteCapture, captureProgress);
-      linksCell.append(linksBar, capturePanel);
+      linksCell.append(linksBar, alpacaPanel, capturePanel);
       linksRow.append(tickerSpacer, linksCell);
       body.append(linksRow);
       const similar = previousSimilarityPanels.get(entry.ticker) || createWatchlistSimilarPanel(entry, {
@@ -735,6 +1022,18 @@ async function initializeWatchlist() {
       separator.append(separatorCell);
       body.append(separator);
       expand.setAttribute('aria-controls', detailRow.id);
+      const acknowledgeAlert = () => {
+        const alert = liveAlerts.get(entry.ticker);
+        if (alert) {
+          liveLevels[entry.ticker] = levels().filter(level => !alert.levels.includes(level));
+          saveLiveLevels();
+          liveAlerts.delete(entry.ticker);
+          updateAlert();
+          drawLiveLevels();
+        }
+      };
+      row.addEventListener('click', acknowledgeAlert);
+      linksRow.addEventListener('click', acknowledgeAlert);
       expand.addEventListener('click', () => {
         const opening = detailRow.hidden;
         for (const item of tradeDetails.values()) {
