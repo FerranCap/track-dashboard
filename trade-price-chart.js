@@ -156,7 +156,7 @@ function tradePriceFills(payload, trade) {
   return { complete: entry.complete && fills.length === entry.fills.length, fills };
 }
 
-function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null, percentBase = null, correctionMarkers = []) {
+function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0, sharedScale = null, timeTickCount = 5, dimensions = null, percentBase = null, correctionMarkers = [], reversionImpulses = []) {
   const compact = compactWidth > 0;
   const width = dimensions ? Math.max(300, Math.round(dimensions.width)) : compact ? Math.max(600, Math.round(compactWidth)) : 1000, left = compact ? 60 : dimensions ? 70 : 107, right = width - (compact ? 20 : dimensions ? 20 : 42);
   const x = time => left + (time - window.start) / (window.end - window.start) * (right - left);
@@ -212,6 +212,18 @@ function priceChartSvg(bars, window, fills, title, trades = [], compactWidth = 0
     if (marker.time < window.start || marker.time >= window.end) continue;
     const cx = x(marker.time + 30), label = marker.preview ? 'Propuesta del detector' : 'Correcci\u00f3n guardada por el detector';
     svg += `<path class="volatility-correction-marker" d="M ${cx-3} ${top+2} h 6 l -3 6 Z" fill="${marker.preview ? '#f6c66b' : '#6db7ff'}"><title>${esc(`${label} \u00b7 ${clock(marker.time)} NY`)}</title></path>`;
+  }
+  if (reversionImpulses.length) {
+    svg += `<defs><clipPath id="reversion-clip"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}"/></clipPath></defs><g class="reversion-overlay" clip-path="url(#reversion-clip)" pointer-events="none">`;
+    for (const impulse of reversionImpulses) {
+      const color = impulse.direction === 'up' ? '#48f5bb' : '#ff7188';
+      svg += `<line x1="${x(impulse.startTime)}" y1="${y(impulse.start)}" x2="${x(impulse.extremeTime)}" y2="${y(impulse.extreme)}" stroke="${color}" stroke-width="2"/>`;
+      if (impulse.outcome === 'corrected' || impulse.outcome === 'noise' || impulse.touched) {
+        const midpoint = (impulse.start + impulse.extreme) / 2;
+        svg += `<line x1="${x(impulse.extremeTime)}" y1="${y(impulse.extreme)}" x2="${x(impulse.endTime)}" y2="${y(midpoint)}" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="7 4"/><line x1="${x(impulse.extremeTime)}" y1="${y(midpoint)}" x2="${x(impulse.endTime)}" y2="${y(midpoint)}" stroke="${color}" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`;
+      }
+    }
+    svg += '</g>';
   }
   for (const interval of window.intervals) for (const [time, color] of [[interval.opened, '#f6c66b'], [interval.closed, '#87b8ff']]) svg += `<line x1="${x(time)}" x2="${x(time)}" y1="${top}" y2="${volumeBottom}" stroke="${color}" stroke-dasharray="4 5" opacity=".65"/>`;
   for (const fill of fills) {
@@ -294,6 +306,8 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
     if (payload.dataset !== source.dataset || payload.provider !== source.provider) throw new Error('Price source mismatch');
     const corrected = SpikeReviewCalendar.applyCorrections(payload, correctionState, source.id);
     const { bars, window } = spikeEvent ? spikePriceBars(corrected.payload, symbol, date) : tradePriceBars(corrected.payload, trades, true);
+    panel.reversionData = {date, sourceId: source.id, bars, pending: corrected.pending};
+    if (panel.reversionActive && panel.reversionRefresh) panel.reversionRefresh(date, source.id, corrected.pending);
     const executions = spikeEvent ? [] : trades.map(trade => tradePriceFills(executionPayload, trade));
     if (!bars.length) { host.replaceChildren(); status.textContent = 'Esta fuente no tiene velas en el intervalo de los trades.'; return; }
     const previousClose = Number(sessionEvent?.previousClose);
@@ -326,8 +340,9 @@ async function renderWatchlistPriceChart(panel, trades, spikeEvent = null, sessi
       if (!visibleBars.length) { host.innerHTML = '<p class="mini-caption">Sin velas en este intervalo.</p>'; return; }
       const savedMarkers = correctionState.corrections.filter(item => item.symbol === symbol && item.date === date && item.source === source.id && item.method === 'volatility_median' && payload.bars.some(bar => bar.time === item.time && ['open','high','low','close'].every(key => item.original?.[key] === String(bar[key]))));
       const correctionMarkers = [...savedMarkers.map(item => ({time:item.time, preview:false})), ...[...batchPreview.values()].filter(item => item.method === 'volatility_median').map(item => ({time:item.time, preview:true}))];
-      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width, null, 5, null, percentBase, correctionMarkers);
+      host.innerHTML = priceChartSvg(visibleBars, visibleWindow, visibleFills, `${symbol} · ${date} · velas de un minuto`, visibleTrades, width, null, 5, null, percentBase, correctionMarkers, panel.reversionActive && !corrected.pending ? (panel.reversionResult?.impulses || []) : []);
     };
+    panel.redrawReversion = draw;
     const updateRange = (event, redraw = true) => {
       let start = Number(lower.value), end = Number(upper.value);
       if (start >= end) {

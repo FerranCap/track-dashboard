@@ -2,7 +2,7 @@
 from datetime import datetime
 from decimal import Decimal
 from zoneinfo import ZoneInfo
-from build_market_statistics import metrics, summary
+from build_market_statistics import daily_movement, metrics, summary
 
 
 class MarketStatisticsTests(unittest.TestCase):
@@ -23,6 +23,15 @@ class MarketStatisticsTests(unittest.TestCase):
         correction['original']['high'] = '99'
         with self.assertRaises(ValueError):
             metrics(chart, '2026-12-01', 'ABC', source, [correction], Decimal('10'))
+
+    def test_daily_movement_interpolates_only_between_corrected_closes(self):
+        zone = ZoneInfo('America/New_York')
+        start = int(datetime(2026, 12, 1, 9, 30, tzinfo=zone).timestamp())
+        bars = [{'time': start, 'open': '10', 'high': '10', 'low': '10', 'close': '10'},
+                {'time': start + 120, 'open': '14', 'high': '14', 'low': '14', 'close': '14'}]
+        correction = {'time': start + 120, 'original': {k: str(bars[1][k]) for k in ('open', 'high', 'low', 'close')}, 'low': '12', 'high': '12'}
+        values = daily_movement({'bars': bars}, '2026-12-01', [correction], Decimal('10'))
+        self.assertEqual(values, {570: (Decimal('0'), False), 571: (Decimal('10'), True), 572: (Decimal('20'), False)})
 
     def test_missing_values_do_not_change_denominators(self):
         values = {'premarketExtension': 50, 'closeChange': None, 'closeFromPremarketHigh': None, 'highFromOpen': None, 'closeFromHigh': None, 'after5': 2, 'after15': None, 'after30': None, 'after60': None, 'breakPremarketHigh': True, 'abovePreviousClose': None}

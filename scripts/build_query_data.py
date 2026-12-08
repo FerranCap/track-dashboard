@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -321,6 +322,8 @@ def build(root=ROOT, check=False):
             changed.append(name)
             if not check: path.unlink()
     if check and changed: raise ValueError(f'Generated artifacts stale: {len(changed)} file(s)')
+    if (root / 'scripts/build_reversion_study.js').is_file():
+        subprocess.run(['node', str(root / 'scripts/build_reversion_study.js'), *(['--check'] if check else [])], cwd=root, check=True)
     build_price_studies(root=root, check=check)
     build_market_statistics(root=root, check=check)
     if not check:

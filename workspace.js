@@ -497,6 +497,16 @@ function initializeWatchlistScroll() {
   const view = document.getElementById('view-watchlist');
   const panel = view.querySelector('.watchlist-panel');
   let space = 0;
+  let useDefaultPosition = true;
+  function positionAtBottom() {
+    if (!document.body.classList.contains('watchlist-active') || !useDefaultPosition) return;
+    const baseTop = panel.getBoundingClientRect().top - space;
+    space = Math.max(0, window.innerHeight - baseTop - Math.min(panel.offsetHeight, window.innerHeight - baseTop));
+    view.style.setProperty('--watchlist-scroll-space', `${space}px`);
+  }
+  new ResizeObserver(positionAtBottom).observe(panel);
+  window.addEventListener('resize', positionAtBottom);
+  requestAnimationFrame(positionAtBottom);
   window.addEventListener('wheel', event => {
     if (!document.body.classList.contains('watchlist-active') || event.ctrlKey || event.defaultPrevented) return;
     const scroller = event.target.closest('.watchlist-similar-results, textarea');
@@ -508,13 +518,16 @@ function initializeWatchlistScroll() {
     const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
     const next = Math.max(0, Math.min(limit, space - delta));
     if (next === space) return;
+    useDefaultPosition = false;
     space = next;
     view.style.setProperty('--watchlist-scroll-space', `${space}px`);
     event.preventDefault();
   }, {passive: false});
   window.addEventListener('hashchange', () => {
     space = 0;
+    useDefaultPosition = true;
     view.style.setProperty('--watchlist-scroll-space', '0px');
+    requestAnimationFrame(positionAtBottom);
   });
 }
 

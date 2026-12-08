@@ -1,0 +1,34 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {execFileSync, spawnSync} = require('node:child_process');
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reversion-study-'));
+try {
+  const write = (name, value) => {const target = path.join(root, name); fs.mkdirSync(path.dirname(target), {recursive: true}); fs.writeFileSync(target, JSON.stringify(value));};
+  fs.mkdirSync(path.join(root, 'scripts'));
+  for (const name of ['reversion-study.js', 'spike-review-calendar.js', 'scripts/build_reversion_study.js']) fs.copyFileSync(path.resolve(name), path.join(root, name));
+  const file = 'data/prices/tickers/OMH/2025-01-02/chart.json';
+  const source = {id:'databento:XNAS.BASIC', dataset:'XNAS.BASIC', file};
+  write('data/prices/index.json', {tickers:{OMH:{'2025-01-02':{sources:[source]}}}});
+  write('data/prices/chart-corrections.json', {corrections:[]});
+  const bars = [[5,6],[4,5],[6.5,8],[7,9],[6,8]].map(([low,high], i) => ({time:1735837200 + i*60, low:String(low), high:String(high), open:String(low), close:String(high)}));
+  write(file, {symbol:'OMH', date:'2025-01-02', dataset:'XNAS.BASIC', interval:'1m', bars});
+  const script = path.join(root, 'scripts/build_reversion_study.js');
+  const run = (...args) => execFileSync(process.execPath, [script, '--ticker', 'OMH', ...args], {encoding:'utf8'});
+  run();
+  const target = path.join(root, 'data/studies/precalculated/reversion/OMH.json');
+  const first = fs.readFileSync(target, 'utf8');
+  run(); assert.equal(fs.readFileSync(target, 'utf8'), first);
+  assert.equal(JSON.parse(run('--status')).current, true);
+  bars[2].high = '8.1'; write(file, {symbol:'OMH', date:'2025-01-02', dataset:'XNAS.BASIC', interval:'1m', bars});
+  assert.equal(JSON.parse(run('--status')).current, false);
+  assert.notEqual(spawnSync(process.execPath, [script, '--ticker', 'OMOMH', '--check']).status, 0);
+  assert.notEqual(spawnSync(process.execPath, [script, '--ticker', 'OMH', '--check']).status, 0);
+  run(); assert.equal(JSON.parse(run('--status')).current, true);
+  write('data/prices/chart-corrections.json', {corrections:[{symbol:'OMH', date:'2025-01-02', source:source.id, time:bars[2].time, high:'7.5', low:'6.5', original:{open:'6.5',high:'8.1',low:'6.5',close:'8'}}]});
+  assert.equal(JSON.parse(run('--status')).current, false);
+  run(); assert.equal(JSON.parse(run('--status')).current, true);
+  console.log('Reversion builder checks passed');
+} finally {fs.rmSync(root, {recursive:true, force:true});}

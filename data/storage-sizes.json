@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-07T13:14:40.075844+00:00",
-  "totalBytes": 1590062136,
+  "generatedAt": "2026-12-08T11:44:52.700873+00:00",
+  "totalBytes": 1594076590,
   "directories": {
     "generated": 20645616,
     "hotkeys": 13678,
     "news": 3690144,
-    "prices": 1084174791,
+    "prices": 1084184902,
     "reference": 773804,
     "research": 445294,
     "sec": 138125,
     "spikes": 1994120,
-    "studies": 467362261,
+    "studies": 471366523,
     "trades": 2997982,
     "updates": 6461258
   },
@@ -29,26 +29,29 @@
     "generatedNewsTickers": 1794805,
     "generatedSessions": 408492,
     "generatedMetrics": 5485192,
-    "studiesPrecalculated": 461303334,
-    "studiesStatistics": 6058927
+    "studiesPrecalculated": 461491134,
+    "studiesMovement": 461303337,
+    "studiesReversion": 187797,
+    "studiesStatistics": 9875389
   },
   "cache": {
-    "totalBytes": 2738683761,
+    "totalBytes": 2739313706,
     "directories": {
+      "alpaca": 310,
       "browser-test": 122464933,
       "desktop-profile": 239114294,
       "edge-query-test": 23555514,
       "js-test": 838817,
-      "native-profile": 79034237,
+      "native-profile": 79725845,
       "node": 85119640,
       "python-deps": 597458106,
       "spikes": 1816647,
       "ticker-research": 1588847287,
-      "watchlist": 95299
+      "watchlist": 33326
     },
-    "watchlistCaptures": 61736,
-    "watchlistStudies": 281,
-    "watchlistEntries": 101,
+    "watchlistCaptures": 0,
+    "watchlistStudies": 0,
+    "watchlistEntries": 145,
     "rootFiles": 338987
   },
   "files": {
@@ -57,7 +60,7 @@
     "journal": 43734,
     "sessionRisk": 873,
     "symbolCountries": 3,
-    "storageSizes": 2047,
+    "storageSizes": 2128,
     "spikeEvents": 1812471,
     "tickerProfiles": 556936,
     "dataCompleteness": 69687,
@@ -67,7 +70,7 @@
     "newsResearch": 760141,
     "tradeContext": 2160253,
     "priceIndex": 3361349,
-    "priceCorrections": 22419,
+    "priceCorrections": 32530,
     "queryManifest": 566826,
     "tradeIndex": 462656,
     "spikeIndex": 6260904,

@@ -125,7 +125,7 @@ class PriceStudyTests(unittest.TestCase):
 
     def test_tampered_output_is_stale(self):
         build_ticker(self.root, 'TEST')
-        target = self.root / 'data/studies/precalculated/TEST.json'
+        target = self.root / 'data/studies/precalculated/movement/TEST.json'
         data = json.loads(target.read_text(encoding='utf-8'))
         data['minutes'][0]['mean'] = '999'
         target.write_text(json.dumps(data), encoding='utf-8')

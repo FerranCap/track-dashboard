@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 import tempfile
 import threading
@@ -29,7 +29,7 @@ class WatchlistRemovalTests(unittest.TestCase):
             parts = studies / (key + '-parts')
             parts.mkdir()
             (parts / 'part.json').write_text(json.dumps({'symbol': ticker}), encoding='utf-8')
-        historical = self.root / 'data/studies/precalculated'
+        historical = self.root / 'data/studies/precalculated/movement'
         historical.mkdir(parents=True)
         (historical / 'ABC.json').write_text('{}', encoding='utf-8')
         self.patches = [patch.object(launch_desktop, 'ROOT', self.root), patch.object(launch_desktop, 'WATCHLIST_FILE', self.entries)]
@@ -64,7 +64,7 @@ class WatchlistRemovalTests(unittest.TestCase):
         self.assertFalse((self.cache / 'studies' / ('a' * 64 + '-parts')).exists())
         self.assertTrue((self.cache / 'captures/XYZ/image.png').exists())
         self.assertTrue((self.cache / 'studies' / ('b' * 64 + '-parts')).exists())
-        self.assertTrue((self.root / 'data/studies/precalculated/ABC.json').exists())
+        self.assertTrue((self.root / 'data/studies/precalculated/movement/ABC.json').exists())
 
     def test_running_study_prevents_removal(self):
         with launch_desktop.PATTERN_PROGRESS_LOCK:

@@ -385,6 +385,16 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if request.path == '/api/desktop-health':
             self.send_json(200, {'service': 'track-dashboard'})
             return
+        if request.path == '/api/reversion-study':
+            try:
+                symbol = parse_qs(request.query).get('ticker', [''])[0]
+                if symbol not in ('OMH', 'RDHL'):
+                    raise ValueError('Unsupported ticker')
+                result = subprocess.run(['node', str(ROOT / 'scripts/build_reversion_study.js'), '--status', '--ticker', symbol], cwd=ROOT, capture_output=True, text=True, check=True, timeout=60)
+                self.send_json(200, json.loads(result.stdout))
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                self.send_json(500, {'error': str(exc)})
+            return
         if request.path == '/api/price-study':
             try:
                 symbol = parse_qs(request.query).get('ticker', [''])[0]
@@ -634,6 +644,12 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 state['studyStatus'] = 'current'
             except (ValueError, OSError, KeyError, TypeError):
                 state['studyStatus'] = 'stale'
+            if payload.get('symbol') in ('OMH', 'RDHL'):
+                try:
+                    subprocess.run(['node', str(ROOT / 'scripts/build_reversion_study.js'), '--ticker', payload['symbol']], cwd=ROOT, capture_output=True, check=True, timeout=60)
+                    state['reversionStatus'] = 'current'
+                except (OSError, subprocess.SubprocessError):
+                    state['reversionStatus'] = 'stale'
             try:
                 refresh_ticker_metrics(ROOT, payload.get('symbol'))
                 state['volumeStatus'] = 'current'

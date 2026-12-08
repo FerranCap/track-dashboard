@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 NY = ZoneInfo('America/New_York')
-OUTPUT = Path('data/studies/precalculated')
+OUTPUT = Path('data/studies/precalculated/movement')
 # Change this version when the calculation or its input semantics change.
 ALGORITHM_VERSION = 'movement-study-v1-first-available-close'
 

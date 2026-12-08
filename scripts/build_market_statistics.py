@@ -85,6 +85,38 @@ def summary(rows):
     return out
 
 
+def daily_movement(chart, date, changes, previous):
+    """Return corrected close changes, interpolating only inside observed bars."""
+    overrides = {change['time']: change for change in changes}
+    values = {}
+    for bar in chart['bars']:
+        local = datetime.fromtimestamp(bar['time'], NY)
+        if local.date().isoformat() != date:
+            raise ValueError('Invalid session timestamp')
+        close = Decimal(str(bar['close']))
+        if not close.is_finite() or close <= 0:
+            raise ValueError('Invalid price')
+        change = overrides.get(bar['time'])
+        if change:
+            if change.get('original') != {k: str(bar[k]) for k in ('open', 'high', 'low', 'close')}:
+                raise ValueError('Stale correction')
+            close = max(Decimal(str(change['low'])), min(Decimal(str(change['high'])), close))
+        minute = local.hour * 60 + local.minute
+        if minute in values:
+            raise ValueError('Duplicate minute')
+        values[minute] = (close / previous - 1) * 100
+    result = {}
+    known = sorted(values)
+    for index, minute in enumerate(known):
+        result[minute] = (values[minute], False)
+        if index + 1 < len(known):
+            following = known[index + 1]
+            for missing in range(minute + 1, following):
+                fraction = Decimal(missing - minute) / Decimal(following - minute)
+                result[missing] = (values[minute] + (values[following] - values[minute]) * fraction, True)
+    return result
+
+
 def build(root=ROOT, check=False):
     output = root / OUTPUT
     index = read(root / 'data/prices/index.json')['tickers']
@@ -143,9 +175,50 @@ def build(root=ROOT, check=False):
     for label, low, high in bands:
         subset = [r for r in rows if r['metrics'] and r['metrics']['premarketExtension'] is not None and r['metrics']['premarketExtension'] >= low and (high is None or r['metrics']['premarketExtension'] < high)]
         grouped.append({'label': label, **summary(subset)})
+    recent_dates = sorted({row['date'] for row in rows})[-7:]
+    recent = []
+    for date in recent_dates:
+        date_rows = [row for row in rows if row['date'] == date]
+        points = defaultdict(list)
+        included = 0
+        movements = []
+        for row in date_rows:
+            symbol = row['symbol']
+            sources = index.get(symbol, {}).get(date, {}).get('sources', [])
+            selected = [s for s in sources if s.get('dataset') == 'DIRECT.BASIC3'] or [s for s in sources if s.get('dataset') == 'XNAS.BASIC']
+            try:
+                if len(selected) != 1:
+                    raise ValueError('Missing or ambiguous source')
+                source = selected[0]
+                path = (root / source['file']).resolve()
+                if not path.is_relative_to((root / 'data/prices/tickers').resolve()):
+                    raise ValueError('Invalid chart path')
+                chart = read(path)
+                changes = by_session.get((symbol, date, source['id']), [])
+                metrics(chart, date, symbol, source, changes, Decimal(1))
+                series = daily_movement(chart, date, changes, Decimal(1))
+                if not series:
+                    continue
+                first_change = series[min(series)][0]
+                normalized = {minute: ((value - first_change) * 100 / (100 + first_change), estimated)
+                              for minute, (value, estimated) in series.items()}
+                for minute, value in normalized.items():
+                    points[minute].append(value)
+                movements.append({'symbol': symbol, 'dataset': source['dataset'],
+                                  'points': [[minute, float(value)] for minute, (value, estimated)
+                                             in sorted(normalized.items()) if not estimated]})
+                included += 1
+            except (OSError, ValueError, KeyError, TypeError, ArithmeticError, IndexError, OverflowError):
+                continue
+        recent.append({'date': date, 'sessions': len(date_rows), 'included': included,
+                       'movements': movements,
+                       'points': [{'minute': minute, 'mean': float(sum(v for v, _ in vals) / len(vals)),
+                                   'median': float(median(v for v, _ in vals)),
+                                   'count': len(vals), 'interpolated': sum(estimated for _, estimated in vals)}
+                                  for minute, vals in sorted(points.items())]})
     payloads = {
         'sessions.json': {'schemaVersion': 1, 'algorithm': VERSION, 'contentSha256': hashlib.sha256(encode(rows)).hexdigest(), 'sessions': rows},
-        'summaries.json': {'schemaVersion': 1, 'algorithm': VERSION, 'coverage': {'sessions': len(rows), 'available': sum(r['status'] == 'available' for r in rows), 'pending': sum(r['status'] != 'available' for r in rows)}, 'weekly': [{'period': k, **summary(v)} for k, v in sorted(weekly.items())], 'monthly': [{'period': k, **summary(v)} for k, v in sorted(monthly.items())], 'bands': grouped},
+        'summaries.json': {'schemaVersion': 1, 'algorithm': VERSION, 'coverage': {'sessions': len(rows), 'available': sum(r['status'] == 'available' for r in rows), 'pending': sum(r['status'] != 'available' for r in rows)}, 'recentMovements': recent, 'weekly': [{'period': k, **summary(v)} for k, v in sorted(weekly.items())], 'monthly': [{'period': k, **summary(v)} for k, v in sorted(monthly.items())], 'bands': grouped},
     }
     changed = []
     for name, value in payloads.items():

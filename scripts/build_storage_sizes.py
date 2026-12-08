@@ -43,6 +43,8 @@ def build(root=ROOT):
         'generatedSessions': directory_size(data / 'generated' / 'sessions', root),
         'generatedMetrics': directory_size(data / 'generated' / 'metrics', root),
         'studiesPrecalculated': directory_size(data / 'studies' / 'precalculated', root),
+        'studiesMovement': directory_size(data / 'studies' / 'precalculated' / 'movement', root),
+        'studiesReversion': directory_size(data / 'studies' / 'precalculated' / 'reversion', root),
         'studiesStatistics': directory_size(data / 'studies' / 'statistics', root),
     }
     cache = root / '.cache'
