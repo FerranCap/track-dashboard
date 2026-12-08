@@ -1,8 +1,330 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "3acc5f0818029a2db45cd02475a69504557e8304394c33e9e71261163d08ea7f",
+  "tradeFingerprint": "2a8768717d68c895cb78c9454ce682a0ed49e51575fab80042be923e7fea1919",
   "jobs": [
+    {
+      "id": "sec-315ca7f4b28e7df12131",
+      "fingerprint": "315ca7f4b28e7df12131f9253fd99120cdba546913209e05e03c33a965292906",
+      "domain": "sec",
+      "cik": "1980210",
+      "issuerNames": [
+        "WF Holding Ltd"
+      ],
+      "symbols": [
+        "WFF"
+      ],
+      "entries": [
+        {
+          "id": "cmv12n6n0035wyd47o4akosj7",
+          "symbol": "WFF",
+          "opened": "2026-10-09T10:15:44-04:00"
+        },
+        {
+          "id": "cmv14bruh06d3yd4736j8ushn",
+          "symbol": "WFF",
+          "opened": "2026-10-09T11:20:37-04:00"
+        },
+        {
+          "id": "cmv6yln7j18q4lw0rmu5acbke",
+          "symbol": "WFF",
+          "opened": "2026-10-13T10:23:22-04:00"
+        },
+        {
+          "id": "cmw0z1nok0szdqy91ngguf4rm",
+          "symbol": "WFF",
+          "opened": "2026-11-03T10:06:47-05:00"
+        },
+        {
+          "id": "broker-180c3a13730786cd7fae8202",
+          "symbol": "WFF",
+          "opened": "2026-12-07T11:39:18-05:00"
+        },
+        {
+          "id": "broker-5b81976f48ea7bb12e6ef176",
+          "symbol": "WFF",
+          "opened": "2026-12-07T12:04:32-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "WFF",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980210/000121390026050362/ea0287906-20f_wfhold.htm",
+          "filedOn": "2026-04-30"
+        }
+      ]
+    },
+    {
+      "id": "prices-c5bfed728b93287c99cc",
+      "fingerprint": "c5bfed728b93287c99cca97a26c927650fa4cc54d683afa49a11e9403cf98b1c",
+      "domain": "prices",
+      "cik": "1980210",
+      "issuerNames": [
+        "WF Holding Ltd"
+      ],
+      "symbols": [
+        "WFF"
+      ],
+      "entries": [
+        {
+          "id": "broker-180c3a13730786cd7fae8202",
+          "symbol": "WFF",
+          "opened": "2026-12-07T11:39:18-05:00"
+        },
+        {
+          "id": "broker-5b81976f48ea7bb12e6ef176",
+          "symbol": "WFF",
+          "opened": "2026-12-07T12:04:32-05:00"
+        }
+      ],
+      "start": "2026-12-07T00:00:00-05:00",
+      "end": "2026-12-08T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-3357a0c3f8277e512423",
+      "fingerprint": "3357a0c3f8277e5124233c819d68dd13c76355240ce946b3a5f6d621305163ff",
+      "domain": "news",
+      "cik": "1980210",
+      "issuerNames": [
+        "WF Holding Ltd"
+      ],
+      "symbols": [
+        "WFF"
+      ],
+      "entries": [
+        {
+          "id": "broker-180c3a13730786cd7fae8202",
+          "symbol": "WFF",
+          "opened": "2026-12-07T11:39:18-05:00"
+        },
+        {
+          "id": "broker-5b81976f48ea7bb12e6ef176",
+          "symbol": "WFF",
+          "opened": "2026-12-07T12:04:32-05:00"
+        }
+      ],
+      "start": "2026-12-05T11:39:18-05:00",
+      "end": "2026-12-07T12:04:32-05:00"
+    },
+    {
+      "id": "sec-d4abb74634082414942f",
+      "fingerprint": "d4abb74634082414942ff19827a55f11d191745ccf492e9e9ab139c014dd456f",
+      "domain": "sec",
+      "cik": null,
+      "issuerNames": [
+        "SXTC"
+      ],
+      "symbols": [
+        "SXTC"
+      ],
+      "entries": [
+        {
+          "id": "broker-baa63c9067071d9b529bafc5",
+          "symbol": "SXTC",
+          "opened": "2026-12-07T08:00:00-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "incorporation_country",
+        "incorporation_jurisdiction",
+        "issuer_name",
+        "operating_country",
+        "publicFloatValue",
+        "security_type",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": []
+    },
+    {
+      "id": "prices-6bfc6386e3e9fcf310db",
+      "fingerprint": "6bfc6386e3e9fcf310db04296f3db98d1c36ecf1b32510b67761c22f6016df07",
+      "domain": "prices",
+      "cik": null,
+      "issuerNames": [
+        "SXTC"
+      ],
+      "symbols": [
+        "SXTC"
+      ],
+      "entries": [
+        {
+          "id": "broker-baa63c9067071d9b529bafc5",
+          "symbol": "SXTC",
+          "opened": "2026-12-07T08:00:00-05:00"
+        }
+      ],
+      "start": "2026-12-07T00:00:00-05:00",
+      "end": "2026-12-08T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-5bef7d2cd12a92e55119",
+      "fingerprint": "5bef7d2cd12a92e55119e85b41600e39a5f99eace4f90ab9501217a5611fcfbe",
+      "domain": "news",
+      "cik": null,
+      "issuerNames": [
+        "SXTC"
+      ],
+      "symbols": [
+        "SXTC"
+      ],
+      "entries": [
+        {
+          "id": "broker-baa63c9067071d9b529bafc5",
+          "symbol": "SXTC",
+          "opened": "2026-12-07T08:00:00-05:00"
+        }
+      ],
+      "start": "2026-12-05T08:00:00-05:00",
+      "end": "2026-12-07T08:00:00-05:00"
+    },
+    {
+      "id": "sec-154af773c65342017b51",
+      "fingerprint": "154af773c65342017b516dbdcfa4d3cb88df3a9ec9ff4118cab84b8b892a9c52",
+      "domain": "sec",
+      "cik": "1117057",
+      "issuerNames": [
+        "Planet Green Holdings Corp."
+      ],
+      "symbols": [
+        "PLAG"
+      ],
+      "entries": [
+        {
+          "id": "cmsoto9fw075s10wrtbm06956",
+          "symbol": "PLAG",
+          "opened": "2026-08-11T08:50:34-04:00"
+        },
+        {
+          "id": "broker-3d6bfe3b39ede16b57cf4076",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T09:51:31-05:00"
+        },
+        {
+          "id": "broker-fbf1f99b4e4cabcb5445846a",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T10:08:55-05:00"
+        },
+        {
+          "id": "broker-113014b7a54ed9eead94dabf",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T10:47:41-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "PLAG",
+          "url": "https://www.sec.gov/Archives/edgar/data/1117057/000121390026037637/ea0283176-10k_planet.htm",
+          "filedOn": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-c7a0fbe2e1fbd0bcb6d9",
+      "fingerprint": "c7a0fbe2e1fbd0bcb6d946c177d34b9d1946cd71bc993236841191ec009aa561",
+      "domain": "prices",
+      "cik": "1117057",
+      "issuerNames": [
+        "Planet Green Holdings Corp."
+      ],
+      "symbols": [
+        "PLAG"
+      ],
+      "entries": [
+        {
+          "id": "broker-3d6bfe3b39ede16b57cf4076",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T09:51:31-05:00"
+        },
+        {
+          "id": "broker-fbf1f99b4e4cabcb5445846a",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T10:08:55-05:00"
+        },
+        {
+          "id": "broker-113014b7a54ed9eead94dabf",
+          "symbol": "PLAG",
+          "opened": "2026-12-04T10:47:41-05:00"
+        }
+      ],
+      "start": "2026-12-04T00:00:00-05:00",
+      "end": "2026-12-05T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "sec-6c657822267e2e3904b9",
+      "fingerprint": "6c657822267e2e3904b9f75bd279019154e9c13d56b8bc7788b51825baee2bf6",
+      "domain": "sec",
+      "cik": "1904286",
+      "issuerNames": [
+        "MIRA Pharmaceuticals, Inc."
+      ],
+      "symbols": [
+        "MIRA"
+      ],
+      "entries": [
+        {
+          "id": "broker-4f1c1b1f518bde256e000aff",
+          "symbol": "MIRA",
+          "opened": "2026-12-04T08:43:01-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "MIRA",
+          "url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226052357/form10-q.htm",
+          "filedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "prices-2ad5453f389f543e5d95",
+      "fingerprint": "2ad5453f389f543e5d95714a2eda32319d8c09e664cc43190eb69b608a474ec3",
+      "domain": "prices",
+      "cik": "1904286",
+      "issuerNames": [
+        "MIRA Pharmaceuticals, Inc."
+      ],
+      "symbols": [
+        "MIRA"
+      ],
+      "entries": [
+        {
+          "id": "broker-4f1c1b1f518bde256e000aff",
+          "symbol": "MIRA",
+          "opened": "2026-12-04T08:43:01-05:00"
+        }
+      ],
+      "start": "2026-12-04T00:00:00-05:00",
+      "end": "2026-12-05T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
     {
       "id": "sec-35ee98292d790fe7be4f",
       "fingerprint": "35ee98292d790fe7be4fd5481a78bf59c1fea3a475f219b3eceb3f1f8090d830",
@@ -2997,52 +3319,6 @@
       "dataset": "DIRECT.BASIC3",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-c21090b2f26ca5cc7802",
-      "fingerprint": "c21090b2f26ca5cc7802a54116bd86f5f5f7ec1b592a80fa957632a757e85c0d",
-      "domain": "sec",
-      "cik": "1980210",
-      "issuerNames": [
-        "WF Holding Ltd"
-      ],
-      "symbols": [
-        "WFF"
-      ],
-      "entries": [
-        {
-          "id": "cmv12n6n0035wyd47o4akosj7",
-          "symbol": "WFF",
-          "opened": "2026-10-09T10:15:44-04:00"
-        },
-        {
-          "id": "cmv14bruh06d3yd4736j8ushn",
-          "symbol": "WFF",
-          "opened": "2026-10-09T11:20:37-04:00"
-        },
-        {
-          "id": "cmv6yln7j18q4lw0rmu5acbke",
-          "symbol": "WFF",
-          "opened": "2026-10-13T10:23:22-04:00"
-        },
-        {
-          "id": "cmw0z1nok0szdqy91ngguf4rm",
-          "symbol": "WFF",
-          "opened": "2026-11-03T10:06:47-05:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "WFF",
-          "url": "https://www.sec.gov/Archives/edgar/data/1980210/000121390026050362/ea0287906-20f_wfhold.htm",
-          "filedOn": "2026-04-30"
-        }
-      ]
     },
     {
       "id": "prices-093be361771dcb5f23e6",
@@ -10153,37 +10429,6 @@
       "dataset": "DIRECT.BASIC3",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-392529af0d705a9f23c3",
-      "fingerprint": "392529af0d705a9f23c3b0fc2752867ef4222df1a3b03abfb03c3b12c7fbf940",
-      "domain": "sec",
-      "cik": "1117057",
-      "issuerNames": [
-        "Planet Green Holdings Corp."
-      ],
-      "symbols": [
-        "PLAG"
-      ],
-      "entries": [
-        {
-          "id": "cmsoto9fw075s10wrtbm06956",
-          "symbol": "PLAG",
-          "opened": "2026-08-11T08:50:34-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "PLAG",
-          "url": "https://www.sec.gov/Archives/edgar/data/1117057/000121390026037637/ea0283176-10k_planet.htm",
-          "filedOn": "2026-03-31"
-        }
-      ]
     },
     {
       "id": "prices-3ef8d8751f8707d00dc0",
@@ -56160,8 +56405,8 @@
     }
   ],
   "counts": {
-    "news": 441,
-    "sec": 501,
-    "prices": 785
+    "news": 443,
+    "sec": 503,
+    "prices": 789
   }
 }

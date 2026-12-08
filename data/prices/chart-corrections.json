@@ -58,6 +58,20 @@
       "low": "0.1371"
     },
     {
+      "symbol": "FAMI",
+      "date": "2026-09-22",
+      "source": "databento:XNAS.BASIC",
+      "time": 1790092380,
+      "original": {
+        "open": "0.1544",
+        "high": "0.189",
+        "low": "0.1505",
+        "close": "0.1512"
+      },
+      "high": "0.1581615",
+      "low": "0.1505"
+    },
+    {
       "symbol": "GLAS",
       "date": "2026-12-01",
       "source": "databento:XNAS.BASIC",
@@ -998,6 +1012,34 @@
       "method": "volatility_median"
     },
     {
+      "symbol": "STAK",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794345660,
+      "original": {
+        "open": "2.49",
+        "high": "4.915",
+        "low": "2.49",
+        "close": "2.56"
+      },
+      "high": "2.861025",
+      "low": "2.49"
+    },
+    {
+      "symbol": "STAK",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1794345900,
+      "original": {
+        "open": "2.8497",
+        "high": "4.915",
+        "low": "2.4703",
+        "close": "2.6"
+      },
+      "high": "3.6168643",
+      "low": "2.4703"
+    },
+    {
       "symbol": "WFF",
       "date": "2025-09-11",
       "source": "databento:XNAS.BASIC",
@@ -1080,6 +1122,14 @@
       "version": "V0.1",
       "sourceSha256": "854c4c00e111fe5ff1e9262fb9fc22093190f8bce97c58790b0bf880fcd59318",
       "reviewedAt": "2026-12-03T18:39:22.411140+00:00"
+    },
+    {
+      "symbol": "FAMI",
+      "date": "2026-09-22",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "6ca7af4e5113e309c08f641b56fa19a12cda688661a72c7664f3e4fbb221bdc5",
+      "reviewedAt": "2026-12-08T18:49:10.468450+00:00"
     },
     {
       "symbol": "GLAS",
@@ -1232,6 +1282,14 @@
       "version": "V0.1",
       "sourceSha256": "47b9e583c917a20b6f78ec595f872e793b0d31004cc50357e0c9563a5957a7ae",
       "reviewedAt": "2026-12-03T18:58:35.643576+00:00"
+    },
+    {
+      "symbol": "STAK",
+      "date": "2026-11-10",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "3c87ff4536e7df4ddbd02393b5c6d8e60024ad517a9cf35ec16b2867595da5c7",
+      "reviewedAt": "2026-12-08T13:36:59.918512+00:00"
     },
     {
       "symbol": "UK",

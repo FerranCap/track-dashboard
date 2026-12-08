@@ -42,9 +42,10 @@ function enableStudyNavigation(container, first, last, left, right, top, bottom,
     const scale = 1000 / (end - start);
     const firstVisible = first + (last - first) * start / 1000;
     const lastVisible = first + (last - first) * end / 1000;
-    const visible = points.filter(point => point.minute >= firstVisible && point.minute <= lastVisible);
+    const activeSeries = new Set([...container.querySelectorAll('.watchlist-movement-toggle[aria-pressed="true"]')].map(button => Number(button.dataset.movementIndex)));
+    const visible = points.filter(point => point.minute >= firstVisible && point.minute <= lastVisible && (point.series === undefined || activeSeries.has(point.series)));
     let low = originalLow, high = originalHigh;
-    if (visible.length && (start !== 0 || end !== 1000)) {
+    if (visible.length && (points[0]?.series !== undefined || start !== 0 || end !== 1000)) {
       const bounds = visible.reduce(([min, max], point) => [Math.min(min, point.min), Math.max(max, point.max)], [Infinity, -Infinity]);
       const padding = Math.max((bounds[1] - bounds[0]) * .08, .1);
       low = bounds[0] - padding; high = bounds[1] + padding;
@@ -62,6 +63,7 @@ function enableStudyNavigation(container, first, last, left, right, top, bottom,
     });
     svg.dataset.axis = JSON.stringify({ ...axis, xMin: firstVisible, xMax: lastVisible, yMin: low, yMax: high });
   };
+  svg.addEventListener('movementvisibilitychange', render);
   const position = event => {
     const matrix = svg.getScreenCTM();
     if (!matrix) return null;
@@ -116,7 +118,7 @@ function movementsChart(study) {
   }
   sessions.forEach((session, index) => {
     const color = `hsl(${Math.round(index * 137.508) % 360} 80% 65%)`;
-    svg += `<g><title>${esc(session.date)} · ${esc(session.dataset)}</title>`;
+    svg += `<g data-movement-series="${index}"><title>${esc(session.date)} · ${esc(session.dataset)}</title>`;
     if (session.points.length === 1) {
       const [minute, value] = session.points[0];
       svg += `<circle cx="${x(minute)}" cy="${y(value)}" r="2" fill="${color}"/>`;
@@ -125,7 +127,7 @@ function movementsChart(study) {
     }
     svg += '</g>';
   });
-  return svg + '</svg><p class="mini-caption watchlist-movements-legend">' + sessions.map((session, index) => `<span style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">●</span> ${esc(session.date)} (${esc(session.dataset)})`).join(' · ') + '</p>';
+  return svg + '</svg><div class="mini-caption watchlist-movements-legend" role="group" aria-label="Lineas de movimientos">' + sessions.map((session, index) => `<button type="button" class="watchlist-movement-toggle" data-movement-index="${index}" aria-pressed="true"><span class="watchlist-movement-dot" style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">&#9679;</span> ${esc(session.date)} (${esc(session.dataset)})</button>`).join(' ') + '</div>';
 }
 
 function priceStudyChart(study, kind) {
@@ -168,8 +170,28 @@ if (kind === 'movements') {
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
 }
+if (kind === 'movements') {
+  container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
+    const highlight = active => {
+      const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
+      if (series) series.classList.toggle('is-highlighted', active);
+    };
+    button.addEventListener('mouseenter', () => highlight(true));
+    button.addEventListener('mouseleave', () => highlight(false));
+    button.addEventListener('focus', () => highlight(true));
+    button.addEventListener('blur', () => highlight(false));
+    button.addEventListener('click', () => {
+      const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
+      if (!series) return;
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(active));
+      series.style.display = active ? '' : 'none';
+      container.querySelector('.watchlist-study-svg')?.dispatchEvent(new Event('movementvisibilitychange'));
+    });
+  });
+}
 const points = kind === 'movements'
-  ? (study.movements || []).flatMap(session => session.points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value)})))
+  ? (study.movements || []).map(session => session.points.filter(([minute, value]) => Number.isInteger(minute) && Number.isFinite(Number(value)))).filter(points => points.length).flatMap((points, series) => points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value), series})))
   : study.minutes.filter(row => row.count > 0).map(row => ({minute: row.minute, min: Number(row[kind]), max: Number(row[kind])}));
 const validPoints = points.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.min) && Number.isFinite(point.max));
 if (validPoints.length) {

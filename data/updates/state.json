@@ -1622,6 +1622,73 @@
       ],
       "candidateIds": [],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-3357a0c3f8277e512423": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-08T12:46:30.101202+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=WFF",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-09T12:46:29.052675+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WFF&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-09T12:46:29.088678+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001980210.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-09T12:46:29.593204+00:00",
+          "access": "failed",
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-5bef7d2cd12a92e55119": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-08T12:46:31.098813+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=SXTC",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-09T12:46:30.125203+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SXTC&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-09T12:46:30.586241+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }
 }

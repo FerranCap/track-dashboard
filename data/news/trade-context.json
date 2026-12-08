@@ -265,7 +265,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "73af6d29250e0d34e187eba3bd226353704a7143812cd2fdde20f0b2d4dbcca2",
+  "tradeAccountingSha256": "96213c62f4cb4b141c378f700e10628ad82dc3fe65202b7b4f0cdedfb369078e",
   "articles": [
     {
       "id": "news-a85f5b8016cb2564b2caf707",
@@ -33384,6 +33384,34 @@
       "eventCount": 1,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-180c3a13730786cd7fae8202",
+      "symbol": "WFF",
+      "entryAt": "2026-12-07T11:39:18-05:00",
+      "windowStartAt": "2026-12-05T16:39:18+00:00",
+      "windowEndAt": "2026-12-07T16:39:18+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-5b81976f48ea7bb12e6ef176",
+      "symbol": "WFF",
+      "entryAt": "2026-12-07T12:04:32-05:00",
+      "windowStartAt": "2026-12-05T17:04:32+00:00",
+      "windowEndAt": "2026-12-07T17:04:32+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -46961,7 +46989,7 @@
     }
   ],
   "counts": {
-    "trades": 932,
+    "trades": 934,
     "articles": 457,
     "events": 387,
     "tradeArticleLinks": 970,

@@ -1,18 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewer": "",
-  "reviewedOn": "2026-12-05",
-  "items": [
-    {
-      "candidateId": "news-f0cf696c21e75be9307f9d85",
-      "evidenceHash": "5b4fca76ab067583475fdf327ee8e68219784da43a4e64493f12e329cb695437",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-f0cc7e26a295a371128b9af7",
-      "evidenceHash": "73f23293c883085578d2207969af23ae2a0baa9f65dd6a43164e86c6f6e056f4",
-      "action": "pending"
-    }
-  ],
+  "reviewedOn": "2026-12-08",
+  "items": [],
   "jobReviews": []
 }

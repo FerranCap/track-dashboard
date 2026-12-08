@@ -788,3 +788,30 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-live-panel p:empty{display:none}
 
 #view-watchlist .reversion-study-table th,#view-watchlist .reversion-study-table td{text-align:center}
+
+.watchlist-movement-toggle {
+  background: none;
+  border: 0;
+  padding: 2px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.watchlist-movement-toggle[aria-pressed="false"],
+.watchlist-movement-toggle[aria-pressed="false"] .watchlist-movement-dot {
+  color: #788493 !important;
+}
+.watchlist-movement-toggle:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.watchlist-study-svg [data-movement-series].is-highlighted polyline {
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.watchlist-study-svg [data-movement-series].is-highlighted circle {
+  stroke: #fff;
+  stroke-width: 2;
+  r: 4;
+}

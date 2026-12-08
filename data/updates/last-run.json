@@ -1,15 +1,15 @@
 {
-  "jobsProcessed": 1,
+  "jobsProcessed": 2,
   "newCandidates": 0,
-  "requests": 1,
+  "requests": 5,
   "cacheHits": 0,
   "modelCalls": 0,
   "limitations": [],
   "sourceAccess": {
-    "failed": 1
+    "failed": 5
   },
   "reviewPacket": "data/updates/review-packet.json",
-  "reviewItems": 2,
+  "reviewItems": 0,
   "pendingCandidates": 35,
   "deepPendingJobs": 5
 }

@@ -1532,5 +1532,30 @@
     "security_basis": "SEC filing identifies Nasdaq-listed common stock.",
     "vie_basis": "Not established from reviewed evidence.",
     "historical_note": "Issuer identified using the November 2026 SEC filing."
+  },
+  "SXTC": {
+    "issuer_name": "China SXT Pharmaceuticals, Inc.",
+    "cik": "1723980",
+    "incorporation_country": "British Virgin Islands",
+    "incorporation_jurisdiction": "British Virgin Islands",
+    "headquarters_country": "China",
+    "operating_country": "China",
+    "security_type": "direct_equity",
+    "vie_status": "yes_explicit",
+    "identity_status": "current_ticker_match",
+    "incorporation_status": "filing_cover",
+    "operations_status": "explicit_filing",
+    "structure_status": "cover_table",
+    "review_status": "complete",
+    "source_profile_url": "https://data.sec.gov/submissions/CIK0001723980.json",
+    "source_filing_url": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026108254/ea0308214-424b5_china.htm",
+    "source_filing_date": "",
+    "checked_on": "2026-12-08",
+    "notes": "Reviewed against SEC prospectus; filing date remains unverified.",
+    "identity_source_url": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026108254/ea0308214-424b5_china.htm",
+    "operations_basis": "The issuer describes operations through subsidiaries and a VIE in China.",
+    "security_basis": "The SEC prospectus describes listed Class A ordinary shares.",
+    "vie_basis": "The SEC prospectus explicitly describes contractual VIE arrangements in China.",
+    "historical_note": "Current filing evidence; historical structure may have changed."
   }
 }

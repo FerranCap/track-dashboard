@@ -696,5 +696,40 @@
     "status": null,
     "failureType": "URLError",
     "retryAfter": "2026-12-06T14:43:28.132823+00:00"
+  },
+  "f1d0701d826a179c24a3e020cbbaafc07b94d919c7a1cbf0d4fb531b3874e910": {
+    "url": "https://finviz.com/stock?t=WFF",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-09T12:46:29.052675+00:00"
+  },
+  "c2501f697026c3113bf133254e7a1c1882de94d1b887a3ce983145bfbd71a1cd": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WFF&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-09T12:46:29.088678+00:00"
+  },
+  "27beef9fb34233a7323f695beb040815d35c748c702bdb1c3732b830dfe3cbf1": {
+    "url": "https://data.sec.gov/submissions/CIK0001980210.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-09T12:46:29.593204+00:00"
+  },
+  "889626fe903d13ade64c448e680fefad715363c7fae397761fa6da308cfca323": {
+    "url": "https://finviz.com/stock?t=SXTC",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-09T12:46:30.125203+00:00"
+  },
+  "817a21b714613c94b527ddd309101b971626d3fb04756ae3033bd47d2dfcf5cd": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SXTC&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-09T12:46:30.586241+00:00"
   }
 }

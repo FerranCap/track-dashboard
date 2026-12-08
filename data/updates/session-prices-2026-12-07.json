@@ -1,0 +1,12 @@
+{
+  "status": "pending_four_feed_user_requested_ohlcv_only",
+  "date": "2026-12-07",
+  "symbols": [
+    "SXTC",
+    "WFF"
+  ],
+  "fallbackDataset": "XNAS.BASIC",
+  "fallbackSchema": "ohlcv-1m",
+  "estimatedCostUsd": 0.001231044531,
+  "note": "Four-feed reconstruction not requested; Nasdaq Basic bars do not provide full market coverage."
+}

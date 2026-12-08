@@ -1036,10 +1036,6 @@ async function initializeWatchlist() {
       linksRow.addEventListener('click', acknowledgeAlert);
       expand.addEventListener('click', () => {
         const opening = detailRow.hidden;
-        for (const item of tradeDetails.values()) {
-          item.row.hidden = true;
-          item.button.setAttribute('aria-expanded', 'false');
-        }
         detailRow.hidden = !opening;
         expand.setAttribute('aria-expanded', String(opening));
         if (opening) {

@@ -1437,6 +1437,38 @@
       "sizeBefore": 5.8582407327294135,
       "sizeAfter": 5.8582407327294135,
       "sizeAdded": 0
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-08"
+      },
+      "status": "evaluated",
+      "date": "2026-12-07",
+      "rest": 4,
+      "energy": 4,
+      "stress": 4,
+      "wellbeing": 4,
+      "expectations": 4,
+      "confidence": 4,
+      "fundamentalAnalysis": 7,
+      "fundamentalTracking": 7,
+      "volume": 7,
+      "managementLevels": 7,
+      "riskReward": 7,
+      "technicalTracking": 7,
+      "exitDiscipline": 3,
+      "entryDiscipline": 3,
+      "sizing": 3,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 5.666666666666667,
+      "comment": "He operado decentemente, pero me ha faltado valorar bien las oportunidades y reaccionar de forma consecuente a los datos. Falt? size tambi?n. Mucho a mejorar, pero el 25% de R ya es algo m?s que asequible. Vamos a por el 35%.",
+      "errorScore": 5,
+      "sizeBefore": 5.8582407327294135,
+      "sizeAfter": 6.19020770758408,
+      "sizeAdded": 0.33196697485466675
     }
   ]
 }
