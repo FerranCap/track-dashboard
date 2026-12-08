@@ -7,11 +7,10 @@ const {applyCorrections, selectSources} = require('../spike-review-calendar.js')
 const root = path.resolve(__dirname, '..');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
-const symbols = ['OMH', 'RDHL'];
 const args = process.argv.slice(2), tickerIndex = args.indexOf('--ticker');
-const requested = tickerIndex < 0 ? symbols : [args[tickerIndex + 1]];
-if (requested.some(symbol => !symbols.includes(symbol))) throw new Error('Unsupported ticker');
 const check = args.includes('--check'), status = args.includes('--status');
+const requested = tickerIndex < 0 ? Object.keys(read(path.join(root, 'data/prices/index.json')).tickers || {}).sort() : [args[tickerIndex + 1]];
+if (requested.some(symbol => !/^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(symbol))) throw new Error('Invalid ticker');
 const index = read(path.join(root, 'data/prices/index.json'));
 const corrections = read(path.join(root, 'data/prices/chart-corrections.json'));
 const algorithm = hash(fs.readFileSync(path.join(root, 'reversion-study.js')));
@@ -52,7 +51,7 @@ for (const symbol of requested) {
       const temp = `${target}.${process.pid}.tmp`; fs.writeFileSync(temp, data); fs.renameSync(temp, target);
     }
   }
-  if (status) console.log(JSON.stringify({symbol, current: !stale, data: !stale ? previous : null}));
-  else console.log(`${symbol}: ${check ? (stale ? 'stale' : 'current') : 'built'} (${Object.keys(sessions).length} sessions)`);
+  if (status) { console.log(JSON.stringify({symbol, current: !stale, data: !stale ? previous : null})); break; }
+  if (!check) console.log(`${symbol}: built (${Object.keys(sessions).length} sessions)`);
 }
 if (check && stale) process.exitCode = 1;

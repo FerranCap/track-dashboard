@@ -1178,7 +1178,7 @@ async function initializeWatchlist() {
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${['OMH', 'RDHL'].includes(ticker) ? '' : 'disabled title="Disponible solo para OMH y RDHL durante la prueba"'}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Movimiento medio</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Movimiento mediano</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
@@ -1212,7 +1212,9 @@ async function initializeWatchlist() {
         studyPanel.dataset.ticker = ticker;
         checkPriceStudyStatus(studyPanel, ticker);
         item.cell.querySelectorAll('.watchlist-study-button').forEach(button => button.addEventListener('click', () => {
-          const opening = studyPanel.hidden || studyPanel.dataset.kind !== button.dataset.study;
+          const opening = (studyPanel.hidden && !studyPanel.reversionLoading) || studyPanel.dataset.kind !== button.dataset.study;
+          studyPanel.studyRequest = null;
+          studyPanel.reversionLoading = false;
           const selectedChart = item.cell.querySelector('.watchlist-session-chart:not([hidden])');
           const keepChart = opening && button.dataset.study === 'reversion' && selectedChart;
           item.cell.querySelectorAll('.watchlist-session-chart .calendar-ticker-price').forEach(panel => {
@@ -1230,17 +1232,34 @@ async function initializeWatchlist() {
           studyPanel.dataset.kind = button.dataset.study;
           button.setAttribute('aria-pressed', String(opening));
           if (opening && button.dataset.study === 'reversion') {
+            studyPanel.hidden = true;
+            studyPanel.reversionLoading = true;
+            const loadingToken = {};
+            studyPanel.studyRequest = loadingToken;
+            const finishLoading = beginWatchlistLoading(button);
+            const loadReversion = async (date = null, sourceId = null, chartPanel = null) => {
+              const staging = document.createElement('div');
+              let result = null;
+              try {
+                await showReversionStudy(staging, ticker, date, sourceId, value => { result = value; });
+                if (studyPanel.studyRequest !== loadingToken) return;
+                studyPanel.innerHTML = staging.innerHTML;
+                studyPanel.hidden = false;
+                studyPanel.reversionLoading = false;
+                if (chartPanel) { chartPanel.reversionResult = result; chartPanel.redrawReversion?.(); }
+              } finally { finishLoading(); }
+            };
             if (keepChart) {
               const panel = selectedChart.querySelector('.calendar-ticker-price');
               panel.reversionActive = true;
               panel.reversionRefresh = (date, sourceId, pending) => {
-                if (pending) { studyPanel.studyRequest = null; studyPanel.textContent = 'Correcciones pendientes de revisi\u00f3n; estudio no disponible.'; }
-                else showReversionStudy(studyPanel, ticker, date, sourceId, result => { panel.reversionResult = result; panel.redrawReversion?.(); });
+                if (pending) { studyPanel.textContent = 'Correcciones pendientes de revisi\u00f3n; estudio no disponible.'; studyPanel.hidden = false; studyPanel.reversionLoading = false; finishLoading(); }
+                else loadReversion(date, sourceId, panel);
               };
               if (panel.reversionData) panel.reversionRefresh(panel.reversionData.date, panel.reversionData.sourceId, panel.reversionData.pending);
-              else studyPanel.textContent = 'Esperando los datos del gr\u00e1fico...';
+              else if (panel.priceRequest) { /* Wait for chart data. */ } else { finishLoading(); studyPanel.reversionLoading = false; }
               panel.redrawReversion?.();
-            } else showReversionStudy(studyPanel, ticker);
+            } else loadReversion();
           } else if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
           else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;
@@ -1268,7 +1287,7 @@ async function initializeWatchlist() {
           const opening = container.hidden;
           const study = item.cell.querySelector('.watchlist-study-panel');
           item.cell.querySelectorAll('.watchlist-session-chart .calendar-ticker-price').forEach(chartPanel => { chartPanel.reversionActive = false; chartPanel.redrawReversion?.(); });
-          if (study) { study.hidden = true; study.studyRequest = null; study.style.minHeight = ''; }
+          if (study) { study.hidden = true; study.studyRequest = null; study.reversionLoading = false; study.style.minHeight = ''; }
           item.cell.querySelectorAll('.watchlist-study-button').forEach(control => control.setAttribute('aria-pressed', 'false'));
           item.cell.querySelectorAll('.watchlist-session-chart').forEach(chart => { chart.hidden = true; });
           item.cell.querySelectorAll('.watchlist-session-button').forEach(control => control.setAttribute('aria-pressed', 'false'));

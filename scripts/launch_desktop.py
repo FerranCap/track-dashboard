@@ -388,8 +388,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if request.path == '/api/reversion-study':
             try:
                 symbol = parse_qs(request.query).get('ticker', [''])[0]
-                if symbol not in ('OMH', 'RDHL'):
-                    raise ValueError('Unsupported ticker')
+                if not re.fullmatch(r'[A-Z0-9][A-Z0-9._-]{0,23}', symbol):
+                    raise ValueError('Invalid ticker')
                 result = subprocess.run(['node', str(ROOT / 'scripts/build_reversion_study.js'), '--status', '--ticker', symbol], cwd=ROOT, capture_output=True, text=True, check=True, timeout=60)
                 self.send_json(200, json.loads(result.stdout))
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
@@ -428,7 +428,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -644,7 +644,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 state['studyStatus'] = 'current'
             except (ValueError, OSError, KeyError, TypeError):
                 state['studyStatus'] = 'stale'
-            if payload.get('symbol') in ('OMH', 'RDHL'):
+            if isinstance(payload.get('symbol'), str) and re.fullmatch(r'[A-Z0-9][A-Z0-9._-]{0,23}', payload['symbol']):
                 try:
                     subprocess.run(['node', str(ROOT / 'scripts/build_reversion_study.js'), '--ticker', payload['symbol']], cwd=ROOT, capture_output=True, check=True, timeout=60)
                     state['reversionStatus'] = 'current'
