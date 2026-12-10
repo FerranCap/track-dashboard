@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path('data/generated/metrics')
 LEGACY_OUTPUT = Path('data/session-volume')
 NY = ZoneInfo('America/New_York')
-ALGORITHM = 'corrected-minute-close-times-volume-v1'
+ALGORITHM = 'corrected-minute-close-times-volume-v2'
 
 
 def encoded(value):
@@ -34,7 +34,7 @@ def selected_source(entry):
 
 def calculate(chart, ticker, date, source, changes):
     try:
-        if chart.get('symbol') != ticker or chart.get('date') != date or chart.get('dataset') != source['dataset']:
+        if chart.get('symbol') != ticker or chart.get('date') != date or chart.get('dataset') != source['dataset'] or chart.get('interval') != '1m':
             raise ValueError('Chart identity mismatch')
         bars = chart['bars']
         if not bars:

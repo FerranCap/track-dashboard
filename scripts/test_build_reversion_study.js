@@ -22,6 +22,15 @@ try {
   const first = fs.readFileSync(target, 'utf8');
   run(); assert.equal(fs.readFileSync(target, 'utf8'), first);
   assert.equal(JSON.parse(run('--status')).current, true);
+  const tampered = JSON.parse(first);
+  tampered.sessions['2025-01-02'].result.up.corrected = 999;
+  fs.writeFileSync(target, JSON.stringify(tampered));
+  assert.equal(JSON.parse(run('--status')).current, false);
+  assert.notEqual(spawnSync(process.execPath, [script, '--ticker', 'OMH', '--check']).status, 0);
+  run(); assert.equal(fs.readFileSync(target, 'utf8'), first);
+  fs.appendFileSync(path.join(root, 'spike-review-calendar.js'), '\n');
+  assert.equal(JSON.parse(run('--status')).current, false);
+  run(); assert.equal(JSON.parse(run('--status')).current, true);
   bars[2].high = '8.1'; write(file, {symbol:'OMH', date:'2025-01-02', dataset:'XNAS.BASIC', interval:'1m', bars});
   assert.equal(JSON.parse(run('--status')).current, false);
   assert.notEqual(spawnSync(process.execPath, [script, '--ticker', 'OMOMH', '--check']).status, 0);

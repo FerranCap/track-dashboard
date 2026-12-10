@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path('data/studies/statistics')
 NY = ZoneInfo('America/New_York')
-VERSION = 'spike-statistics-v1'
+VERSION = 'spike-statistics-v3-first-open'
 
 
 def encode(value):
@@ -47,7 +47,9 @@ def metrics(chart, date, symbol, source, changes, previous):
         if local.date().isoformat() != date or minute in minutes:
             raise ValueError('Invalid session timestamp')
         values = {k: Decimal(str(bar[k])) for k in ('open', 'high', 'low', 'close')}
-        if any(not v.is_finite() or v <= 0 for v in values.values()) or values['high'] < values['low']:
+        if (any(not v.is_finite() or v <= 0 for v in values.values()) or values['high'] < values['low']
+                or not values['low'] <= values['open'] <= values['high']
+                or not values['low'] <= values['close'] <= values['high']):
             raise ValueError('Invalid price')
         if bar['time'] in overrides:
             low, high = overrides[bar['time']]
@@ -196,12 +198,15 @@ def build(root=ROOT, check=False):
                 chart = read(path)
                 changes = by_session.get((symbol, date, source['id']), [])
                 metrics(chart, date, symbol, source, changes, Decimal(1))
-                series = daily_movement(chart, date, changes, Decimal(1))
+                first = min(chart['bars'], key=lambda bar: bar['time'])
+                reference = Decimal(str(first['open']))
+                first_change = next((change for change in changes if change['time'] == first['time']), None)
+                if first_change:
+                    reference = max(Decimal(str(first_change['low'])), min(Decimal(str(first_change['high'])), reference))
+                series = daily_movement(chart, date, changes, reference)
                 if not series:
                     continue
-                first_change = series[min(series)][0]
-                normalized = {minute: ((value - first_change) * 100 / (100 + first_change), estimated)
-                              for minute, (value, estimated) in series.items()}
+                normalized = series
                 for minute, value in normalized.items():
                     points[minute].append(value)
                 movements.append({'symbol': symbol, 'dataset': source['dataset'],

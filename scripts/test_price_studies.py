@@ -51,12 +51,22 @@ class PriceStudyTests(unittest.TestCase):
         build_ticker(self.root, 'TEST')
         study = status(self.root, 'TEST')['study']
         self.assertEqual(study['includedSessions'], 3)
-        self.assertEqual(study['reference'], 'first_corrected_chart_close')
+        self.assertEqual(study['reference'], 'first_corrected_chart_open')
         self.assertEqual([(row['minute'], row['count']) for row in study['minutes']], [(570, 3), (571, 1)])
         self.assertEqual(float(study['minutes'][0]['mean']), 0)
         self.assertEqual(float(study['minutes'][0]['median']), 0)
         self.assertAlmostEqual(float(study['minutes'][1]['mean']), 100 / 11)
         self.assertFalse(build_ticker(self.root, 'TEST'))
+
+    def test_reference_is_first_open_even_when_first_close_differs(self):
+        chart = json.loads((self.root / self.first['file']).read_text())
+        chart['bars'][0]['open'] = '100'
+        chart['bars'][0]['low'] = '100'
+        self.write(self.first['file'], chart)
+        build_ticker(self.root, 'TEST')
+        study = status(self.root, 'TEST')['study']
+        self.assertAlmostEqual(float(study['minutes'][0]['mean']), 10 / 3)
+        self.assertEqual(float(study['movements'][0]['points'][0][1]), 5)
 
     def test_movements_use_corrected_high_low_and_preserve_gaps(self):
         chart = json.loads((self.root / self.first['file']).read_text())
@@ -161,7 +171,7 @@ class PriceStudyTests(unittest.TestCase):
         build_ticker(self.root, 'TEST')
         result = status(self.root, 'TEST')['study']
         self.assertEqual(len(result['staleCorrections']), 1)
-        self.assertEqual(float(result['minutes'][0]['mean']), 0)
+        self.assertAlmostEqual(float(result['minutes'][0]['mean']), 100 / 330)
 
 
 if __name__ == '__main__':

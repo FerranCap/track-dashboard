@@ -23,6 +23,9 @@ class MarketStatisticsTests(unittest.TestCase):
         correction['original']['high'] = '99'
         with self.assertRaises(ValueError):
             metrics(chart, '2026-12-01', 'ABC', source, [correction], Decimal('10'))
+        bars[0]['close'] = '16'
+        with self.assertRaises(ValueError):
+            metrics(chart, '2026-12-01', 'ABC', source, [], Decimal('10'))
 
     def test_daily_movement_interpolates_only_between_corrected_closes(self):
         zone = ZoneInfo('America/New_York')

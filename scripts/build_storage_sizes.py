@@ -55,6 +55,7 @@ def build(root=ROOT):
         'trades': (data / 'trades.json').stat().st_size if (data / 'trades.json').is_file() else 0,
         'journal': (data / 'journal.json').stat().st_size if (data / 'journal.json').is_file() else 0,
         'sessionRisk': (data / 'session-risk.json').stat().st_size if (data / 'session-risk.json').is_file() else 0,
+        'dataVersions': file_size(data / 'versions.json'),
         'symbolCountries': file_size(data / 'symbol-countries.json'),
         'storageSizes': 0,
         'spikeEvents': file_size(data / 'spikes/events.csv'),

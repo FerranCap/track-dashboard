@@ -13,13 +13,19 @@ const requested = tickerIndex < 0 ? Object.keys(read(path.join(root, 'data/price
 if (requested.some(symbol => !/^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(symbol))) throw new Error('Invalid ticker');
 const index = read(path.join(root, 'data/prices/index.json'));
 const corrections = read(path.join(root, 'data/prices/chart-corrections.json'));
-const algorithm = hash(fs.readFileSync(path.join(root, 'reversion-study.js')));
+const algorithm = hash(['reversion-study.js', 'spike-review-calendar.js', 'scripts/build_reversion_study.js']
+  .map(name => hash(fs.readFileSync(path.join(root, name)))).join(':'));
 const formatter = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+const dateFormatter = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'});
 let stale = false;
 for (const symbol of requested) {
   const target = path.join(root, 'data/studies/precalculated/reversion', `${symbol}.json`);
   let previous = null;
   try { previous = read(target); } catch {}
+  if (previous) {
+    const {contentSha256, ...content} = previous;
+    if (contentSha256 !== hash(JSON.stringify(content))) previous = null;
+  }
   const sessions = {};
   for (const [date, session] of Object.entries(index.tickers?.[symbol] || {}).sort()) {
     const sources = selectSources(session.sources);
@@ -36,6 +42,14 @@ for (const symbol of requested) {
     if (check || status) { stale = true; sessions[date] = {status: 'stale'}; continue; }
     const payload = JSON.parse(bytes.toString('utf8'));
     if (payload.symbol !== symbol || payload.date !== date || payload.dataset !== source.dataset || payload.interval !== '1m') throw new Error(`Invalid chart ${symbol} ${date}`);
+    let lastTime = -Infinity;
+    for (const bar of payload.bars) {
+      const prices = ['open', 'high', 'low', 'close'].map(key => Number(bar[key]));
+      if (!Number.isSafeInteger(bar.time) || bar.time <= lastTime || prices.some(value => !Number.isFinite(value) || value <= 0) || prices[1] < prices[2] || prices[0] > prices[1] || prices[0] < prices[2] || prices[3] > prices[1] || prices[3] < prices[2]) throw new Error(`Invalid bar ${symbol} ${date}`);
+      const localDate = dateFormatter.format(new Date(bar.time * 1000));
+      if (localDate !== date) throw new Error(`Invalid session timestamp ${symbol} ${date}`);
+      lastTime = bar.time;
+    }
     const corrected = applyCorrections(payload, corrections, source.id);
     if (corrected.pending) { sessions[date] = {fingerprint, status: 'pending', reason: 'stale_corrections', source: source.id}; continue; }
     const bars = corrected.payload.bars;
@@ -45,7 +59,8 @@ for (const symbol of requested) {
   }
   if (!previous || previous.algorithm !== algorithm || JSON.stringify(previous.sessions || {}) !== JSON.stringify(sessions)) stale = true;
   if (!check && !status) {
-    const data = JSON.stringify({schemaVersion: 1, symbol, algorithm, sessions});
+    const content = {schemaVersion: 1, symbol, algorithm, sessions};
+    const data = JSON.stringify({...content, contentSha256: hash(JSON.stringify(content))});
     fs.mkdirSync(path.dirname(target), {recursive: true});
     if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== data) {
       const temp = `${target}.${process.pid}.tmp`; fs.writeFileSync(temp, data); fs.renameSync(temp, target);

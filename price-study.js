@@ -118,7 +118,7 @@ function movementsChart(study) {
   }
   sessions.forEach((session, index) => {
     const color = `hsl(${Math.round(index * 137.508) % 360} 80% 65%)`;
-    svg += `<g data-movement-series="${index}"><title>${esc(session.date)} · ${esc(session.dataset)}</title>`;
+    svg += `<g data-movement-series="${index}"><title>${esc(session.date)} · ${esc(session.dataset)} · Tramos entre velas: estimaciones</title>`;
     if (session.points.length === 1) {
       const [minute, value] = session.points[0];
       svg += `<circle cx="${x(minute)}" cy="${y(value)}" r="2" fill="${color}"/>`;
@@ -140,7 +140,7 @@ function priceStudyChart(study, kind) {
   const x = minute => left + (minute - first) / span * (right - left);
   const y = value => bottom - (value - low) / (high - low) * (bottom - top);
   const clock = minute => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
-  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre el cierre de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
+  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre la apertura de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
   for (let i = 0; i <= 4; i++) {
     const value = low + (high-low) * i / 4;
     svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(0)}%</text>`;
@@ -155,7 +155,7 @@ function priceStudyChart(study, kind) {
   flush();
   rows.forEach((row, i) => {
     const isolated = (i === 0 || row.minute !== rows[i - 1].minute + 1) && (i === rows.length - 1 || rows[i + 1].minute !== row.minute + 1);
-    svg += `<circle cx="${x(row.minute)}" cy="${y(row.value)}" r="${isolated ? 3 : 5}" fill="${isolated ? '#62b6ff' : 'transparent'}"><title>${clock(row.minute)} NY · ${row.value.toFixed(2)}% · ${row.count} sesiones · ${row.interpolated} interpoladas</title></circle>`;
+    svg += `<circle cx="${x(row.minute)}" cy="${y(row.value)}" r="${isolated ? 3 : 5}" fill="${isolated ? '#62b6ff' : 'transparent'}"><title>${clock(row.minute)} NY · ${row.value.toFixed(2)}% · ${row.count} sesiones · ${row.interpolated} interpoladas (estimadas)</title></circle>`;
   });
   return svg + '</svg>';
 }
@@ -166,9 +166,9 @@ if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin g
 if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length} correcciones pendientes; se usa la vela original`);
 const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
 if (kind === 'movements') {
-  container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)} · Huecos interiores interpolados (estimaciones)</p>${movementsChart(study)}`;
+  container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
 } else {
-  container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones · Referencia: cierre de la primera vela disponible de cada sesión (0 %)${esc(detail)} · Minutos de Nueva York · Huecos entre velas interpolados; pasa el ratón por la línea para ver las sesiones y estimaciones.</p>${priceStudyChart(study, kind)}`;
+  container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 }
 if (kind === 'movements') {
   container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {

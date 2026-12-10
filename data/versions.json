@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "trades": {
+      "revision": 1,
+      "sha256": "ad2bd6fa8e63b22d3c5ca65dcb1d940c90aaedc0635ae9e43edeb133fca93adc",
+      "missing": []
+    },
+    "spikes": {
+      "revision": 1,
+      "sha256": "ed9fb526ca0a984cdd2ffcf0df536806495b5e53686414556214e00e5ac38c72",
+      "missing": []
+    },
+    "profiles": {
+      "revision": 1,
+      "sha256": "ebe1021f31ffbf4ef8250b731bc668b839c0bcae6f7016523789475e9b1c4ef0",
+      "missing": []
+    },
+    "capital": {
+      "revision": 1,
+      "sha256": "015cb9bdd5147c38a6d49188f8edcd28d4873e97f4a42e3e70d72c84d27b9e11",
+      "missing": []
+    },
+    "news": {
+      "revision": 1,
+      "sha256": "016954db4c4642b713ebc9dc1b8e86b746c7f983a921a559074613baed610d10",
+      "missing": []
+    },
+    "contexts": {
+      "revision": 1,
+      "sha256": "fe44daf360e81bfbe6485d8835c92990f201e1364ec8e035815b6a8336fc3f3a",
+      "missing": []
+    },
+    "risk": {
+      "revision": 1,
+      "sha256": "7d6e41f38688f00bfb78495259537ee3304a1919c12066a2c6765c3bef99b7a9",
+      "missing": []
+    },
+    "journal": {
+      "revision": 1,
+      "sha256": "d2c9a26b817b10cd6f2446aca2ba665f0bd2b65a86e1a27a81b3a9cb13aa62b8",
+      "missing": []
+    },
+    "prices": {
+      "revision": 1,
+      "sha256": "48c9b7de3accfaf10a490340f975506e9392fed60dfd98f2cca95ef817325c77",
+      "missing": []
+    },
+    "price_presence": {
+      "revision": 1,
+      "sha256": "1b3f3e44dc0a2ba3a4e9f0b430741775090ce84b54793684d042fe577a19d2d8",
+      "missing": []
+    },
+    "corrections": {
+      "revision": 1,
+      "sha256": "a8cd1ecdb38b70e3d7e0fac9a9d9861f3bc1d7e211de71db8fcce46397807883",
+      "missing": []
+    },
+    "trade_exports": {
+      "revision": 1,
+      "sha256": "034c78b28ae56682f12a45b221fe979ac4e69e15be18b0a3b68f98eea484b3be",
+      "missing": []
+    }
+  },
+  "studies": {
+    "movement": {
+      "revision": 1,
+      "inputs": {
+        "trades": "ad2bd6fa8e63b22d3c5ca65dcb1d940c90aaedc0635ae9e43edeb133fca93adc",
+        "spikes": "ed9fb526ca0a984cdd2ffcf0df536806495b5e53686414556214e00e5ac38c72",
+        "prices": "48c9b7de3accfaf10a490340f975506e9392fed60dfd98f2cca95ef817325c77",
+        "corrections": "a8cd1ecdb38b70e3d7e0fac9a9d9861f3bc1d7e211de71db8fcce46397807883"
+      },
+      "sourceVersions": {
+        "trades": "V0.1",
+        "spikes": "V0.1",
+        "prices": "V0.1",
+        "corrections": "V0.1"
+      },
+      "code": "ef7d14810b4efd3f1d834261ccf6543ce6df32e7b3ba4225262ec602a67114d1",
+      "outputs": "bc531d7c6059876e25abcf31cdb79ae8c9d9b5f8c58e01bdfb22907282d47bcb",
+      "updatedAt": "2026-12-10T17:01:04.571418+00:00"
+    }
+  }
+}

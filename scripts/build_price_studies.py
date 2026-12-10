@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NY = ZoneInfo('America/New_York')
 OUTPUT = Path('data/studies/precalculated/movement')
 # Change this version when the calculation or its input semantics change.
-ALGORITHM_VERSION = 'movement-study-v1-first-available-close'
+ALGORITHM_VERSION = 'movement-study-v2-first-available-open'
 
 
 def encoded(value):
@@ -101,9 +101,11 @@ def calculate(root, symbol, sessions, corrections, signature):
         seen = set()
         session_values = {}
         midpoint_values = {}
-        for bar in chart['bars']:
+        reference = None
+        for bar in sorted(chart['bars'], key=lambda item: item['time']):
             seen.add(bar['time'])
             close = valid_price(bar['close'])
+            opening = valid_price(bar.get('open'))
             high, low = valid_price(bar.get('high')), valid_price(bar.get('low'))
             override = overrides.get(bar['time'])
             if override:
@@ -113,8 +115,12 @@ def calculate(root, symbol, sessions, corrections, signature):
                     stale.append(f"{date}:{bar['time']}")
                 else:
                     high, low = corrected_high, corrected_low
+                    if opening is not None:
+                        opening = max(low, min(high, opening))
                     if close is not None:
                         close = max(low, min(high, close))
+            if reference is None and len(seen) == 1:
+                reference = opening
             if close is None:
                 continue
             local = datetime.fromtimestamp(bar['time'], NY)
@@ -127,10 +133,9 @@ def calculate(root, symbol, sessions, corrections, signature):
             if high is not None and low is not None and high >= low:
                 midpoint_values[minute] = (high + low) / 2
         known = sorted(session_values)
-        if not known:
+        if not known or reference is None:
             missing_chart.append(date)
             continue
-        reference = session_values[known[0]]
         movements.append({'date': date, 'dataset': source['dataset'], 'points': [[minute, str((value / reference - 1) * 100)] for minute, value in sorted(midpoint_values.items())]})
         session_values = {minute: (close / reference - 1) * 100 for minute, close in session_values.items()}
         for index, minute in enumerate(known):
@@ -152,7 +157,7 @@ def calculate(root, symbol, sessions, corrections, signature):
         median = values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
         rows.append({'minute': minute, 'mean': str(sum(values) / len(values)), 'median': str(median), 'count': len(values), 'interpolated': estimated})
     return {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature, 'unit': 'percent',
-            'reference': 'first_corrected_chart_close', 'sessions': len(sessions), 'includedSessions': included,
+            'reference': 'first_corrected_chart_open', 'sessions': len(sessions), 'includedSessions': included,
             'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows, 'movements': movements}
 
 

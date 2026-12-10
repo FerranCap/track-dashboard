@@ -2,6 +2,96 @@
 
 Codigo siempre en ingles. Comentarios breves y sin emoticonos.
 
+## Google Colab spike scanner
+
+The user's spike scanner notebook is `GappersListing.ipynb` in Google Drive:
+https://colab.research.google.com/drive/154DEFsPb6yYsUd-32qgexwKxgxFFq87x
+Its latest execution log is `SmallCaps/Database/scan_state/latest_run.log` in
+the mounted Drive. The notebook scans market data and maintains the spike
+registry. Read the current Drive version before reviewing or modifying it.
+
+## Daily data update: short execution guide
+
+Use the detailed rules below as the authority. Do not treat a successful build,
+an inventory count, or a downloaded source as a completed research review.
+
+1. Identify the requested workflow and date from the supplied data. Record the
+   existing trade counts, IDs, fills and PnL before importing. A comparison is
+   not an import. Resolve conflicting or incomplete exports before replacing any
+   canonical file. Preserve unrelated local changes.
+2. For a recognized broker file run `python scripts/import_broker_trades.py
+   "PATH" --date YYYY-MM-DD --pnl-basis ecn`. It rebuilds trades, runs the
+   session price preflight and rebuilds charts and dependent layers. For Quant,
+   copy the original CSV to `data/trades/`, rebuild with `python
+   scripts/build_data.py`, then run `python scripts/update_session_prices.py
+   --date YYYY-MM-DD --symbols SYMBOL1,SYMBOL2` with every traded symbol.
+   Use the verified New York date and the cumulative USD 0.70 session ceiling.
+3. Reconcile source counts, IDs, fills, PnL and fees. Research each new issuer
+   and review news for all newly imported or corrected trade entries. Record
+   unresolved evidence explicitly. Rebuild trades again after profile changes;
+   then run `python scripts/build_sec_capital.py` and `python
+   scripts/build_news.py --hours 48` after the final trade rebuild.
+4. Run `python scripts/build_price_charts.py` after price work, then `python
+   scripts/build_data_completeness.py`, `python scripts/build_query_data.py`
+   and `python scripts/build_query_data.py --check`. The query builder also
+   refreshes session metrics, movement and reversion studies, and market
+   statistics incrementally. Never hand-edit generated files. For journal-only
+   updates follow the journal and risk rules below; do not download prices.
+5. Run `python scripts/audit_data_pipeline.py` once after the batch. It performs
+   offline comparisons against current sources, reports SHA-256 versions and
+   checks the prepared layer and studies. A nonzero exit means stale data or an
+   error: investigate and run the relevant canonical builders in dependency
+   order, then audit again. `--quick` checks only trades, capital and news;
+   it is not final validation. `structural_only` for charts does not prove feed
+   coverage, source freshness or quality. Research and provider availability
+   must still be reviewed separately. The audit never downloads or publishes.
+6. Run applicable tests, including `python -m unittest discover -s scripts -p
+   'test_*.py'` for trade imports. Reconcile dataset expectation changes from
+   independent source totals. Report the date, trades, session and total PnL,
+   new tickers, news, price costs and all pending limitations. Keep work local
+   unless publication is authorized.
+
+### Prepared studies and their dependencies
+
+`data/versions.json` stores observed source-group revisions and receipts for
+locally rebuilt and verified derivatives. The Datos tree obtains current status
+from the local desktop API; open Datos or use its refresh button after source
+changes. Never mark an unverified existing artifact current by editing the
+registry. `scripts/data_versions.py` fingerprints inputs, calculation code and
+outputs, and records a revision only after a successful build, verification and
+an unchanged source snapshot. Missing files and changes remain pending. The
+buttons do not authorize downloads or publication. Movement uses the corrected open of the first available one-minute chart bar as its reference. A revision describes coherence, not research or market coverage.
+
+- `data/studies/precalculated/movement/`: per-ticker minute mean and median
+  movements. Dependencies include traded and spike sessions, chosen minute
+  charts, chart corrections and the movement algorithm.
+- `data/studies/precalculated/reversion/`: per-ticker/session impulse and 50%
+  reversion results. Dependencies include indexed chart content, selected feed,
+  corrections and the reversion algorithm.
+- `data/studies/statistics/`: spike-session metrics, weekly/monthly and band
+  summaries, and recent movement series. Dependencies include spike events and
+  previous closes, selected charts, corrections and the statistics algorithm.
+- `data/generated/metrics/`: per-ticker/session estimated dollar volume from
+  corrected minute bars. Dependencies include trade and spike sessions, charts,
+  corrections and the metric algorithm; these estimates are not exact notional.
+- `data/generated/`: trade statistics per ticker/session in USD and historical
+  R, plus trade, similarity, news and spike indexes. Dependencies include the
+  relevant trades, issuer profiles, reviewed capital/news, historical risk and
+  price index. Active filters that differ from a precomputed summary require
+  recalculation as specified below.
+
+After the relevant canonical builders, `python scripts/build_query_data.py`
+incrementally rebuilds these families and `--check` verifies their freshness.
+A fresh summary can still contain explicitly pending sessions or incomplete
+market coverage. `python scripts/audit_data_pipeline.py` additionally compares
+upstream trades, capital, news and completeness to their sources. It reports
+input and result hashes for those comparisons, not a stored global database
+version; it does not verify the quality of research or prove chart coverage.
+When changing movement, session-volume or spike-statistics calculation semantics,
+also increment the corresponding `ALGORITHM_VERSION`, `ALGORITHM` or `VERSION`
+constant before rebuilding; their existing fingerprints depend on those
+constants. The reversion builder fingerprints its calculation source directly.
+
 ## Data folder tree
 
 When adding, moving, renaming or removing folders or important files under
@@ -42,9 +132,9 @@ precomputed summary.
 
 ## Watchlist movement studies
 
-`data/studies/precalculated/` is a rebuildable per-ticker summary for the Watchlist mean and median movement studies; never edit its generated JSON files by hand. Each distinct ticker/New York session contributes at most once, using the preferred available chart (DIRECT.BASIC3, or XNAS.BASIC when the former is absent), the applicable reviewed chart corrections, and the previous close recorded in `data/spikes/events.csv`. The spike-register previous close is a source observation, not an independently verified official close; label that limitation. Sessions without a valid previous close or chart remain explicitly pending. For each minute use that minute's close as the percentage change from the previous close. Linearly interpolate gaps within each session between its nearest observed corrected closes; never extrapolate before its first or after its last valid bar. Calculate the mean, median, sample count and interpolated count per minute and disclose interpolated values as estimates. Never discard an otherwise usable session because some minutes are missing.
+`data/studies/precalculated/` is a rebuildable per-ticker summary for the Watchlist mean and median movement studies; never edit its generated JSON files by hand. Each distinct ticker/New York session contributes at most once, using the preferred available chart (DIRECT.BASIC3, or XNAS.BASIC when the former is absent), the applicable reviewed chart corrections, and the corrected open of the first available one-minute chart bar as the reference. Sessions without a valid first-bar open or chart remain explicitly pending. For each minute use that minute's corrected close as the percentage change from that reference. Linearly interpolate gaps within each session between its nearest observed corrected closes; never extrapolate before its first or after its last valid bar. Calculate the mean, median, sample count and interpolated count per minute and disclose interpolated values as estimates. Never discard an otherwise usable session because some minutes are missing.
 
-The builder fingerprints the individual source chart contents, relevant trade/spike sessions, previous closes, corrections and algorithm. The local app must show missing or stale summaries and must not silently display them as current. Saving or restoring a chart correction automatically rebuilds the affected ticker; if rebuilding fails, retain the correction and show the study as stale. `python scripts/build_query_data.py` also incrementally rebuilds these summaries, and `python scripts/build_query_data.py --check` checks their freshness. The explicit `python scripts/build_price_studies.py --ticker SYMBOL` rebuilds one ticker, and `--check` validates all indexed tickers. No market downloads or publication are authorized merely to update these summaries. Dynamically recalculate for filters that do not match the precomputed all-session summary. Preserve original chart files and flag stale corrections.
+The builder fingerprints the individual source chart contents, relevant trade/spike sessions, corrections and algorithm. The local app must show missing or stale summaries and must not silently display them as current. Saving or restoring a chart correction automatically rebuilds the affected ticker; if rebuilding fails, retain the correction and show the study as stale. `python scripts/build_query_data.py` also incrementally rebuilds these summaries, and `python scripts/build_query_data.py --check` checks their freshness. The explicit `python scripts/build_price_studies.py --ticker SYMBOL` rebuilds one ticker, and `--check` validates all indexed tickers. No market downloads or publication are authorized merely to update these summaries. Dynamically recalculate for filters that do not match the precomputed all-session summary. Preserve original chart files and flag stale corrections.
 
 ## Token-efficient incremental updates
 
