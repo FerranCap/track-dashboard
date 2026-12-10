@@ -1,0 +1,35 @@
+{
+  "jobId": "prices-d98853692a6aa599499a",
+  "estimatedCostUsd": 0.007343709469,
+  "recordCount": 11734,
+  "maximumCostUsd": 2.892691654525,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "QTEX",
+      "RDGT",
+      "RDHL",
+      "RGNT",
+      "RNAC",
+      "RPGL",
+      "SLGB",
+      "SPWR",
+      "STAK",
+      "TMDE",
+      "TOPP",
+      "UK",
+      "VIVK",
+      "WBUY",
+      "WOK",
+      "XELB",
+      "YOUL",
+      "ZNB",
+      "ZTG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-09T00:00:00-04:00",
+    "end": "2026-06-10T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

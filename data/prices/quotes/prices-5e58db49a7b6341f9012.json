@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-5e58db49a7b6341f9012",
+  "estimatedCostUsd": 0.00685992837,
+  "recordCount": 10961,
+  "maximumCostUsd": 2.955100668034,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "QDEL",
+      "QH",
+      "REZI",
+      "RUSHA",
+      "SAGT",
+      "SDOT",
+      "SKYQ",
+      "SNDK",
+      "SNEX",
+      "SOAR",
+      "SRFM",
+      "TNMG",
+      "TVRD",
+      "UPC",
+      "ZCMD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-29T00:00:00-04:00",
+    "end": "2026-06-30T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

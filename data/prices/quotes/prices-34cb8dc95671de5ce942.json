@@ -1,0 +1,39 @@
+{
+  "jobId": "prices-34cb8dc95671de5ce942",
+  "estimatedCostUsd": 0.008294373751,
+  "recordCount": 13253,
+  "maximumCostUsd": 2.995255440474,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AIFU",
+      "AIRS",
+      "APG",
+      "APH",
+      "BIVI",
+      "BURU",
+      "CLIK",
+      "CNEY",
+      "CPS",
+      "ELAB",
+      "FRGT",
+      "FULC",
+      "GNLN",
+      "KBSX",
+      "KIDZ",
+      "NFE",
+      "NIVF",
+      "NTRP",
+      "OMEX",
+      "OPTT",
+      "PLRZ",
+      "SPHL",
+      "SPRC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-05-02T00:00:00-04:00",
+    "end": "2025-05-03T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

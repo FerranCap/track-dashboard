@@ -2,7 +2,7 @@
   "jobId": "prices-773ce38ed165a368756c",
   "estimatedCostUsd": 0.0,
   "recordCount": 0,
-  "maximumCostUsd": 0.75,
+  "maximumCostUsd": 2.775131265957,
   "status": "quote_only",
   "query": {
     "dataset": "XNAS.BASIC",

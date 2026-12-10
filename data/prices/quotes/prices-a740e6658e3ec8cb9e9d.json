@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-a740e6658e3ec8cb9e9d",
+  "estimatedCostUsd": 0.00055450201,
+  "recordCount": 886,
+  "maximumCostUsd": 2.958472115358,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VESI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-11-30T00:00:00-05:00",
+    "end": "2026-12-01T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "jobId": "prices-971a6c3d6c8686480819",
+  "estimatedCostUsd": 0.005535006523,
+  "recordCount": 8844,
+  "maximumCostUsd": 2.873153907619,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RMSG",
+      "ROLR",
+      "RPGL",
+      "SCAG",
+      "SDOT",
+      "SHPH",
+      "SPRC",
+      "SPWR",
+      "STI",
+      "SUGP",
+      "TWAV",
+      "VERU",
+      "VIVK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-04T00:00:00-04:00",
+    "end": "2026-06-05T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "jobId": "prices-3c225d1ca06cb3c5af64",
+  "estimatedCostUsd": 0.007733613253,
+  "recordCount": 12357,
+  "maximumCostUsd": 2.906921578012,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "QH",
+      "REZI",
+      "RGNT",
+      "RKDA",
+      "RKTO",
+      "SDEV",
+      "SER",
+      "SMSI",
+      "SNDK",
+      "SNEX",
+      "SPCE",
+      "SXTC",
+      "TGHL",
+      "TMDE",
+      "TOVX",
+      "VELO",
+      "VRA",
+      "VSA",
+      "WBX",
+      "ZDGE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-11T00:00:00-04:00",
+    "end": "2026-06-12T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

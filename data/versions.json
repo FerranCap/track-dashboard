@@ -7,8 +7,8 @@
       "missing": []
     },
     "spikes": {
-      "revision": 1,
-      "sha256": "ed9fb526ca0a984cdd2ffcf0df536806495b5e53686414556214e00e5ac38c72",
+      "revision": 2,
+      "sha256": "c6b937b0187ab51a61a4b4d60baf6222cddee29d31c17dcf38e79f48cced3736",
       "missing": []
     },
     "profiles": {
@@ -42,13 +42,13 @@
       "missing": []
     },
     "prices": {
-      "revision": 1,
-      "sha256": "48c9b7de3accfaf10a490340f975506e9392fed60dfd98f2cca95ef817325c77",
+      "revision": 2,
+      "sha256": "585963a71b54e146ca1c7f85734e1e4279f06b11bddec432b6f298f8a88a38f3",
       "missing": []
     },
     "price_presence": {
-      "revision": 1,
-      "sha256": "1b3f3e44dc0a2ba3a4e9f0b430741775090ce84b54793684d042fe577a19d2d8",
+      "revision": 2,
+      "sha256": "7cd5eb036e7deb82d5c97495fb3719021d843bde3657c5048fa7bff860f7da1c",
       "missing": []
     },
     "corrections": {

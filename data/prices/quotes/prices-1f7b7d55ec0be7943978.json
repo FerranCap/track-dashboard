@@ -1,0 +1,21 @@
+{
+  "jobId": "prices-1f7b7d55ec0be7943978",
+  "estimatedCostUsd": 0.001507043838,
+  "recordCount": 2408,
+  "maximumCostUsd": 2.90842862185,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "REZI",
+      "SENEA",
+      "SNDK",
+      "SNEX",
+      "TGE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-12T00:00:00-04:00",
+    "end": "2026-06-13T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

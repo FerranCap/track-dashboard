@@ -1,0 +1,26 @@
+{
+  "jobId": "prices-45f10ab320a38e92eb3a",
+  "estimatedCostUsd": 0.003655582666,
+  "recordCount": 5841,
+  "maximumCostUsd": 2.824841511807,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RDGT",
+      "REZI",
+      "RPGL",
+      "RUSHA",
+      "SBS",
+      "SFBS",
+      "SNDK",
+      "SNEX",
+      "SUPN",
+      "WNW"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-20T00:00:00-04:00",
+    "end": "2026-03-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

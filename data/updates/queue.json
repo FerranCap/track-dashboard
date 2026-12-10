@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "2a8768717d68c895cb78c9454ce682a0ed49e51575fab80042be923e7fea1919",
+  "tradeFingerprint": "4129b94cdf531adb4a13ef675e9dd99be1a6145737f06eaa34ff863e9dbfe291",
   "jobs": [
     {
       "id": "sec-315ca7f4b28e7df12131",
@@ -115,12 +115,12 @@
       "end": "2026-12-07T12:04:32-05:00"
     },
     {
-      "id": "sec-d4abb74634082414942f",
-      "fingerprint": "d4abb74634082414942ff19827a55f11d191745ccf492e9e9ab139c014dd456f",
+      "id": "sec-3be3e4956bcfa3b90972",
+      "fingerprint": "3be3e4956bcfa3b90972ed711b6817b3b760c63a07dbc9cfb93bd7be6633474f",
       "domain": "sec",
-      "cik": null,
+      "cik": "1723980",
       "issuerNames": [
-        "SXTC"
+        "China SXT Pharmaceuticals, Inc."
       ],
       "symbols": [
         "SXTC"
@@ -134,23 +134,24 @@
       ],
       "missingFields": [
         "floatShares",
-        "incorporation_country",
-        "incorporation_jurisdiction",
-        "issuer_name",
-        "operating_country",
         "publicFloatValue",
-        "security_type",
         "sharesOutstanding"
       ],
-      "filingEvidence": []
+      "filingEvidence": [
+        {
+          "symbol": "SXTC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1723980/000121390026108254/ea0308214-424b5_china.htm",
+          "filedOn": ""
+        }
+      ]
     },
     {
-      "id": "prices-6bfc6386e3e9fcf310db",
-      "fingerprint": "6bfc6386e3e9fcf310db04296f3db98d1c36ecf1b32510b67761c22f6016df07",
+      "id": "prices-5b2b436b209fe0be0291",
+      "fingerprint": "5b2b436b209fe0be029132e280f4d7dadd9e2fc2f6062a9650bc076e758dd5a2",
       "domain": "prices",
-      "cik": null,
+      "cik": "1723980",
       "issuerNames": [
-        "SXTC"
+        "China SXT Pharmaceuticals, Inc."
       ],
       "symbols": [
         "SXTC"
@@ -169,12 +170,12 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "news-5bef7d2cd12a92e55119",
-      "fingerprint": "5bef7d2cd12a92e55119e85b41600e39a5f99eace4f90ab9501217a5611fcfbe",
+      "id": "news-f87e8fa49237ab147126",
+      "fingerprint": "f87e8fa49237ab147126956cc3b1cae13c990bff426f4cf1591dc0784a9dd51e",
       "domain": "news",
-      "cik": null,
+      "cik": "1723980",
       "issuerNames": [
-        "SXTC"
+        "China SXT Pharmaceuticals, Inc."
       ],
       "symbols": [
         "SXTC"

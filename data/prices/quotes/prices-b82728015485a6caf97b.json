@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-b82728015485a6caf97b",
+  "estimatedCostUsd": 0.006286650896,
+  "recordCount": 10045,
+  "maximumCostUsd": 2.867618901096,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RUBI",
+      "SDOT",
+      "SITE",
+      "SOAR",
+      "SPWR",
+      "STAK",
+      "SUGP",
+      "TJGC",
+      "TLYS",
+      "TOPS",
+      "TURB",
+      "TWAV",
+      "VRAX",
+      "VSA",
+      "WCT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-06-03T00:00:00-04:00",
+    "end": "2026-06-04T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

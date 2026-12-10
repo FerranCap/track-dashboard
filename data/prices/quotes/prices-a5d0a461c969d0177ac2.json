@@ -1,0 +1,27 @@
+{
+  "jobId": "prices-a5d0a461c969d0177ac2",
+  "estimatedCostUsd": 0.003957867622,
+  "recordCount": 6324,
+  "maximumCostUsd": 2.83905328568,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "REZI",
+      "SBS",
+      "SLND",
+      "SNDK",
+      "SNEX",
+      "SUPN",
+      "SVRN",
+      "TPST",
+      "TRUG",
+      "TURB",
+      "VSA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-03-26T00:00:00-04:00",
+    "end": "2026-03-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}
