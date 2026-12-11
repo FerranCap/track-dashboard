@@ -17,8 +17,8 @@ NY = ZoneInfo('America/New_York')
 OUTPUT = Path('data/studies/precalculated/movement')
 VOLUME_PROFILE_OUTPUT = Path('data/studies/precalculated/volume_profile')
 # Change this version when the calculation or its input semantics change.
-ALGORITHM_VERSION = 'movement-study-v10-absolute-price-80-bin-profile-zero-origin'
-VOLUME_PROFILE_BINS = 80
+ALGORITHM_VERSION = 'movement-study-v11-absolute-price-200-bin-profile-zero-origin'
+VOLUME_PROFILE_BINS = 200
 
 
 def encoded(value):

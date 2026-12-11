@@ -1,5 +1,80 @@
 'use strict';
 
+const volumeProfileStatePrefix = 'track-volume-profile-state-v1:';
+const pendingVolumeProfileStates = new Map();
+const volumeProfileSaveTimers = new Map();
+
+function volumeProfileStateKey(ticker) {
+  return volumeProfileStatePrefix + String(ticker).toUpperCase();
+}
+
+function loadVolumeProfileState(ticker) {
+  try {
+    const key = volumeProfileStateKey(ticker);
+    const state = pendingVolumeProfileStates.get(key) || JSON.parse(localStorage.getItem(key) || 'null');
+    if (!state || typeof state !== 'object' || Array.isArray(state)) return null;
+    if (state.temporaryProfile && (!Array.isArray(state.temporaryProfile.levels) || !state.temporaryProfile.binCount)) return null;
+    return state;
+  } catch { return null; }
+}
+
+function flushVolumeProfileState(key) {
+  const state = pendingVolumeProfileStates.get(key);
+  if (!state) return true;
+  try { localStorage.setItem(key, JSON.stringify(state)); } catch { return false; }
+  pendingVolumeProfileStates.delete(key);
+  const timer = volumeProfileSaveTimers.get(key);
+  if (timer) clearTimeout(timer);
+  volumeProfileSaveTimers.delete(key);
+  return true;
+}
+
+function saveVolumeProfileState(ticker, state) {
+  const key = volumeProfileStateKey(ticker);
+  pendingVolumeProfileStates.set(key, state);
+  const timer = volumeProfileSaveTimers.get(key);
+  if (timer) clearTimeout(timer);
+  volumeProfileSaveTimers.set(key, setTimeout(() => flushVolumeProfileState(key), 120));
+}
+
+function clearVolumeProfileState(ticker) {
+  const key = volumeProfileStateKey(ticker);
+  const timer = volumeProfileSaveTimers.get(key);
+  if (timer) clearTimeout(timer);
+  volumeProfileSaveTimers.delete(key);
+  pendingVolumeProfileStates.delete(key);
+  try { localStorage.removeItem(key); } catch {}
+}
+
+function pruneVolumeProfileStates(tickers) {
+  const allowed = new Set(tickers.map(ticker => String(ticker).toUpperCase()));
+  try {
+    const stale = [];
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(volumeProfileStatePrefix) && !allowed.has(key.slice(volumeProfileStatePrefix.length))) stale.push(key);
+    }
+    for (const key of stale) {
+      const timer = volumeProfileSaveTimers.get(key);
+      if (timer) clearTimeout(timer);
+      volumeProfileSaveTimers.delete(key);
+      pendingVolumeProfileStates.delete(key);
+      localStorage.removeItem(key);
+    }
+  } catch {}
+}
+
+window.addEventListener('beforeunload', () => {
+  for (const key of pendingVolumeProfileStates.keys()) flushVolumeProfileState(key);
+});
+window.addEventListener('pagehide', () => {
+  for (const key of pendingVolumeProfileStates.keys()) flushVolumeProfileState(key);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') return;
+  for (const key of pendingVolumeProfileStates.keys()) flushVolumeProfileState(key);
+});
+
 function studyVerticalTransform(originalLow, originalHigh, low, high, top, bottom) {
   const scale = (originalHigh - originalLow) / (high - low);
   const offset = top + (high - originalHigh) * (bottom - top) / (high - low) - scale * top;
@@ -165,9 +240,10 @@ function volumeProfileChart(study) {
     .filter(row => Number.isFinite(row.price) && Number.isFinite(row.volume) && row.volume >= 0) || [];
   if (!rows.length) return '<p class="mini-caption">No hay datos de volumen para este estudio.</p>';
   rows.reverse();
-  const left = 86, right = 980, top = 28, rowHeight = 10, bottom = top + rowHeight * rows.length;
+  const left = 86, right = 980, top = 28, rowHeight = 4, bottom = top + rowHeight * rows.length;
   const peak = Math.max(...rows.map(row => row.volume), 1);
-  const volumeAxisMax = peak * 1.1;
+  const initialReference = Number(study.volumeProfile.minimumVolumeReference) || 0;
+  const volumeAxisMax = Math.max(peak, initialReference) * 1.1;
   const x = value => left + value / volumeAxisMax * (right - left);
   const height = bottom + 30;
   const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
@@ -188,12 +264,12 @@ function volumeProfileChart(study) {
     svg += `<line class="volume-profile-price-grid" data-axis-index="${i}" x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text class="volume-profile-price-tick" data-axis-index="${i}" x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
   }
   rows.forEach((row, index) => {
-    const py = top + index * rowHeight + 2;
+    const py = top + index * rowHeight + 0.5;
     const priceLabel = `$${row.low.toFixed(2)}–$${row.high.toFixed(2)}`;
-    svg += `<rect class="volume-profile-bar" data-profile-index="${index}" data-volume="${row.volume}" data-low="${row.low}" data-high="${row.high}" x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
+    svg += `<rect class="volume-profile-bar" data-profile-index="${index}" data-volume="${row.volume}" data-low="${row.low}" data-high="${row.high}" x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="2" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
   });
-  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
-  return svg + `</svg><div class="volume-profile-footer"><p class="mini-caption volume-profile-visible-count"></p><div class="volume-profile-actions"><button type="button" class="secondary volume-profile-recalculate">Recalcular 80 niveles</button><button type="button" class="secondary volume-profile-restore" disabled>Volver a default</button></div></div>`;
+  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-reference" x1="${x(initialReference)}" x2="${x(initialReference)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35" visibility="${initialReference > 0 ? 'visible' : 'hidden'}" pointer-events="none"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
+  return svg + `</svg><div class="volume-profile-footer"><p class="mini-caption volume-profile-visible-count"></p><div class="volume-profile-actions"><button type="button" class="secondary volume-profile-recalculate">Recalcular ${study.volumeProfile.binCount} niveles</button><button type="button" class="secondary volume-profile-restore" disabled>Volver a default</button></div></div>`;
 }
 
 const VOLUME_PROFILE_PRICE_TOLERANCE = 0.001;
@@ -245,7 +321,7 @@ async function calculateTemporaryVolumeProfile(ticker, study, maxPrice, minimumV
   }
   if (!sourceBars.length) throw new Error('Las sesiones no contienen barras OHLCV válidas');
 
-  const binCount = Number(study.volumeProfile.binCount) || 80;
+  const binCount = Number(study.volumeProfile.binCount) || 200;
   const makeLevels = range => {
     const width = range / binCount;
     const volumes = Array(binCount).fill(0);
@@ -280,7 +356,8 @@ async function calculateTemporaryVolumeProfile(ticker, study, maxPrice, minimumV
     threshold = Math.min(threshold, peak);
     const visibleLevels = levels.filter(level => Number(level.volume) > 0 && Number(level.volume) >= threshold);
     const visibleHigh = Math.max(...visibleLevels.map(level => Number(level.high)), 0.01);
-    const profile = {binCount, priceLow: '0', priceHigh: String(range), minimumVolume: String(threshold),
+    const sourceVolume = sourceBars.reduce((sum, bar) => sum + bar.volume, 0);
+    const profile = {binCount, priceLow: '0', priceHigh: String(range), minimumVolume: '0', minimumVolumeReference: String(minimumVolume), totalSourceVolume: sourceVolume, sourceFingerprint: study.fingerprint,
       method: 'temporary_1m_recalculation', levels};
     if (Math.abs(range - visibleHigh) <= VOLUME_PROFILE_PRICE_TOLERANCE) return profile;
     if (visibleHigh >= range) return profile;
@@ -297,23 +374,41 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
   const belowLabel = svg?.querySelector('.volume-profile-below-label');
   const minimumHit = svg?.querySelector('.volume-profile-minimum-hit');
   const minimumLine = svg?.querySelector('.volume-profile-minimum-line');
+  const minimumReferenceLine = svg?.querySelector('.volume-profile-minimum-reference');
   const minimumLabel = svg?.querySelector('.volume-profile-minimum-label');
   const recalculateButton = container.querySelector('.volume-profile-recalculate');
   const restoreButton = container.querySelector('.volume-profile-restore');
   const visibleCountLabel = container.querySelector('.volume-profile-visible-count');
-  if (!svg || !cursorHit || !cursorLine || !cursorPriceLabel || !aboveLabel || !belowLabel || !minimumHit || !minimumLine || !minimumLabel || !visibleCountLabel || !recalculateButton || !restoreButton) return;
+  if (!svg || !cursorHit || !cursorLine || !cursorPriceLabel || !aboveLabel || !belowLabel || !minimumHit || !minimumLine || !minimumReferenceLine || !minimumLabel || !visibleCountLabel || !recalculateButton || !restoreButton) return;
 
   if (!study.volumeProfileTemporary || !container.defaultVolumeProfile) container.defaultVolumeProfile = study.volumeProfile;
   const levels = study.volumeProfile.levels;
   const peak = Math.max(...levels.map(level => Number(level.volume)), 1);
-  const volumeAxisMax = peak * 1.1;
-  const left = 86, right = 980, top = 28, bottom = top + 10 * levels.length;
+  const totalSourceVolume = Number(study.volumeProfile.totalSourceVolume) || levels.reduce((sum, level) => sum + Number(level.volume), 0);
+  const minimumVolumeReference = Number(study.volumeProfile.minimumVolumeReference) || 0;
+  const volumeAxisMax = Math.max(peak, minimumVolumeReference) * 1.1;
+  const left = 86, right = 980, top = 28, bottom = top + 4 * levels.length;
   const plotHeight = bottom - top;
   let minimumVolume = Number(study.volumeProfile.minimumVolume) || 0;
   let visiblePriceHigh = Number(study.volumeProfile.priceHigh);
   let cursorPrice = (Number(study.volumeProfile.priceLow) + visiblePriceHigh) / 2;
   let activeLevels = levels;
+  const savedState = loadVolumeProfileState(ticker);
+  if (Number.isFinite(Number(savedState?.minimumVolume))) minimumVolume = Number(savedState.minimumVolume);
+  if (Number.isFinite(Number(savedState?.cursorPrice))) cursorPrice = Number(savedState.cursorPrice);
   const millions = value => `${(value / 1e6).toFixed(2)} M`;
+  const persistState = (immediate = false) => {
+    const state = loadVolumeProfileState(ticker) || {};
+    state.minimumVolume = minimumVolume;
+    state.cursorPrice = cursorPrice;
+    if (study.volumeProfileTemporary) state.temporaryProfile = study.volumeProfile;
+    else delete state.temporaryProfile;
+    saveVolumeProfileState(ticker, state);
+    if (immediate) {
+      const key = volumeProfileStateKey(ticker);
+      if (!flushVolumeProfileState(key)) throw new Error('No se pudo guardar el perfil temporal en la caché local');
+    }
+  };
 
   const showStats = price => {
     let above = 0;
@@ -337,26 +432,33 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
     aboveLabel.setAttribute('y', String(y - 7));
     belowLabel.setAttribute('y', String(y + 14));
     showStats(cursorPrice);
+    persistState();
   };
 
   const renderThreshold = value => {
     minimumVolume = Math.max(0, Math.min(peak, value));
     activeLevels = levels.filter(level => Number(level.volume) > 0 && Number(level.volume) >= minimumVolume);
     visiblePriceHigh = Math.max(...activeLevels.map(level => Number(level.high)), 0.01);
-    visibleCountLabel.textContent = `${activeLevels.length} niveles visibles`;
+    const onScreenVolume = activeLevels.reduce((sum, level) => sum + Number(level.volume), 0);
+    const volumePercent = totalSourceVolume > 0 ? Math.min(100, onScreenVolume / totalSourceVolume * 100) : 0;
+    visibleCountLabel.textContent = `${activeLevels.length}/${levels.length} niveles visibles · ${volumePercent.toFixed(1)}% del volumen en pantalla`;
     const x = left + minimumVolume / volumeAxisMax * (right - left);
     minimumLine.setAttribute('x1', String(x)); minimumLine.setAttribute('x2', String(x));
     minimumHit.setAttribute('x', String(x - 6));
     minimumLabel.setAttribute('x', String(Math.min(right - 6, x + 8)));
     minimumLabel.setAttribute('text-anchor', x > right - 120 ? 'end' : 'start');
     minimumLabel.textContent = `Min: ${millions(minimumVolume)}`;
+    const referenceX = left + minimumVolumeReference / volumeAxisMax * (right - left);
+    minimumReferenceLine.setAttribute('x1', String(referenceX));
+    minimumReferenceLine.setAttribute('x2', String(referenceX));
+    minimumReferenceLine.setAttribute('visibility', minimumVolumeReference > 0 ? 'visible' : 'hidden');
     for (const bar of svg.querySelectorAll('.volume-profile-bar')) {
       const volume = Number(bar.dataset.volume), low = Number(bar.dataset.low), high = Number(bar.dataset.high);
       const visible = volume > 0 && volume >= minimumVolume && low < visiblePriceHigh;
       bar.style.display = visible ? '' : 'none';
       if (visible) {
         const y = bottom - ((low + high) / 2) / visiblePriceHigh * plotHeight;
-        const barHeight = Math.max(1, (high - low) / visiblePriceHigh * plotHeight * 0.72);
+        const barHeight = Math.max(1, (high - low) / visiblePriceHigh * plotHeight * 0.5);
         bar.setAttribute('y', String(y - barHeight / 2));
         bar.setAttribute('height', String(barHeight));
       }
@@ -426,12 +528,14 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
       if (!container.isConnected) return;
       study.volumeProfile = profile;
       study.volumeProfileTemporary = true;
+      minimumVolume = 0;
       container.studyData = study;
+      persistState(true);
       renderSavedPriceStudy(container, ticker, 'volume', study, status);
     } catch (error) {
       if (container.isConnected) {
         recalculateButton.disabled = false;
-        recalculateButton.textContent = 'Recalcular 80 niveles';
+        recalculateButton.textContent = `Recalcular ${study.volumeProfile.binCount} niveles`;
         recalculateButton.title = error.message;
       }
     }
@@ -441,6 +545,7 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
     study.volumeProfile = container.defaultVolumeProfile;
     study.volumeProfileTemporary = false;
     container.studyData = study;
+    persistState();
     renderSavedPriceStudy(container, ticker, 'volume', study, status);
   });
 }
@@ -552,7 +657,18 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
       if (profile.symbol !== ticker || profile.fingerprint !== result.study.fingerprint || !profile.volumeProfile) {
         throw new Error('El perfil de volumen está desactualizado');
       }
-      result.study.volumeProfile = profile.volumeProfile;
+      container.defaultVolumeProfile = profile.volumeProfile;
+      const savedState = loadVolumeProfileState(ticker);
+      if (savedState?.temporaryProfile?.sourceFingerprint === result.study.fingerprint) {
+        result.study.volumeProfile = savedState.temporaryProfile;
+        result.study.volumeProfileTemporary = true;
+      } else {
+        if (savedState?.temporaryProfile) {
+          delete savedState.temporaryProfile;
+          saveVolumeProfileState(ticker, savedState);
+        }
+        result.study.volumeProfile = profile.volumeProfile;
+      }
     }
     container.studyData = result.study;
     container.studyDataStatus = 'current';

@@ -249,6 +249,7 @@ async function initializeWatchlist() {
       throw new Error('Invalid watchlist data');
     }
     entries = saved;
+    if (typeof pruneVolumeProfileStates === 'function') pruneVolumeProfileStates(entries.map(entry => entry.ticker));
     if (localService && local === null) await localWatchlistRequest('POST', JSON.stringify({ entries }));
   } catch {
     storageReadable = false;
@@ -473,6 +474,7 @@ async function initializeWatchlist() {
       remove.addEventListener('click', async () => {
         if (!localService) {
           entries = entries.filter(item => item !== entry);
+          if (typeof clearVolumeProfileState === 'function') clearVolumeProfileState(entry.ticker);
           save();
           render();
           return;
@@ -483,6 +485,7 @@ async function initializeWatchlist() {
           if (!await window.trackFlushWatchlist()) throw new Error('No se pudieron guardar los cambios pendientes.');
           await localWatchlistRequest('POST', JSON.stringify({ action: 'remove', ticker: entry.ticker }));
           entries = entries.filter(item => item.ticker !== entry.ticker);
+          if (typeof clearVolumeProfileState === 'function') clearVolumeProfileState(entry.ticker);
           status.textContent = '';
         } catch (error) {
           status.textContent = error.message || 'No se pudo eliminar el ticker y su caché.';
