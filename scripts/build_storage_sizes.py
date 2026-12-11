@@ -44,6 +44,7 @@ def build(root=ROOT):
         'generatedMetrics': directory_size(data / 'generated' / 'metrics', root),
         'studiesPrecalculated': directory_size(data / 'studies' / 'precalculated', root),
         'studiesMovement': directory_size(data / 'studies' / 'precalculated' / 'movement', root),
+        'studiesVolumeProfile': directory_size(data / 'studies' / 'precalculated' / 'volume_profile', root),
         'studiesReversion': directory_size(data / 'studies' / 'precalculated' / 'reversion', root),
         'studiesStatistics': directory_size(data / 'studies' / 'statistics', root),
     }

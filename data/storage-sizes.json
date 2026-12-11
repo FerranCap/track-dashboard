@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-11T13:17:29.267472+00:00",
-  "totalBytes": 1850451705,
+  "generatedAt": "2026-12-11T13:59:02.985314+00:00",
+  "totalBytes": 1850459202,
   "directories": {
     "generated": 22121688,
     "hotkeys": 13678,
@@ -12,7 +12,7 @@
     "research": 445294,
     "sec": 138125,
     "spikes": 2197900,
-    "studies": 615596243,
+    "studies": 615603706,
     "trades": 3002825,
     "updates": 6994150
   },
@@ -29,29 +29,30 @@
     "generatedNewsTickers": 1795574,
     "generatedSessions": 409584,
     "generatedMetrics": 6099502,
-    "studiesPrecalculated": 604225479,
+    "studiesPrecalculated": 604232942,
     "studiesMovement": 500578620,
+    "studiesVolumeProfile": 7463,
     "studiesReversion": 103646859,
     "studiesStatistics": 11370764
   },
   "cache": {
-    "totalBytes": 3008105172,
+    "totalBytes": 3008137033,
     "directories": {
       "alpaca": 310,
       "browser-test": 122464933,
       "desktop-profile": 486717452,
       "edge-query-test": 23555514,
       "js-test": 838817,
-      "native-profile": 100913993,
+      "native-profile": 100946057,
       "node": 85119640,
       "python-deps": 597458106,
       "spikes": 1816647,
       "ticker-research": 1588847287,
-      "watchlist": 33486
+      "watchlist": 33283
     },
     "watchlistCaptures": 0,
     "watchlistStudies": 0,
-    "watchlistEntries": 305,
+    "watchlistEntries": 102,
     "rootFiles": 338987
   },
   "files": {
@@ -61,7 +62,7 @@
     "sessionRisk": 1014,
     "dataVersions": 3532,
     "symbolCountries": 3,
-    "storageSizes": 2160,
+    "storageSizes": 2194,
     "spikeEvents": 2016251,
     "tickerProfiles": 557754,
     "dataCompleteness": 69820,

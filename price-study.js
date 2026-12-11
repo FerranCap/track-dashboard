@@ -127,7 +127,7 @@ function movementsChart(study) {
     }
     svg += '</g>';
   });
-  return svg + '</svg><div class="mini-caption watchlist-movements-legend" role="group" aria-label="Lineas de movimientos">' + sessions.map((session, index) => `<button type="button" class="watchlist-movement-toggle" data-movement-index="${index}" aria-pressed="true"><span class="watchlist-movement-dot" style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">&#9679;</span> ${esc(session.date)} (${esc(session.dataset)})</button>`).join(' ') + '</div>';
+  return svg + '</svg><div class="mini-caption watchlist-movements-legend" role="group" aria-label="Lineas de movimientos">' + sessions.map((session, index) => `<button type="button" class="watchlist-movement-toggle" data-movement-index="${index}" aria-pressed="true"><span class="watchlist-movement-dot" style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">&#9679;</span> ${esc(session.date.split('-').reverse().join('/'))} (${esc(session.dataset)})</button>`).join(' ') + '</div>';
 }
 
 function priceStudyChart(study, kind) {
@@ -160,6 +160,38 @@ function priceStudyChart(study, kind) {
   return svg + '</svg>';
 }
 
+function volumeProfileChart(study) {
+  const rows = study.volumeProfile?.levels?.map(row => ({low: Number(row.low), high: Number(row.high), price: Number(row.price), volume: Number(row.volume)}))
+    .filter(row => Number.isFinite(row.price) && Number.isFinite(row.volume) && row.volume >= 0) || [];
+  if (!rows.length) return '<p class="mini-caption">No hay datos de volumen para este estudio.</p>';
+  rows.reverse();
+  const left = 86, right = 980, top = 28, rowHeight = 10, bottom = top + rowHeight * rows.length;
+  const peak = Math.max(...rows.map(row => row.volume), 1);
+  const volumeAxisMax = peak * 1.1;
+  const x = value => left + value / volumeAxisMax * (right - left);
+  const height = bottom + 30;
+  const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
+  let svg = `<svg class="watchlist-study-svg" viewBox="0 0 1000 ${height}" role="img" aria-label="Perfil de volumen acumulado por precio absoluto">`;
+  for (let i = 0; i <= 4; i++) {
+    const value = volumeAxisMax * i / 4;
+    const px = x(value);
+    const anchor = i === 4 ? 'end' : i === 0 ? 'start' : 'middle';
+    svg += `<line x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="#26354a"/><text x="${px}" y="18" text-anchor="${anchor}" fill="#a6b9ce" font-size="9">${Math.round(value).toLocaleString('en-US')}</text>`;
+  }
+  for (let i = 0; i <= 8; i++) {
+    const fraction = i / 8;
+    const price = priceHigh - (priceHigh - priceLow) * fraction;
+    const py = top + (bottom - top) * fraction;
+    svg += `<line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
+  }
+  rows.forEach((row, index) => {
+    const py = top + index * rowHeight + 2;
+    const priceLabel = `$${row.low.toFixed(2)}–$${row.high.toFixed(2)}`;
+    svg += `<rect x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#146b16"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
+  });
+  return svg + `</svg><p class="mini-caption">${study.volumeProfile.binCount} niveles equidistantes entre $${priceLow.toFixed(2)} y $${priceHigh.toFixed(2)}. Volumen acumulado de todas las sesiones 1 min disponibles; asignado según el solapamiento de cada vela con el rango de precio.</p>`;
+}
+
 function renderSavedPriceStudy(container, ticker, kind, study, status) {
 const issues = [];
 if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin gráfico`);
@@ -167,6 +199,8 @@ if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length}
 const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
 if (kind === 'movements') {
   container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
+} else if (kind === 'volume') {
+  container.innerHTML = `<h4>Perfil de volumen · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${volumeProfileChart(study)}`;
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 }
@@ -220,7 +254,7 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const finishLoading = typeof beginWatchlistLoading === 'function'
     ? beginWatchlistLoading(button, typeof watchlistTickerButton === 'function' ? watchlistTickerButton(container) : null) : () => {};
   finishLoading.progress?.(0);
-  if (container.studyData) renderSavedPriceStudy(container, ticker, kind, container.studyData, rebuild ? 'unverified' : (container.studyDataStatus || 'unverified'));
+  if (container.studyData && (kind !== 'volume' || container.studyData.volumeProfile)) renderSavedPriceStudy(container, ticker, kind, container.studyData, rebuild ? 'unverified' : (container.studyDataStatus || 'unverified'));
   else container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
   try {
     if (typeof requestAnimationFrame === 'function') await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
@@ -235,7 +269,7 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
           if (cached.study) {
             container.studyData = cached.study;
             container.studyDataStatus = 'unverified';
-            renderSavedPriceStudy(container, ticker, kind, cached.study, 'unverified');
+            if (kind !== 'volume') renderSavedPriceStudy(container, ticker, kind, cached.study, 'unverified');
           }
         }
       }
@@ -257,6 +291,15 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
       container.innerHTML = `<p class="watchlist-study-stale">${result.status === 'stale' ? 'Estudio desactualizado por cambios en los datos.' : 'Estudio todavía no generado.'}</p><button class="secondary watchlist-study-rebuild" type="button">Actualizar estudio</button>`;
       container.querySelector('.watchlist-study-rebuild').onclick = () => showPriceStudy(container, ticker, kind, true);
       return;
+    }
+    if (kind === 'volume') {
+      const profileResponse = await fetch(`data/studies/precalculated/volume_profile/${encodeURIComponent(ticker)}.json`, {cache:'no-store'});
+      if (!profileResponse.ok) throw new Error('Perfil precalculado no disponible');
+      const profile = await profileResponse.json();
+      if (profile.symbol !== ticker || profile.fingerprint !== result.study.fingerprint || !profile.volumeProfile) {
+        throw new Error('El perfil de volumen está desactualizado');
+      }
+      result.study.volumeProfile = profile.volumeProfile;
     }
     container.studyData = result.study;
     container.studyDataStatus = 'current';

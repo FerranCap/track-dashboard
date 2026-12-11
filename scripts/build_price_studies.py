@@ -15,8 +15,10 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 NY = ZoneInfo('America/New_York')
 OUTPUT = Path('data/studies/precalculated/movement')
+VOLUME_PROFILE_OUTPUT = Path('data/studies/precalculated/volume_profile')
 # Change this version when the calculation or its input semantics change.
-ALGORITHM_VERSION = 'movement-study-v2-first-available-open'
+ALGORITHM_VERSION = 'movement-study-v10-absolute-price-80-bin-profile-zero-origin'
+VOLUME_PROFILE_BINS = 80
 
 
 def encoded(value):
@@ -89,6 +91,7 @@ def calculate(root, symbol, sessions, corrections, signature):
     stale = []
     included = 0
     movements = []
+    volume_bars = []
     for item in sessions:
         date, source = item['date'], item['source']
         if not source or not item.get('sha256'):
@@ -132,6 +135,12 @@ def calculate(root, symbol, sessions, corrections, signature):
             session_values[minute] = close
             if high is not None and low is not None and high >= low:
                 midpoint_values[minute] = (high + low) / 2
+                try:
+                    volume = Decimal(str(bar.get('volume')))
+                except (InvalidOperation, ValueError, TypeError):
+                    volume = None
+                if volume is not None and volume.is_finite() and volume >= 0:
+                    volume_bars.append((low, high, volume))
         known = sorted(session_values)
         if not known or reference is None:
             missing_chart.append(date)
@@ -156,9 +165,34 @@ def calculate(root, symbol, sessions, corrections, signature):
         middle = len(values) // 2
         median = values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
         rows.append({'minute': minute, 'mean': str(sum(values) / len(values)), 'median': str(median), 'count': len(values), 'interpolated': estimated})
+    profile = []
+    if volume_bars:
+        price_low = Decimal(0)
+        price_high = max(high for _, high, _ in volume_bars)
+        span = price_high - price_low
+        width = span / VOLUME_PROFILE_BINS if span > 0 else Decimal(0)
+        volumes = [Decimal(0) for _ in range(VOLUME_PROFILE_BINS)]
+        for low, high, volume in volume_bars:
+            if high <= low or width <= 0:
+                level = min(VOLUME_PROFILE_BINS - 1, max(0, int((low - price_low) / width) if width else 0))
+                volumes[level] += volume
+                continue
+            for level in range(VOLUME_PROFILE_BINS):
+                bin_low = price_low + width * level
+                bin_high = price_high if level == VOLUME_PROFILE_BINS - 1 else bin_low + width
+                overlap = max(Decimal(0), min(high, bin_high) - max(low, bin_low))
+                if overlap > 0:
+                    volumes[level] += volume * overlap / (high - low)
+        profile = [{'low': str(price_low + width * level),
+                    'high': str(price_high if level == VOLUME_PROFILE_BINS - 1 else price_low + width * (level + 1)),
+                    'price': str((price_low + price_high) / 2 if width == 0 else price_low + width * (Decimal(level) + Decimal('0.5'))),
+                    'volume': str(volumes[level])} for level in range(VOLUME_PROFILE_BINS)]
     return {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature, 'unit': 'percent',
             'reference': 'first_corrected_chart_open', 'sessions': len(sessions), 'includedSessions': included,
-            'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows, 'movements': movements}
+            'missingCharts': missing_chart, 'staleCorrections': stale, 'minutes': rows, 'movements': movements,
+            'volumeProfile': {'binCount': VOLUME_PROFILE_BINS, 'method': 'cumulative_volume_allocated_by_price_overlap',
+                              'priceLow': '0',
+                              'priceHigh': str(max((high for _, high, _ in volume_bars), default=0)), 'levels': profile}}
 
 
 def valid_study(data, symbol, signature):
@@ -198,25 +232,32 @@ def status(root, symbol):
 def build_ticker(root, symbol, check=False, inputs=None):
     sessions, corrections, signature = prepare(root, symbol, inputs)
     path = root / OUTPUT / f'{safe_symbol(symbol)}.json'
-    if path.is_file():
+    volume_path = root / VOLUME_PROFILE_OUTPUT / f'{safe_symbol(symbol)}.json'
+    def read_current(target):
         try:
-            current = read_json(path)
+            current = read_json(target)
         except (OSError, ValueError):
-            current = None
-        if valid_study(current, symbol, signature):
-            return False
+            return None
+        return current if valid_study(current, symbol, signature) else None
+    current = read_current(path)
+    current_volume = read_current(volume_path)
+    if current and current_volume:
+        return False
     if check:
         raise ValueError(f'Study stale or missing: {symbol}')
     data = calculate(root, symbol, sessions, corrections, signature)
-    data['contentSha256'] = hashlib.sha256(encoded(data)).hexdigest()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.tmp', delete=False) as stream:
-        temporary = Path(stream.name)
-        stream.write(encoded(data) + b'\n')
-    try:
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
+    volume_payload = {'schemaVersion': 1, 'symbol': symbol, 'fingerprint': signature,
+                      'volumeProfile': data.pop('volumeProfile')}
+    for target, payload in ((path, data), (volume_path, volume_payload)):
+        payload['contentSha256'] = hashlib.sha256(encoded(payload)).hexdigest()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(encoded(payload) + b'\n')
+        try:
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
     return True
 
 
