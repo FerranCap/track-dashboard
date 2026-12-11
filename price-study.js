@@ -171,7 +171,8 @@ function volumeProfileChart(study) {
   const x = value => left + value / volumeAxisMax * (right - left);
   const height = bottom + 30;
   const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
-  let svg = `<svg class="watchlist-study-svg" viewBox="0 0 1000 ${height}" role="img" aria-label="Perfil de volumen acumulado por precio absoluto">`;
+  const initialY = (top + bottom) / 2;
+  let svg = `<svg class="watchlist-study-svg watchlist-volume-profile-svg" viewBox="0 0 1000 ${height}" role="img" aria-label="Perfil de volumen acumulado por precio absoluto">`;
   for (let i = 0; i <= 4; i++) {
     const value = volumeAxisMax * i / 4;
     const px = x(value);
@@ -187,9 +188,63 @@ function volumeProfileChart(study) {
   rows.forEach((row, index) => {
     const py = top + index * rowHeight + 2;
     const priceLabel = `$${row.low.toFixed(2)}–$${row.high.toFixed(2)}`;
-    svg += `<rect x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#146b16"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
+    svg += `<rect x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
   });
+  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
   return svg + `</svg><p class="mini-caption">${study.volumeProfile.binCount} niveles equidistantes entre $${priceLow.toFixed(2)} y $${priceHigh.toFixed(2)}. Volumen acumulado de todas las sesiones 1 min disponibles; asignado según el solapamiento de cada vela con el rango de precio.</p>`;
+}
+
+function initializeVolumeProfileCursor(container, study) {
+  const svg = container.querySelector('.watchlist-volume-profile-svg');
+  const hit = svg?.querySelector('.volume-profile-cursor-hit');
+  const line = svg?.querySelector('.volume-profile-cursor');
+  const label = svg?.querySelector('.volume-profile-cursor-price');
+  const aboveLabel = svg?.querySelector('.volume-profile-above-label');
+  const belowLabel = svg?.querySelector('.volume-profile-below-label');
+  if (!svg || !hit || !line || !label || !aboveLabel || !belowLabel) return;
+  const levels = study.volumeProfile.levels;
+  const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
+  const top = 28, bottom = top + 10 * levels.length;
+  const showStats = price => {
+    let above = 0;
+    for (const level of levels) {
+      const low = Number(level.low), high = Number(level.high), volume = Number(level.volume);
+      if (price <= low) above += volume;
+      else if (price < high && high > low) above += volume * (high - price) / (high - low);
+    }
+    const total = levels.reduce((sum, level) => sum + Number(level.volume), 0);
+    const millions = value => `${(value / 1e6).toFixed(2)} M`;
+    aboveLabel.textContent = millions(above);
+    belowLabel.textContent = millions(total - above);
+  };
+  const setPrice = clientY => {
+    const point = svg.createSVGPoint();
+    point.x = 0; point.y = clientY;
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const y = point.matrixTransform(matrix.inverse()).y;
+    const clampedY = Math.max(top, Math.min(bottom, y));
+    const price = priceHigh - (clampedY - top) / (bottom - top) * (priceHigh - priceLow);
+    line.setAttribute('y1', String(clampedY)); line.setAttribute('y2', String(clampedY));
+    hit.setAttribute('y', String(clampedY - 6));
+    label.setAttribute('y', String(Math.max(top - 3, clampedY - 4)));
+    label.textContent = `$${price.toFixed(2)}`;
+    aboveLabel.setAttribute('y', String(clampedY - 7));
+    belowLabel.setAttribute('y', String(clampedY + 14));
+    showStats(price);
+  };
+  showStats((priceLow + priceHigh) / 2);
+  let dragging = false;
+  hit.addEventListener('pointerdown', event => {
+    dragging = true;
+    hit.setPointerCapture(event.pointerId);
+    setPrice(event.clientY);
+    event.preventDefault();
+  });
+  hit.addEventListener('pointermove', event => { if (dragging) setPrice(event.clientY); });
+  const stop = () => { dragging = false; };
+  hit.addEventListener('pointerup', stop);
+  hit.addEventListener('pointercancel', stop);
 }
 
 function renderSavedPriceStudy(container, ticker, kind, study, status) {
@@ -200,7 +255,8 @@ const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
 if (kind === 'movements') {
   container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
 } else if (kind === 'volume') {
-  container.innerHTML = `<h4>Perfil de volumen · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${volumeProfileChart(study)}`;
+  container.innerHTML = `<h4>Perfil de volumen · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${volumeProfileChart(study)}`;
+  initializeVolumeProfileCursor(container, study);
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 }
