@@ -202,11 +202,13 @@ function movementsChart(study) {
     }
     svg += '</g>';
   });
-  return svg + '</svg><div class="mini-caption watchlist-movements-legend" role="group" aria-label="Lineas de movimientos">' + sessions.map((session, index) => `<button type="button" class="watchlist-movement-toggle" data-movement-index="${index}" aria-pressed="true"><span class="watchlist-movement-dot" style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">&#9679;</span> ${esc(session.date.split('-').reverse().join('/'))} (${esc(session.dataset)})</button>`).join(' ') + '</div>';
+  return svg + '</svg><div class="mini-caption watchlist-movements-legend" role="group" aria-label="Lineas de movimientos">' + sessions.map((session, index) => `<button type="button" class="watchlist-movement-toggle" data-movement-index="${index}" data-session-date="${esc(session.date)}" aria-pressed="true"><span class="watchlist-movement-dot" style="color:hsl(${Math.round(index * 137.508) % 360} 80% 65%)">&#9679;</span> ${esc(session.date.split('-').reverse().join('/'))} <span class="watchlist-movement-volume-label">(volumen pendiente)</span></button>`).join(' ') + '</div>';
 }
 
 function priceStudyChart(study, kind) {
-  const rows = study.minutes.map(row => ({minute: row.minute, value: Number(row[kind]), count: row.count, interpolated: row.interpolated || 0})).filter(row => Number.isInteger(row.minute) && Number.isFinite(row.value) && row.count > 0);
+  const field = kind === 'weightedMean' ? 'weightedMean' : kind === 'weightedMedian' ? 'weightedMedian' : kind;
+  const title = kind === 'mean' ? 'Movimiento medio' : kind === 'median' ? 'Movimiento mediano' : kind === 'weightedMean' ? 'Media ponderada por USD' : 'Mediana ponderada por USD';
+  const rows = study.minutes.map(row => ({minute: row.minute, value: Number(row[field]), count: row.count, interpolated: row.interpolated || 0})).filter(row => Number.isInteger(row.minute) && Number.isFinite(row.value) && row.count > 0);
   if (!rows.length) return '<p class="mini-caption">No hay datos suficientes para este estudio.</p>';
   const width = 1000, height = 300, left = 70, right = 980, top = 18, bottom = 265;
   const first = rows[0].minute, last = rows.at(-1).minute, span = Math.max(1, last - first);
@@ -215,7 +217,7 @@ function priceStudyChart(study, kind) {
   const x = minute => left + (minute - first) / span * (right - left);
   const y = value => bottom - (value - low) / (high - low) * (bottom - top);
   const clock = minute => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
-  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} en porcentaje sobre la apertura de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
+  let svg = `<svg ${typeof axisAttributes === 'function' ? axisAttributes({left,right,top,bottom,yMin:low,yMax:high,yUnit:"%",yDecimals:0,xMin:first,xMax:last,xMinutes:true}) : ''} class="watchlist-study-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title} en porcentaje sobre la apertura de la primera vela disponible"><rect x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="#101b2b"/>`;
   for (let i = 0; i <= 4; i++) {
     const value = low + (high-low) * i / 4;
     svg += `<line x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="#26354a"/><text x="5" y="${y(value)+3}" fill="#a6b9ce" font-size="7">${value.toFixed(0)}%</text>`;
@@ -567,14 +569,106 @@ if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin g
 if (study.staleCorrections.length) issues.push(`${study.staleCorrections.length} correcciones pendientes; se usa la vela original`);
 const detail = issues.length ? ` · Pendientes: ${issues.join(', ')}` : '';
 if (kind === 'movements') {
-  container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
+  container.innerHTML = `<div class="watchlist-movement-heading"><h4>Movimientos · ${esc(ticker)}</h4><button type="button" class="watchlist-movement-reset" aria-label="Activar todas las líneas" title="Activar todas las líneas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button><label class="watchlist-movement-volume-filter"><input type="checkbox" class="watchlist-movement-volume-checkbox" aria-label="Ajustar opacidad según la posición del volumen por sesión" checked><span>Opacidad por volumen</span></label></div><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
 } else if (kind === 'volume') {
   container.innerHTML = `<h4>Perfil de volumen · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${volumeProfileChart(study)}`;
   initializeVolumeProfileCursor(container, ticker, study, status);
+} else if (kind === 'weightedMean' || kind === 'weightedMedian') {
+  const heading = kind === 'weightedMean' ? 'Media' : 'Mediana';
+  const enabled = ticker === 'OLOX';
+  container.innerHTML = `<div class="watchlist-study-heading"><h4>${heading} · ${esc(ticker)}</h4><label class="watchlist-movement-volume-filter"><input type="checkbox" class="watchlist-volume-weighted-checkbox" aria-label="Ponderar por volumen" checked ${enabled ? '' : 'disabled'}><span>Ponderar por volumen</span></label></div><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
+} else if (kind === 'mean' || kind === 'median') {
+  const heading = kind === 'mean' ? 'Media' : 'Mediana';
+  const enabled = ticker === 'OLOX';
+  const checked = container.volumeWeightedByKind?.[kind] ?? enabled;
+  container.innerHTML = `<div class="watchlist-study-heading"><h4>${heading} · ${esc(ticker)}</h4><label class="watchlist-movement-volume-filter"><input type="checkbox" class="watchlist-volume-weighted-checkbox" aria-label="Ponderar por volumen" ${checked ? 'checked' : ''} ${enabled ? '' : 'disabled'}><span>Ponderar por volumen</span></label></div><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 }
+if (kind === 'mean' || kind === 'median' || kind === 'weightedMean' || kind === 'weightedMedian') {
+  const checkbox = container.querySelector('.watchlist-volume-weighted-checkbox');
+  checkbox?.addEventListener('change', async () => {
+    const baseKind = kind === 'weightedMean' ? 'mean' : kind === 'weightedMedian' ? 'median' : kind;
+    container.volumeWeightedByKind ||= {};
+    container.volumeWeightedByKind[baseKind] = checkbox.checked;
+    if (!checkbox.checked) {
+      renderSavedPriceStudy(container, ticker, baseKind, container.studyData || study, container.studyDataStatus || status);
+      return;
+    }
+    checkbox.disabled = true;
+    try {
+      const response = await fetch(`data/studies/precalculated/volume_weighted_movement/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'});
+      if (!response.ok) throw new Error('El estudio ponderado aún no está generado para este ticker.');
+      const weightedStudy = await response.json();
+      if (weightedStudy.symbol !== ticker || !Array.isArray(weightedStudy.minutes)) throw new Error('El estudio ponderado no corresponde al ticker.');
+      renderSavedPriceStudy(container, ticker, baseKind === 'mean' ? 'weightedMean' : 'weightedMedian', weightedStudy, 'current');
+    } catch (error) {
+      checkbox.checked = false;
+      checkbox.parentElement.title = error.message;
+      container.volumeWeightedByKind[baseKind] = false;
+      renderSavedPriceStudy(container, ticker, baseKind, container.studyData || study, container.studyDataStatus || status);
+    }
+  });
+}
 if (kind === 'movements') {
+  fetch(`data/generated/metrics/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'}).then(response => {
+    if (!response.ok) throw new Error('Volume metrics unavailable');
+    return response.json();
+  }).then(metrics => {
+    if (metrics.symbol && metrics.symbol !== ticker) return;
+    container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
+      const metric = metrics.sessions?.[button.dataset.sessionDate];
+      const usd = metric?.status === 'estimated' ? Number(metric.usd) : NaN;
+      const label = button.querySelector('.watchlist-movement-volume-label');
+      if (label) label.textContent = Number.isFinite(usd) ? `(${(usd / 1_000_000).toFixed(0)} M USD)` : '(volumen pendiente)';
+    });
+  }).catch(() => {});
+  const volumeCheckbox = container.querySelector('.watchlist-movement-volume-checkbox');
+  volumeCheckbox?.addEventListener('change', async () => {
+    const groups = [...container.querySelectorAll('[data-movement-series]')];
+    const legend = [...container.querySelectorAll('.watchlist-movement-toggle')];
+    if (!volumeCheckbox.checked) {
+      [...groups, ...legend].forEach(element => { element.style.opacity = ''; });
+      volumeCheckbox.disabled = false;
+      volumeCheckbox.parentElement.title = '';
+      return;
+    }
+    volumeCheckbox.disabled = true;
+    volumeCheckbox.parentElement.title = 'Cargando volumen estimado por sesión…';
+    try {
+      const response = await fetch(`data/generated/metrics/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'});
+      if (!response.ok) throw new Error('No se pudo cargar el volumen por sesión.');
+      const metrics = await response.json();
+      if (metrics.symbol && metrics.symbol !== ticker) throw new Error('El volumen cargado no corresponde al ticker.');
+      const sessions = (study.movements || []).filter(session => session.points?.length);
+      const ranked = sessions.map((session, index) => {
+        const metric = metrics.sessions?.[session.date];
+        const usd = metric?.status === 'estimated' ? Number(metric.usd) : NaN;
+        return {index, usd};
+      }).filter(item => Number.isFinite(item.usd));
+      ranked.sort((a, b) => a.usd - b.usd || a.index - b.index);
+      const opacityByIndex = new Map();
+      for (let start = 0; start < ranked.length;) {
+        let end = start + 1;
+        while (end < ranked.length && ranked[end].usd === ranked[start].usd) end++;
+        const rank = (start + end - 1) / 2;
+        const opacity = ranked.length < 2 ? 1 : rank / (ranked.length - 1);
+        for (let i = start; i < end; i++) opacityByIndex.set(ranked[i].index, opacity);
+        start = end;
+      }
+      groups.forEach((element, index) => { element.style.opacity = String(opacityByIndex.get(index) ?? 1); });
+      legend.forEach((element, index) => { element.style.opacity = String(opacityByIndex.get(index) ?? 1); });
+      const pending = sessions.length - ranked.length;
+      volumeCheckbox.parentElement.title = pending ? `${pending} sesiones sin volumen estimado; se muestran con opacidad completa.` : 'Opacidad distribuida por posición en el rango de volumen; los empates comparten nivel.';
+    } catch (error) {
+      volumeCheckbox.checked = false;
+      volumeCheckbox.parentElement.title = error.message || 'No se pudo aplicar el filtro de volumen.';
+      [...groups, ...legend].forEach(element => { element.style.opacity = ''; });
+    } finally {
+      volumeCheckbox.disabled = false;
+    }
+  });
+  volumeCheckbox?.dispatchEvent(new Event('change'));
   container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
     const highlight = active => {
       const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
@@ -593,10 +687,21 @@ if (kind === 'movements') {
       container.querySelector('.watchlist-study-svg')?.dispatchEvent(new Event('movementvisibilitychange'));
     });
   });
+  container.querySelector('.watchlist-movement-reset')?.addEventListener('click', () => {
+    container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
+      button.setAttribute('aria-pressed', 'true');
+      const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
+      if (series) series.style.display = '';
+    });
+    container.querySelector('.watchlist-study-svg')?.dispatchEvent(new Event('movementvisibilitychange'));
+  });
 }
 const points = kind === 'movements'
   ? (study.movements || []).map(session => session.points.filter(([minute, value]) => Number.isInteger(minute) && Number.isFinite(Number(value)))).filter(points => points.length).flatMap((points, series) => points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value), series})))
-  : study.minutes.filter(row => row.count > 0).map(row => ({minute: row.minute, min: Number(row[kind]), max: Number(row[kind])}));
+  : study.minutes.filter(row => row.count > 0).map(row => {
+    const field = kind === 'weightedMean' ? 'weightedMean' : kind === 'weightedMedian' ? 'weightedMedian' : kind;
+    return {minute: row.minute, min: Number(row[field]), max: Number(row[field])};
+  });
 const validPoints = points.filter(point => Number.isInteger(point.minute) && Number.isFinite(point.min) && Number.isFinite(point.max));
 if (validPoints.length) {
   const bounds = validPoints.reduce(([min, max], point) => [Math.min(min, point.minute), Math.max(max, point.minute)], [Infinity, -Infinity]);
@@ -620,11 +725,31 @@ if (validPoints.length) {
 async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const token = Symbol('study');
   container.studyRequest = token;
+  container.volumeWeightedByKind ||= {};
+  const wantsWeighted = (kind === 'mean' || kind === 'median') && ticker === 'OLOX' && container.volumeWeightedByKind[kind] !== false;
+  if (wantsWeighted) container.volumeWeightedByKind[kind] = true;
   const button = container.parentElement?.querySelector(`.watchlist-study-button[data-study="${kind}"]`);
   const finishLoading = typeof beginWatchlistLoading === 'function'
     ? beginWatchlistLoading(button, typeof watchlistTickerButton === 'function' ? watchlistTickerButton(container) : null) : () => {};
   finishLoading.progress?.(0);
-  if (container.studyData && (kind !== 'volume' || container.studyData.volumeProfile)) renderSavedPriceStudy(container, ticker, kind, container.studyData, rebuild ? 'unverified' : (container.studyDataStatus || 'unverified'));
+  if (kind === 'weightedMean' || kind === 'weightedMedian') {
+    container.innerHTML = '<p class="mini-caption">Cargando estudio ponderado por USD…</p>';
+    try {
+      const response = await fetch(`data/studies/precalculated/volume_weighted_movement/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'});
+      if (!response.ok) throw new Error(ticker === 'OLOX' ? 'El estudio ponderado de OLOX todavía no está generado.' : 'El cálculo piloto todavía solo está disponible para OLOX.');
+      const study = await response.json();
+      if (container.studyRequest !== token || !container.isConnected) return;
+      if (study.symbol !== ticker || !Array.isArray(study.minutes)) throw new Error('El archivo del estudio no corresponde al ticker.');
+      renderSavedPriceStudy(container, ticker, kind, study, 'current');
+    } catch (error) {
+      if (container.studyRequest === token && container.isConnected) container.innerHTML = `<p class="watchlist-study-stale">${esc(error.message)}</p>`;
+    } finally {
+      finishLoading();
+    }
+    return;
+  }
+  if (wantsWeighted) container.innerHTML = '<p class="mini-caption">Cargando estudio ponderado…</p>';
+  else if (container.studyData && (kind !== 'volume' || container.studyData.volumeProfile)) renderSavedPriceStudy(container, ticker, kind, container.studyData, rebuild ? 'unverified' : (container.studyDataStatus || 'unverified'));
   else container.innerHTML = '<p class="mini-caption">Cargando estudio…</p>';
   try {
     if (typeof requestAnimationFrame === 'function') await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
@@ -639,7 +764,7 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
           if (cached.study) {
             container.studyData = cached.study;
             container.studyDataStatus = 'unverified';
-            if (kind !== 'volume') renderSavedPriceStudy(container, ticker, kind, cached.study, 'unverified');
+            if (kind !== 'volume' && !wantsWeighted) renderSavedPriceStudy(container, ticker, kind, cached.study, 'unverified');
           }
         }
       }
@@ -655,7 +780,12 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
     if (result.status !== 'current') {
       if (container.studyData) {
         container.studyDataStatus = 'stale';
-        renderSavedPriceStudy(container, ticker, kind, container.studyData, 'stale');
+        if (wantsWeighted) {
+          const weightedResponse = await fetch(`data/studies/precalculated/volume_weighted_movement/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'});
+          if (!weightedResponse.ok) throw new Error('El estudio ponderado todavía no está generado para este ticker.');
+          const weightedStudy = await weightedResponse.json();
+          renderSavedPriceStudy(container, ticker, kind === 'mean' ? 'weightedMean' : 'weightedMedian', weightedStudy, 'stale');
+        } else renderSavedPriceStudy(container, ticker, kind, container.studyData, 'stale');
         return;
       }
       container.innerHTML = `<p class="watchlist-study-stale">${result.status === 'stale' ? 'Estudio desactualizado por cambios en los datos.' : 'Estudio todavía no generado.'}</p><button class="secondary watchlist-study-rebuild" type="button">Actualizar estudio</button>`;
@@ -684,7 +814,13 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
     }
     container.studyData = result.study;
     container.studyDataStatus = 'current';
-    renderSavedPriceStudy(container, ticker, kind, result.study, 'current');
+    if (wantsWeighted) {
+      const weightedResponse = await fetch(`data/studies/precalculated/volume_weighted_movement/${encodeURIComponent(ticker)}.json`, {cache: 'no-store'});
+      if (!weightedResponse.ok) throw new Error('El estudio ponderado todavía no está generado para este ticker.');
+      const weightedStudy = await weightedResponse.json();
+      if (weightedStudy.symbol !== ticker || !Array.isArray(weightedStudy.minutes)) throw new Error('El estudio ponderado no corresponde al ticker.');
+      renderSavedPriceStudy(container, ticker, kind === 'mean' ? 'weightedMean' : 'weightedMedian', weightedStudy, 'current');
+    } else renderSavedPriceStudy(container, ticker, kind, result.study, 'current');
     checkPriceStudyStatus(container, ticker);
     finishLoading.progress?.(1);
   } catch (error) {

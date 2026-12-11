@@ -652,8 +652,16 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .app-shell ::-webkit-scrollbar-button, .sidebar::-webkit-scrollbar-button, html::-webkit-scrollbar-button{display:none}
 .app-shell ::-webkit-scrollbar-corner, .sidebar::-webkit-scrollbar-corner, html::-webkit-scrollbar-corner{background:#101b2a}
 .watchlist-study-panel .watchlist-movements-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
   font-size: 8px;
 }
+.watchlist-movement-reset{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;box-sizing:border-box;width:18px;height:18px;margin:0;padding:2px;border:1px solid #3a526f;border-radius:4px;background:#17283c;color:#a6c8f5;cursor:pointer}
+.watchlist-movement-reset svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.watchlist-movement-reset:hover{background:#263f5e;color:#fff}
+.watchlist-movement-reset:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .pattern-study-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;padding:5px 0;color:#bdcce1;font-size:11px}
 .pattern-study-legend span{display:inline-flex;align-items:center;gap:5px}
 .pattern-study-legend i{width:12px;height:8px;border-radius:2px;background:var(--legend-color)}
@@ -809,6 +817,14 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
   outline: 1px solid currentColor;
   outline-offset: 2px;
 }
+.watchlist-movement-heading{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.watchlist-movement-heading h4{margin:0}
+.watchlist-movement-heading .watchlist-movement-volume-filter{margin-left:auto}
+.watchlist-study-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.watchlist-study-heading h4{margin:0 0 6px}
+.watchlist-movement-volume-filter{display:inline-flex;align-items:center;gap:5px;color:#a6b9ce;font-size:10px;font-weight:500;cursor:pointer;white-space:nowrap}
+.watchlist-movement-volume-filter input{width:13px;min-height:13px;margin:0;accent-color:#72a6ff}
+@media(max-width:600px){.watchlist-movement-heading,.watchlist-study-heading{align-items:flex-start;flex-wrap:wrap}}
 
 .watchlist-study-svg [data-movement-series].is-highlighted polyline {
   stroke-width: 3.5;
