@@ -240,7 +240,7 @@ function volumeProfileChart(study) {
     .filter(row => Number.isFinite(row.price) && Number.isFinite(row.volume) && row.volume >= 0) || [];
   if (!rows.length) return '<p class="mini-caption">No hay datos de volumen para este estudio.</p>';
   rows.reverse();
-  const left = 86, right = 980, top = 28, rowHeight = 4, bottom = top + rowHeight * rows.length;
+  const left = 86, right = 980, top = 28, rowHeight = 2, bottom = top + rowHeight * rows.length;
   const peak = Math.max(...rows.map(row => row.volume), 1);
   const initialReference = Number(study.volumeProfile.minimumVolumeReference) || 0;
   const volumeAxisMax = Math.max(peak, initialReference) * 1.1;
@@ -263,11 +263,7 @@ function volumeProfileChart(study) {
     const py = top + (bottom - top) * fraction;
     svg += `<line class="volume-profile-price-grid" data-axis-index="${i}" x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text class="volume-profile-price-tick" data-axis-index="${i}" x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
   }
-  rows.forEach((row, index) => {
-    const py = top + index * rowHeight + 0.5;
-    const priceLabel = `$${row.low.toFixed(2)}–$${row.high.toFixed(2)}`;
-    svg += `<rect class="volume-profile-bar" data-profile-index="${index}" data-volume="${row.volume}" data-low="${row.low}" data-high="${row.high}" x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="2" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
-  });
+  svg += `<path class="volume-profile-area" fill="#62b6ff" fill-opacity="0.92"><title>Volumen acumulado por precio</title></path>`;
   svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-reference" x1="${x(initialReference)}" x2="${x(initialReference)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35" visibility="${initialReference > 0 ? 'visible' : 'hidden'}" pointer-events="none"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
   return svg + `</svg><div class="volume-profile-footer"><p class="mini-caption volume-profile-visible-count"></p><div class="volume-profile-actions"><button type="button" class="secondary volume-profile-recalculate">Recalcular ${study.volumeProfile.binCount} niveles</button><button type="button" class="secondary volume-profile-restore" disabled>Volver a default</button></div></div>`;
 }
@@ -387,7 +383,7 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
   const totalSourceVolume = Number(study.volumeProfile.totalSourceVolume) || levels.reduce((sum, level) => sum + Number(level.volume), 0);
   const minimumVolumeReference = Number(study.volumeProfile.minimumVolumeReference) || 0;
   const volumeAxisMax = Math.max(peak, minimumVolumeReference) * 1.1;
-  const left = 86, right = 980, top = 28, bottom = top + 4 * levels.length;
+  const left = 86, right = 980, top = 28, bottom = top + 2 * levels.length;
   const plotHeight = bottom - top;
   let minimumVolume = Number(study.volumeProfile.minimumVolume) || 0;
   let visiblePriceHigh = Number(study.volumeProfile.priceHigh);
@@ -452,17 +448,20 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
     minimumReferenceLine.setAttribute('x1', String(referenceX));
     minimumReferenceLine.setAttribute('x2', String(referenceX));
     minimumReferenceLine.setAttribute('visibility', minimumVolumeReference > 0 ? 'visible' : 'hidden');
-    for (const bar of svg.querySelectorAll('.volume-profile-bar')) {
-      const volume = Number(bar.dataset.volume), low = Number(bar.dataset.low), high = Number(bar.dataset.high);
-      const visible = volume > 0 && volume >= minimumVolume && low < visiblePriceHigh;
-      bar.style.display = visible ? '' : 'none';
-      if (visible) {
-        const y = bottom - ((low + high) / 2) / visiblePriceHigh * plotHeight;
-        const barHeight = Math.max(1, (high - low) / visiblePriceHigh * plotHeight * 0.5);
-        bar.setAttribute('y', String(y - barHeight / 2));
-        bar.setAttribute('height', String(barHeight));
-      }
+    const areaPoints = levels.map(level => {
+      const volume = Number(level.volume);
+      const visible = volume > 0 && volume >= minimumVolume && Number(level.low) < visiblePriceHigh;
+      const price = (Number(level.low) + Number(level.high)) / 2;
+      return {x: visible ? left + volume / volumeAxisMax * (right - left) : left, y: bottom - price / visiblePriceHigh * plotHeight};
+    }).filter(point => Number.isFinite(point.x) && Number.isFinite(point.y)).sort((a, b) => a.y - b.y);
+    let areaPath = `M ${left} ${top} L ${areaPoints[0]?.x ?? left} ${areaPoints[0]?.y ?? top}`;
+    for (let i = 1; i < areaPoints.length; i++) {
+      const previous = areaPoints[i - 1], current = areaPoints[i];
+      const midY = (previous.y + current.y) / 2;
+      areaPath += ` Q ${previous.x} ${midY} ${current.x} ${current.y}`;
     }
+    areaPath += ` L ${left} ${bottom} Z`;
+    svg.querySelector('.volume-profile-area')?.setAttribute('d', areaPath);
     for (let i = 0; i <= 8; i++) {
       const fraction = i / 8;
       const y = top + plotHeight * fraction;
