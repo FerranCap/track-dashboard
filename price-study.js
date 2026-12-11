@@ -172,81 +172,278 @@ function volumeProfileChart(study) {
   const height = bottom + 30;
   const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
   const initialY = (top + bottom) / 2;
+  const initialThreshold = 0;
   let svg = `<svg class="watchlist-study-svg watchlist-volume-profile-svg" viewBox="0 0 1000 ${height}" role="img" aria-label="Perfil de volumen acumulado por precio absoluto">`;
   for (let i = 0; i <= 4; i++) {
     const value = volumeAxisMax * i / 4;
     const px = x(value);
     const anchor = i === 4 ? 'end' : i === 0 ? 'start' : 'middle';
-    svg += `<line x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="#26354a"/><text x="${px}" y="18" text-anchor="${anchor}" fill="#a6b9ce" font-size="9">${Math.round(value).toLocaleString('en-US')}</text>`;
+    const volumeTick = value === 0 ? '0 M' : `${(value / 1e6).toFixed(1)} M`;
+    svg += `<line x1="${px}" x2="${px}" y1="${top}" y2="${bottom}" stroke="#26354a"/><text x="${px}" y="18" text-anchor="${anchor}" fill="#a6b9ce" font-size="9">${volumeTick}</text>`;
   }
   for (let i = 0; i <= 8; i++) {
     const fraction = i / 8;
     const price = priceHigh - (priceHigh - priceLow) * fraction;
     const py = top + (bottom - top) * fraction;
-    svg += `<line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
+    svg += `<line class="volume-profile-price-grid" data-axis-index="${i}" x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text class="volume-profile-price-tick" data-axis-index="${i}" x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
   }
   rows.forEach((row, index) => {
     const py = top + index * rowHeight + 2;
     const priceLabel = `$${row.low.toFixed(2)}–$${row.high.toFixed(2)}`;
-    svg += `<rect x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
+    svg += `<rect class="volume-profile-bar" data-profile-index="${index}" data-volume="${row.volume}" data-low="${row.low}" data-high="${row.high}" x="${left}" y="${py}" width="${Math.max(0, x(row.volume) - left)}" height="6" fill="#62b6ff"><title>${priceLabel} · ${row.volume.toLocaleString('en-US', {maximumFractionDigits: 0})} acciones acumuladas</title></rect>`;
   });
-  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
-  return svg + `</svg><p class="mini-caption">${study.volumeProfile.binCount} niveles equidistantes entre $${priceLow.toFixed(2)} y $${priceHigh.toFixed(2)}. Volumen acumulado de todas las sesiones 1 min disponibles; asignado según el solapamiento de cada vela con el rango de precio.</p>`;
+  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
+  return svg + `</svg><div class="volume-profile-footer"><p class="mini-caption volume-profile-visible-count"></p><div class="volume-profile-actions"><button type="button" class="secondary volume-profile-recalculate">Recalcular 80 niveles</button><button type="button" class="secondary volume-profile-restore" disabled>Volver a default</button></div></div>`;
 }
 
-function initializeVolumeProfileCursor(container, study) {
+const VOLUME_PROFILE_PRICE_TOLERANCE = 0.001;
+const VOLUME_PROFILE_MAX_REFINEMENTS = 100;
+
+async function calculateTemporaryVolumeProfile(ticker, study, maxPrice, minimumVolume) {
+  if (!Number.isFinite(maxPrice) || maxPrice <= 0) throw new Error('Rango de precio no válido');
+  const [indexResponse, correctionsResponse] = await Promise.all([
+    fetch('data/prices/index.json', {cache: 'no-store'}),
+    fetch('data/prices/chart-corrections.json', {cache: 'no-store'})
+  ]);
+  if (!indexResponse.ok || !correctionsResponse.ok) throw new Error('No se pudieron cargar las fuentes de precios');
+  const [priceIndex, correctionData] = await Promise.all([indexResponse.json(), correctionsResponse.json()]);
+  const tickerSessions = priceIndex.tickers?.[ticker] || {};
+  const sessions = (study.movements || []).map(session => {
+    const sources = tickerSessions[session.date]?.sources || [];
+    const preferred = sources.filter(source => source.dataset === 'DIRECT.BASIC3');
+    const selected = preferred.length ? preferred : sources.filter(source => source.dataset === 'XNAS.BASIC');
+    if (selected.length !== 1 || selected[0].dataset !== session.dataset) throw new Error(`Fuente ambigua o ausente para ${session.date}`);
+    if (typeof selected[0].file !== 'string' || !selected[0].file.startsWith('data/prices/tickers/')) throw new Error('Ruta de gráfico no válida');
+    return {date: session.date, source: selected[0]};
+  });
+  if (!sessions.length) throw new Error('No hay sesiones de 1 min para recalcular');
+  const charts = await Promise.all(sessions.map(async session => {
+    const response = await fetch(session.source.file, {cache: 'no-store'});
+    if (!response.ok) throw new Error(`No se pudo cargar el gráfico del ${session.date}`);
+    const chart = await response.json();
+    if (chart.symbol !== ticker || chart.date !== session.date || chart.dataset !== session.source.dataset || chart.interval !== '1m') {
+      throw new Error(`El gráfico del ${session.date} no coincide con el índice de precios`);
+    }
+    return {...session, chart};
+  }));
+  const corrections = correctionData.corrections || [];
+  const sourceBars = [];
+  for (const {date, source, chart} of charts) {
+    const overrides = new Map(corrections.filter(item => item.symbol === ticker && item.date === date && item.source === source.id).map(item => [item.time, item]));
+    for (const bar of chart.bars || []) {
+      let low = Number(bar.low), high = Number(bar.high);
+      const override = overrides.get(bar.time);
+      if (override && override.original && ['open', 'high', 'low', 'close'].every(key => String(bar[key]) === String(override.original[key]))) {
+        const correctedLow = Number(override.low), correctedHigh = Number(override.high);
+        if (Number.isFinite(correctedLow) && Number.isFinite(correctedHigh) && correctedLow > 0 && correctedHigh >= correctedLow) {
+          low = correctedLow; high = correctedHigh;
+        }
+      }
+      const volume = Number(bar.volume);
+      if (Number.isFinite(volume) && volume >= 0 && Number.isFinite(low) && Number.isFinite(high) && high >= low) sourceBars.push({low, high, volume});
+    }
+  }
+  if (!sourceBars.length) throw new Error('Las sesiones no contienen barras OHLCV válidas');
+
+  const binCount = Number(study.volumeProfile.binCount) || 80;
+  const makeLevels = range => {
+    const width = range / binCount;
+    const volumes = Array(binCount).fill(0);
+    for (const bar of sourceBars) {
+      if (bar.high === bar.low) {
+        if (bar.low >= 0 && bar.low <= range) volumes[Math.min(binCount - 1, Math.floor(bar.low / width))] += bar.volume;
+        continue;
+      }
+      const low = Math.max(0, bar.low), high = Math.min(range, bar.high);
+      if (high <= low) continue;
+      const firstBin = Math.min(binCount - 1, Math.floor(low / width));
+      const lastBin = Math.min(binCount - 1, Math.floor(Math.max(low, high - width * 1e-12) / width));
+      for (let bin = firstBin; bin <= lastBin; bin++) {
+        const binLow = bin * width, binHigh = bin === binCount - 1 ? range : (bin + 1) * width;
+        const overlap = Math.max(0, Math.min(high, binHigh) - Math.max(low, binLow));
+        if (overlap > 0) volumes[bin] += bar.volume * overlap / (bar.high - bar.low);
+      }
+    }
+    return volumes.map((volume, index) => ({
+      low: String(index * width),
+      high: String(index === binCount - 1 ? range : (index + 1) * width),
+      price: String((index + 0.5) * width),
+      volume: String(volume)
+    }));
+  };
+
+  let range = maxPrice;
+  let threshold = Math.max(0, minimumVolume);
+  for (let pass = 0; pass < VOLUME_PROFILE_MAX_REFINEMENTS; pass++) {
+    const levels = makeLevels(range);
+    const peak = Math.max(...levels.map(level => Number(level.volume)), 0);
+    threshold = Math.min(threshold, peak);
+    const visibleLevels = levels.filter(level => Number(level.volume) > 0 && Number(level.volume) >= threshold);
+    const visibleHigh = Math.max(...visibleLevels.map(level => Number(level.high)), 0.01);
+    const profile = {binCount, priceLow: '0', priceHigh: String(range), minimumVolume: String(threshold),
+      method: 'temporary_1m_recalculation', levels};
+    if (Math.abs(range - visibleHigh) <= VOLUME_PROFILE_PRICE_TOLERANCE) return profile;
+    if (visibleHigh >= range) return profile;
+    range = visibleHigh;
+  }
+  throw new Error('El rango de precios no convergió; mueve ligeramente el umbral e inténtalo otra vez');
+}
+function initializeVolumeProfileCursor(container, ticker, study, status) {
   const svg = container.querySelector('.watchlist-volume-profile-svg');
-  const hit = svg?.querySelector('.volume-profile-cursor-hit');
-  const line = svg?.querySelector('.volume-profile-cursor');
-  const label = svg?.querySelector('.volume-profile-cursor-price');
+  const cursorHit = svg?.querySelector('.volume-profile-cursor-hit');
+  const cursorLine = svg?.querySelector('.volume-profile-cursor');
+  const cursorPriceLabel = svg?.querySelector('.volume-profile-cursor-price');
   const aboveLabel = svg?.querySelector('.volume-profile-above-label');
   const belowLabel = svg?.querySelector('.volume-profile-below-label');
-  if (!svg || !hit || !line || !label || !aboveLabel || !belowLabel) return;
+  const minimumHit = svg?.querySelector('.volume-profile-minimum-hit');
+  const minimumLine = svg?.querySelector('.volume-profile-minimum-line');
+  const minimumLabel = svg?.querySelector('.volume-profile-minimum-label');
+  const recalculateButton = container.querySelector('.volume-profile-recalculate');
+  const restoreButton = container.querySelector('.volume-profile-restore');
+  const visibleCountLabel = container.querySelector('.volume-profile-visible-count');
+  if (!svg || !cursorHit || !cursorLine || !cursorPriceLabel || !aboveLabel || !belowLabel || !minimumHit || !minimumLine || !minimumLabel || !visibleCountLabel || !recalculateButton || !restoreButton) return;
+
+  if (!study.volumeProfileTemporary || !container.defaultVolumeProfile) container.defaultVolumeProfile = study.volumeProfile;
   const levels = study.volumeProfile.levels;
-  const priceLow = Number(study.volumeProfile.priceLow), priceHigh = Number(study.volumeProfile.priceHigh);
-  const top = 28, bottom = top + 10 * levels.length;
+  const peak = Math.max(...levels.map(level => Number(level.volume)), 1);
+  const volumeAxisMax = peak * 1.1;
+  const left = 86, right = 980, top = 28, bottom = top + 10 * levels.length;
+  const plotHeight = bottom - top;
+  let minimumVolume = Number(study.volumeProfile.minimumVolume) || 0;
+  let visiblePriceHigh = Number(study.volumeProfile.priceHigh);
+  let cursorPrice = (Number(study.volumeProfile.priceLow) + visiblePriceHigh) / 2;
+  let activeLevels = levels;
+  const millions = value => `${(value / 1e6).toFixed(2)} M`;
+
   const showStats = price => {
     let above = 0;
-    for (const level of levels) {
+    for (const level of activeLevels) {
       const low = Number(level.low), high = Number(level.high), volume = Number(level.volume);
       if (price <= low) above += volume;
       else if (price < high && high > low) above += volume * (high - price) / (high - low);
     }
-    const total = levels.reduce((sum, level) => sum + Number(level.volume), 0);
-    const millions = value => `${(value / 1e6).toFixed(2)} M`;
+    const total = activeLevels.reduce((sum, level) => sum + Number(level.volume), 0);
     aboveLabel.textContent = millions(above);
     belowLabel.textContent = millions(total - above);
   };
-  const setPrice = clientY => {
-    const point = svg.createSVGPoint();
-    point.x = 0; point.y = clientY;
-    const matrix = svg.getScreenCTM();
-    if (!matrix) return;
-    const y = point.matrixTransform(matrix.inverse()).y;
-    const clampedY = Math.max(top, Math.min(bottom, y));
-    const price = priceHigh - (clampedY - top) / (bottom - top) * (priceHigh - priceLow);
-    line.setAttribute('y1', String(clampedY)); line.setAttribute('y2', String(clampedY));
-    hit.setAttribute('y', String(clampedY - 6));
-    label.setAttribute('y', String(Math.max(top - 3, clampedY - 4)));
-    label.textContent = `$${price.toFixed(2)}`;
-    aboveLabel.setAttribute('y', String(clampedY - 7));
-    belowLabel.setAttribute('y', String(clampedY + 14));
-    showStats(price);
+
+  const setCursorPrice = price => {
+    cursorPrice = Math.max(0, Math.min(visiblePriceHigh, price));
+    const y = bottom - cursorPrice / visiblePriceHigh * plotHeight;
+    cursorLine.setAttribute('y1', String(y)); cursorLine.setAttribute('y2', String(y));
+    cursorHit.setAttribute('y', String(y - 6));
+    cursorPriceLabel.setAttribute('y', String(y - 4));
+    cursorPriceLabel.textContent = `$${cursorPrice.toFixed(2)}`;
+    aboveLabel.setAttribute('y', String(y - 7));
+    belowLabel.setAttribute('y', String(y + 14));
+    showStats(cursorPrice);
   };
-  showStats((priceLow + priceHigh) / 2);
-  let dragging = false;
-  hit.addEventListener('pointerdown', event => {
-    dragging = true;
-    hit.setPointerCapture(event.pointerId);
-    setPrice(event.clientY);
+
+  const renderThreshold = value => {
+    minimumVolume = Math.max(0, Math.min(peak, value));
+    activeLevels = levels.filter(level => Number(level.volume) > 0 && Number(level.volume) >= minimumVolume);
+    visiblePriceHigh = Math.max(...activeLevels.map(level => Number(level.high)), 0.01);
+    visibleCountLabel.textContent = `${activeLevels.length} niveles visibles`;
+    const x = left + minimumVolume / volumeAxisMax * (right - left);
+    minimumLine.setAttribute('x1', String(x)); minimumLine.setAttribute('x2', String(x));
+    minimumHit.setAttribute('x', String(x - 6));
+    minimumLabel.setAttribute('x', String(Math.min(right - 6, x + 8)));
+    minimumLabel.setAttribute('text-anchor', x > right - 120 ? 'end' : 'start');
+    minimumLabel.textContent = `Min: ${millions(minimumVolume)}`;
+    for (const bar of svg.querySelectorAll('.volume-profile-bar')) {
+      const volume = Number(bar.dataset.volume), low = Number(bar.dataset.low), high = Number(bar.dataset.high);
+      const visible = volume > 0 && volume >= minimumVolume && low < visiblePriceHigh;
+      bar.style.display = visible ? '' : 'none';
+      if (visible) {
+        const y = bottom - ((low + high) / 2) / visiblePriceHigh * plotHeight;
+        const barHeight = Math.max(1, (high - low) / visiblePriceHigh * plotHeight * 0.72);
+        bar.setAttribute('y', String(y - barHeight / 2));
+        bar.setAttribute('height', String(barHeight));
+      }
+    }
+    for (let i = 0; i <= 8; i++) {
+      const fraction = i / 8;
+      const y = top + plotHeight * fraction;
+      const price = visiblePriceHigh * (1 - fraction);
+      const grid = svg.querySelector(`.volume-profile-price-grid[data-axis-index="${i}"]`);
+      const tick = svg.querySelector(`.volume-profile-price-tick[data-axis-index="${i}"]`);
+      grid?.setAttribute('y1', String(y)); grid?.setAttribute('y2', String(y));
+      tick?.setAttribute('y', String(y + 3));
+      if (tick) tick.textContent = `$${price.toFixed(2)}`;
+    }
+    setCursorPrice(cursorPrice);
+    const currentRange = Number(study.volumeProfile.priceHigh);
+    recalculateButton.disabled = Math.abs(visiblePriceHigh - currentRange) < Math.max(VOLUME_PROFILE_PRICE_TOLERANCE, currentRange * 0.000001);
+    restoreButton.disabled = !study.volumeProfileTemporary;
+  };
+
+  renderThreshold(minimumVolume);
+  let cursorDragging = false;
+  cursorHit.addEventListener('pointerdown', event => {
+    cursorDragging = true;
+    cursorHit.setPointerCapture(event.pointerId);
+    const point = svg.createSVGPoint(); point.x = 0; point.y = event.clientY;
+    const y = point.matrixTransform(svg.getScreenCTM().inverse()).y;
+    setCursorPrice(visiblePriceHigh * (bottom - Math.max(top, Math.min(bottom, y))) / plotHeight);
     event.preventDefault();
   });
-  hit.addEventListener('pointermove', event => { if (dragging) setPrice(event.clientY); });
-  const stop = () => { dragging = false; };
-  hit.addEventListener('pointerup', stop);
-  hit.addEventListener('pointercancel', stop);
-}
+  cursorHit.addEventListener('pointermove', event => {
+    if (!cursorDragging) return;
+    const point = svg.createSVGPoint(); point.x = 0; point.y = event.clientY;
+    const y = point.matrixTransform(svg.getScreenCTM().inverse()).y;
+    setCursorPrice(visiblePriceHigh * (bottom - Math.max(top, Math.min(bottom, y))) / plotHeight);
+  });
+  const stopCursor = () => { cursorDragging = false; };
+  cursorHit.addEventListener('pointerup', stopCursor);
+  cursorHit.addEventListener('pointercancel', stopCursor);
 
+  let minimumDragging = false;
+  const setMinimumFromPointer = clientX => {
+    const point = svg.createSVGPoint(); point.x = clientX; point.y = 0;
+    const x = point.matrixTransform(svg.getScreenCTM().inverse()).x;
+    renderThreshold(Math.max(0, Math.min(peak, (x - left) / (right - left) * volumeAxisMax)));
+  };
+  minimumHit.addEventListener('pointerdown', event => {
+    minimumDragging = true;
+    minimumHit.setPointerCapture(event.pointerId);
+    setMinimumFromPointer(event.clientX);
+    event.preventDefault();
+  });
+  minimumHit.addEventListener('pointermove', event => { if (minimumDragging) setMinimumFromPointer(event.clientX); });
+  const stopMinimum = () => { minimumDragging = false; };
+  minimumHit.addEventListener('pointerup', stopMinimum);
+  minimumHit.addEventListener('pointercancel', stopMinimum);
+
+  recalculateButton.addEventListener('click', async () => {
+    const targetHigh = visiblePriceHigh;
+    const currentRange = Number(study.volumeProfile.priceHigh);
+    if (Math.abs(targetHigh - currentRange) < Math.max(VOLUME_PROFILE_PRICE_TOLERANCE, currentRange * 0.000001)) return;
+    recalculateButton.disabled = true;
+    recalculateButton.textContent = 'Recalculando…';
+    recalculateButton.removeAttribute('title');
+    try {
+      const profile = await calculateTemporaryVolumeProfile(ticker, study, targetHigh, minimumVolume);
+      if (!container.isConnected) return;
+      study.volumeProfile = profile;
+      study.volumeProfileTemporary = true;
+      container.studyData = study;
+      renderSavedPriceStudy(container, ticker, 'volume', study, status);
+    } catch (error) {
+      if (container.isConnected) {
+        recalculateButton.disabled = false;
+        recalculateButton.textContent = 'Recalcular 80 niveles';
+        recalculateButton.title = error.message;
+      }
+    }
+  });
+  restoreButton.addEventListener('click', () => {
+    if (!study.volumeProfileTemporary || !container.defaultVolumeProfile) return;
+    study.volumeProfile = container.defaultVolumeProfile;
+    study.volumeProfileTemporary = false;
+    container.studyData = study;
+    renderSavedPriceStudy(container, ticker, 'volume', study, status);
+  });
+}
 function renderSavedPriceStudy(container, ticker, kind, study, status) {
 const issues = [];
 if (study.missingCharts.length) issues.push(`${study.missingCharts.length} sin gráfico`);
@@ -256,7 +453,7 @@ if (kind === 'movements') {
   container.innerHTML = `<h4>Movimientos · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${movementsChart(study)}`;
 } else if (kind === 'volume') {
   container.innerHTML = `<h4>Perfil de volumen · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${volumeProfileChart(study)}`;
-  initializeVolumeProfileCursor(container, study);
+  initializeVolumeProfileCursor(container, ticker, study, status);
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 }

@@ -177,7 +177,9 @@ def calculate(root, symbol, sessions, corrections, signature):
                 level = min(VOLUME_PROFILE_BINS - 1, max(0, int((low - price_low) / width) if width else 0))
                 volumes[level] += volume
                 continue
-            for level in range(VOLUME_PROFILE_BINS):
+            first_level = max(0, min(VOLUME_PROFILE_BINS - 1, int((low - price_low) / width)))
+            last_level = max(0, min(VOLUME_PROFILE_BINS - 1, int((high - price_low) / width)))
+            for level in range(first_level, last_level + 1):
                 bin_low = price_low + width * level
                 bin_high = price_high if level == VOLUME_PROFILE_BINS - 1 else bin_low + width
                 overlap = max(Decimal(0), min(high, bin_high) - max(low, bin_low))

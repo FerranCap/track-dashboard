@@ -838,3 +838,4 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .storage-map-row>.data-version-badge[data-state="pending"]{color:#f4bd72}
 .storage-map-row>.data-version-badge[data-state="current"]{color:#69d5a5}
 .storage-map-row>.storage-map-weight{grid-column:4}
+.volume-profile-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.volume-profile-footer .mini-caption{margin:4px 0}.volume-profile-actions{display:flex;gap:8px}.volume-profile-actions button{font-size:11px;padding:5px 9px}
