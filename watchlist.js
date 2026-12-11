@@ -415,6 +415,7 @@ async function initializeWatchlist() {
     entries.forEach((entry, index) => {
       const row = document.createElement('tr');
       row.className = 'watchlist-entry';
+      row.classList.toggle('watchlist-invalid', entry.invalid === true);
       const tickerCell = document.createElement('th');
       tickerCell.scope = 'row';
       tickerCell.title = entry.ticker;
@@ -488,7 +489,26 @@ async function initializeWatchlist() {
         }
         render();
       });
-      actionCell.append(remove);
+      const invalid = document.createElement('button');
+      invalid.type = 'button';
+      invalid.className = 'watchlist-invalid-toggle';
+      invalid.textContent = '!';
+      invalid.disabled = !storageReadable;
+      const updateInvalidButton = () => {
+        const marked = entry.invalid === true;
+        const label = marked ? `Marcar ${entry.ticker} como válido` : `Marcar ${entry.ticker} como inválido`;
+        invalid.setAttribute('aria-pressed', String(marked));
+        invalid.setAttribute('aria-label', label);
+        invalid.title = label;
+        row.classList.toggle('watchlist-invalid', marked);
+      };
+      updateInvalidButton();
+      invalid.addEventListener('click', () => {
+        entry.invalid = entry.invalid !== true;
+        updateInvalidButton();
+        save();
+      });
+      actionCell.append(remove, invalid);
       row.append(actionCell);
       body.append(row);
       const linksRow = document.createElement('tr');
