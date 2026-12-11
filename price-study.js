@@ -207,8 +207,10 @@ function movementsChart(study) {
 
 function priceStudyChart(study, kind) {
   const field = kind === 'weightedMean' ? 'weightedMean' : kind === 'weightedMedian' ? 'weightedMedian' : kind;
-  const title = kind === 'mean' ? 'Movimiento medio' : kind === 'median' ? 'Movimiento mediano' : kind === 'weightedMean' ? 'Media ponderada por USD' : 'Mediana ponderada por USD';
-  const rows = study.minutes.map(row => ({minute: row.minute, value: Number(row[field]), count: row.count, interpolated: row.interpolated || 0})).filter(row => Number.isInteger(row.minute) && Number.isFinite(row.value) && row.count > 0);
+  const countField = kind === 'weightedMean' ? 'countMean' : kind === 'weightedMedian' ? 'countMedian' : 'count';
+  const interpolatedField = kind === 'weightedMean' ? 'interpolatedMean' : kind === 'weightedMedian' ? 'interpolatedMedian' : 'interpolated';
+  const title = kind === 'mean' ? 'Movimiento medio' : kind === 'median' ? 'Movimiento mediano' : kind === 'weightedMean' ? 'Media ponderada por rango de USD' : 'Mediana ponderada por rango de USD';
+  const rows = study.minutes.map(row => ({minute: row.minute, value: Number(row[field]), count: Number(row[countField] || 0), interpolated: Number(row[interpolatedField] || 0)})).filter(row => Number.isInteger(row.minute) && Number.isFinite(row.value) && row.count > 0);
   if (!rows.length) return '<p class="mini-caption">No hay datos suficientes para este estudio.</p>';
   const width = 1000, height = 300, left = 70, right = 980, top = 18, bottom = 265;
   const first = rows[0].minute, last = rows.at(-1).minute, span = Math.max(1, last - first);
@@ -698,7 +700,7 @@ if (kind === 'movements') {
 }
 const points = kind === 'movements'
   ? (study.movements || []).map(session => session.points.filter(([minute, value]) => Number.isInteger(minute) && Number.isFinite(Number(value)))).filter(points => points.length).flatMap((points, series) => points.map(([minute, value]) => ({minute, min: Number(value), max: Number(value), series})))
-  : study.minutes.filter(row => row.count > 0).map(row => {
+  : study.minutes.filter(row => (kind === 'weightedMean' ? row.countMean : kind === 'weightedMedian' ? row.countMedian : row.count) > 0).map(row => {
     const field = kind === 'weightedMean' ? 'weightedMean' : kind === 'weightedMedian' ? 'weightedMedian' : kind;
     return {minute: row.minute, min: Number(row[field]), max: Number(row[field])};
   });

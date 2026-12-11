@@ -14,7 +14,7 @@ from build_price_studies import encoded, load_inputs, read_json, safe_symbol, va
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path('data/studies/precalculated/volume_weighted_movement')
 NY = ZoneInfo('America/New_York')
-ALGORITHM = 'session-volume-rank-weighted-movement-usd-v4'
+ALGORITHM = 'linear-mean-quadratic-median-session-rank-v5'
 MIN_WEIGHT_COVERAGE = Decimal('0.25')
 
 
@@ -124,54 +124,71 @@ def build_ticker(root, symbol):
         while end < len(ranked_sessions) and ranked_sessions[end]['usdVolume'] == session['usdVolume']:
             end += 1
         rank_twice = start + end - 1
-        weight = Decimal(1) if len(ranked_sessions) < 2 else Decimal(rank_twice) / Decimal(2 * (len(ranked_sessions) - 1))
+        mean_weight = Decimal(1) if len(ranked_sessions) < 2 else Decimal(rank_twice) / Decimal(2 * (len(ranked_sessions) - 1))
+        median_weight = mean_weight * mean_weight
         for tied in ranked_sessions[start:end]:
-            session_weights[tied['date']] = weight
+            session_weights[tied['date']] = {'mean': mean_weight, 'median': median_weight}
 
     observations = {}
     for session in session_observations:
-        weight = session_weights[session['date']]
+        weights = session_weights[session['date']]
         known = sorted(session['values'])
         for index, minute in enumerate(known):
             value = session['values'][minute]
-            observations.setdefault(minute, []).append((value, weight, session['date'], False))
+            observations.setdefault(minute, []).append((value, weights['mean'], weights['median'], session['date'], False))
             if index + 1 == len(known):
                 continue
             following = known[index + 1]
             for missing_minute in range(minute + 1, following):
                 fraction = Decimal(missing_minute - minute) / Decimal(following - minute)
                 interpolated = value + (session['values'][following] - value) * fraction
-                observations.setdefault(missing_minute, []).append((interpolated, weight, session['date'], True))
+                observations.setdefault(missing_minute, []).append((interpolated, weights['mean'], weights['median'], session['date'], True))
 
     minutes = []
-    total_rank_weight = sum(session_weights.values(), Decimal(0))
+    total_mean_weight = sum((weights['mean'] for weights in session_weights.values()), Decimal(0))
+    total_median_weight = sum((weights['median'] for weights in session_weights.values()), Decimal(0))
     for minute, values in sorted(observations.items()):
-        ordered = sorted((item for item in values if item[1] > 0), key=lambda item: (item[0], item[2]))
-        total_weight = sum((weight for _, weight, _, _ in ordered), Decimal(0))
-        coverage = total_weight / total_rank_weight if total_rank_weight else Decimal(0)
-        if total_weight <= 0 or len(ordered) < 2 or coverage < MIN_WEIGHT_COVERAGE:
+        mean_rows = sorted((item for item in values if item[1] > 0), key=lambda item: (item[0], item[3]))
+        median_rows = sorted((item for item in values if item[2] > 0), key=lambda item: (item[0], item[3]))
+        mean_weight_total = sum((weight for _, weight, _, _, _ in mean_rows), Decimal(0))
+        median_weight_total = sum((weight for _, _, weight, _, _ in median_rows), Decimal(0))
+        mean_coverage = mean_weight_total / total_mean_weight if total_mean_weight else Decimal(0)
+        median_coverage = median_weight_total / total_median_weight if total_median_weight else Decimal(0)
+        mean_valid = len(mean_rows) >= 2 and mean_coverage >= MIN_WEIGHT_COVERAGE
+        median_valid = len(median_rows) >= 2 and median_coverage >= MIN_WEIGHT_COVERAGE
+        if not mean_valid and not median_valid:
             continue
-        weighted_mean = sum((value * weight for value, weight, _, _ in ordered), Decimal(0)) / total_weight
-        halfway = total_weight / 2
-        cumulative = Decimal(0)
-        weighted_median = ordered[-1][0]
-        for value, weight, _, _ in ordered:
-            cumulative += weight
-            if cumulative >= halfway:
-                weighted_median = value
-                break
-        interpolated_count = sum(1 for _, _, _, interpolated in ordered if interpolated)
-        minutes.append({'minute': minute, 'weightedMean': str(weighted_mean),
-                        'weightedMedian': str(weighted_median), 'count': len(ordered),
-                        'sessions': len(ordered), 'observedSessions': len(values),
-                        'interpolated': interpolated_count,
-                        'rankWeightTotal': str(total_weight), 'rankWeightCoverage': str(coverage)})
+        weighted_mean = None
+        if mean_valid:
+            weighted_mean = sum((value * weight for value, weight, _, _, _ in mean_rows), Decimal(0)) / mean_weight_total
+        weighted_median = None
+        if median_valid:
+            halfway = median_weight_total / 2
+            cumulative = Decimal(0)
+            weighted_median = median_rows[-1][0]
+            for value, _, weight, _, _ in median_rows:
+                cumulative += weight
+                if cumulative >= halfway:
+                    weighted_median = value
+                    break
+        minutes.append({'minute': minute,
+                        'weightedMean': str(weighted_mean) if weighted_mean is not None else None,
+                        'weightedMedian': str(weighted_median) if weighted_median is not None else None,
+                        'countMean': len(mean_rows) if mean_valid else 0,
+                        'countMedian': len(median_rows) if median_valid else 0,
+                        'interpolatedMean': sum(1 for _, _, _, _, estimated in mean_rows if estimated) if mean_valid else 0,
+                        'interpolatedMedian': sum(1 for _, _, _, _, estimated in median_rows if estimated) if median_valid else 0,
+                        'observedSessions': len(values),
+                        'meanRankWeightCoverage': str(mean_coverage),
+                        'medianRankWeightCoverage': str(median_coverage)})
     session_rank_details = [{'date': session['date'], 'usdVolume': str(session['usdVolume']),
-                             'weight': str(session_weights[session['date']])}
+                             'meanWeight': str(session_weights[session['date']]['mean']),
+                             'medianWeight': str(session_weights[session['date']]['median'])}
                             for session in sorted(session_observations, key=lambda item: item['date'])]
     payload = {'schemaVersion': 1, 'symbol': symbol, 'algorithm': ALGORITHM,
                'fingerprint': fingerprint, 'unit': 'percent',
-               'weight': 'equal_step_by_session_total_usd_volume_rank',
+               'weight': {'mean': 'linear_session_total_usd_volume_rank',
+                          'median': 'squared_session_total_usd_volume_rank'},
                'minimumRankWeightCoverage': str(MIN_WEIGHT_COVERAGE),
                'reference': 'first_available_bar_open', 'sessions': len(sources),
                'includedSessions': included, 'missingCharts': sorted(set(missing)),
