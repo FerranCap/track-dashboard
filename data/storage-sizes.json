@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-11T17:01:46.539752+00:00",
+  "generatedAt": "2026-12-11T18:18:40.006588+00:00",
   "totalBytes": 1883505940,
   "directories": {
     "generated": 22121688,
@@ -36,14 +36,14 @@
     "studiesStatistics": 11370764
   },
   "cache": {
-    "totalBytes": 2745320704,
+    "totalBytes": 2743755353,
     "directories": {
       "alpaca": 310,
       "browser-test": 122464933,
       "desktop-profile": 239114294,
       "edge-query-test": 23555514,
       "js-test": 838817,
-      "native-profile": 85732787,
+      "native-profile": 84167436,
       "node": 85119640,
       "python-deps": 597458106,
       "spikes": 1816647,
