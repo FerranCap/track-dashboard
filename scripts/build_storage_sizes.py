@@ -57,14 +57,20 @@ def build(root=ROOT):
         'journal': (data / 'journal.json').stat().st_size if (data / 'journal.json').is_file() else 0,
         'sessionRisk': (data / 'session-risk.json').stat().st_size if (data / 'session-risk.json').is_file() else 0,
         'dataVersions': file_size(data / 'versions.json'),
+        'tickerIdentities': file_size(data / 'reference/ticker-identities.json'),
+        'tickerReviewOverrides': file_size(data / 'reference/ticker-review-overrides.json'),
+        'researchSummary': file_size(data / 'reference/research-summary.json'),
+        'referenceImportAudits': sum(file_size(path) for path in (data / 'reference').glob('import-*-audit.json')),
         'symbolCountries': file_size(data / 'symbol-countries.json'),
         'storageSizes': 0,
         'spikeEvents': file_size(data / 'spikes/events.csv'),
         'tickerProfiles': file_size(data / 'reference/ticker-profiles.csv'),
         'dataCompleteness': file_size(data / 'reference/data-completeness.json'),
         'capitalHistory': file_size(data / 'sec/capital-history.json'),
+        'capitalVersion': file_size(data / 'sec/capital-version.json'),
         'tradeCapital': file_size(data / 'sec/trade-capital.json'),
         'newsArticles': file_size(data / 'news/articles.json'),
+        'newsContextVersion': file_size(data / 'news/context-version.json'),
         'newsResearch': file_size(data / 'news/research.json'),
         'tradeContext': file_size(data / 'news/trade-context.json'),
         'priceIndex': file_size(data / 'prices/index.json'),
@@ -77,6 +83,7 @@ def build(root=ROOT):
         'tickerSummary': file_size(data / 'generated/ticker-summary.json'),
         'updatePacket': file_size(data / 'updates/review-packet.json'),
         'hotkeysV14': file_size(data / 'hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk'),
+        'hotkeysArchive': sum(file_size(path) for path in (data / 'hotkeys').glob('RRS_Setup_RiskScale_TradeSize_v[0-9]*.htk') if path.name != 'RRS_Setup_RiskScale_TradeSize_v14.htk'),
     }
     root_files = sum(path.stat().st_size for path in data.iterdir() if path.is_file()
                      and path.name != OUTPUT.name and not path.is_symlink())

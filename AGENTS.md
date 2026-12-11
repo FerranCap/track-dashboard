@@ -54,13 +54,13 @@ an inventory count, or a downloaded source as a completed research review.
 ### Prepared studies and their dependencies
 
 `data/versions.json` stores observed source-group revisions and receipts for
-locally rebuilt and verified derivatives. The Datos tree obtains current status
-from the local desktop API; open Datos or use its refresh button after source
-changes. Never mark an unverified existing artifact current by editing the
-registry. `scripts/data_versions.py` fingerprints inputs, calculation code and
-outputs, and records a revision only after a successful build, verification and
-an unchanged source snapshot. Missing files and changes remain pending. The
-buttons do not authorize downloads or publication. Movement uses the corrected open of the first available one-minute chart bar as its reference. A revision describes coherence, not research or market coverage.
+locally rebuilt and verified derivatives. The registry is internal and is not
+shown in Datos. Never mark an unverified existing artifact current by editing
+the registry. `scripts/data_versions.py` fingerprints inputs, calculation code
+and outputs, and records a revision only after a successful build, verification
+and an unchanged source snapshot. Missing files and changes remain pending.
+Movement uses the corrected open of the first available one-minute chart bar as
+its reference. A revision describes coherence, not research or market coverage.
 
 - `data/studies/precalculated/movement/`: per-ticker minute mean and median
   movements. Dependencies include traded and spike sessions, chosen minute

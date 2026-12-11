@@ -264,7 +264,7 @@ function volumeProfileChart(study) {
     svg += `<line class="volume-profile-price-grid" data-axis-index="${i}" x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#26354a"/><text class="volume-profile-price-tick" data-axis-index="${i}" x="5" y="${py + 3}" fill="#a6b9ce" font-size="9">$${price.toFixed(2)}</text>`;
   }
   svg += `<path class="volume-profile-area" fill="#62b6ff" fill-opacity="0.92"><title>Volumen acumulado por precio</title></path>`;
-  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-reference" x1="${x(initialReference)}" x2="${x(initialReference)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35" visibility="${initialReference > 0 ? 'visible' : 'hidden'}" pointer-events="none"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
+  svg += `<rect class="volume-profile-cursor-hit" x="${left}" y="${initialY - 6}" width="${right - left}" height="12" fill="transparent" style="cursor:ns-resize"/><rect class="volume-profile-minimum-hit" x="${x(initialThreshold) - 6}" y="${top}" width="12" height="${bottom - top}" fill="transparent" style="cursor:ew-resize"/><line class="volume-profile-minimum-reference" x1="${x(initialReference)}" x2="${x(initialReference)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35" visibility="${initialReference > 0 ? 'visible' : 'hidden'}" pointer-events="none"/><line class="volume-profile-minimum-line" x1="${x(initialThreshold)}" x2="${x(initialThreshold)}" y1="${top}" y2="${bottom}" stroke="#f08c5a" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-minimum-label" x="${x(initialThreshold) + 8}" y="${top + 14}" fill="#f08c5a" font-size="9" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">Min: ${(initialThreshold / 1e6).toFixed(2)} M</text><line class="volume-profile-cursor" x1="${left}" x2="${right}" y1="${initialY}" y2="${initialY}" stroke="#f2bd4b" stroke-width="1.5" pointer-events="none"/><text class="volume-profile-above-label" x="${(left + right) / 2}" y="${initialY - 7}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M acciones · $0.00 M USD</text><text class="volume-profile-below-label" x="${(left + right) / 2}" y="${initialY + 14}" text-anchor="middle" fill="#f2bd4b" font-size="10" font-weight="600" stroke="#101b2b" stroke-width="3" paint-order="stroke" pointer-events="none">0.00 M acciones · $0.00 M USD</text><text class="volume-profile-cursor-price" x="${right - 4}" y="${initialY - 4}" text-anchor="end" fill="#f2bd4b" font-size="10" pointer-events="none">$${((priceLow + priceHigh) / 2).toFixed(2)}</text>`;
   return svg + `</svg><div class="volume-profile-footer"><p class="mini-caption volume-profile-visible-count"></p><div class="volume-profile-actions"><button type="button" class="secondary volume-profile-recalculate">Recalcular ${study.volumeProfile.binCount} niveles</button><button type="button" class="secondary volume-profile-restore" disabled>Volver a default</button></div></div>`;
 }
 
@@ -392,7 +392,8 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
   const savedState = loadVolumeProfileState(ticker);
   if (Number.isFinite(Number(savedState?.minimumVolume))) minimumVolume = Number(savedState.minimumVolume);
   if (Number.isFinite(Number(savedState?.cursorPrice))) cursorPrice = Number(savedState.cursorPrice);
-  const millions = value => `${(value / 1e6).toFixed(2)} M`;
+  const millions = value => `${(value / 1e6).toFixed(1)} M`;
+  const millionsUsd = value => `${(value / 1e6).toFixed(1)} M USD`;
   const persistState = (immediate = false) => {
     const state = loadVolumeProfileState(ticker) || {};
     state.minimumVolume = minimumVolume;
@@ -407,15 +408,27 @@ function initializeVolumeProfileCursor(container, ticker, study, status) {
   };
 
   const showStats = price => {
-    let above = 0;
+    let above = 0, below = 0, aboveUsd = 0, belowUsd = 0;
     for (const level of activeLevels) {
       const low = Number(level.low), high = Number(level.high), volume = Number(level.volume);
-      if (price <= low) above += volume;
-      else if (price < high && high > low) above += volume * (high - price) / (high - low);
+      const midpoint = Number(level.price) || (low + high) / 2;
+      if (price <= low) {
+        above += volume;
+        aboveUsd += volume * midpoint;
+      } else if (price >= high || high <= low) {
+        below += volume;
+        belowUsd += volume * midpoint;
+      } else {
+        const range = high - low;
+        const density = volume / range;
+        above += density * (high - price);
+        below += density * (price - low);
+        aboveUsd += density * (high * high - price * price) / 2;
+        belowUsd += density * (price * price - low * low) / 2;
+      }
     }
-    const total = activeLevels.reduce((sum, level) => sum + Number(level.volume), 0);
-    aboveLabel.textContent = millions(above);
-    belowLabel.textContent = millions(total - above);
+    aboveLabel.textContent = `${millions(above)} acciones · ${millionsUsd(aboveUsd)}`;
+    belowLabel.textContent = `${millions(below)} acciones · ${millionsUsd(belowUsd)}`;
   };
 
   const setCursorPrice = price => {

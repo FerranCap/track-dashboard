@@ -24,7 +24,6 @@ from chart_corrections import get_state, review_chart, save_correction, save_cor
 from build_price_studies import build_ticker, cached_study, status as price_study_status
 from build_query_data import refresh_ticker_metrics
 from watchlist_pattern_study import study_key
-import data_versions
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8765
@@ -41,43 +40,10 @@ ACTIVE_STUDY_KEYS = set()
 ACTIVE_CAPTURES = set()
 VERIFIED_STUDIES = {}
 STUDY_GENERATION = 0
-DATA_VERSION_LOCK = threading.Lock()
-DATA_VERSION_STATE = {'phase': 'idle', 'data': None, 'error': None}
 REQUEST_CONDITION = threading.Condition()
 ACTIVE_REQUESTS = 0
 DRAINING = False
 TICKER_PATTERN = r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?'
-
-
-def start_data_version_job(action=None):
-    with DATA_VERSION_LOCK:
-        if DATA_VERSION_STATE['phase'] == 'running':
-            return False
-        DATA_VERSION_STATE.update(phase='running', error=None, progress={'stage': 'starting', 'sources': {}, 'studies': {}, 'action': action})
-
-    def report(kind, name, state):
-        with DATA_VERSION_LOCK:
-            progress = DATA_VERSION_STATE['progress']
-            progress['stage'] = kind
-            progress['sources' if kind == 'source' else 'studies'][name] = state
-
-    def run():
-        try:
-            if action:
-                data_versions.rebuild(action, ROOT)
-            result = data_versions.status(ROOT, progress=report)
-            with DATA_VERSION_LOCK:
-                DATA_VERSION_STATE['progress']['stage'] = 'storage'
-            from build_storage_sizes import build as build_storage_sizes
-            build_storage_sizes(ROOT)
-            with DATA_VERSION_LOCK:
-                DATA_VERSION_STATE.update(phase='idle', data=result, error=None, progress=None)
-        except Exception as error:
-            with DATA_VERSION_LOCK:
-                DATA_VERSION_STATE.update(phase='error', error=str(error), progress=None)
-
-    threading.Thread(target=run, name='data-versions', daemon=True).start()
-    return True
 
 
 class DataBlob(ctypes.Structure):
@@ -419,12 +385,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if request.path == '/api/desktop-health':
             self.send_json(200, {'service': 'track-dashboard'})
             return
-        if request.path == '/api/data-versions':
-            if DATA_VERSION_STATE['data'] is None and DATA_VERSION_STATE['phase'] == 'idle':
-                start_data_version_job()
-            with DATA_VERSION_LOCK:
-                self.send_json(200, dict(DATA_VERSION_STATE))
-            return
+
         if request.path == '/api/reversion-study':
             try:
                 symbol = parse_qs(request.query).get('ticker', [''])[0]
@@ -468,7 +429,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain', '/api/data-versions'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/watchlist-capture', '/api/watchlist-pattern', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -482,15 +443,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
-            if self.path == '/api/data-versions':
-                action = payload.get('action')
-                if action != 'refresh' and (action not in data_versions.DESKTOP_STUDIES or not data_versions.STUDIES[action]['command']):
-                    raise ValueError('Invalid or unavailable update')
-                if not start_data_version_job(None if action == 'refresh' else action):
-                    self.send_json(409, {'error': 'Another data update is running'})
-                else:
-                    self.send_json(202, {'started': True})
-                return
+
             if self.path == '/api/alpaca-credentials':
                 key, secret = payload.get('key'), payload.get('secret')
                 if not all(isinstance(value, str) and 1 <= len(value) <= 256 and value.isascii() and not any(c.isspace() for c in value) for value in (key, secret)):
