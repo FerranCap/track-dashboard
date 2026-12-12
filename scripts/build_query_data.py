@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from query_freshness import marker, sync_source_marker, version_path
 from build_storage_sizes import build as build_storage_sizes
 from build_price_studies import build as build_price_studies
+from build_volume_weighted_movement import build as build_volume_weighted_movement
 from build_market_statistics import build as build_market_statistics
 from build_session_volume import build as build_session_volume, ALGORITHM as METRICS_ALGORITHM
 
@@ -325,6 +326,7 @@ def build(root=ROOT, check=False):
     if (root / 'scripts/build_reversion_study.js').is_file():
         subprocess.run(['node', str(root / 'scripts/build_reversion_study.js'), *(['--check'] if check else [])], cwd=root, check=True)
     build_price_studies(root=root, check=check)
+    build_volume_weighted_movement(root=root, all_tickers=True, check=check)
     build_market_statistics(root=root, check=check)
     if not check:
         build_storage_sizes(root)

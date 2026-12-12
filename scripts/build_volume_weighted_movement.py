@@ -18,7 +18,7 @@ ALGORITHM = 'linear-mean-quadratic-median-session-rank-v5'
 MIN_WEIGHT_COVERAGE = Decimal('0.25')
 
 
-def build_ticker(root, symbol):
+def build_ticker(root, symbol, check=False):
     symbol = safe_symbol(symbol)
     index, dates_by_symbol, all_corrections = load_inputs(root)
     dates = dates_by_symbol.get(symbol, set())
@@ -197,27 +197,45 @@ def build_ticker(root, symbol):
                'minutes': minutes}
     payload['contentSha256'] = hashlib.sha256(encoded(payload)).hexdigest()
     path = root / OUTPUT / f'{symbol}.json'
+    serialized = encoded(payload) + b'\n'
+    if check:
+        if not path.is_file() or path.read_bytes() != serialized:
+            raise ValueError(f'Weighted movement study stale or missing: {symbol}')
+        return {'symbol': symbol, 'changed': False, 'includedSessions': included,
+                'minutes': len(minutes), 'path': path.as_posix()}
+    if path.is_file() and path.read_bytes() == serialized:
+        return {'symbol': symbol, 'changed': False, 'includedSessions': included,
+                'minutes': len(minutes), 'path': path.as_posix()}
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.tmp', delete=False) as stream:
         temporary = Path(stream.name)
-        stream.write(encoded(payload) + b'\n')
+        stream.write(serialized)
     try:
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
-    return {'symbol': symbol, 'sessions': len(sources), 'includedSessions': included,
+    return {'symbol': symbol, 'changed': True, 'sessions': len(sources), 'includedSessions': included,
             'minutes': len(minutes), 'missingSessions': len(payload['missingSessions']),
             'staleCorrections': len(payload['staleCorrections']), 'path': path.as_posix()}
 
 
-def build(root=ROOT, symbol=None):
-    if not symbol:
-        raise ValueError('Specify one ticker; all-ticker builds are not enabled for this pilot.')
-    return {'tickers': [build_ticker(root, safe_symbol(symbol))]}
+def build(root=ROOT, symbol=None, all_tickers=False, check=False):
+    if symbol:
+        symbols = [safe_symbol(symbol)]
+    elif all_tickers:
+        index, _, _ = load_inputs(root)
+        symbols = sorted(index.get('tickers', {}))
+    else:
+        raise ValueError('Specify --ticker SYMBOL or --all.')
+    results = [build_ticker(root, ticker, check=check) for ticker in symbols]
+    return {'tickers': len(results), 'changed': sum(item.get('changed', True) for item in results),
+            'results': results}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--ticker', required=True)
+    parser.add_argument('--ticker')
+    parser.add_argument('--all', action='store_true')
+    parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(build(symbol=args.ticker), ensure_ascii=False))
+    print(json.dumps(build(symbol=args.ticker, all_tickers=args.all, check=args.check), ensure_ascii=False))

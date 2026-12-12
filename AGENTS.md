@@ -34,8 +34,8 @@ an inventory count, or a downloaded source as a completed research review.
 4. Run `python scripts/build_price_charts.py` after price work, then `python
    scripts/build_data_completeness.py`, `python scripts/build_query_data.py`
    and `python scripts/build_query_data.py --check`. The query builder also
-   refreshes session metrics, movement and reversion studies, and market
-   statistics incrementally. Never hand-edit generated files. For journal-only
+   refreshes session metrics, movement and reversion studies, volume-ranked
+   weighted movement studies, and market statistics incrementally. Never hand-edit generated files. For journal-only
    updates follow the journal and risk rules below; do not download prices.
 5. Run `python scripts/audit_data_pipeline.py` once after the batch. It performs
    offline comparisons against current sources, reports SHA-256 versions and
@@ -65,6 +65,13 @@ its reference. A revision describes coherence, not research or market coverage.
 - `data/studies/precalculated/movement/`: per-ticker minute mean and median
   movements. Dependencies include traded and spike sessions, chosen minute
   charts, chart corrections and the movement algorithm.
+- `data/studies/precalculated/volume_weighted_movement/`: per-ticker mean and
+  median movement curves using linearly ranked session USD volume for the mean
+  and squared rank weights for the median. USD volume orders sessions but is not
+  multiplied directly into movement values. Internal gaps are interpolated;
+  points require at least two contributors and 25% of total rank-weight coverage.
+  Dependencies include traded and spike sessions, selected charts, corrections
+  and the weighted movement algorithm.
 - `data/studies/precalculated/reversion/`: per-ticker/session impulse and 50%
   reversion results. Dependencies include indexed chart content, selected feed,
   corrections and the reversion algorithm.
@@ -81,7 +88,8 @@ its reference. A revision describes coherence, not research or market coverage.
   recalculation as specified below.
 
 After the relevant canonical builders, `python scripts/build_query_data.py`
-incrementally rebuilds these families and `--check` verifies their freshness.
+incrementally rebuilds these families, including weighted movement, and `--check`
+verifies their freshness.
 A fresh summary can still contain explicitly pending sessions or incomplete
 market coverage. `python scripts/audit_data_pipeline.py` additionally compares
 upstream trades, capital, news and completeness to their sources. It reports
@@ -133,6 +141,8 @@ precomputed summary.
 ## Watchlist movement studies
 
 `data/studies/precalculated/` is a rebuildable per-ticker summary for the Watchlist mean and median movement studies; never edit its generated JSON files by hand. Each distinct ticker/New York session contributes at most once, using the preferred available chart (DIRECT.BASIC3, or XNAS.BASIC when the former is absent), the applicable reviewed chart corrections, and the corrected open of the first available one-minute chart bar as the reference. Sessions without a valid first-bar open or chart remain explicitly pending. For each minute use that minute's corrected close as the percentage change from that reference. Linearly interpolate gaps within each session between its nearest observed corrected closes; never extrapolate before its first or after its last valid bar. Calculate the mean, median, sample count and interpolated count per minute and disclose interpolated values as estimates. Never discard an otherwise usable session because some minutes are missing.
+
+The parallel weighted movement artifact uses total estimated USD volume to rank sessions. Media weights follow a linear rank; Mediana weights use the squared normalized rank. It does not multiply movement values by raw USD amounts. Both series interpolate internal gaps without extrapolation, and only emit minutes with at least two positive-weight sessions and 25% of the total possible rank-weight coverage. `scripts/build_volume_weighted_movement.py --ticker SYMBOL` rebuilds one ticker, `--all` rebuilds the indexed tickers, and `--check --all` validates freshness. The query builder runs the all-ticker incremental build and check.
 
 The builder fingerprints the individual source chart contents, relevant trade/spike sessions, corrections and algorithm. The local app must show missing or stale summaries and must not silently display them as current. Saving or restoring a chart correction automatically rebuilds the affected ticker; if rebuilding fails, retain the correction and show the study as stale. `python scripts/build_query_data.py` also incrementally rebuilds these summaries, and `python scripts/build_query_data.py --check` checks their freshness. The explicit `python scripts/build_price_studies.py --ticker SYMBOL` rebuilds one ticker, and `--check` validates all indexed tickers. No market downloads or publication are authorized merely to update these summaries. Dynamically recalculate for filters that do not match the precomputed all-session summary. Preserve original chart files and flag stale corrections.
 

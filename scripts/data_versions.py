@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path('data/versions.json')
-DESKTOP_STUDIES = frozenset({'movement', 'reversion', 'statistics', 'volume'})
+DESKTOP_STUDIES = frozenset({'movement', 'reversion', 'statistics', 'volume', 'volume_weighted_movement'})
 SOURCES = {
     'trade_exports': ('data/trades/*.csv', 'data/*.csv'),
     'trades': ('data/trades.json', 'data/trades/*.csv', 'data/*.csv', 'scripts/build_data.py'),
@@ -52,6 +52,11 @@ STUDIES = {
                  'code': ('scripts/build_price_studies.py',),
                  'outputs': ('data/studies/precalculated/movement/*.json',),
                  'command': (sys.executable, 'scripts/build_price_studies.py')},
+    'volume_weighted_movement': {'sources': ('trades', 'spikes', 'prices', 'corrections'),
+                                 'code': ('scripts/build_volume_weighted_movement.py',
+                                          'scripts/build_price_studies.py'),
+                                 'outputs': ('data/studies/precalculated/volume_weighted_movement/*.json',),
+                                 'command': (sys.executable, 'scripts/build_volume_weighted_movement.py', '--all')},
     'statistics': {'sources': ('spikes', 'prices', 'corrections'),
                    'code': ('scripts/build_market_statistics.py',),
                    'outputs': ('data/studies/statistics/sessions.json', 'data/studies/statistics/summaries.json'),

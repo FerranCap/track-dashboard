@@ -577,12 +577,12 @@ if (kind === 'movements') {
   initializeVolumeProfileCursor(container, ticker, study, status);
 } else if (kind === 'weightedMean' || kind === 'weightedMedian') {
   const heading = kind === 'weightedMean' ? 'Media' : 'Mediana';
-  const enabled = ticker === 'OLOX';
+  const enabled = true;
   container.innerHTML = `<div class="watchlist-study-heading"><h4>${heading} · ${esc(ticker)}</h4><label class="watchlist-movement-volume-filter"><input type="checkbox" class="watchlist-volume-weighted-checkbox" aria-label="Ponderar por volumen" checked ${enabled ? '' : 'disabled'}><span>Ponderar por volumen</span></label></div><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 } else if (kind === 'mean' || kind === 'median') {
   const heading = kind === 'mean' ? 'Media' : 'Mediana';
-  const enabled = ticker === 'OLOX';
-  const checked = container.volumeWeightedByKind?.[kind] ?? enabled;
+  const enabled = true;
+  const checked = container.volumeWeightedByKind?.[kind] ?? true;
   container.innerHTML = `<div class="watchlist-study-heading"><h4>${heading} · ${esc(ticker)}</h4><label class="watchlist-movement-volume-filter"><input type="checkbox" class="watchlist-volume-weighted-checkbox" aria-label="Ponderar por volumen" ${checked ? 'checked' : ''} ${enabled ? '' : 'disabled'}><span>Ponderar por volumen</span></label></div><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
 } else {
   container.innerHTML = `<h4>${kind === 'mean' ? 'Movimiento medio' : 'Movimiento mediano'} · ${esc(ticker)}</h4><p class="mini-caption">${study.includedSessions} de ${study.sessions} sesiones${esc(detail)}</p>${priceStudyChart(study, kind)}`;
@@ -728,7 +728,7 @@ async function showPriceStudy(container, ticker, kind, rebuild = false) {
   const token = Symbol('study');
   container.studyRequest = token;
   container.volumeWeightedByKind ||= {};
-  const wantsWeighted = (kind === 'mean' || kind === 'median') && ticker === 'OLOX' && container.volumeWeightedByKind[kind] !== false;
+  const wantsWeighted = (kind === 'mean' || kind === 'median') && container.volumeWeightedByKind[kind] !== false;
   if (wantsWeighted) container.volumeWeightedByKind[kind] = true;
   const button = container.parentElement?.querySelector(`.watchlist-study-button[data-study="${kind}"]`);
   const finishLoading = typeof beginWatchlistLoading === 'function'

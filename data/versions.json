@@ -98,6 +98,24 @@
       "code": "dc0cd78db2c2e8101b1bdf385a7d828516189a7997c112908e365b1c99681e25",
       "outputs": "d6b75ac9669fc84e2dd2f2f05ddf1602b8cf7fb5656637a75d7dbc481f1cdf71",
       "updatedAt": "2026-12-10T19:28:25.720853+00:00"
+    },
+    "volume_weighted_movement": {
+      "revision": 1,
+      "inputs": {
+        "trades": "ad2bd6fa8e63b22d3c5ca65dcb1d940c90aaedc0635ae9e43edeb133fca93adc",
+        "spikes": "c6b937b0187ab51a61a4b4d60baf6222cddee29d31c17dcf38e79f48cced3736",
+        "prices": "585963a71b54e146ca1c7f85734e1e4279f06b11bddec432b6f298f8a88a38f3",
+        "corrections": "a8cd1ecdb38b70e3d7e0fac9a9d9861f3bc1d7e211de71db8fcce46397807883"
+      },
+      "sourceVersions": {
+        "trades": "V0.1",
+        "spikes": "V0.2",
+        "prices": "V0.2",
+        "corrections": "V0.1"
+      },
+      "code": "13f78db71ddc805bc521e6318eb7af17264482c0e4f2b304907ce98463b93661",
+      "outputs": "d256dd2bd423041b20d147976270c6d66d1575bc632112c4b402128a6aa0c7c4",
+      "updatedAt": "2026-12-12T00:27:28.195651+00:00"
     }
   }
 }
