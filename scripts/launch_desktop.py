@@ -106,6 +106,37 @@ def fetch_alpaca_session(ticker):
     return {'date': now.date().isoformat(), 'bars': bars, 'updatedAt': datetime.now(ZoneInfo('America/New_York')).isoformat()}
 
 
+def fetch_alpaca_context(ticker):
+    if not re.fullmatch(TICKER_PATTERN, ticker):
+        raise ValueError('Invalid ticker')
+    credentials = read_alpaca_credentials()
+    now = datetime.now(ZoneInfo('America/New_York'))
+    start = now - timedelta(days=7)
+    params = {'symbols': ticker, 'timeframe': '15Min', 'start': start.astimezone(timezone.utc).isoformat(),
+              'end': now.astimezone(timezone.utc).isoformat(), 'feed': 'iex', 'limit': 1000, 'adjustment': 'raw'}
+    headers = {'APCA-API-KEY-ID': credentials['key'], 'APCA-API-SECRET-KEY': credentials['secret']}
+    request = Request('https://data.alpaca.markets/v2/stocks/bars?' + urlencode(params), headers=headers)
+    with urlopen(request, timeout=15) as response:
+        data = json.load(response)
+    bars = []
+    for bar in data.get('bars', {}).get(ticker, []):
+        timestamp = datetime.fromisoformat(bar['t'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
+        bars.append({'time': timestamp.isoformat(), 'open': bar['o'], 'high': bar['h'],
+                     'low': bar['l'], 'close': bar['c'], 'volume': bar['v']})
+    latest = {'price': bars[-1]['close'], 'time': bars[-1]['time'], 'source': 'hourly bar'} if bars else None
+    if bars:
+        try:
+            trade_request = Request(f'https://data.alpaca.markets/v2/stocks/{ticker}/trades/latest?feed=iex', headers=headers)
+            with urlopen(trade_request, timeout=10) as response:
+                trade = json.load(response).get('trade') or {}
+            if trade.get('p') is not None and trade.get('t'):
+                trade_time = datetime.fromisoformat(trade['t'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
+                latest = {'price': trade['p'], 'time': trade_time.isoformat(), 'source': 'latest trade'}
+        except (HTTPError, OSError, ValueError, KeyError, TypeError, URLError):
+            pass
+    return {'ticker': ticker, 'bars': bars, 'latest': latest, 'updatedAt': now.isoformat(), 'feed': 'IEX'}
+
+
 def invalidate_pattern_studies():
     global STUDY_GENERATION
     with PATTERN_PROGRESS_LOCK:
@@ -321,6 +352,20 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             ticker = parse_qs(request.query).get('ticker', [''])[0]
             try:
                 self.send_json(200, fetch_alpaca_session(ticker))
+            except FileNotFoundError:
+                self.send_json(400, {'error': 'Alpaca credentials missing'})
+            except HTTPError as exc:
+                self.send_json(502, {'error': f'Alpaca returned HTTP {exc.code}'})
+            except (OSError, ValueError, KeyError, TypeError, URLError):
+                self.send_json(502, {'error': 'Alpaca data unavailable'})
+            return
+        if request.path == '/api/alpaca-context':
+            if self.headers.get('Host') != f'127.0.0.1:{PORT}' or self.headers.get('X-Track-Local') != '1':
+                self.send_error(403)
+                return
+            ticker = parse_qs(request.query).get('ticker', [''])[0]
+            try:
+                self.send_json(200, fetch_alpaca_context(ticker))
             except FileNotFoundError:
                 self.send_json(400, {'error': 'Alpaca credentials missing'})
             except HTTPError as exc:

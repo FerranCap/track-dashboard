@@ -152,6 +152,7 @@ async function initializeWatchlist() {
   let entries = [];
   let storageReadable = true;
   const localService = location.hostname === '127.0.0.1' && location.port === '8765';
+  const alpacaContextCache = new Map();
 
   async function localWatchlistRequest(method, payload) {
     const options = { method };
@@ -162,6 +163,21 @@ async function initializeWatchlist() {
       throw new Error(detail.error || 'Watchlist service unavailable');
     }
     return response.json();
+  }
+
+  function getAlpacaContext(ticker) {
+    if (!localService) return Promise.reject(new Error('Disponible en la aplicación local'));
+    const cached = alpacaContextCache.get(ticker);
+    if (cached?.data) return Promise.resolve(cached.data);
+    if (cached?.promise) return cached.promise;
+    const state = { data: null, promise: null };
+    state.promise = fetch(`/api/alpaca-context?ticker=${encodeURIComponent(ticker)}`, { cache: 'no-store', headers: { 'X-Track-Local': '1' } })
+      .then(async response => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Datos no disponibles'); return data; })
+      .then(data => { state.data = data; return data; })
+      .catch(error => { alpacaContextCache.delete(ticker); throw error; })
+      .finally(() => { state.promise = null; });
+    alpacaContextCache.set(ticker, state);
+    return state.promise;
   }
 
   function getSimilarityRecords() {
@@ -1197,7 +1213,7 @@ async function initializeWatchlist() {
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button><button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="context" aria-pressed="false">Contexto</button>${sessions.length ? '<button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
@@ -1280,6 +1296,58 @@ async function initializeWatchlist() {
               else if (panel.priceRequest) { /* Wait for chart data. */ } else { finishLoading(); studyPanel.reversionLoading = false; }
               panel.redrawReversion?.();
             } else loadReversion();
+          } else if (opening && button.dataset.study === 'context') {
+            const requestToken = {};
+            studyPanel.studyRequest = requestToken;
+            studyPanel.textContent = 'Cargando velas de 15 minutos de Alpaca…';
+            getAlpacaContext(ticker)
+              .then(data => {
+                if (studyPanel.studyRequest !== requestToken || studyPanel.hidden) return;
+                const bars = Array.isArray(data.bars) ? data.bars.filter(bar => [bar.open, bar.high, bar.low, bar.close].every(value => Number.isFinite(Number(value)))) : [];
+                if (!bars.length) { studyPanel.textContent = 'Alpaca no devolvió velas para los últimos siete días.'; return; }
+                const latest = data.latest && Number.isFinite(Number(data.latest.price)) ? data.latest : { price: bars[bars.length - 1].close, time: bars[bars.length - 1].time, source: 'hourly bar' };
+                const lowestIndex = bars.reduce((lowest, bar, index) => Number(bar.low) < Number(bars[lowest].low) ? index : lowest, 0);
+                const lowestPrice = Number(bars[lowestIndex].low);
+                const values = bars.flatMap(bar => [Number(bar.high), Number(bar.low)]).concat(Number(latest.price));
+                let low = Math.min(...values), high = Math.max(...values);
+                const padding = Math.max((high - low) * .08, high * .002);
+                low -= padding; high += padding;
+                const width = 900, height = 365, left = 62, right = 830, top = 18, bottom = 328;
+                const x = index => left + (bars.length < 2 ? .5 : index / (bars.length - 1)) * (right - left);
+                const y = price => bottom - (price - low) / (high - low || 1) * (bottom - top);
+                const bodyWidth = Math.max(2, Math.min(9, (right - left) / Math.max(1, bars.length) * .58));
+                const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const candles = bars.map((bar, index) => {
+                  const open = Number(bar.open), close = Number(bar.close), color = close >= open ? '#29d17e' : '#f05b62';
+                  const center = x(index), bodyTop = Math.min(y(open), y(close)), bodyHeight = Math.max(1, Math.abs(y(open) - y(close)));
+                  return `<g stroke="${color}" fill="${color}"><line x1="${center}" x2="${center}" y1="${y(Number(bar.high))}" y2="${y(Number(bar.low))}"/><rect x="${center - bodyWidth / 2}" y="${bodyTop}" width="${bodyWidth}" height="${bodyHeight}"/></g>`;
+                }).join('');
+                const dateFmt = new Intl.DateTimeFormat('es-ES', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
+                const ticks = [0, .25, .5, .75, 1].map(fraction => {
+                  const py = top + fraction * (bottom - top), price = high - fraction * (high - low);
+                  return `<g><line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#28364a"/><text x="${left - 8}" y="${py + 4}" text-anchor="end" fill="#b9c6d6" font-size="12">${usd.format(price)}</text></g>`;
+                }).join('');
+                const sessionTimeline = bars.map((bar, index) => {
+                  const isLast = index === bars.length - 1;
+                  if (!isLast && bar.time.slice(0, 10) === bars[index + 1].time.slice(0, 10)) return '';
+                  const boundary = isLast ? x(index) : (x(index) + x(index + 1)) / 2;
+                  const anchor = isLast ? 'end' : 'middle';
+                  const separator = isLast ? '' : `<line x1="${boundary}" x2="${boundary}" y1="${top}" y2="${bottom}" stroke="#a6b9ce" stroke-opacity=".24" stroke-width="1"/>`;
+                  return `<g>${separator}<line x1="${boundary}" x2="${boundary}" y1="${bottom}" y2="${bottom + 5}" stroke="#8292a8"/><text x="${boundary}" y="${bottom + 22}" text-anchor="${anchor}" fill="#b9c6d6" font-size="11">${dateFmt.format(new Date(bar.time))}</text></g>`;
+                }).join('');
+                const latestDay = bars[bars.length - 1].time.slice(0, 10);
+                const latestDayStart = bars.findIndex(bar => bar.time.slice(0, 10) === latestDay);
+                const dayStartPrice = Number(bars[latestDayStart].open);
+                const extension = (dayStartPrice - lowestPrice) / lowestPrice * 100;
+                const lowestX = x(lowestIndex), lowestY = y(lowestPrice), dayStartX = x(latestDayStart), dayStartY = y(dayStartPrice);
+                const priceY = y(Number(latest.price));
+                const extensionX = (lowestX + dayStartX) / 2, extensionY = (lowestY + dayStartY) / 2;
+                const extensionLabel = `${extension >= 0 ? '+' : ''}${extension.toFixed(2)}%`;
+                const extensionMarkup = `<line x1="${lowestX}" y1="${lowestY}" x2="${dayStartX}" y2="${dayStartY}" stroke="#55c9e8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${lowestX}" cy="${lowestY}" r="3" fill="#55c9e8"/><circle cx="${dayStartX}" cy="${dayStartY}" r="3" fill="#55c9e8"/><text x="${Math.max(left + 8, Math.min(right - 8, extensionX))}" y="${Math.max(top + 14, Math.min(bottom - 8, extensionY + 26))}" text-anchor="middle" fill="#7de2fa" font-size="13" font-weight="700">${extensionLabel}</text>`;
+                const chart = `<svg class="watchlist-study-svg watchlist-context-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="15 minute candles for ${ticker}"><rect width="100%" height="100%" fill="#0d1421"/>${ticks}${sessionTimeline}${candles}${extensionMarkup}<line x1="${left}" x2="${right}" y1="${dayStartY}" y2="${dayStartY}" stroke="#ffc857" stroke-dasharray="5 4"/><text x="${right + 10}" y="${dayStartY}" dominant-baseline="middle" text-anchor="start" fill="#ffc857" font-size="12">${usd.format(dayStartPrice)}</text></svg>`;
+                studyPanel.innerHTML = `<div class="watchlist-study-heading"><h4>Contexto \u00b7 velas de 15 minutos \u00b7 \u00faltimos 7 d\u00edas</h4></div>${chart}`;
+              })
+              .catch(error => { if (studyPanel.studyRequest === requestToken && !studyPanel.hidden) studyPanel.textContent = `No se pudo cargar el contexto de Alpaca: ${error.message}`; });
           } else if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
           else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;
@@ -1361,6 +1429,7 @@ async function initializeWatchlist() {
     entries.push({ ticker });
     save();
     render();
+    getAlpacaContext(ticker).catch(() => {});
     form.reset();
     form.hidden = true;
     const addedRow = body.querySelectorAll('.watchlist-entry')[entries.length - 1];
