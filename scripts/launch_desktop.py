@@ -122,8 +122,8 @@ def fetch_alpaca_context(ticker):
     for bar in data.get('bars', {}).get(ticker, []):
         timestamp = datetime.fromisoformat(bar['t'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
         bars.append({'time': timestamp.isoformat(), 'open': bar['o'], 'high': bar['h'],
-                     'low': bar['l'], 'close': bar['c'], 'volume': bar['v']})
-    latest = {'price': bars[-1]['close'], 'time': bars[-1]['time'], 'source': 'hourly bar'} if bars else None
+                     'low': bar['l'], 'close': bar['c'], 'volume': bar['v'], 'timestamp': timestamp.timestamp()})
+    latest = {'price': bars[-1]['close'], 'time': bars[-1]['time'], 'timestamp': bars[-1]['timestamp'], 'source': '15-minute bar'} if bars else None
     if bars:
         try:
             trade_request = Request(f'https://data.alpaca.markets/v2/stocks/{ticker}/trades/latest?feed=iex', headers=headers)
@@ -131,10 +131,22 @@ def fetch_alpaca_context(ticker):
                 trade = json.load(response).get('trade') or {}
             if trade.get('p') is not None and trade.get('t'):
                 trade_time = datetime.fromisoformat(trade['t'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York'))
-                latest = {'price': trade['p'], 'time': trade_time.isoformat(), 'source': 'latest trade'}
+                latest = {'price': trade['p'], 'time': trade_time.isoformat(), 'timestamp': trade_time.timestamp(), 'source': 'latest trade'}
         except (HTTPError, OSError, ValueError, KeyError, TypeError, URLError):
             pass
-    return {'ticker': ticker, 'bars': bars, 'latest': latest, 'updatedAt': now.isoformat(), 'feed': 'IEX'}
+    periods = []
+    day = start.date()
+    while day <= now.date():
+        if day.weekday() < 5:
+            boundaries = [('PM', 4, 0, 9, 30), ('M', 9, 30, 16, 0), ('AM', 16, 0, 20, 0)]
+            for label, start_hour, start_minute, end_hour, end_minute in boundaries:
+                period_start = datetime(day.year, day.month, day.day, start_hour, start_minute, tzinfo=ZoneInfo('America/New_York'))
+                period_end = datetime(day.year, day.month, day.day, end_hour, end_minute, tzinfo=ZoneInfo('America/New_York'))
+                periods.append({'date': day.isoformat(), 'label': label,
+                                'start': period_start.timestamp(), 'end': period_end.timestamp()})
+        day += timedelta(days=1)
+    return {'ticker': ticker, 'bars': bars, 'latest': latest, 'periods': periods,
+            'chartStart': start.timestamp(), 'chartEnd': now.timestamp(), 'updatedAt': now.isoformat(), 'feed': 'IEX'}
 
 
 def invalidate_pattern_studies():

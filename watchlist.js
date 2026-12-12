@@ -44,6 +44,101 @@ function watchlistTickerButton(element) {
   return row ? document.querySelector(`.watchlist-trades-toggle[aria-controls="${row.id}"]`) : null;
 }
 
+function renderAlpacaContext(studyPanel, ticker, data, requestToken) {
+  if (studyPanel.studyRequest !== requestToken || studyPanel.hidden) return;
+  const bars = Array.isArray(data.bars) ? data.bars.map(bar => ({ ...bar, timestamp: Number(bar.timestamp) || new Date(bar.time).getTime() / 1000 }))
+    .filter(bar => [bar.open, bar.high, bar.low, bar.close, bar.timestamp].every(value => Number.isFinite(Number(value)))) : [];
+  if (!bars.length) { studyPanel.textContent = 'Alpaca no devolvió velas para los últimos siete días.'; return; }
+  const latest = data.latest && Number.isFinite(Number(data.latest.price)) ? data.latest : { price: bars[bars.length - 1].close, timestamp: bars[bars.length - 1].timestamp };
+  const chartStart = bars[0].timestamp;
+  const chartEnd = Math.max(bars[bars.length - 1].timestamp, Number(latest.timestamp) || 0);
+  const periodColors = { PM: '#6787ec', M: '#3eaa82', AM: '#ad71d4' };
+  let fullRange = 0;
+  const periods = (Array.isArray(data.periods) ? data.periods : []).map(period => {
+    const start = Math.max(chartStart, Number(period.start)), end = Math.min(chartEnd, Number(period.end));
+    if (!(end > start) || !periodColors[period.label]) return null;
+    const item = { ...period, start, end, activeStart: fullRange };
+    fullRange += end - start;
+    item.activeEnd = fullRange;
+    return item;
+  }).filter(Boolean);
+  if (!fullRange) fullRange = Math.max(1, chartEnd - chartStart);
+  const activeTime = timestamp => {
+    for (const period of periods) {
+      if (timestamp < period.start) return period.activeStart;
+      if (timestamp <= period.end) return period.activeStart + timestamp - period.start;
+    }
+    return fullRange;
+  };
+  const barTimes = bars.map(bar => activeTime(bar.timestamp));
+  const lowestIndex = bars.reduce((lowest, bar, index) => Number(bar.low) < Number(bars[lowest].low) ? index : lowest, 0);
+  const lowestPrice = Number(bars[lowestIndex].low);
+  const latestDay = bars[bars.length - 1].time.slice(0, 10);
+  const latestDayStart = bars.findIndex(bar => bar.time.slice(0, 10) === latestDay);
+  const dayStartPrice = Number(bars[latestDayStart].open);
+  const lowestTime = barTimes[lowestIndex], dayStartTime = barTimes[latestDayStart];
+  const extension = (dayStartPrice - lowestPrice) / lowestPrice * 100;
+  const extensionLabel = `${extension >= 0 ? '+' : ''}${extension.toFixed(2)}%`;
+  const width = 900, height = 365, left = 62, right = 830, top = 18, bottom = 328;
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const dateFmt = new Intl.DateTimeFormat('es-ES', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
+  const navigation = { width, left, right, fullRange, start: 0, end: fullRange, minRange: Math.min(fullRange, 900), render: null, drag: null };
+  const legend = `<div class="watchlist-context-legend" style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#b9c6d6;margin:4px 0 8px"><span><i style="display:inline-block;width:9px;height:9px;background:${periodColors.PM};opacity:.7;margin-right:4px"></i>PM Premarket (04:00-09:30 NY)</span><span><i style="display:inline-block;width:9px;height:9px;background:${periodColors.M};opacity:.7;margin-right:4px"></i>M Mercado regular (09:30-16:00 NY)</span><span><i style="display:inline-block;width:9px;height:9px;background:${periodColors.AM};opacity:.7;margin-right:4px"></i>AM After-hours (16:00-20:00 NY)</span></div>`;
+  navigation.render = () => {
+    const viewRange = Math.max(1, navigation.end - navigation.start);
+    const xValue = value => left + (value - navigation.start) / viewRange * (right - left);
+    const xTime = timestamp => xValue(activeTime(timestamp));
+    let visibleBars = bars.filter((bar, index) => barTimes[index] >= navigation.start && barTimes[index] <= navigation.end);
+    if (!visibleBars.length) {
+      const nearest = barTimes.reduce((best, value, index) => Math.abs(value - (navigation.start + navigation.end) / 2) < Math.abs(barTimes[best] - (navigation.start + navigation.end) / 2) ? index : best, 0);
+      visibleBars = [bars[nearest]];
+    }
+    const prices = visibleBars.flatMap(bar => [Number(bar.high), Number(bar.low)]);
+    prices.push(dayStartPrice, lowestPrice);
+    let low = Math.min(...prices), high = Math.max(...prices);
+    const padding = Math.max((high - low) * .08, high * .002);
+    low -= padding; high += padding;
+    const y = price => bottom - (price - low) / (high - low || 1) * (bottom - top);
+    const bodyWidth = Math.max(1.5, Math.min(9, (right - left) * 900 / viewRange * .7));
+    const sessionBackgrounds = periods.map(period => {
+      const start = Math.max(navigation.start, period.activeStart), end = Math.min(navigation.end, period.activeEnd);
+      if (!(end > start)) return '';
+      return `<rect x="${xValue(start)}" y="${top}" width="${xValue(end) - xValue(start)}" height="${bottom - top}" fill="${periodColors[period.label]}" fill-opacity=".12"/>`;
+    }).join('');
+    const ticks = [0, .25, .5, .75, 1].map(fraction => {
+      const py = top + fraction * (bottom - top), price = high - fraction * (high - low);
+      return `<g><line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#28364a"/><text x="${left - 8}" y="${py + 4}" text-anchor="end" fill="#b9c6d6" font-size="12">${usd.format(price)}</text></g>`;
+    }).join('');
+    const sessionTimeline = periods.filter(period => period.label === 'M' && period.end > chartStart && period.end <= chartEnd)
+      .map(period => {
+        const closeTime = period.activeEnd;
+        if (closeTime < navigation.start || closeTime > navigation.end) return '';
+        const boundary = xValue(closeTime), anchor = boundary < left + 45 ? 'start' : boundary > right - 45 ? 'end' : 'middle';
+        return `<g><line x1="${boundary}" x2="${boundary}" y1="${top}" y2="${bottom}" stroke="#a6b9ce" stroke-opacity=".24" stroke-width="1"/><line x1="${boundary}" x2="${boundary}" y1="${bottom}" y2="${bottom + 5}" stroke="#8292a8"/><text x="${boundary}" y="${bottom + 22}" text-anchor="${anchor}" fill="#b9c6d6" font-size="11">${dateFmt.format(new Date(Number(period.end) * 1000))}</text></g>`;
+      }).join('');
+    const candles = visibleBars.map(bar => {
+      const open = Number(bar.open), close = Number(bar.close), color = close >= open ? '#29d17e' : '#f05b62';
+      const center = xTime(bar.timestamp), bodyTop = Math.min(y(open), y(close)), bodyHeight = Math.max(1, Math.abs(y(open) - y(close)));
+      return `<g stroke="${color}" fill="${color}"><line x1="${center}" x2="${center}" y1="${y(Number(bar.high))}" y2="${y(Number(bar.low))}"/><rect x="${center - bodyWidth / 2}" y="${bodyTop}" width="${bodyWidth}" height="${bodyHeight}"/></g>`;
+    }).join('');
+    const priceLine = `<line x1="${left}" x2="${right}" y1="${y(dayStartPrice)}" y2="${y(dayStartPrice)}" stroke="#ffc857" stroke-dasharray="5 4"/><text x="${right + 10}" y="${y(dayStartPrice)}" dominant-baseline="middle" text-anchor="start" fill="#ffc857" font-size="12">${usd.format(dayStartPrice)}</text>`;
+    const lowX = xValue(lowestTime), openX = xValue(dayStartTime), lowY = y(lowestPrice), openY = y(dayStartPrice);
+    const segmentLeft = Math.max(left, Math.min(lowX, openX)), segmentRight = Math.min(right, Math.max(lowX, openX));
+    let extensionMarkup = '';
+    if (segmentRight >= segmentLeft) {
+      const lineYAt = chartX => openX === lowX ? lowY : lowY + (chartX - lowX) / (openX - lowX) * (openY - lowY);
+      const segmentY1 = lineYAt(segmentLeft), segmentY2 = lineYAt(segmentRight);
+      const markers = `${lowX >= left && lowX <= right ? `<circle cx="${lowX}" cy="${lowY}" r="3" fill="#55c9e8"/>` : ''}${openX >= left && openX <= right ? `<circle cx="${openX}" cy="${openY}" r="3" fill="#55c9e8"/>` : ''}`;
+      const labelX = (segmentLeft + segmentRight) / 2, labelY = (segmentY1 + segmentY2) / 2 + 26;
+      extensionMarkup = `<line x1="${segmentLeft}" y1="${segmentY1}" x2="${segmentRight}" y2="${segmentY2}" stroke="#55c9e8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 4"/>${markers}<text x="${Math.max(left + 8, Math.min(right - 8, labelX))}" y="${Math.max(top + 14, Math.min(bottom - 8, labelY))}" text-anchor="middle" fill="#7de2fa" font-size="13" font-weight="700">${extensionLabel}</text>`;
+    }
+    const chart = `<svg class="watchlist-study-svg watchlist-context-chart" style="touch-action:none;cursor:grab" viewBox="0 0 ${width} ${height}" role="img" aria-label="15 minute candles for ${ticker}"><rect width="100%" height="100%" fill="#0d1421"/>${sessionBackgrounds}${ticks}${sessionTimeline}${candles}${extensionMarkup}${priceLine}</svg>`;
+    studyPanel.innerHTML = `<div class="watchlist-study-heading"><h4>Contexto · velas de 15 minutos · últimos 7 días</h4></div>${legend}${chart}`;
+  };
+  studyPanel.contextNavigation = navigation;
+  navigation.render();
+}
+
 async function initializeWatchlist() {
   const storageKey = 'track-watchlist-v1';
   const maxTickers = 20;
@@ -1246,6 +1341,49 @@ async function initializeWatchlist() {
         studyPanel.studyInitialized = true;
         studyPanel.dataset.ticker = ticker;
         checkPriceStudyStatus(studyPanel, ticker);
+        studyPanel.addEventListener('wheel', event => {
+          const svg = event.target.closest?.('.watchlist-context-chart');
+          const navigation = studyPanel.contextNavigation;
+          if (!svg || !navigation || !event.deltaY) return;
+          const bounds = svg.getBoundingClientRect();
+          const chartX = (event.clientX - bounds.left) * navigation.width / bounds.width;
+          if (chartX < navigation.left || chartX > navigation.right) return;
+          event.preventDefault();
+          const fraction = (chartX - navigation.left) / (navigation.right - navigation.left);
+          const currentRange = navigation.end - navigation.start;
+          const nextRange = Math.max(navigation.minRange, Math.min(navigation.fullRange, currentRange * (event.deltaY < 0 ? .8 : 1.25)));
+          const anchor = navigation.start + fraction * currentRange;
+          navigation.start = Math.max(0, Math.min(navigation.fullRange - nextRange, anchor - fraction * nextRange));
+          navigation.end = navigation.start + nextRange;
+          navigation.render();
+        }, { passive: false });
+        studyPanel.addEventListener('pointerdown', event => {
+          const svg = event.target.closest?.('.watchlist-context-chart');
+          const navigation = studyPanel.contextNavigation;
+          if (!svg || !navigation || event.button !== 0) return;
+          const bounds = svg.getBoundingClientRect();
+          const chartX = (event.clientX - bounds.left) * navigation.width / bounds.width;
+          if (chartX < navigation.left || chartX > navigation.right) return;
+          navigation.drag = { pointerId: event.pointerId, x: event.clientX, start: navigation.start, end: navigation.end,
+            plotWidth: bounds.width * (navigation.right - navigation.left) / navigation.width };
+          studyPanel.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        studyPanel.addEventListener('pointermove', event => {
+          const navigation = studyPanel.contextNavigation, drag = navigation?.drag;
+          if (!drag || drag.pointerId !== event.pointerId) return;
+          const range = drag.end - drag.start;
+          const shift = -(event.clientX - drag.x) / drag.plotWidth * range;
+          navigation.start = Math.max(0, Math.min(navigation.fullRange - range, drag.start + shift));
+          navigation.end = navigation.start + range;
+          navigation.render();
+        });
+        const stopContextDrag = event => {
+          const navigation = studyPanel.contextNavigation;
+          if (navigation?.drag?.pointerId === event.pointerId) navigation.drag = null;
+        };
+        studyPanel.addEventListener('pointerup', stopContextDrag);
+        studyPanel.addEventListener('pointercancel', stopContextDrag);
         item.cell.querySelectorAll('.watchlist-study-button').forEach(button => button.addEventListener('click', () => {
           const opening = !!studyPanel.reversionSessionRequested || (studyPanel.hidden && !studyPanel.reversionLoading) || studyPanel.dataset.kind !== button.dataset.study;
           studyPanel.reversionSessionRequested = false;
@@ -1302,50 +1440,7 @@ async function initializeWatchlist() {
             studyPanel.textContent = 'Cargando velas de 15 minutos de Alpaca…';
             getAlpacaContext(ticker)
               .then(data => {
-                if (studyPanel.studyRequest !== requestToken || studyPanel.hidden) return;
-                const bars = Array.isArray(data.bars) ? data.bars.filter(bar => [bar.open, bar.high, bar.low, bar.close].every(value => Number.isFinite(Number(value)))) : [];
-                if (!bars.length) { studyPanel.textContent = 'Alpaca no devolvió velas para los últimos siete días.'; return; }
-                const latest = data.latest && Number.isFinite(Number(data.latest.price)) ? data.latest : { price: bars[bars.length - 1].close, time: bars[bars.length - 1].time, source: 'hourly bar' };
-                const lowestIndex = bars.reduce((lowest, bar, index) => Number(bar.low) < Number(bars[lowest].low) ? index : lowest, 0);
-                const lowestPrice = Number(bars[lowestIndex].low);
-                const values = bars.flatMap(bar => [Number(bar.high), Number(bar.low)]).concat(Number(latest.price));
-                let low = Math.min(...values), high = Math.max(...values);
-                const padding = Math.max((high - low) * .08, high * .002);
-                low -= padding; high += padding;
-                const width = 900, height = 365, left = 62, right = 830, top = 18, bottom = 328;
-                const x = index => left + (bars.length < 2 ? .5 : index / (bars.length - 1)) * (right - left);
-                const y = price => bottom - (price - low) / (high - low || 1) * (bottom - top);
-                const bodyWidth = Math.max(2, Math.min(9, (right - left) / Math.max(1, bars.length) * .58));
-                const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                const candles = bars.map((bar, index) => {
-                  const open = Number(bar.open), close = Number(bar.close), color = close >= open ? '#29d17e' : '#f05b62';
-                  const center = x(index), bodyTop = Math.min(y(open), y(close)), bodyHeight = Math.max(1, Math.abs(y(open) - y(close)));
-                  return `<g stroke="${color}" fill="${color}"><line x1="${center}" x2="${center}" y1="${y(Number(bar.high))}" y2="${y(Number(bar.low))}"/><rect x="${center - bodyWidth / 2}" y="${bodyTop}" width="${bodyWidth}" height="${bodyHeight}"/></g>`;
-                }).join('');
-                const dateFmt = new Intl.DateTimeFormat('es-ES', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
-                const ticks = [0, .25, .5, .75, 1].map(fraction => {
-                  const py = top + fraction * (bottom - top), price = high - fraction * (high - low);
-                  return `<g><line x1="${left}" x2="${right}" y1="${py}" y2="${py}" stroke="#28364a"/><text x="${left - 8}" y="${py + 4}" text-anchor="end" fill="#b9c6d6" font-size="12">${usd.format(price)}</text></g>`;
-                }).join('');
-                const sessionTimeline = bars.map((bar, index) => {
-                  const isLast = index === bars.length - 1;
-                  if (!isLast && bar.time.slice(0, 10) === bars[index + 1].time.slice(0, 10)) return '';
-                  const boundary = isLast ? x(index) : (x(index) + x(index + 1)) / 2;
-                  const anchor = isLast ? 'end' : 'middle';
-                  const separator = isLast ? '' : `<line x1="${boundary}" x2="${boundary}" y1="${top}" y2="${bottom}" stroke="#a6b9ce" stroke-opacity=".24" stroke-width="1"/>`;
-                  return `<g>${separator}<line x1="${boundary}" x2="${boundary}" y1="${bottom}" y2="${bottom + 5}" stroke="#8292a8"/><text x="${boundary}" y="${bottom + 22}" text-anchor="${anchor}" fill="#b9c6d6" font-size="11">${dateFmt.format(new Date(bar.time))}</text></g>`;
-                }).join('');
-                const latestDay = bars[bars.length - 1].time.slice(0, 10);
-                const latestDayStart = bars.findIndex(bar => bar.time.slice(0, 10) === latestDay);
-                const dayStartPrice = Number(bars[latestDayStart].open);
-                const extension = (dayStartPrice - lowestPrice) / lowestPrice * 100;
-                const lowestX = x(lowestIndex), lowestY = y(lowestPrice), dayStartX = x(latestDayStart), dayStartY = y(dayStartPrice);
-                const priceY = y(Number(latest.price));
-                const extensionX = (lowestX + dayStartX) / 2, extensionY = (lowestY + dayStartY) / 2;
-                const extensionLabel = `${extension >= 0 ? '+' : ''}${extension.toFixed(2)}%`;
-                const extensionMarkup = `<line x1="${lowestX}" y1="${lowestY}" x2="${dayStartX}" y2="${dayStartY}" stroke="#55c9e8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${lowestX}" cy="${lowestY}" r="3" fill="#55c9e8"/><circle cx="${dayStartX}" cy="${dayStartY}" r="3" fill="#55c9e8"/><text x="${Math.max(left + 8, Math.min(right - 8, extensionX))}" y="${Math.max(top + 14, Math.min(bottom - 8, extensionY + 26))}" text-anchor="middle" fill="#7de2fa" font-size="13" font-weight="700">${extensionLabel}</text>`;
-                const chart = `<svg class="watchlist-study-svg watchlist-context-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="15 minute candles for ${ticker}"><rect width="100%" height="100%" fill="#0d1421"/>${ticks}${sessionTimeline}${candles}${extensionMarkup}<line x1="${left}" x2="${right}" y1="${dayStartY}" y2="${dayStartY}" stroke="#ffc857" stroke-dasharray="5 4"/><text x="${right + 10}" y="${dayStartY}" dominant-baseline="middle" text-anchor="start" fill="#ffc857" font-size="12">${usd.format(dayStartPrice)}</text></svg>`;
-                studyPanel.innerHTML = `<div class="watchlist-study-heading"><h4>Contexto \u00b7 velas de 15 minutos \u00b7 \u00faltimos 7 d\u00edas</h4></div>${chart}`;
+                renderAlpacaContext(studyPanel, ticker, data, requestToken);
               })
               .catch(error => { if (studyPanel.studyRequest === requestToken && !studyPanel.hidden) studyPanel.textContent = `No se pudo cargar el contexto de Alpaca: ${error.message}`; });
           } else if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
