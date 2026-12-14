@@ -1819,6 +1819,38 @@
       "sharesObservationId": "auid-shares-20260930",
       "marketCapEstimate": null,
       "unavailableReason": "unreconciled_share_basis_change"
+    },
+    {
+      "tradeId": "broker-cfd8b4bca95a86c7dc12b40b",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T09:42:34-05:00",
+      "sharesObservationId": "auid-shares-20260930",
+      "marketCapEstimate": null,
+      "unavailableReason": "unreconciled_share_basis_change"
+    },
+    {
+      "tradeId": "broker-e838bf377c5e0f553e9c9b54",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T10:12:59-05:00",
+      "sharesObservationId": "auid-shares-20260930",
+      "marketCapEstimate": null,
+      "unavailableReason": "unreconciled_share_basis_change"
+    },
+    {
+      "tradeId": "broker-ded49737e55d5a4d95c7e320",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T10:36:31-05:00",
+      "sharesObservationId": "auid-shares-20260930",
+      "marketCapEstimate": null,
+      "unavailableReason": "unreconciled_share_basis_change"
+    },
+    {
+      "tradeId": "broker-212d20b4e87856b3f603bee5",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T11:11:55-05:00",
+      "sharesObservationId": "auid-shares-20260930",
+      "marketCapEstimate": null,
+      "unavailableReason": "unreconciled_share_basis_change"
     }
   ]
 }

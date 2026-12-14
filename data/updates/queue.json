@@ -1,8 +1,850 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "4129b94cdf531adb4a13ef675e9dd99be1a6145737f06eaa34ff863e9dbfe291",
+  "tradeFingerprint": "69e89e3f3564593c94f47eaeeb963ac02d7e75425e5e5cc7b25e893a47f6ef78",
   "jobs": [
+    {
+      "id": "sec-5c22f6667a5a329ef71b",
+      "fingerprint": "5c22f6667a5a329ef71b7ed3ee9b2befad6043d5978b0790909c41f21ae5cd47",
+      "domain": "sec",
+      "cik": "1632127",
+      "issuerNames": [
+        "Cable One, Inc."
+      ],
+      "symbols": [
+        "CABO"
+      ],
+      "entries": [
+        {
+          "id": "broker-7ab48c657775c59fc17c9a50",
+          "symbol": "CABO",
+          "opened": "2026-12-11T11:36:02-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "CABO",
+          "url": "https://www.sec.gov/Archives/edgar/data/1632127/000163212726000005/cabo-20251231.htm",
+          "filedOn": "2026-02-26"
+        }
+      ]
+    },
+    {
+      "id": "prices-0c9bef308d9273c07bbe",
+      "fingerprint": "0c9bef308d9273c07bbe483a1e6b107b24b2f529e846f425f16a4c576f1b182e",
+      "domain": "prices",
+      "cik": "1632127",
+      "issuerNames": [
+        "Cable One, Inc."
+      ],
+      "symbols": [
+        "CABO"
+      ],
+      "entries": [
+        {
+          "id": "broker-7ab48c657775c59fc17c9a50",
+          "symbol": "CABO",
+          "opened": "2026-12-11T11:36:02-05:00"
+        }
+      ],
+      "start": "2026-12-11T00:00:00-05:00",
+      "end": "2026-12-12T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-1ff52351f39fcc757bc1",
+      "fingerprint": "1ff52351f39fcc757bc12efb2786d51fd157d67294513e3a3ad892ae61173c33",
+      "domain": "news",
+      "cik": "1632127",
+      "issuerNames": [
+        "Cable One, Inc."
+      ],
+      "symbols": [
+        "CABO"
+      ],
+      "entries": [
+        {
+          "id": "broker-7ab48c657775c59fc17c9a50",
+          "symbol": "CABO",
+          "opened": "2026-12-11T11:36:02-05:00"
+        }
+      ],
+      "start": "2026-12-09T11:36:02-05:00",
+      "end": "2026-12-11T11:36:02-05:00"
+    },
+    {
+      "id": "sec-df07079fcd184fc931ff",
+      "fingerprint": "df07079fcd184fc931ff306822e437d6eb534b7fce3e64ea1f5475558b909ccb",
+      "domain": "sec",
+      "cik": "1023994",
+      "issuerNames": [
+        "OLENOX INDUSTRIES INC."
+      ],
+      "symbols": [
+        "OLOX",
+        "SGBX"
+      ],
+      "entries": [
+        {
+          "id": "cmmdrwm8701owl3l3ceaun4mc",
+          "symbol": "SGBX",
+          "opened": "2025-08-06T08:16:13-04:00"
+        },
+        {
+          "id": "cmmdrwmbo04ejl3l3cgdptfbq",
+          "symbol": "SGBX",
+          "opened": "2025-10-10T09:34:10-04:00"
+        },
+        {
+          "id": "cmmdrwmbq04gbl3l3kuzmephe",
+          "symbol": "SGBX",
+          "opened": "2025-10-10T10:30:39-04:00"
+        },
+        {
+          "id": "cmmdrwmc904wvl3l30ycrpwfn",
+          "symbol": "SGBX",
+          "opened": "2025-10-23T09:38:54-04:00"
+        },
+        {
+          "id": "cmmdrwmdj062tl3l3uz9l3c39",
+          "symbol": "SGBX",
+          "opened": "2025-11-13T09:35:46-05:00"
+        },
+        {
+          "id": "cmmdrwmdk0636l3l3q3kqodmp",
+          "symbol": "SGBX",
+          "opened": "2025-11-13T09:37:16-05:00"
+        },
+        {
+          "id": "cmmdrwmdk063cl3l3w3y6w9d6",
+          "symbol": "SGBX",
+          "opened": "2025-11-13T09:37:28-05:00"
+        },
+        {
+          "id": "cmmdrwmdm0659l3l3r3stvtad",
+          "symbol": "SGBX",
+          "opened": "2025-11-13T10:29:32-05:00"
+        },
+        {
+          "id": "cmmdrwmdn065xl3l3rfwiomba",
+          "symbol": "SGBX",
+          "opened": "2025-11-13T12:07:13-05:00"
+        },
+        {
+          "id": "cmmdrwmdt06bcl3l3jznxl14u",
+          "symbol": "SGBX",
+          "opened": "2025-11-17T11:41:56-05:00"
+        },
+        {
+          "id": "cmmdrwmdx06efl3l321z0pdxi",
+          "symbol": "SGBX",
+          "opened": "2025-11-21T09:35:25-05:00"
+        },
+        {
+          "id": "broker-146179729bae249e93a89f55",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T09:58:19-05:00"
+        },
+        {
+          "id": "broker-5b30208369fb08db2aea69e6",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T10:01:10-05:00"
+        },
+        {
+          "id": "broker-fdd679a4d5d69e066d401fe5",
+          "symbol": "OLOX",
+          "opened": "2026-12-11T10:00:54-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "OLOX",
+          "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026073749/ea0295463-10k_olenox.htm",
+          "filedOn": "2026-06-30"
+        },
+        {
+          "symbol": "SGBX",
+          "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026073749/ea0295463-10k_olenox.htm",
+          "filedOn": "2026-06-30"
+        }
+      ]
+    },
+    {
+      "id": "prices-22d7878a34664e3fa7d4",
+      "fingerprint": "22d7878a34664e3fa7d4d67d91cc6ceb4308bcb771ccbde506cda3a33e7722c1",
+      "domain": "prices",
+      "cik": "1023994",
+      "issuerNames": [
+        "OLENOX INDUSTRIES INC."
+      ],
+      "symbols": [
+        "OLOX"
+      ],
+      "entries": [
+        {
+          "id": "broker-fdd679a4d5d69e066d401fe5",
+          "symbol": "OLOX",
+          "opened": "2026-12-11T10:00:54-05:00"
+        }
+      ],
+      "start": "2026-12-11T00:00:00-05:00",
+      "end": "2026-12-12T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-095f64f2ff3867cf3edd",
+      "fingerprint": "095f64f2ff3867cf3edd5f87ac8832d830c72f02cd8610cd6b45c92d5138bcc4",
+      "domain": "news",
+      "cik": "1023994",
+      "issuerNames": [
+        "OLENOX INDUSTRIES INC."
+      ],
+      "symbols": [
+        "OLOX"
+      ],
+      "entries": [
+        {
+          "id": "broker-146179729bae249e93a89f55",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T09:58:19-05:00"
+        },
+        {
+          "id": "broker-5b30208369fb08db2aea69e6",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T10:01:10-05:00"
+        },
+        {
+          "id": "broker-fdd679a4d5d69e066d401fe5",
+          "symbol": "OLOX",
+          "opened": "2026-12-11T10:00:54-05:00"
+        }
+      ],
+      "start": "2026-12-08T09:58:19-05:00",
+      "end": "2026-12-11T10:00:54-05:00"
+    },
+    {
+      "id": "sec-17f48dd2c68dc2c13e27",
+      "fingerprint": "17f48dd2c68dc2c13e27a956247d82d04f787c5507d81a32382689dab9b0a88a",
+      "domain": "sec",
+      "cik": "1769256",
+      "issuerNames": [
+        "XChange TEC.INC"
+      ],
+      "symbols": [
+        "XHG"
+      ],
+      "entries": [
+        {
+          "id": "cmmdrwma2036zl3l3gm3kyz6o",
+          "symbol": "XHG",
+          "opened": "2025-09-09T11:57:06-04:00"
+        },
+        {
+          "id": "broker-6c1d8df6cb1667db04ff4226",
+          "symbol": "XHG",
+          "opened": "2026-12-11T09:31:37-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "XHG",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769256/000121390026004379/ea0270582-20f_xchange.htm",
+          "filedOn": "2026-01-14"
+        }
+      ]
+    },
+    {
+      "id": "prices-4c958e8c218e7e81d4aa",
+      "fingerprint": "4c958e8c218e7e81d4aa55271fdcf5c551bd935a84297a195eb2e30e8adf21ce",
+      "domain": "prices",
+      "cik": "1769256",
+      "issuerNames": [
+        "XChange TEC.INC"
+      ],
+      "symbols": [
+        "XHG"
+      ],
+      "entries": [
+        {
+          "id": "broker-6c1d8df6cb1667db04ff4226",
+          "symbol": "XHG",
+          "opened": "2026-12-11T09:31:37-05:00"
+        }
+      ],
+      "start": "2026-12-11T00:00:00-05:00",
+      "end": "2026-12-12T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-1bbe812202d4afaf5aa3",
+      "fingerprint": "1bbe812202d4afaf5aa3f897b03161df9286308de07ad24676a9951c6245ce9b",
+      "domain": "news",
+      "cik": "1769256",
+      "issuerNames": [
+        "XChange TEC.INC"
+      ],
+      "symbols": [
+        "XHG"
+      ],
+      "entries": [
+        {
+          "id": "broker-6c1d8df6cb1667db04ff4226",
+          "symbol": "XHG",
+          "opened": "2026-12-11T09:31:37-05:00"
+        }
+      ],
+      "start": "2026-12-09T09:31:37-05:00",
+      "end": "2026-12-11T09:31:37-05:00"
+    },
+    {
+      "id": "prices-c528c5c23b1d5aa67785",
+      "fingerprint": "c528c5c23b1d5aa67785679eceb03a74aaaaf87f5c69ea08ae443f139cf2e956",
+      "domain": "prices",
+      "cik": "1023994",
+      "issuerNames": [
+        "OLENOX INDUSTRIES INC."
+      ],
+      "symbols": [
+        "OLOX"
+      ],
+      "entries": [
+        {
+          "id": "broker-146179729bae249e93a89f55",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T09:58:19-05:00"
+        },
+        {
+          "id": "broker-5b30208369fb08db2aea69e6",
+          "symbol": "OLOX",
+          "opened": "2026-12-10T10:01:10-05:00"
+        }
+      ],
+      "start": "2026-12-10T00:00:00-05:00",
+      "end": "2026-12-11T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "sec-711e7793aa75851715e8",
+      "fingerprint": "711e7793aa75851715e83e3d8687d4afa69472c6bfef07f29d9cf264e5d4308f",
+      "domain": "sec",
+      "cik": "2110423",
+      "issuerNames": [
+        "Datasea Intelligent Technology Ltd."
+      ],
+      "symbols": [
+        "DTSS"
+      ],
+      "entries": [
+        {
+          "id": "broker-76f3a7a69941e42e608314c9",
+          "symbol": "DTSS",
+          "opened": "2026-12-09T11:50:06-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "DTSS",
+          "url": "https://www.sec.gov/Archives/edgar/data/2110423/000121390026106369/ea0306773-20f_datasea.htm",
+          "filedOn": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "id": "prices-9eae5d720952610beb05",
+      "fingerprint": "9eae5d720952610beb05c2f02ccb44ea2fc232625c49f7c02186f4fde00cf94d",
+      "domain": "prices",
+      "cik": "2110423",
+      "issuerNames": [
+        "Datasea Intelligent Technology Ltd."
+      ],
+      "symbols": [
+        "DTSS"
+      ],
+      "entries": [
+        {
+          "id": "broker-76f3a7a69941e42e608314c9",
+          "symbol": "DTSS",
+          "opened": "2026-12-09T11:50:06-05:00"
+        }
+      ],
+      "start": "2026-12-09T00:00:00-05:00",
+      "end": "2026-12-10T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-c9462e1ea23e92d5cb63",
+      "fingerprint": "c9462e1ea23e92d5cb63c2ecac226904a1c58e4e52606dc385b35cc0fc633d18",
+      "domain": "news",
+      "cik": "2110423",
+      "issuerNames": [
+        "Datasea Intelligent Technology Ltd."
+      ],
+      "symbols": [
+        "DTSS"
+      ],
+      "entries": [
+        {
+          "id": "broker-76f3a7a69941e42e608314c9",
+          "symbol": "DTSS",
+          "opened": "2026-12-09T11:50:06-05:00"
+        }
+      ],
+      "start": "2026-12-07T11:50:06-05:00",
+      "end": "2026-12-09T11:50:06-05:00"
+    },
+    {
+      "id": "sec-d8aa9bae6130c2467c83",
+      "fingerprint": "d8aa9bae6130c2467c8384997894b1bb9c37c2fef1eb4a7a2ec2eb8886166ea5",
+      "domain": "sec",
+      "cik": "1692415",
+      "issuerNames": [
+        "Co-Diagnostics, Inc."
+      ],
+      "symbols": [
+        "CODX"
+      ],
+      "entries": [
+        {
+          "id": "cmmdrwmci055il3l35umvu0ll",
+          "symbol": "CODX",
+          "opened": "2025-10-27T12:04:19-04:00"
+        },
+        {
+          "id": "cmn26h2i01jyx9wjtr6d0rii1",
+          "symbol": "CODX",
+          "opened": "2026-03-20T10:01:58-04:00"
+        },
+        {
+          "id": "broker-260897bd07c8d769bf6ca12e",
+          "symbol": "CODX",
+          "opened": "2026-12-09T09:16:26-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "CODX",
+          "url": "https://www.sec.gov/Archives/edgar/data/1692415/000149315226014158/form10-k.htm",
+          "filedOn": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-da1e0fe1f2f0932177c6",
+      "fingerprint": "da1e0fe1f2f0932177c651f397d8e7ef58bdf0b6be29c8eb5a2de8a015e7a8e9",
+      "domain": "prices",
+      "cik": "1692415",
+      "issuerNames": [
+        "Co-Diagnostics, Inc."
+      ],
+      "symbols": [
+        "CODX"
+      ],
+      "entries": [
+        {
+          "id": "broker-260897bd07c8d769bf6ca12e",
+          "symbol": "CODX",
+          "opened": "2026-12-09T09:16:26-05:00"
+        }
+      ],
+      "start": "2026-12-09T00:00:00-05:00",
+      "end": "2026-12-10T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-5ee24c36baa40d6ff4d0",
+      "fingerprint": "5ee24c36baa40d6ff4d083084b1b4e14617fc8c408c091958f47523d460bc794",
+      "domain": "news",
+      "cik": "1692415",
+      "issuerNames": [
+        "Co-Diagnostics, Inc."
+      ],
+      "symbols": [
+        "CODX"
+      ],
+      "entries": [
+        {
+          "id": "broker-260897bd07c8d769bf6ca12e",
+          "symbol": "CODX",
+          "opened": "2026-12-09T09:16:26-05:00"
+        }
+      ],
+      "start": "2026-12-07T09:16:26-05:00",
+      "end": "2026-12-09T09:16:26-05:00"
+    },
+    {
+      "id": "sec-013d827326e370f96cd1",
+      "fingerprint": "013d827326e370f96cd16b4d39d61a83928a8ee8bf40f38086dff3fd89c4b066",
+      "domain": "sec",
+      "cik": "1855467",
+      "issuerNames": [
+        "MOBIX LABS, INC"
+      ],
+      "symbols": [
+        "MOBX"
+      ],
+      "entries": [
+        {
+          "id": "cmmdufgft09v7spybxnebsv8f",
+          "symbol": "MOBX",
+          "opened": "2026-03-03T11:45:44-05:00"
+        },
+        {
+          "id": "cmmdufgfu09vzspybvqavncac",
+          "symbol": "MOBX",
+          "opened": "2026-03-03T12:16:05-05:00"
+        },
+        {
+          "id": "cmpcpazaz07pukpawt5dyj03n",
+          "symbol": "MOBX",
+          "opened": "2026-05-14T09:13:09-04:00"
+        },
+        {
+          "id": "cmpcpazaz07pvkpawh6yubti0",
+          "symbol": "MOBX",
+          "opened": "2026-05-14T09:59:28-04:00"
+        },
+        {
+          "id": "cmpcpazaz07pwkpawsne9i4k3",
+          "symbol": "MOBX",
+          "opened": "2026-05-14T10:46:27-04:00"
+        },
+        {
+          "id": "broker-566f02c51a518b98fc25d4c0",
+          "symbol": "MOBX",
+          "opened": "2026-12-09T08:34:56-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "MOBX",
+          "url": "https://www.sec.gov/Archives/edgar/data/1855467/000149315226001921/form10-k.htm",
+          "filedOn": "2026-01-13"
+        }
+      ]
+    },
+    {
+      "id": "prices-41568f828aedaa7ff63e",
+      "fingerprint": "41568f828aedaa7ff63e311ae7c6f67d04e6d61912b559f20a3afcd4d42d1a5a",
+      "domain": "prices",
+      "cik": "1855467",
+      "issuerNames": [
+        "MOBIX LABS, INC"
+      ],
+      "symbols": [
+        "MOBX"
+      ],
+      "entries": [
+        {
+          "id": "broker-566f02c51a518b98fc25d4c0",
+          "symbol": "MOBX",
+          "opened": "2026-12-09T08:34:56-05:00"
+        }
+      ],
+      "start": "2026-12-09T00:00:00-05:00",
+      "end": "2026-12-10T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-b675649f59199cbce339",
+      "fingerprint": "b675649f59199cbce339fd85ccedcfb33385d74e8ef155ef3bd0a1e08add4e72",
+      "domain": "news",
+      "cik": "1855467",
+      "issuerNames": [
+        "MOBIX LABS, INC"
+      ],
+      "symbols": [
+        "MOBX"
+      ],
+      "entries": [
+        {
+          "id": "broker-566f02c51a518b98fc25d4c0",
+          "symbol": "MOBX",
+          "opened": "2026-12-09T08:34:56-05:00"
+        }
+      ],
+      "start": "2026-12-07T08:34:56-05:00",
+      "end": "2026-12-09T08:34:56-05:00"
+    },
+    {
+      "id": "sec-2f2e88a04562d45f7e4a",
+      "fingerprint": "2f2e88a04562d45f7e4ae23da42ab26a90a5900691f0cb207d4b6f44f075b0e0",
+      "domain": "sec",
+      "cik": "1534154",
+      "issuerNames": [
+        "authID Inc."
+      ],
+      "symbols": [
+        "AUID"
+      ],
+      "entries": [
+        {
+          "id": "cmmdufgdo084xspybxtpmnwla",
+          "symbol": "AUID",
+          "opened": "2026-01-15T08:42:51-05:00"
+        },
+        {
+          "id": "cmmdufgdo0859spybuv30fg4k",
+          "symbol": "AUID",
+          "opened": "2026-01-15T09:08:32-05:00"
+        },
+        {
+          "id": "broker-ea8c81c37f79a73da758e373",
+          "symbol": "AUID",
+          "opened": "2026-12-03T10:04:00-05:00"
+        },
+        {
+          "id": "broker-cfd8b4bca95a86c7dc12b40b",
+          "symbol": "AUID",
+          "opened": "2026-12-08T09:42:34-05:00"
+        },
+        {
+          "id": "broker-e838bf377c5e0f553e9c9b54",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:12:59-05:00"
+        },
+        {
+          "id": "broker-ded49737e55d5a4d95c7e320",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:36:31-05:00"
+        },
+        {
+          "id": "broker-212d20b4e87856b3f603bee5",
+          "symbol": "AUID",
+          "opened": "2026-12-08T11:11:55-05:00"
+        }
+      ],
+      "missingFields": [
+        "operating_country"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "AUID",
+          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
+          "filedOn": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-1f5e997ff8e691e16cb8",
+      "fingerprint": "1f5e997ff8e691e16cb8dd2c6161d1fe70470ccac08a080544a173bd8417d0af",
+      "domain": "prices",
+      "cik": "1534154",
+      "issuerNames": [
+        "authID Inc."
+      ],
+      "symbols": [
+        "AUID"
+      ],
+      "entries": [
+        {
+          "id": "broker-cfd8b4bca95a86c7dc12b40b",
+          "symbol": "AUID",
+          "opened": "2026-12-08T09:42:34-05:00"
+        },
+        {
+          "id": "broker-e838bf377c5e0f553e9c9b54",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:12:59-05:00"
+        },
+        {
+          "id": "broker-ded49737e55d5a4d95c7e320",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:36:31-05:00"
+        },
+        {
+          "id": "broker-212d20b4e87856b3f603bee5",
+          "symbol": "AUID",
+          "opened": "2026-12-08T11:11:55-05:00"
+        }
+      ],
+      "start": "2026-12-08T00:00:00-05:00",
+      "end": "2026-12-09T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-3d5a8b56b40ad112f939",
+      "fingerprint": "3d5a8b56b40ad112f9393450a2562731b750f029df534f9e0fda7f6e237c9d20",
+      "domain": "news",
+      "cik": "1534154",
+      "issuerNames": [
+        "authID Inc."
+      ],
+      "symbols": [
+        "AUID"
+      ],
+      "entries": [
+        {
+          "id": "broker-cfd8b4bca95a86c7dc12b40b",
+          "symbol": "AUID",
+          "opened": "2026-12-08T09:42:34-05:00"
+        },
+        {
+          "id": "broker-e838bf377c5e0f553e9c9b54",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:12:59-05:00"
+        },
+        {
+          "id": "broker-ded49737e55d5a4d95c7e320",
+          "symbol": "AUID",
+          "opened": "2026-12-08T10:36:31-05:00"
+        },
+        {
+          "id": "broker-212d20b4e87856b3f603bee5",
+          "symbol": "AUID",
+          "opened": "2026-12-08T11:11:55-05:00"
+        }
+      ],
+      "start": "2026-12-06T09:42:34-05:00",
+      "end": "2026-12-08T11:11:55-05:00"
+    },
+    {
+      "id": "sec-9c9d734ee43b031e1307",
+      "fingerprint": "9c9d734ee43b031e130720dad45a504e493ab0c9613bde545df268e4faef5109",
+      "domain": "sec",
+      "cik": "1792030",
+      "issuerNames": [
+        "IM Cannabis Corp."
+      ],
+      "symbols": [
+        "IMCC"
+      ],
+      "entries": [
+        {
+          "id": "cmu777z9510kl7uc5tb2yk7di",
+          "symbol": "IMCC",
+          "opened": "2026-09-18T10:06:06-04:00"
+        },
+        {
+          "id": "cmu777z9510km7uc57kez0bin",
+          "symbol": "IMCC",
+          "opened": "2026-09-18T10:14:29-04:00"
+        },
+        {
+          "id": "broker-9950b706dd17cd3b74e706b4",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:12:36-05:00"
+        },
+        {
+          "id": "broker-65386f76896ac31bc2c1802f",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:13:52-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "IMCC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792030/000117891326001877/zk2634906.htm",
+          "filedOn": "2026-03-30"
+        }
+      ]
+    },
+    {
+      "id": "prices-05f7b7c95514bc0ef88e",
+      "fingerprint": "05f7b7c95514bc0ef88e64a64b4121ea946df819cbf52ff6ce6532004f62a391",
+      "domain": "prices",
+      "cik": "1792030",
+      "issuerNames": [
+        "IM Cannabis Corp."
+      ],
+      "symbols": [
+        "IMCC"
+      ],
+      "entries": [
+        {
+          "id": "broker-9950b706dd17cd3b74e706b4",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:12:36-05:00"
+        },
+        {
+          "id": "broker-65386f76896ac31bc2c1802f",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:13:52-05:00"
+        }
+      ],
+      "start": "2026-12-08T00:00:00-05:00",
+      "end": "2026-12-09T00:00:00-05:00",
+      "dataset": "DIRECT.BASIC3",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-4503588b9c77cf07a6eb",
+      "fingerprint": "4503588b9c77cf07a6eb0b39a7c6baac5c7cc94df91f6f3aa8851fa74f54e6f7",
+      "domain": "news",
+      "cik": "1792030",
+      "issuerNames": [
+        "IM Cannabis Corp."
+      ],
+      "symbols": [
+        "IMCC"
+      ],
+      "entries": [
+        {
+          "id": "broker-9950b706dd17cd3b74e706b4",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:12:36-05:00"
+        },
+        {
+          "id": "broker-65386f76896ac31bc2c1802f",
+          "symbol": "IMCC",
+          "opened": "2026-12-08T08:13:52-05:00"
+        }
+      ],
+      "start": "2026-12-06T08:12:36-05:00",
+      "end": "2026-12-08T08:13:52-05:00"
+    },
     {
       "id": "sec-315ca7f4b28e7df12131",
       "fingerprint": "315ca7f4b28e7df12131f9253fd99120cdba546913209e05e03c33a965292906",
@@ -325,45 +1167,6 @@
       "dataset": "DIRECT.BASIC3",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-35ee98292d790fe7be4f",
-      "fingerprint": "35ee98292d790fe7be4fd5481a78bf59c1fea3a475f219b3eceb3f1f8090d830",
-      "domain": "sec",
-      "cik": "1534154",
-      "issuerNames": [
-        "authID Inc."
-      ],
-      "symbols": [
-        "AUID"
-      ],
-      "entries": [
-        {
-          "id": "cmmdufgdo084xspybxtpmnwla",
-          "symbol": "AUID",
-          "opened": "2026-01-15T08:42:51-05:00"
-        },
-        {
-          "id": "cmmdufgdo0859spybuv30fg4k",
-          "symbol": "AUID",
-          "opened": "2026-01-15T09:08:32-05:00"
-        },
-        {
-          "id": "broker-ea8c81c37f79a73da758e373",
-          "symbol": "AUID",
-          "opened": "2026-12-03T10:04:00-05:00"
-        }
-      ],
-      "missingFields": [
-        "operating_country"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "AUID",
-          "url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026037459/ea0275977-10k_authid.htm",
-          "filedOn": "2026-03-31"
-        }
-      ]
     },
     {
       "id": "prices-10e4d6bab0f377aae8fa",
@@ -7050,43 +7853,6 @@
       "dataset": "DIRECT.BASIC3",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-a22936911c99269b814a",
-      "fingerprint": "a22936911c99269b814a5727d3f4e9392108bd929db5411dc7a51408ed9a3f49",
-      "domain": "sec",
-      "cik": "1792030",
-      "issuerNames": [
-        "IM Cannabis Corp."
-      ],
-      "symbols": [
-        "IMCC"
-      ],
-      "entries": [
-        {
-          "id": "cmu777z9510kl7uc5tb2yk7di",
-          "symbol": "IMCC",
-          "opened": "2026-09-18T10:06:06-04:00"
-        },
-        {
-          "id": "cmu777z9510km7uc57kez0bin",
-          "symbol": "IMCC",
-          "opened": "2026-09-18T10:14:29-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "IMCC",
-          "url": "https://www.sec.gov/Archives/edgar/data/1792030/000117891326001877/zk2634906.htm",
-          "filedOn": "2026-03-30"
-        }
-      ]
     },
     {
       "id": "prices-d441c84a56e3be8e83f0",
@@ -16682,57 +17448,6 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-f37f73af376488d07a01",
-      "fingerprint": "f37f73af376488d07a01af90f78a888c7b6950b89a4acedc9d70cffa39e8e925",
-      "domain": "sec",
-      "cik": "1855467",
-      "issuerNames": [
-        "MOBIX LABS, INC"
-      ],
-      "symbols": [
-        "MOBX"
-      ],
-      "entries": [
-        {
-          "id": "cmmdufgft09v7spybxnebsv8f",
-          "symbol": "MOBX",
-          "opened": "2026-03-03T11:45:44-05:00"
-        },
-        {
-          "id": "cmmdufgfu09vzspybvqavncac",
-          "symbol": "MOBX",
-          "opened": "2026-03-03T12:16:05-05:00"
-        },
-        {
-          "id": "cmpcpazaz07pukpawt5dyj03n",
-          "symbol": "MOBX",
-          "opened": "2026-05-14T09:13:09-04:00"
-        },
-        {
-          "id": "cmpcpazaz07pvkpawh6yubti0",
-          "symbol": "MOBX",
-          "opened": "2026-05-14T09:59:28-04:00"
-        },
-        {
-          "id": "cmpcpazaz07pwkpawsne9i4k3",
-          "symbol": "MOBX",
-          "opened": "2026-05-14T10:46:27-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "MOBX",
-          "url": "https://www.sec.gov/Archives/edgar/data/1855467/000149315226001921/form10-k.htm",
-          "filedOn": "2026-01-13"
-        }
-      ]
-    },
-    {
       "id": "prices-9f6e8b2c74c497985eca",
       "fingerprint": "9f6e8b2c74c497985ecae759bd9f505bc0412917c3a3d94c12bc7c06119e0d47",
       "domain": "prices",
@@ -22714,42 +23429,6 @@
       ],
       "start": "2026-03-18T12:12:09-04:00",
       "end": "2026-03-20T12:12:09-04:00"
-    },
-    {
-      "id": "sec-b764b6d5d83afa813b2f",
-      "fingerprint": "b764b6d5d83afa813b2fd4b38d4bccf163ac3f19bf268350720d69ed78d65cb0",
-      "domain": "sec",
-      "cik": "1692415",
-      "issuerNames": [
-        "Co-Diagnostics, Inc."
-      ],
-      "symbols": [
-        "CODX"
-      ],
-      "entries": [
-        {
-          "id": "cmmdrwmci055il3l35umvu0ll",
-          "symbol": "CODX",
-          "opened": "2025-10-27T12:04:19-04:00"
-        },
-        {
-          "id": "cmn26h2i01jyx9wjtr6d0rii1",
-          "symbol": "CODX",
-          "opened": "2026-03-20T10:01:58-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "CODX",
-          "url": "https://www.sec.gov/Archives/edgar/data/1692415/000149315226014158/form10-k.htm",
-          "filedOn": "2026-03-31"
-        }
-      ]
     },
     {
       "id": "prices-4ff7df2452647a90ec94",
@@ -36214,87 +36893,6 @@
       "end": "2025-11-21T09:46:43-05:00"
     },
     {
-      "id": "sec-77f7283f52a37eaaf9f5",
-      "fingerprint": "77f7283f52a37eaaf9f54174d277052dd0a5331c08b212719148a1d81d60a557",
-      "domain": "sec",
-      "cik": "1023994",
-      "issuerNames": [
-        "OLENOX INDUSTRIES INC."
-      ],
-      "symbols": [
-        "SGBX"
-      ],
-      "entries": [
-        {
-          "id": "cmmdrwm8701owl3l3ceaun4mc",
-          "symbol": "SGBX",
-          "opened": "2025-08-06T08:16:13-04:00"
-        },
-        {
-          "id": "cmmdrwmbo04ejl3l3cgdptfbq",
-          "symbol": "SGBX",
-          "opened": "2025-10-10T09:34:10-04:00"
-        },
-        {
-          "id": "cmmdrwmbq04gbl3l3kuzmephe",
-          "symbol": "SGBX",
-          "opened": "2025-10-10T10:30:39-04:00"
-        },
-        {
-          "id": "cmmdrwmc904wvl3l30ycrpwfn",
-          "symbol": "SGBX",
-          "opened": "2025-10-23T09:38:54-04:00"
-        },
-        {
-          "id": "cmmdrwmdj062tl3l3uz9l3c39",
-          "symbol": "SGBX",
-          "opened": "2025-11-13T09:35:46-05:00"
-        },
-        {
-          "id": "cmmdrwmdk0636l3l3q3kqodmp",
-          "symbol": "SGBX",
-          "opened": "2025-11-13T09:37:16-05:00"
-        },
-        {
-          "id": "cmmdrwmdk063cl3l3w3y6w9d6",
-          "symbol": "SGBX",
-          "opened": "2025-11-13T09:37:28-05:00"
-        },
-        {
-          "id": "cmmdrwmdm0659l3l3r3stvtad",
-          "symbol": "SGBX",
-          "opened": "2025-11-13T10:29:32-05:00"
-        },
-        {
-          "id": "cmmdrwmdn065xl3l3rfwiomba",
-          "symbol": "SGBX",
-          "opened": "2025-11-13T12:07:13-05:00"
-        },
-        {
-          "id": "cmmdrwmdt06bcl3l3jznxl14u",
-          "symbol": "SGBX",
-          "opened": "2025-11-17T11:41:56-05:00"
-        },
-        {
-          "id": "cmmdrwmdx06efl3l321z0pdxi",
-          "symbol": "SGBX",
-          "opened": "2025-11-21T09:35:25-05:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "SGBX",
-          "url": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026073749/ea0295463-10k_olenox.htm",
-          "filedOn": "2026-06-30"
-        }
-      ]
-    },
-    {
       "id": "prices-aeeb3d7182f8dd15a6c6",
       "fingerprint": "aeeb3d7182f8dd15a6c6f3b63eadb62a6edbc603d2345fc02a10b46b07b96c8b",
       "domain": "prices",
@@ -47112,37 +47710,6 @@
       "end": "2025-09-09T12:47:13-04:00"
     },
     {
-      "id": "sec-2df70435e02ce76dc552",
-      "fingerprint": "2df70435e02ce76dc552d48cbc12c7b8b7be4e7443ef7acf750111869852c527",
-      "domain": "sec",
-      "cik": "1769256",
-      "issuerNames": [
-        "XChange TEC.INC"
-      ],
-      "symbols": [
-        "XHG"
-      ],
-      "entries": [
-        {
-          "id": "cmmdrwma2036zl3l3gm3kyz6o",
-          "symbol": "XHG",
-          "opened": "2025-09-09T11:57:06-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "XHG",
-          "url": "https://www.sec.gov/Archives/edgar/data/1769256/000121390026004379/ea0270582-20f_xchange.htm",
-          "filedOn": "2026-01-14"
-        }
-      ]
-    },
-    {
       "id": "prices-81019a378301cfb16396",
       "fingerprint": "81019a378301cfb16396faa2fb563d4e177c3a94b797789bf90b678ec3fdfcd8",
       "domain": "prices",
@@ -56406,8 +56973,8 @@
     }
   ],
   "counts": {
-    "news": 443,
-    "sec": 503,
-    "prices": 789
+    "news": 451,
+    "sec": 505,
+    "prices": 798
   }
 }

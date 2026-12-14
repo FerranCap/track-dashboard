@@ -3743,5 +3743,1298 @@
       "sha256": "3160aee3394a5d09435fefb15045d51264cf516a16f52996d27143382ca99bca",
       "fetchedAt": null
     }
+  },
+  "news-45811f62c2b191c10c74d5e8": {
+    "id": "news-45811f62c2b191c10c74d5e8",
+    "domain": "news",
+    "symbols": [
+      "CABO"
+    ],
+    "cik": "1632127",
+    "jobIds": [
+      "news-1ff52351f39fcc757bc1"
+    ],
+    "entries": [
+      {
+        "id": "broker-7ab48c657775c59fc17c9a50",
+        "symbol": "CABO",
+        "opened": "2026-12-11T11:36:02-05:00"
+      }
+    ],
+    "headline": "SEC 8-K filed on 2026-12-11",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001341/form8-k.htm",
+    "publicationDate": "2026-12-11",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2026-12-11T21:20:22.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "d5ac46d72b8f5a70d4588127239f95368dd90c136bfe6f914850187b02fa91eb",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001632127.json",
+      "sha256": "d257a58b5150d31abb5ba5ff887366c3a319d73b569985591e79a5a580383cb8",
+      "fetchedAt": "2026-12-14T13:47:02.247334+00:00"
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    }
+  },
+  "news-db013533910788816dbfc22c": {
+    "id": "news-db013533910788816dbfc22c",
+    "domain": "news",
+    "symbols": [
+      "CABO"
+    ],
+    "cik": "1632127",
+    "jobIds": [
+      "news-1ff52351f39fcc757bc1"
+    ],
+    "entries": [
+      {
+        "id": "broker-7ab48c657775c59fc17c9a50",
+        "symbol": "CABO",
+        "opened": "2026-12-11T11:36:02-05:00"
+      }
+    ],
+    "headline": "SEC 8-K filed on 2026-12-11",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001339/form8-k.htm",
+    "publicationDate": "2026-12-11",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2026-12-11T11:45:54.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "cdaf71c1ab3168f029b11c16a9bc9aa529b5cdea733fa66dd2a52a1b30027b4d",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001632127.json",
+      "sha256": "d257a58b5150d31abb5ba5ff887366c3a319d73b569985591e79a5a580383cb8",
+      "fetchedAt": "2026-12-14T13:47:02.247334+00:00"
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    }
+  },
+  "news-1af5f2afd32782dadd25fd4b": {
+    "id": "news-1af5f2afd32782dadd25fd4b",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-146179729bae249e93a89f55",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T09:58:19-05:00"
+      },
+      {
+        "id": "broker-5b30208369fb08db2aea69e6",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T10:01:10-05:00"
+      },
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Extends Growth Momentum as Giant Containers Secures Approximately $1.33 Million in New and Closed Business During Q4 2026",
+    "sourceUrl": "https://finviz.com/news/433072/olenox-extends-growth-momentum-as-giant-containers-secures-approximately-133-million-in-new-and-closed-business-during-q4-2026",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "Today 08:00AM Olenox Extends Growth Momentum as Giant Containers Secures Approximately $1.33 Million",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "d4fe576feed3d8104264306694d765286e032fa3b632f821e0afc3463c271eb0",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OLOX",
+      "sha256": "a8bd50eb092300929fc6576caeb8b3db77786ece4f4b677bed9a9da228c311f1",
+      "fetchedAt": "2026-12-14T13:47:02.427334+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-cd14132ce9b74b125b573287": {
+    "id": "news-cd14132ce9b74b125b573287",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Satisfies Series C Financing Obligations; No Additional Conversions Nor Shares to Be Issued",
+    "sourceUrl": "https://finviz.com/news/432686/olenox-satisfies-series-c-financing-obligations-no-additional-conversions-nor-shares-to-be-issued",
+    "publishedAt": null,
+    "publicationDate": "2026-12-11",
+    "reportedClock": "Dec-11-26 08:00AM Olenox Satisfies Series C Financing Obligations; No Additional Conversions Nor Sha",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "364794b068c8cd1628600253b8af2edc1b2e1e921219382798fe002c5e2b2841",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OLOX",
+      "sha256": "a8bd50eb092300929fc6576caeb8b3db77786ece4f4b677bed9a9da228c311f1",
+      "fetchedAt": "2026-12-14T13:47:02.427334+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-58a8990a157802c47c58096d": {
+    "id": "news-58a8990a157802c47c58096d",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-146179729bae249e93a89f55",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T09:58:19-05:00"
+      },
+      {
+        "id": "broker-5b30208369fb08db2aea69e6",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T10:01:10-05:00"
+      },
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Accelerates Growth with Proposed Transformational Acquisition of Natural Resources Worldwide",
+    "sourceUrl": "https://finviz.com/news/432258/olenox-accelerates-growth-with-proposed-transformational-acquisition-of-natural-resources-worldwide",
+    "publishedAt": null,
+    "publicationDate": "2026-12-10",
+    "reportedClock": "Dec-10-26 08:00AM Olenox Accelerates Growth with Proposed Transformational Acquisition of Natural Re",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "8a3aea782cca1eec4a6f9f7846452c285f4ef3d8d4c988a9d719f47c7edca048",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OLOX",
+      "sha256": "a8bd50eb092300929fc6576caeb8b3db77786ece4f4b677bed9a9da228c311f1",
+      "fetchedAt": "2026-12-14T13:47:02.427334+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-4a4b07cb3c7d27f6b834c6ad": {
+    "id": "news-4a4b07cb3c7d27f6b834c6ad",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-146179729bae249e93a89f55",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T09:58:19-05:00"
+      },
+      {
+        "id": "broker-5b30208369fb08db2aea69e6",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T10:01:10-05:00"
+      },
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Surpasses 110 BTC in Cumulative Reported Production as Mining Operations Sustain Improved Performance",
+    "sourceUrl": "https://finviz.com/news/431685/olenox-surpasses-110-btc-in-cumulative-reported-production-as-mining-operations-sustain-improved-performance",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Dec-09-26 08:00AM Olenox Surpasses 110 BTC in Cumulative Reported Production as Mining Operations Su",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "33f0d81f938b556afdd0554e6842d81bb006ed02f63cbfa5bfd1e8f08b4880f1",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=OLOX",
+      "sha256": "a8bd50eb092300929fc6576caeb8b3db77786ece4f4b677bed9a9da228c311f1",
+      "fetchedAt": "2026-12-14T13:47:02.427334+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-fd5d0b09c17804c8ef161d85": {
+    "id": "news-fd5d0b09c17804c8ef161d85",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Satisfies Series C Financing Obligations; No Additional Conversions Nor Shares to Be Issued",
+    "sourceUrl": "https://finance.yahoo.com/energy/articles/olenox-satisfies-series-c-financing-130000951.html?.tsrc=rss",
+    "publishedAt": "2026-12-11T13:00:00+00:00",
+    "publicationDate": "2026-12-11",
+    "reportedClock": "Fri, 11 Dec 2026 13:00:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Financial milestone strengthens Olenox's capital structure as the Company advances its growth strategy across energy, infrastructure, power and computingCONROE, TX / ACCESS Newswire / December 11, 2026 / (NASDAQ:OLOX) (\"Olenox\" or the \"Company\"), an integrated U. energy and infrastructure company, today announced that obligations associated with two previously disclosed Series C Convertible Preferred Stock investments have been fully satisfied and extinguished.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "6335ac53291f532a185ee81a40ee859e568d52cea8bdbf1966f8009eb5962396",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OLOX&region=US&lang=en-US",
+      "sha256": "289532e0f7f206d763e3ce5c63aac7b0603554c9891c300714888137262dc851",
+      "fetchedAt": "2026-12-14T13:47:03.082335+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-c8b196efe6739bfa2eee239c": {
+    "id": "news-c8b196efe6739bfa2eee239c",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-146179729bae249e93a89f55",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T09:58:19-05:00"
+      },
+      {
+        "id": "broker-5b30208369fb08db2aea69e6",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T10:01:10-05:00"
+      },
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "Olenox Accelerates Growth with Proposed Transformational Acquisition of Natural Resources Worldwide",
+    "sourceUrl": "https://finance.yahoo.com/energy/articles/olenox-accelerates-growth-proposed-transformational-130000216.html?.tsrc=rss",
+    "publishedAt": "2026-12-10T13:00:00+00:00",
+    "publicationDate": "2026-12-10",
+    "reportedClock": "Thu, 10 Dec 2026 13:00:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Following its Wildboy and IPD acquisitions, Olenox proposes major expansion into the Gulf of America with more than 139 offshore platforms, with approximately 12,500 BOE per day of current gross production capacity, potential near-term upside to over 15,000 BOE gross per day and 277,643 gross acresCONROE, TX / ACCESS Newswire / December 10, 2026 / (NASDAQ:OLOX) (\"Olenox\" or the \"Company\"), an integrated U. energy and infrastructure company, today announced that it has entered into a non-binding",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "8d8f29f1db0630707a80397510ee2b7ca8024663ecfdb3b4d29430662984721b",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OLOX&region=US&lang=en-US",
+      "sha256": "289532e0f7f206d763e3ce5c63aac7b0603554c9891c300714888137262dc851",
+      "fetchedAt": "2026-12-14T13:47:03.082335+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-88a8364fcac2f419813a3e58": {
+    "id": "news-88a8364fcac2f419813a3e58",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-146179729bae249e93a89f55",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T09:58:19-05:00"
+      },
+      {
+        "id": "broker-5b30208369fb08db2aea69e6",
+        "symbol": "OLOX",
+        "opened": "2026-12-10T10:01:10-05:00"
+      }
+    ],
+    "headline": "Olenox Surpasses 110 BTC in Cumulative Reported Production as Mining Operations Sustain Improved Performance",
+    "sourceUrl": "https://finance.yahoo.com/markets/crypto/articles/olenox-surpasses-110-btc-cumulative-130000702.html?.tsrc=rss",
+    "publishedAt": "2026-12-09T13:00:00+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 13:00:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "99 BTC in November, bringing cumulative reported production from May through November to 110.34 BTC, while uptime holds at 75% and operational hashrate remains at 1.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "a2ab7cfd4f5dda2f6bb572446316a9e396028549ca658c11a723edc72c68aa8d",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OLOX&region=US&lang=en-US",
+      "sha256": "289532e0f7f206d763e3ce5c63aac7b0603554c9891c300714888137262dc851",
+      "fetchedAt": "2026-12-14T13:47:03.082335+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-59674994d7b3a8f9c407aa73": {
+    "id": "news-59674994d7b3a8f9c407aa73",
+    "domain": "news",
+    "symbols": [
+      "OLOX"
+    ],
+    "cik": "1023994",
+    "jobIds": [
+      "news-095f64f2ff3867cf3edd"
+    ],
+    "entries": [
+      {
+        "id": "broker-fdd679a4d5d69e066d401fe5",
+        "symbol": "OLOX",
+        "opened": "2026-12-11T10:00:54-05:00"
+      }
+    ],
+    "headline": "SEC 8-K filed on 2026-12-11",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1023994/000121390026128974/ea0315263-8k_olenox.htm",
+    "publicationDate": "2026-12-11",
+    "publishedAt": null,
+    "publisher": "SEC EDGAR",
+    "reportedClock": "2026-12-11T22:00:15.000Z",
+    "excerpt": "Official EDGAR submissions metadata confirms the filing identity and filing date. Filing contents have not been interpreted. Acceptance time is audit metadata, not an invented publication time.",
+    "reasons": [],
+    "evidenceHash": "09cea3bfe9d5b468de08eb70cf7e477b1fe0267f0e8bfe09715f444c6c5efda1",
+    "receipt": {
+      "url": "https://data.sec.gov/submissions/CIK0001023994.json",
+      "sha256": "099a00c910d5263445ba65d6e1befedd0ac2feb29c3a6bc7399cb7d55e0ca85a",
+      "fetchedAt": "2026-12-14T14:34:37.179318+00:00"
+    },
+    "proposal": {
+      "kind": "issuer_filing",
+      "timePrecision": "day",
+      "ready": true
+    }
+  },
+  "news-6b0ef096d7645b75a0e9db20": {
+    "id": "news-6b0ef096d7645b75a0e9db20",
+    "domain": "news",
+    "symbols": [
+      "XHG"
+    ],
+    "cik": "1769256",
+    "jobIds": [
+      "news-1bbe812202d4afaf5aa3"
+    ],
+    "entries": [
+      {
+        "id": "broker-6c1d8df6cb1667db04ff4226",
+        "symbol": "XHG",
+        "opened": "2026-12-11T09:31:37-05:00"
+      }
+    ],
+    "headline": "XChange TEC.INC Signs Non-Binding Term Sheet for Proposed $30 Million Investment in Longevity Technology Platform",
+    "sourceUrl": "https://finviz.com/news/431837/xchange-tecinc-signs-non-binding-term-sheet-for-proposed-30-million-investment-in-longevity-technology-platform",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Dec-09-26 10:31AM XChange TEC.INC Signs Non-Binding Term Sheet for Proposed $30 Million Investment i",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "7f83c97aa0b0ed9dfa7274d6a37ba9b5dca67f1d8cdf8d7c61d09f071d56e794",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=XHG",
+      "sha256": "f50a9ed2b5721be22aa9da1c1045436bbaf26d3cf333edb7e761e0e68f2757ea",
+      "fetchedAt": "2026-12-14T14:34:39.091319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-e803cbbbc6afdf3e97897592": {
+    "id": "news-e803cbbbc6afdf3e97897592",
+    "domain": "news",
+    "symbols": [
+      "XHG"
+    ],
+    "cik": "1769256",
+    "jobIds": [
+      "news-1bbe812202d4afaf5aa3"
+    ],
+    "entries": [
+      {
+        "id": "broker-6c1d8df6cb1667db04ff4226",
+        "symbol": "XHG",
+        "opened": "2026-12-11T09:31:37-05:00"
+      }
+    ],
+    "headline": "XChange TEC.INC Announces Proposed US$30 Million Strategic Investment to Launch the Longevity Technology Platform",
+    "sourceUrl": "https://finviz.com/news/431653/xchange-tecinc-announces-proposed-us30-million-strategic-investment-to-launch-the-longevity-technology-platform",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "08:00AM XChange TEC.INC Announces Proposed US$30 Million Strategic Investment to Launch the Longevit",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "52dbe114f5ba811a4d5d605d14f418205fb6472518e0317e6fdf6b5f69c2b25a",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=XHG",
+      "sha256": "f50a9ed2b5721be22aa9da1c1045436bbaf26d3cf333edb7e761e0e68f2757ea",
+      "fetchedAt": "2026-12-14T14:34:39.091319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-91c440f48ad049883e06ddb0": {
+    "id": "news-91c440f48ad049883e06ddb0",
+    "domain": "news",
+    "symbols": [
+      "XHG"
+    ],
+    "cik": "1769256",
+    "jobIds": [
+      "news-1bbe812202d4afaf5aa3"
+    ],
+    "entries": [
+      {
+        "id": "broker-6c1d8df6cb1667db04ff4226",
+        "symbol": "XHG",
+        "opened": "2026-12-11T09:31:37-05:00"
+      }
+    ],
+    "headline": "XChange TEC.INC Signs Non-Binding Term Sheet for Proposed $30 Million Investment in Longevity Technology Platform",
+    "sourceUrl": "https://investorshub.advfn.com/market-news/article/41572/xchange-tec-inc-signs-non-binding-term-sheet-for-proposed-30-million-investment-in-longevity-technology-platform?.tsrc=rss",
+    "publishedAt": "2026-12-09T15:31:30+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 15:31:30 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "XChange TEC. INC (NASDAQ:XHG) announced that it has entered into a non-binding term sheet with an investment fund regarding a proposed strategic investment of approximately $30 million to support the development and launch of its Future Life business.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "29ccde3390d20e1d6f09b8a66fd9446b225969b0c7d32f004d401d996583c6f2",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=XHG&region=US&lang=en-US",
+      "sha256": "31a7ff2cad0f33b0090623512f62fffe37ed0d25ae2471a67258408006086ae3",
+      "fetchedAt": "2026-12-14T14:34:39.436319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-7626d369d80dae83e77b6edf": {
+    "id": "news-7626d369d80dae83e77b6edf",
+    "domain": "news",
+    "symbols": [
+      "DTSS"
+    ],
+    "cik": "2110423",
+    "jobIds": [
+      "news-c9462e1ea23e92d5cb63"
+    ],
+    "entries": [
+      {
+        "id": "broker-76f3a7a69941e42e608314c9",
+        "symbol": "DTSS",
+        "opened": "2026-12-09T11:50:06-05:00"
+      }
+    ],
+    "headline": "Datasea Advances U.S. AI Microdrama Expansion Through Partnership with a U.S. Company to Build Global Creator Network",
+    "sourceUrl": "https://finviz.com/news/431820/datasea-advances-us-ai-microdrama-expansion-through-partnership-with-a-us-company-to-build-global-creator-network",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Dec-09-26 09:45AM Datasea Advances U.S. AI Microdrama Expansion Through Partnership with a U.S. Comp",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "02f7162d2522f1ce084b71112963be85ec3e3f79d8c74988d0803559863f4ce6",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=DTSS",
+      "sha256": "2e365dc764fe9e42868ce0cec98bd08b7ee1cf18e9ba931e1c343ea670e64936",
+      "fetchedAt": "2026-12-14T14:34:41.776319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-144ad3523704e9e1122f9b75": {
+    "id": "news-144ad3523704e9e1122f9b75",
+    "domain": "news",
+    "symbols": [
+      "DTSS"
+    ],
+    "cik": "2110423",
+    "jobIds": [
+      "news-c9462e1ea23e92d5cb63"
+    ],
+    "entries": [
+      {
+        "id": "broker-76f3a7a69941e42e608314c9",
+        "symbol": "DTSS",
+        "opened": "2026-12-09T11:50:06-05:00"
+      }
+    ],
+    "headline": "Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Tuesday",
+    "sourceUrl": "https://investorplace.com/2024/07/todays-biggest-pre-market-stock-movers-10-top-gainers-and-losers-on-tuesday-july-2nd/",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:40AM Today's Biggest Pre-Market Stock Movers: 10 Top Gainers and Losers on Tuesday (InvestorPlace",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "f57b6aff67ef6d66914ed74a31fe846be92e2b8ac1b281174966fcaf1df12841",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=DTSS",
+      "sha256": "2e365dc764fe9e42868ce0cec98bd08b7ee1cf18e9ba931e1c343ea670e64936",
+      "fetchedAt": "2026-12-14T14:34:41.776319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-8b6561a72c478668999fe2b6": {
+    "id": "news-8b6561a72c478668999fe2b6",
+    "domain": "news",
+    "symbols": [
+      "DTSS"
+    ],
+    "cik": "2110423",
+    "jobIds": [
+      "news-c9462e1ea23e92d5cb63"
+    ],
+    "entries": [
+      {
+        "id": "broker-76f3a7a69941e42e608314c9",
+        "symbol": "DTSS",
+        "opened": "2026-12-09T11:50:06-05:00"
+      }
+    ],
+    "headline": "Datasea Advances U.S. AI Microdrama Expansion Through Partnership with a U.S. Company to Build Global Creator Network",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/datasea-advances-u-ai-microdrama-144500079.html?.tsrc=rss",
+    "publishedAt": "2026-12-09T14:45:00+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 14:45:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Datasea Intelligent Technology Ltd. (NASDAQ: DTSS) (\"Datasea\" or the \"Company\"), a technology company focused on acoustic high-tech innovation and AI-powered multimodal digital solutions, today announced that its wholly owned U.S. subsidiary, Datasea Acoustics LLC (\"Datasea Acoustics\"), has entered into a two-year Digital Content Supply, Production, Distribution and Project Revenue-Sharing Framework Agreement with Deepwater Asian Investment Consulting Company (\"Deepwater\"), a Pennsylvania-regist",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "361d7da3ecc77e1c55d178b5a26e7df949ce161507f9e91b1df60ecf63b5b2c4",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DTSS&region=US&lang=en-US",
+      "sha256": "82b98f2137d3d9345d7c8e7e58ee06f535aca04d8e032de44382a75c9d22cd98",
+      "fetchedAt": "2026-12-14T14:34:42.137320+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-f4233523153a8b91a54deadc": {
+    "id": "news-f4233523153a8b91a54deadc",
+    "domain": "news",
+    "symbols": [
+      "CODX"
+    ],
+    "cik": "1692415",
+    "jobIds": [
+      "news-5ee24c36baa40d6ff4d0"
+    ],
+    "entries": [
+      {
+        "id": "broker-260897bd07c8d769bf6ca12e",
+        "symbol": "CODX",
+        "opened": "2026-12-09T09:16:26-05:00"
+      }
+    ],
+    "headline": "Co-Diagnostics Unites International Joint Ventures into Strategic Technology Ecosystem to Accelerate Global Commercial Expansion",
+    "sourceUrl": "https://finviz.com/news/433224/co-diagnostics-unites-international-joint-ventures-into-strategic-technology-ecosystem-to-accelerate-global-commercial-expansion",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "Today 09:15AM Co-Diagnostics Unites International Joint Ventures into Strategic Technology Ecosystem",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "db0d743d481ca1419e2b31ee787ec518d983527f91a0d8444f5d928275add579",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=CODX",
+      "sha256": "9221dfd61cb1620e2ac86dfdc0196967de9bf6ae2507a8374f540de8e78ab402",
+      "fetchedAt": "2026-12-14T14:34:44.700318+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-8e4f2b22727c038405e55cc5": {
+    "id": "news-8e4f2b22727c038405e55cc5",
+    "domain": "news",
+    "symbols": [
+      "CODX"
+    ],
+    "cik": "1692415",
+    "jobIds": [
+      "news-5ee24c36baa40d6ff4d0"
+    ],
+    "entries": [
+      {
+        "id": "broker-260897bd07c8d769bf6ca12e",
+        "symbol": "CODX",
+        "opened": "2026-12-09T09:16:26-05:00"
+      }
+    ],
+    "headline": "Co-Diagnostics Joint Venture Receives Indian Regulatory Clearance for Point-of-Care Tuberculosis Test",
+    "sourceUrl": "https://finviz.com/news/431843/co-diagnostics-joint-venture-receives-indian-regulatory-clearance-for-point-of-care-tuberculosis-test",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Dec-09-26 10:38AM Co-Diagnostics Joint Venture Receives Indian Regulatory Clearance for Point-of-Car",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "9eb2ba624bfe8dc517954a61258892491a2c97bdd40e5ac92fd93826011f0771",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=CODX",
+      "sha256": "9221dfd61cb1620e2ac86dfdc0196967de9bf6ae2507a8374f540de8e78ab402",
+      "fetchedAt": "2026-12-14T14:34:44.700318+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-e64cd22eba021a73e426b4d7": {
+    "id": "news-e64cd22eba021a73e426b4d7",
+    "domain": "news",
+    "symbols": [
+      "CODX"
+    ],
+    "cik": "1692415",
+    "jobIds": [
+      "news-5ee24c36baa40d6ff4d0"
+    ],
+    "entries": [
+      {
+        "id": "broker-260897bd07c8d769bf6ca12e",
+        "symbol": "CODX",
+        "opened": "2026-12-09T09:16:26-05:00"
+      }
+    ],
+    "headline": "Co-Diagnostics' Joint Venture CoSara Diagnostics Receives CDSCO Clearance in India for Point-of-Care PCR Tuberculosis Test, Launching a New Chapter in Global Molecular Diagnostics",
+    "sourceUrl": "https://finviz.com/news/431795/co-diagnostics-joint-venture-cosara-diagnostics-receives-cdsco-clearance-in-india-for-point-of-care-pcr-tuberculosis-test-launching-a-new-chapter-in-global-molecular-diagnostics",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "09:15AM Co-Diagnostics' Joint Venture CoSara Diagnostics Receives CDSCO Clearance in India for Point",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "1c9ebf6aad96a574171c5e0e13ef45a51850a7e5e606a709855d6bc4c9e5e03a",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=CODX",
+      "sha256": "9221dfd61cb1620e2ac86dfdc0196967de9bf6ae2507a8374f540de8e78ab402",
+      "fetchedAt": "2026-12-14T14:34:44.700318+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-8b545015f348e6a2c66ca041": {
+    "id": "news-8b545015f348e6a2c66ca041",
+    "domain": "news",
+    "symbols": [
+      "CODX"
+    ],
+    "cik": "1692415",
+    "jobIds": [
+      "news-5ee24c36baa40d6ff4d0"
+    ],
+    "entries": [
+      {
+        "id": "broker-260897bd07c8d769bf6ca12e",
+        "symbol": "CODX",
+        "opened": "2026-12-09T09:16:26-05:00"
+      }
+    ],
+    "headline": "Co-Diagnostics' Joint Venture CoSara Diagnostics Receives CDSCO Clearance in India for Point-of-Care PCR Tuberculosis Test, Launching a New Chapter in Global Molecular Diagnostics",
+    "sourceUrl": "https://finance.yahoo.com/healthcare/articles/co-diagnostics-joint-venture-cosara-141500678.html?.tsrc=rss",
+    "publishedAt": "2026-12-09T14:15:00+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 14:15:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Co-Diagnostics, Inc. (Nasdaq: CODX) (\"Co-Dx\" or \"the Company\"), a molecular diagnostics company with a unique, patented platform for the development of molecular diagnostic tests, today announced that its Indian joint venture, CoSara Diagnostics Private Limited (\"CoSara\"), has received clearance from India's Central Drugs Standard Control Organization (CDSCO). The clearance comes as a Form MD-9 license to manufacture for sale or distribution for the CoSara® PCR MTB Test, a Class C qualitative, s",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "1d24fb2daef1c1c04a7a7fcb5c4bd02827b01dc6d5582c22e11f29b40c55c45b",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CODX&region=US&lang=en-US",
+      "sha256": "24ef727d78cf44e3ec921f8af7a92545294d36de6d9f51fcf727450398b66968",
+      "fetchedAt": "2026-12-14T14:34:45.040319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-a961aad8f4f74644f7a0502f": {
+    "id": "news-a961aad8f4f74644f7a0502f",
+    "domain": "news",
+    "symbols": [
+      "CODX"
+    ],
+    "cik": "1692415",
+    "jobIds": [
+      "news-5ee24c36baa40d6ff4d0"
+    ],
+    "entries": [
+      {
+        "id": "broker-260897bd07c8d769bf6ca12e",
+        "symbol": "CODX",
+        "opened": "2026-12-09T09:16:26-05:00"
+      }
+    ],
+    "headline": "EXCLUSIVE: Co-Diagnostics Joint Venture Receives Indian Regulatory Clearance for Tuberculosis Test",
+    "sourceUrl": "https://finance.yahoo.com/healthcare/articles/exclusive-co-diagnostics-joint-venture-140105833.html?.tsrc=rss",
+    "publishedAt": "2026-12-09T14:01:05+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 14:01:05 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Co-Diagnostics Inc. (NASDAQ:CODX) on Wednesday announced that its Indian joint venture, CoSara Diagnostics Private Limited, received regulatory clearance from India’s Central Drugs Standard Control Organization to manufacture and sell its tuberculosis diagnostic test nationwide. Regulatory Milestone for Point-Of-Care Testing The agency issued the license covering the single-use, cartridge-based CoSara PCR MTB Test. CoSara will produce the Class C real-time PCR assay at its Ranoli, Gujarat facili",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "0467e76638bee03fd216e8a2eedb2f14908e87da07742af9e4a28c2bd67ada89",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CODX&region=US&lang=en-US",
+      "sha256": "24ef727d78cf44e3ec921f8af7a92545294d36de6d9f51fcf727450398b66968",
+      "fetchedAt": "2026-12-14T14:34:45.040319+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-60cc14c3ad12654fd175afed": {
+    "id": "news-60cc14c3ad12654fd175afed",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Secures Six-Figure Commercial Transportation Order Following Recent Defence Contract",
+    "sourceUrl": "https://finviz.com/news/431842/mobix-labs-secures-six-figure-commercial-transportation-order-following-recent-defence-contract",
+    "publishedAt": null,
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Dec-09-26 10:37AM Mobix Labs Secures Six-Figure Commercial Transportation Order Following Recent Def",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "1a53302f072c36c9c61dd34fabb4e466dea430fd04178227af01efcd768d549a",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-af3fa4c2391006cb0df03217": {
+    "id": "news-af3fa4c2391006cb0df03217",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Wins Again: Significant Commercial Order Follows Yesterday's Defense Deal",
+    "sourceUrl": "https://finviz.com/news/431819/mobix-labs-wins-again-significant-commercial-order-follows-yesterdays-defense-deal",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "09:40AM Mobix Labs Wins Again: Significant Commercial Order Follows Yesterday's Defense Deal (Busine",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "f7d85e490c5e85e47fc8f46e7dae96939559b086598e16554839293cbacc5382",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-bc6902cca06ab464622f7ce2": {
+    "id": "news-bc6902cca06ab464622f7ce2",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Back-to-Back Wins: Mobix Labs Secures Significant Order Following Yesterday's Announced Defense Deal",
+    "sourceUrl": "https://finviz.com/news/431621/back-to-back-wins-mobix-labs-secures-significant-order-following-yesterdays-announced-defense-deal",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:00AM Back-to-Back Wins: Mobix Labs Secures Significant Order Following Yesterday's Announced Defe",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "f47bd447bbf6c45e418bc894d93211010c55743d633eb345d934d3d78a67b7b7",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-85ecd855a6ce6e9ea2ae78e5": {
+    "id": "news-85ecd855a6ce6e9ea2ae78e5",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Receives Six-Figure Repeat Order From US Defence Contractor for EMI Filtered Connectors",
+    "sourceUrl": "https://finviz.com/news/431289/mobix-labs-receives-six-figure-repeat-order-from-us-defence-contractor-for-emi-filtered-connectors",
+    "publishedAt": null,
+    "publicationDate": "2026-12-08",
+    "reportedClock": "Dec-08-26 10:00AM Mobix Labs Receives Six-Figure Repeat Order From US Defence Contractor for EMI Fil",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "ce7517fe22151976d0b6f75d883ba5c7f7f29b858d2bc0c99e55e9b62867a0b4",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-7b638cec3b7ed98dd3926927": {
+    "id": "news-7b638cec3b7ed98dd3926927",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Scores Another Six-Figure Military Order, Fueling Defense Momentum",
+    "sourceUrl": "https://finviz.com/news/431266/mobix-labs-scores-another-six-figure-military-order-fueling-defense-momentum",
+    "publishedAt": null,
+    "publicationDate": "2026-12-08",
+    "reportedClock": "09:40AM Mobix Labs Scores Another Six-Figure Military Order, Fueling Defense Momentum (GlobeNewswire",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "56d8309bdae10866a0d998e4c9213c4069eb8d381112cecaf825d7eda03636a6",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-cec27b2aa3554cfd7ff5030d": {
+    "id": "news-cec27b2aa3554cfd7ff5030d",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Secures Additional Six-Figure Military Order, Accelerating Defense Momentum",
+    "sourceUrl": "https://finviz.com/news/431114/mobix-labs-secures-additional-six-figure-military-order-accelerating-defense-momentum",
+    "publishedAt": null,
+    "publicationDate": "2026-12-08",
+    "reportedClock": "08:05AM Mobix Labs Secures Additional Six-Figure Military Order, Accelerating Defense Momentum (Busi",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "48a4c7461a8604c0cff23f39e10758552caf04574302fba84afa577d09be408e",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-45937d9fe75f873204c06f89": {
+    "id": "news-45937d9fe75f873204c06f89",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Signs Definitive Rare Earth Elements Deal, Expanding National Security Platform; Hosts Investor Call Today at 4:15pm ET",
+    "sourceUrl": "https://finviz.com/news/381688/mobix-labs-signs-definitive-rare-earth-elements-deal-expanding-national-security-platform-hosts-investor-call-today-at-4-15pm-et",
+    "publishedAt": null,
+    "publicationDate": null,
+    "reportedClock": "07:15AM Mobix Labs Signs Definitive Rare Earth Elements Deal, Expanding National Security Platform; ",
+    "publisher": "Finviz linked publication",
+    "excerpt": "",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review",
+      "publication_date_unconfirmed"
+    ],
+    "evidenceHash": "837047229cb9c39f11e15548cfa5e4efd8535d4b1d580987e7c4205304f0fda6",
+    "receipt": {
+      "url": "https://finviz.com/stock?t=MOBX",
+      "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+      "fetchedAt": "2026-12-14T14:34:47.343071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "day",
+      "ready": false
+    }
+  },
+  "news-29489bdae81ab7573b670cf2": {
+    "id": "news-29489bdae81ab7573b670cf2",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Back-to-Back Wins: Mobix Labs Secures Significant Order Following Yesterday's Announced Defense Deal",
+    "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/back-back-wins-mobix-labs-120000369.html?.tsrc=rss",
+    "publishedAt": "2026-12-09T12:00:00+00:00",
+    "publicationDate": "2026-12-09",
+    "reportedClock": "Wed, 09 Dec 2026 12:00:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "IRVINE, Calif., December 09, 2026--Mobix secures new commercial orders",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "dc0c7b629994d63f61f00707da3c92228358dd0e4be638a5b91a9d3741ea8ebf",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+      "sha256": "cc07cdd8791ba464f73585ba437f976ba7931245bc6e93e2f8e1dc5ec08ed539",
+      "fetchedAt": "2026-12-14T14:34:47.707071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-d2c0922e2ed101c3b2bce11a": {
+    "id": "news-d2c0922e2ed101c3b2bce11a",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Receives Six-Figure Repeat Order From US Defence Contractor for EMI Filtered Connectors",
+    "sourceUrl": "https://investorshub.advfn.com/market-news/article/41464/mobix-labs-receives-six-figure-repeat-order-from-us-defence-contractor-for-emi-filtered-connectors?.tsrc=rss",
+    "publishedAt": "2026-12-08T15:00:58+00:00",
+    "publicationDate": "2026-12-08",
+    "reportedClock": "Tue, 08 Dec 2026 15:00:58 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Mobix Labs, Inc. (NASDAQ:MOBX) announced that its EMI Solutions division has received a six-figure repeat order from an undisclosed US defence contractor for customised electromagnetic interference (EMI) filtered connectors.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "e1a40b2a84cdd042e965ea2646a5806a3702a4df9d828feea64a50c4d1911f4a",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+      "sha256": "cc07cdd8791ba464f73585ba437f976ba7931245bc6e93e2f8e1dc5ec08ed539",
+      "fetchedAt": "2026-12-14T14:34:47.707071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-791d468cf9e875d9f40d2fbe": {
+    "id": "news-791d468cf9e875d9f40d2fbe",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Scores Another Six-Figure Military Order, Fueling Defense Momentum",
+    "sourceUrl": "https://finance.yahoo.com/technology/articles/mobix-labs-scores-another-six-144000570.html?.tsrc=rss",
+    "publishedAt": "2026-12-08T14:40:00+00:00",
+    "publicationDate": "2026-12-08",
+    "reportedClock": "Tue, 08 Dec 2026 14:40:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "Repeat order from a leading U.S. defense contractorIRVINE, Calif., Dec. 08, 2026 (GLOBE NEWSWIRE) -- Mobix Labs, Inc. (Nasdaq: MOBX), a U.S.-based supplier of advanced connectivity and sensing solutions for national security, today announced that it has secured a six-figure repeat order from a leading U.S. defense contractor for a military application. The order was placed with the Company's EMI Solutions division. The order comes from a returning defense customer and adds to Mobix Labs' growing",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "4bc3a58bab5c38b30f0c01f8c85c413d5e9b237f76a16812be5fe81693139123",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+      "sha256": "cc07cdd8791ba464f73585ba437f976ba7931245bc6e93e2f8e1dc5ec08ed539",
+      "fetchedAt": "2026-12-14T14:34:47.707071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
+  },
+  "news-9ac10e8358fe894845335bb4": {
+    "id": "news-9ac10e8358fe894845335bb4",
+    "domain": "news",
+    "symbols": [
+      "MOBX"
+    ],
+    "cik": "1855467",
+    "jobIds": [
+      "news-b675649f59199cbce339"
+    ],
+    "entries": [
+      {
+        "id": "broker-566f02c51a518b98fc25d4c0",
+        "symbol": "MOBX",
+        "opened": "2026-12-09T08:34:56-05:00"
+      }
+    ],
+    "headline": "Mobix Labs Secures Additional Six-Figure Military Order, Accelerating Defense Momentum",
+    "sourceUrl": "https://finance.yahoo.com/technology/articles/mobix-labs-secures-additional-six-130500649.html?.tsrc=rss",
+    "publishedAt": "2026-12-08T13:05:00+00:00",
+    "publicationDate": "2026-12-08",
+    "reportedClock": "Tue, 08 Dec 2026 13:05:00 +0000",
+    "publisher": "Yahoo Finance feed",
+    "excerpt": "IRVINE, Calif., December 08, 2026--Mobix Labs, Inc. (Nasdaq: MOBX), a U.S.-based supplier of advanced connectivity and sensing solutions for national security, today announced that it has secured a six-figure repeat order from a leading U.S. defense contractor for custom filtered connectors used in a military application. The order was placed with the Company's EMI Solutions division.",
+    "reasons": [
+      "issuer_identity_and_article_contents_require_review"
+    ],
+    "evidenceHash": "22231cf12ffb5e0152c49924e96ddfc1a81a05bb7e5cf66b483c3581c6ea1afd",
+    "receipt": {
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+      "sha256": "cc07cdd8791ba464f73585ba437f976ba7931245bc6e93e2f8e1dc5ec08ed539",
+      "fetchedAt": "2026-12-14T14:34:47.707071+00:00"
+    },
+    "proposal": {
+      "kind": "requires_classification",
+      "timePrecision": "second",
+      "ready": false
+    }
   }
 }

@@ -265,7 +265,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "96213c62f4cb4b141c378f700e10628ad82dc3fe65202b7b4f0cdedfb369078e",
+  "tradeAccountingSha256": "6670b16dfdcac35940292c1a0ddaa2590a66b41891f09f516b26673bc5870444",
   "articles": [
     {
       "id": "news-a85f5b8016cb2564b2caf707",
@@ -33412,6 +33412,104 @@
       "eventCount": 0,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-9950b706dd17cd3b74e706b4",
+      "symbol": "IMCC",
+      "entryAt": "2026-12-08T08:12:36-05:00",
+      "windowStartAt": "2026-12-06T13:12:36+00:00",
+      "windowEndAt": "2026-12-08T13:12:36+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-65386f76896ac31bc2c1802f",
+      "symbol": "IMCC",
+      "entryAt": "2026-12-08T08:13:52-05:00",
+      "windowStartAt": "2026-12-06T13:13:52+00:00",
+      "windowEndAt": "2026-12-08T13:13:52+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-cfd8b4bca95a86c7dc12b40b",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T09:42:34-05:00",
+      "windowStartAt": "2026-12-06T14:42:34+00:00",
+      "windowEndAt": "2026-12-08T14:42:34+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-e838bf377c5e0f553e9c9b54",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T10:12:59-05:00",
+      "windowStartAt": "2026-12-06T15:12:59+00:00",
+      "windowEndAt": "2026-12-08T15:12:59+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-ded49737e55d5a4d95c7e320",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T10:36:31-05:00",
+      "windowStartAt": "2026-12-06T15:36:31+00:00",
+      "windowEndAt": "2026-12-08T15:36:31+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-212d20b4e87856b3f603bee5",
+      "symbol": "AUID",
+      "entryAt": "2026-12-08T11:11:55-05:00",
+      "windowStartAt": "2026-12-06T16:11:55+00:00",
+      "windowEndAt": "2026-12-08T16:11:55+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-566f02c51a518b98fc25d4c0",
+      "symbol": "MOBX",
+      "entryAt": "2026-12-09T08:34:56-05:00",
+      "windowStartAt": "2026-12-07T13:34:56+00:00",
+      "windowEndAt": "2026-12-09T13:34:56+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -46989,7 +47087,7 @@
     }
   ],
   "counts": {
-    "trades": 934,
+    "trades": 941,
     "articles": 457,
     "events": 387,
     "tradeArticleLinks": 970,

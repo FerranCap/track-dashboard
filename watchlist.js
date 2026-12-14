@@ -1437,12 +1437,13 @@ async function initializeWatchlist() {
           } else if (opening && button.dataset.study === 'context') {
             const requestToken = {};
             studyPanel.studyRequest = requestToken;
+            studyPanel.classList.remove('is-error');
             studyPanel.textContent = 'Cargando velas de 15 minutos de Alpaca…';
             getAlpacaContext(ticker)
               .then(data => {
                 renderAlpacaContext(studyPanel, ticker, data, requestToken);
               })
-              .catch(error => { if (studyPanel.studyRequest === requestToken && !studyPanel.hidden) studyPanel.textContent = `No se pudo cargar el contexto de Alpaca: ${error.message}`; });
+              .catch(error => { if (studyPanel.studyRequest === requestToken && !studyPanel.hidden) { studyPanel.classList.add('is-error'); studyPanel.textContent = `No se pudo cargar el contexto de Alpaca: ${error.message}`; } });
           } else if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
           else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;

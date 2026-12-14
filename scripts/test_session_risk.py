@@ -23,6 +23,10 @@ class SessionRiskTests(unittest.TestCase):
             {'effectiveDate': '2026-12-03', 'risk': 70.29888879275296},
             {'effectiveDate': '2026-12-07', 'risk': 58.582407327294135},
             {'effectiveDate': '2026-12-08', 'risk': 61.9020770758408},
+            {'effectiveDate': '2026-12-09', 'risk': 66.20083242832975},
+            {'effectiveDate': '2026-12-10', 'risk': 68.18685740117964},
+            {'effectiveDate': '2026-12-11', 'risk': 72.01289773313471},
+            {'effectiveDate': '2026-12-14', 'risk': 75.39350321005132},
         ])
         dates = [date.fromisoformat(entry['effectiveDate']) for entry in history]
         self.assertEqual(dates, sorted(set(dates)))
@@ -31,9 +35,15 @@ class SessionRiskTests(unittest.TestCase):
         prior = next(session for session in reversed(journal['sessions']) if session['status'] == 'evaluated' and session['date'] < '2026-12-03')
         latest = next(session for session in reversed(journal['sessions']) if session['status'] == 'evaluated' and session['date'] < '2026-12-07')
         current = next(session for session in journal['sessions'] if session['date'] == '2026-12-07')
-        self.assertAlmostEqual(history[-3]['risk'], 12 * prior['sizeAfter'])
-        self.assertAlmostEqual(history[-2]['risk'], 10 * latest['sizeAfter'])
-        self.assertAlmostEqual(history[-1]['risk'], 10 * current['sizeAfter'])
+        by_date = {entry['effectiveDate']: entry['risk'] for entry in history}
+        self.assertAlmostEqual(by_date['2026-12-03'], 12 * prior['sizeAfter'])
+        self.assertAlmostEqual(by_date['2026-12-07'], 10 * latest['sizeAfter'])
+        self.assertAlmostEqual(by_date['2026-12-08'], 10 * current['sizeAfter'])
+        next_sessions = {'2026-12-08': '2026-12-09', '2026-12-09': '2026-12-10',
+                         '2026-12-10': '2026-12-11', '2026-12-11': '2026-12-14'}
+        for day, effective in next_sessions.items():
+            self.assertAlmostEqual(by_date[effective],
+                                   10 * next(session for session in journal['sessions'] if session['date'] == day)['sizeAfter'])
 
 
 if __name__ == '__main__':

@@ -731,5 +731,149 @@
     "status": null,
     "failureType": "URLError",
     "retryAfter": "2026-12-09T12:46:30.586241+00:00"
+  },
+  "d507d95721716e31b4c0490109da89081688f4290cadf6feaea65bd77d14f419": {
+    "url": "https://finviz.com/stock?t=CABO",
+    "finalUrl": "https://finviz.com/stock?t=CABO",
+    "sha256": "6c228c422ad169b268e47690834bf795635cb7301c0bc26817e4f2fffe5ed852",
+    "fetchedAt": "2026-12-14T13:47:01.239335+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "5fbb40ac2030db602d160389a675171dfe3b0f9e2535be4e6ec003e4ecc7e8b3": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CABO&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CABO&region=US&lang=en-US",
+    "sha256": "563a670366840ddbc2389f8fcf3a7be7535f21d9b9352020f68ea0ccf5b81437",
+    "fetchedAt": "2026-12-14T13:47:01.603334+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "d9e3ee5eb00ac8072bd65375c5e39a71dcff302250b55a4c2d5ed051af1fdc29": {
+    "url": "https://data.sec.gov/submissions/CIK0001632127.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0001632127.json",
+    "sha256": "d257a58b5150d31abb5ba5ff887366c3a319d73b569985591e79a5a580383cb8",
+    "fetchedAt": "2026-12-14T13:47:02.247334+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "94227753453f635a19458fa75d00fa0df878ab4ebc6e5f902833b1dcc6b46bec": {
+    "url": "https://finviz.com/stock?t=OLOX",
+    "finalUrl": "https://finviz.com/stock?t=OLOX",
+    "sha256": "a8bd50eb092300929fc6576caeb8b3db77786ece4f4b677bed9a9da228c311f1",
+    "fetchedAt": "2026-12-14T13:47:02.427334+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "e08911e5d30c10a0aa971de6164d3c703b0e31f49369b38508e1de24cdbd2cd1": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OLOX&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OLOX&region=US&lang=en-US",
+    "sha256": "289532e0f7f206d763e3ce5c63aac7b0603554c9891c300714888137262dc851",
+    "fetchedAt": "2026-12-14T13:47:03.082335+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "7b9febf8de52226426e9738812d780f4f9741c06f4959321a164a34944f48c51": {
+    "url": "https://data.sec.gov/submissions/CIK0001023994.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0001023994.json",
+    "sha256": "099a00c910d5263445ba65d6e1befedd0ac2feb29c3a6bc7399cb7d55e0ca85a",
+    "fetchedAt": "2026-12-14T14:34:37.179318+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "601f110d7e8aef38aafb64dae1cc52d8c7b91dc0367e9dbdbd9625a4f522f2b3": {
+    "url": "https://finviz.com/stock?t=XHG",
+    "finalUrl": "https://finviz.com/stock?t=XHG",
+    "sha256": "f50a9ed2b5721be22aa9da1c1045436bbaf26d3cf333edb7e761e0e68f2757ea",
+    "fetchedAt": "2026-12-14T14:34:39.091319+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "0134bff022e17d0c08276f317ee0e5a4c4a9abeab9a71a01d285f223cc80678b": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=XHG&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=XHG&region=US&lang=en-US",
+    "sha256": "31a7ff2cad0f33b0090623512f62fffe37ed0d25ae2471a67258408006086ae3",
+    "fetchedAt": "2026-12-14T14:34:39.436319+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "92b47848b10243e5ac30e315748b9629445b49d8cede45f6445c8751a8e03dc8": {
+    "url": "https://data.sec.gov/submissions/CIK0001769256.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0001769256.json",
+    "sha256": "ea998e0317dc5207ac18f3c31e46b4bd375ec4abc0e953f86c78cc42ac15d6dd",
+    "fetchedAt": "2026-12-14T14:34:40.101321+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "3d3acfdd6ab1c4d32ab36bd0033980803ffb0e56955dd4e98be94b1729fc03c1": {
+    "url": "https://finviz.com/stock?t=DTSS",
+    "finalUrl": "https://finviz.com/stock?t=DTSS",
+    "sha256": "2e365dc764fe9e42868ce0cec98bd08b7ee1cf18e9ba931e1c343ea670e64936",
+    "fetchedAt": "2026-12-14T14:34:41.776319+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "2f3250bfc54c63cb34ba19f0614f0f543160677d23b3d7c107c6ef81cec59e8e": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DTSS&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=DTSS&region=US&lang=en-US",
+    "sha256": "82b98f2137d3d9345d7c8e7e58ee06f535aca04d8e032de44382a75c9d22cd98",
+    "fetchedAt": "2026-12-14T14:34:42.137320+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "be49fa99da330fb412cf32ab82b4d7eae6065d8fb66c7ced6ff2b3da3d41f0cd": {
+    "url": "https://data.sec.gov/submissions/CIK0002110423.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0002110423.json",
+    "sha256": "8bd0551fede6d66940e9826f0311de6f9432ddc25cd1e0959003886bcf562cf6",
+    "fetchedAt": "2026-12-14T14:34:43.168319+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "3ac510babacbc5a8869a2cf51aeb706e83e5f454634f14dff38813e1ea3831f1": {
+    "url": "https://finviz.com/stock?t=CODX",
+    "finalUrl": "https://finviz.com/stock?t=CODX",
+    "sha256": "9221dfd61cb1620e2ac86dfdc0196967de9bf6ae2507a8374f540de8e78ab402",
+    "fetchedAt": "2026-12-14T14:34:44.700318+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "730bd3ce342fa994cbc8cd5d2035b4991f63bf0d0ba6acacc673e76515c02ddd": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CODX&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=CODX&region=US&lang=en-US",
+    "sha256": "24ef727d78cf44e3ec921f8af7a92545294d36de6d9f51fcf727450398b66968",
+    "fetchedAt": "2026-12-14T14:34:45.040319+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "559af4fdb8f19ba3465f330d1ef5c4e832ad71024c78cbecafbae555baaf6236": {
+    "url": "https://data.sec.gov/submissions/CIK0001692415.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0001692415.json",
+    "sha256": "86d56ee4cb47910037ac4e0d1cb6b35b0743340f9275b362fcc9b9f5d8f5a15a",
+    "fetchedAt": "2026-12-14T14:34:45.854070+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "760a14f37ada3f6599da6b3a612c2f07ab9f658d0b302e65284eefddc9809e78": {
+    "url": "https://finviz.com/stock?t=MOBX",
+    "finalUrl": "https://finviz.com/stock?t=MOBX",
+    "sha256": "22883d678038792205c6dea439e33cc14f82470ef225e2c351cb365c82d42f4f",
+    "fetchedAt": "2026-12-14T14:34:47.343071+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "bcef57c027b1d391362b396d6d1eb6cccb189e800967cd1be6e88217c03def51": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+    "finalUrl": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=MOBX&region=US&lang=en-US",
+    "sha256": "cc07cdd8791ba464f73585ba437f976ba7931245bc6e93e2f8e1dc5ec08ed539",
+    "fetchedAt": "2026-12-14T14:34:47.707071+00:00",
+    "status": 200,
+    "attempts": 0
+  },
+  "1e51707ed217b48dc6abbccf797a3e930d748e5d0a87135068e2806fd2de5842": {
+    "url": "https://data.sec.gov/submissions/CIK0001855467.json",
+    "finalUrl": "https://data.sec.gov/submissions/CIK0001855467.json",
+    "sha256": "827be5a5e758ea4f2f5357b3d25990d9dbedf03d225827d2f9e8c8368379ffdc",
+    "fetchedAt": "2026-12-14T14:34:48.532069+00:00",
+    "status": 200,
+    "attempts": 0
   }
 }

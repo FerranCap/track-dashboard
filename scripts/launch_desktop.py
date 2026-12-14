@@ -149,6 +149,22 @@ def fetch_alpaca_context(ticker):
             'chartStart': start.timestamp(), 'chartEnd': now.timestamp(), 'updatedAt': now.isoformat(), 'feed': 'IEX'}
 
 
+def alpaca_error_message(exc):
+    if isinstance(exc, HTTPError):
+        detail = str(exc.reason or '').strip()
+        return f'Alpaca returned HTTP {exc.code}' + (f': {detail[:180]}' if detail else '')
+    if isinstance(exc, URLError):
+        detail = str(exc.reason).strip()
+        return f'Connection error: {detail[:180]}' if detail else 'Connection error while contacting Alpaca'
+    if isinstance(exc, OSError):
+        detail = str(exc).strip()
+        return f'Network or local credential error: {detail[:180]}' if detail else 'Network or local credential error'
+    if isinstance(exc, ValueError):
+        detail = str(exc).strip()
+        return f'Invalid Alpaca response: {detail[:180]}' if detail else 'Invalid Alpaca response'
+    return f'Unexpected Alpaca response ({type(exc).__name__})'
+
+
 def invalidate_pattern_studies():
     global STUDY_GENERATION
     with PATTERN_PROGRESS_LOCK:
@@ -367,9 +383,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             except FileNotFoundError:
                 self.send_json(400, {'error': 'Alpaca credentials missing'})
             except HTTPError as exc:
-                self.send_json(502, {'error': f'Alpaca returned HTTP {exc.code}'})
-            except (OSError, ValueError, KeyError, TypeError, URLError):
-                self.send_json(502, {'error': 'Alpaca data unavailable'})
+                self.send_json(502, {'error': alpaca_error_message(exc)})
+            except (OSError, ValueError, KeyError, TypeError, URLError) as exc:
+                self.send_json(502, {'error': alpaca_error_message(exc)})
             return
         if request.path == '/api/alpaca-context':
             if self.headers.get('Host') != f'127.0.0.1:{PORT}' or self.headers.get('X-Track-Local') != '1':
@@ -381,9 +397,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             except FileNotFoundError:
                 self.send_json(400, {'error': 'Alpaca credentials missing'})
             except HTTPError as exc:
-                self.send_json(502, {'error': f'Alpaca returned HTTP {exc.code}'})
-            except (OSError, ValueError, KeyError, TypeError, URLError):
-                self.send_json(502, {'error': 'Alpaca data unavailable'})
+                self.send_json(502, {'error': alpaca_error_message(exc)})
+            except (OSError, ValueError, KeyError, TypeError, URLError) as exc:
+                self.send_json(502, {'error': alpaca_error_message(exc)})
             return
         if request.path == '/api/alpaca-credentials':
             if self.headers.get('Host') != f'127.0.0.1:{PORT}' or self.headers.get('X-Track-Local') != '1':

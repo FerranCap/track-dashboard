@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"DTSS","date":"2026-12-09","trades":{"broker-76f3a7a69941e42e608314c9":{"opened":"2026-12-09T11:50:06-05:00","closed":"2026-12-09T11:56:20-05:00","symbol":"DTSS","complete":true,"fills":[{"time":1796835006,"side":"SELL","price":"0.8316","quantity":"50","role":"entry"},{"time":1796835380,"side":"BUY","price":"0.8268","quantity":"50","role":"exit"}]}}}
