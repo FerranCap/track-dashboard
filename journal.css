@@ -25,6 +25,11 @@
 .journal-calendar-day>span{font-size:14px;color:#dce9fa}
 .journal-calendar-day>small{font-size:10px;color:#a8c3e5;line-height:1.35}
 .journal-calendar-day>.journal-day-risk{font-size:9px;color:#d4bd87;overflow-wrap:anywhere}
+.journal-calendar-day>span{display:flex;align-items:center;gap:5px}
+.journal-calendar-day.journal-day-reevaluation{background:#16375e;border-color:#428ff0}
+.journal-calendar-day .journal-reevaluation-mark{display:inline-grid;place-items:center;width:16px;height:16px;margin:0;border-radius:50%;background:#2589ff;color:#fff;font-size:9px;font-style:normal;font-weight:700;vertical-align:initial}
+.journal-calendar-day.journal-day-reevaluation>.journal-day-risk{color:#b9ddff}
+.journal-calendar-day>.journal-day-multiplier{font-size:9px;color:#a8c6ff;font-weight:700;white-space:nowrap}
 .journal-calendar-day:hover:not(:disabled){background:#243b5c;border-color:#739edb}
 .journal-calendar-day[aria-pressed=true]{outline:2px solid #8bbaff;outline-offset:1px;background:#243b5c}
 .journal-day-paused{background:#252335;border-color:#44415b}
@@ -62,6 +67,7 @@
 @media(max-width:1150px){.journal-session-layout{grid-template-columns:minmax(0,1fr)}.journal-chart-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.journal-controls{gap:10px}.journal-controls>label{flex:1;min-width:120px}.journal-chart-menu{margin-left:0;width:100%}.journal-chart-options{left:0;right:auto}.journal-tabs button{flex:1}.journal-table th,.journal-table td{padding:8px 6px}.journal-values{gap:12px}.journal-chart-grid{gap:14px}#journal-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .journal-calendar-day.journal-day-passed{background:#112d2d;border-color:#28554d}
+.journal-calendar-day.journal-day-reevaluation{background:#16375e;border-color:#428ff0}
 .journal-calendar-day.journal-day-passed small{color:#47d69a}
 .journal-calendar-day.journal-day-failed{background:#2c202c;border-color:#573044}
 .journal-calendar-day.journal-day-failed small{color:#ff7a8c}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "scope": "repository_data_on_disk",
-  "generatedAt": "2026-12-14T18:52:58.061746+00:00",
-  "totalBytes": 2138536511,
+  "generatedAt": "2026-12-14T19:29:49.090810+00:00",
+  "totalBytes": 2138537620,
   "directories": {
-    "generated": 22184078,
+    "generated": 22184133,
     "hotkeys": 13678,
     "news": 3694228,
     "prices": 1194958580,
@@ -37,14 +37,14 @@
     "studiesStatistics": 11370764
   },
   "cache": {
-    "totalBytes": 2754187239,
+    "totalBytes": 2752952623,
     "directories": {
       "alpaca": 310,
       "browser-test": 122464933,
       "desktop-profile": 239114294,
       "edge-query-test": 23555514,
       "js-test": 838817,
-      "native-profile": 87318823,
+      "native-profile": 86084207,
       "node": 85119640,
       "python-deps": 597458106,
       "spikes": 1816647,
@@ -59,8 +59,8 @@
   "files": {
     "tradeExports": 3044727,
     "trades": 1333956,
-    "journal": 49680,
-    "sessionRisk": 1404,
+    "journal": 50665,
+    "sessionRisk": 1473,
     "dataVersions": 4351,
     "tickerIdentities": 10324,
     "tickerReviewOverrides": 107661,
@@ -81,7 +81,7 @@
     "priceIndex": 3758850,
     "priceCorrections": 37542,
     "queryManifest": 582776,
-    "tradeIndex": 470008,
+    "tradeIndex": 470063,
     "spikeIndex": 7003478,
     "newsIndex": 955686,
     "similarityIndex": 211532,

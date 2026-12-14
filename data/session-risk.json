@@ -73,6 +73,9 @@
   },
   {
     "effectiveDate": "2026-12-15",
-    "risk": 79.47731796726244
+    "risk": 129.47731796726245,
+    "reevaluationDate": "2026-12-14",
+    "reevaluationAmount": 50,
+    "reevaluationAmountR": 5
   }
 ]
