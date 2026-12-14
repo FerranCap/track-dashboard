@@ -99,10 +99,15 @@ function renderJournalCalendar(rows) {
     const label = row && Number.isFinite(row.overall) ? `Nota ${journalNumber(row.overall)}` : row?.status === 'paused' ? 'Pausa' : '-';
     const sizePercent = row && Number.isFinite(row.sizeAdded) && Number.isFinite(row.sizeBefore) && row.sizeBefore > 0 ? row.sizeAdded / row.sizeBefore * 100 : null;
     const sizeLabel = Number.isFinite(sizePercent) ? `${sizePercent > 0 ? '+' : ''}${journalNumber(sizePercent)} %` : '';
+    const previousRisk = row && typeof sessionRiskAt === 'function' ? sessionRiskAt(date)?.risk : null;
+    const nextRisk = row && Number.isFinite(row.sizeAfter) && date >= '2026-12-07' ? row.sizeAfter * 10 : null;
+    const riskLabel = Number.isFinite(previousRisk) && Number.isFinite(nextRisk)
+      ? `${journalNumber(previousRisk)} → ${journalNumber(nextRisk)} USD`
+      : Number.isFinite(previousRisk) ? `${journalNumber(previousRisk)} USD` : Number.isFinite(nextRisk) ? `→ ${journalNumber(nextRisk)} USD` : '';
     const outcome = row && Number.isFinite(row.overall) ? row.overall >= 5 ? ' journal-day-passed' : ' journal-day-failed' : '';
     const holiday = typeof calendarHoliday === 'function' ? calendarHoliday(date) : '';
     const holidayLabel = holiday ? `Festivo bursátil: ${holiday}. Mercado cerrado.` : '';
-    return `<button type="button" class="journal-calendar-day ${row ? `journal-day-${row.status}` : 'journal-day-empty'}${outcome}${holiday ? ' journal-day-holiday' : ''}" data-journal-date="${date}" aria-pressed="${date === journalSelectedDate}" aria-controls="journal-session-detail" aria-label="${journalDate(date)} · ${label}${sizeLabel ? ` · Size añadido ${sizeLabel}` : ''}${holiday ? ` · ${journalEscape(holidayLabel)}` : ''}" ${holiday ? `title="${journalEscape(holidayLabel)}"` : ''} ${row ? '' : 'disabled'}><span>${day}</span><small>${label}</small>${sizeLabel ? `<small class="journal-day-size">${sizeLabel}</small>` : ''}${holiday ? `<small class="journal-holiday-label">${journalEscape(holiday)}</small>` : ''}</button>`;
+    return `<button type="button" class="journal-calendar-day ${row ? `journal-day-${row.status}` : 'journal-day-empty'}${outcome}${holiday ? ' journal-day-holiday' : ''}" data-journal-date="${date}" aria-pressed="${date === journalSelectedDate}" aria-controls="journal-session-detail" aria-label="${journalDate(date)} · ${label}${sizeLabel ? ` · Size añadido ${sizeLabel}` : ''}${riskLabel ? ` · ${journalEscape(riskLabel)}` : ''}${holiday ? ` · ${journalEscape(holidayLabel)}` : ''}" ${holiday ? `title="${journalEscape(holidayLabel)}"` : ''} ${row ? '' : 'disabled'}><span>${day}</span><small>${label}</small>${sizeLabel ? `<small class="journal-day-size">${sizeLabel}</small>` : ''}${riskLabel ? `<small class="journal-day-risk">${journalEscape(riskLabel)}</small>` : ''}${holiday ? `<small class="journal-holiday-label">${journalEscape(holiday)}</small>` : ''}</button>`;
   });
   host.innerHTML = ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(day => `<span class="journal-calendar-weekday" aria-hidden="true">${day}</span>`).join('') + cells.join('');
 }

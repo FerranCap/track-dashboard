@@ -27,6 +27,7 @@ class SessionRiskTests(unittest.TestCase):
             {'effectiveDate': '2026-12-10', 'risk': 68.18685740117964},
             {'effectiveDate': '2026-12-11', 'risk': 72.01289773313471},
             {'effectiveDate': '2026-12-14', 'risk': 75.39350321005132},
+            {'effectiveDate': '2026-12-15', 'risk': 79.47731796726243},
         ])
         dates = [date.fromisoformat(entry['effectiveDate']) for entry in history]
         self.assertEqual(dates, sorted(set(dates)))
@@ -40,7 +41,8 @@ class SessionRiskTests(unittest.TestCase):
         self.assertAlmostEqual(by_date['2026-12-07'], 10 * latest['sizeAfter'])
         self.assertAlmostEqual(by_date['2026-12-08'], 10 * current['sizeAfter'])
         next_sessions = {'2026-12-08': '2026-12-09', '2026-12-09': '2026-12-10',
-                         '2026-12-10': '2026-12-11', '2026-12-11': '2026-12-14'}
+                         '2026-12-10': '2026-12-11', '2026-12-11': '2026-12-14',
+                         '2026-12-14': '2026-12-15'}
         for day, effective in next_sessions.items():
             self.assertAlmostEqual(by_date[effective],
                                    10 * next(session for session in journal['sessions'] if session['date'] == day)['sizeAfter'])

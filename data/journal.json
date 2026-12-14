@@ -1597,6 +1597,38 @@
       "sizeBefore": 7.201289773313471,
       "sizeAfter": 7.539350321005132,
       "sizeAdded": 0.3380605476916605
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-14"
+      },
+      "status": "evaluated",
+      "date": "2026-12-14",
+      "rest": 5,
+      "energy": 5,
+      "stress": 6,
+      "wellbeing": 4,
+      "expectations": 4,
+      "confidence": 6,
+      "fundamentalAnalysis": 6,
+      "fundamentalTracking": 4,
+      "volume": 5,
+      "managementLevels": 5,
+      "riskReward": 6,
+      "technicalTracking": 5,
+      "exitDiscipline": 7,
+      "entryDiscipline": 7,
+      "sizing": 4,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 5.444444444444445,
+      "comment": "Poco que objetar realmente. Falt? algo m?s de actividad quiz?, pero las oportunidades eran de poca calidad sumadas a un horario fuera de la zona ?ptima.",
+      "errorScore": 2,
+      "sizeBefore": 7.539350321005132,
+      "sizeAfter": 7.947731796726243,
+      "sizeAdded": 0.40838147572111133
     }
   ]
 }

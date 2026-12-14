@@ -24,6 +24,7 @@
 .journal-calendar-day{min-width:0;min-height:76px;padding:9px 6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:9px;white-space:normal;background:#142438;border:1px solid #304860;border-radius:7px;text-align:left}
 .journal-calendar-day>span{font-size:14px;color:#dce9fa}
 .journal-calendar-day>small{font-size:10px;color:#a8c3e5;line-height:1.35}
+.journal-calendar-day>.journal-day-risk{font-size:9px;color:#d4bd87;overflow-wrap:anywhere}
 .journal-calendar-day:hover:not(:disabled){background:#243b5c;border-color:#739edb}
 .journal-calendar-day[aria-pressed=true]{outline:2px solid #8bbaff;outline-offset:1px;background:#243b5c}
 .journal-day-paused{background:#252335;border-color:#44415b}
