@@ -199,8 +199,11 @@ function hotkeysRenderParameters() {
 
 function hotkeysLatestJournalSize(data) {
   if (data?.schemaVersion !== 1 || !Array.isArray(data.sessions) || data.settings?.monetaryUnit !== 'USD') throw new Error('No se pudo leer el size del diario en USD.');
-  return data.sessions.filter(row => row.status === 'evaluated' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.sizeAfter) && row.sizeAfter >= 0)
-    .sort((left, right) => left.date.localeCompare(right.date)).at(-1) || null;
+  const latest = data.sessions.filter(row => row.status === 'evaluated' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.sizeAfter) && row.sizeAfter >= 0)
+    .sort((left, right) => left.date.localeCompare(right.date)).at(-1);
+  if (!latest) return null;
+  const reevaluation = (data.reevaluations || []).find(item => item.date === latest.date && Number.isFinite(item.resultRisk));
+  return reevaluation ? { ...latest, sizeAfter: reevaluation.resultRisk / HOTKEYS_DAILY_STOP_MULTIPLIER, reevaluated: true } : latest;
 }
 
 async function hotkeysLoadJournalSize() {
@@ -265,7 +268,7 @@ function hotkeysRenderVariables() {
   document.getElementById('hotkeys-daily-stop-multiplier').value = String(HOTKEYS_DAILY_STOP_MULTIPLIER);
   document.getElementById('hotkeys-daily-stop-note').textContent = `Stop diario = ${HOTKEYS_DAILY_STOP_MULTIPLIER} × $RiskScale${hotkeysJournalSize ? ` = ${(HOTKEYS_DAILY_STOP_MULTIPLIER * hotkeysJournalSize.sizeAfter).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD. Se aplica a la siguiente sesión.` : '. Pendiente de un size válido del diario.'}`;
   document.getElementById('hotkeys-risk-scale').value = hotkeysJournalSize ? hotkeysJournalSize.sizeAfter.toFixed(3) : 'No disponible';
-  hotkeysMessage('hotkeys-risk-scale-note', hotkeysJournalSize ? `Size después de la sesión del ${hotkeysJournalSize.date.split('-').reverse().join('/')}.` : hotkeysJournalError, !hotkeysJournalSize);
+  hotkeysMessage('hotkeys-risk-scale-note', hotkeysJournalSize ? `Size después de la sesión del ${hotkeysJournalSize.date.split('-').reverse().join('/')}${hotkeysJournalSize.reevaluated ? ' · incluye reevaluación' : ''}.` : hotkeysJournalError, !hotkeysJournalSize);
   document.getElementById('hotkeys-variable-fields').innerHTML = [...new Set(fields.map(field => field.group))].map(group => `<fieldset class="hotkeys-variable-group"><legend>${group}</legend><div class="hotkeys-form-grid">${fields.filter(field => field.group === group).map(field => `<label for="hotkeys-variable-${field.id}">${hotkeysEscape(field.label)}<input id="hotkeys-variable-${field.id}" value="${hotkeysEscape(field.value)}" ${field.min === undefined ? 'type="text" placeholder="Varios valores"' : `type="number" step="any" min="${field.min}" ${field.max === undefined ? '' : `max="${field.max}"`} required`}></label>`).join('')}</div></fieldset>`).join('');
   hotkeysVariablesDirty = false;
   hotkeysMessage('hotkeys-variables-status', '');

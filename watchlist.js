@@ -524,6 +524,7 @@ async function initializeWatchlist() {
     countryControls.length = 0;
     body.replaceChildren();
     document.getElementById('watchlist-add').disabled = !storageReadable || entries.length >= maxTickers;
+    document.getElementById('watchlist-clear').disabled = !storageReadable || !entries.length;
     entries.forEach((entry, index) => {
       const row = document.createElement('tr');
       row.className = 'watchlist-entry';
@@ -1501,6 +1502,29 @@ async function initializeWatchlist() {
   };
 
   document.getElementById('watchlist-add').disabled = !storageReadable;
+  const clearDialog = document.getElementById('watchlist-clear-dialog');
+  document.getElementById('watchlist-clear').addEventListener('click', () => clearDialog.showModal());
+  document.getElementById('watchlist-clear-cancel').addEventListener('click', () => clearDialog.close());
+  document.getElementById('watchlist-clear-confirm').addEventListener('click', async () => {
+    clearDialog.close();
+    const clearButton = document.getElementById('watchlist-clear');
+    clearButton.disabled = true;
+    body.querySelectorAll('button, input, textarea, select').forEach(control => { control.disabled = true; });
+    document.getElementById('watchlist-add').disabled = true;
+    try {
+      if (localService && !await window.trackFlushWatchlist()) throw new Error('No se pudieron guardar los cambios pendientes.');
+      for (const entry of [...entries]) {
+        if (localService) await localWatchlistRequest('POST', JSON.stringify({ action: 'remove', ticker: entry.ticker }));
+        entries = entries.filter(item => item !== entry);
+        if (typeof clearVolumeProfileState === 'function') clearVolumeProfileState(entry.ticker);
+      }
+      if (!localService) save();
+      else status.textContent = '';
+    } catch (error) {
+      status.textContent = error.message || 'No se pudieron borrar todos los tickers.';
+    }
+    render();
+  });
   document.getElementById('watchlist-add').addEventListener('click', () => {
     if (!storageReadable || entries.length >= maxTickers) return;
     form.hidden = false;

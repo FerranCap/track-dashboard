@@ -10,7 +10,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261209-tree-spacing-2">
+  <link rel="stylesheet" href="styles.css?v=20261215-watchlist-clear-3">
   <link rel="stylesheet" href="journal.css?v=20261214-reevaluation-3">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -506,6 +506,7 @@
 <thead><tr><th scope="col">Ticker</th><th scope="col">Country</th><th scope="col">Float (M)</th><th scope="col">Mk (M)</th><th scope="col">News</th><th scope="col">IO (%)</th><th scope="col">Dilution Hist</th><th scope="col">Dilutive Shares</th><th scope="col">OH Volume (TView)</th><th scope="col">UH Volume (TView)</th><th scope="col">Zero Zone</th><th scope="col">Ext (%)</th><th scope="col"><span class="watchlist-sr-only">Eliminar</span></th></tr></thead><tbody id="watchlist-rows"></tbody></table>
 </div>
 <div class="watchlist-toolbar">
+<button id="watchlist-clear" class="watchlist-clear" type="button" aria-label="Borrar todos los tickers" title="Borrar todos los tickers">&times;</button>
 <button id="watchlist-add" class="watchlist-add" type="button" aria-label="A&#241;adir ticker" title="A&#241;adir ticker (m&#225;ximo 20)">Add</button>
 <form id="watchlist-add-form" class="watchlist-add-form" hidden>
 <label for="watchlist-symbol" class="watchlist-sr-only">Ticker</label><input id="watchlist-symbol" name="ticker" type="text" required maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ticker" aria-label="Ticker">
@@ -513,6 +514,11 @@
 </form>
 </div>
 <p id="watchlist-status" class="watchlist-status" role="status"></p>
+<dialog id="watchlist-clear-dialog" class="watchlist-clear-dialog" aria-labelledby="watchlist-clear-title" aria-describedby="watchlist-clear-description">
+<h2 id="watchlist-clear-title">¿Borrar todos los tickers?</h2>
+<p id="watchlist-clear-description">Se eliminarán todos los tickers apuntados y sus datos guardados en la watchlist. Esta acción no se puede deshacer.</p>
+<div class="watchlist-dialog-actions"><button id="watchlist-clear-cancel" class="secondary" type="button">Cancelar</button><button id="watchlist-clear-confirm" class="watchlist-clear" type="button">Borrar todos</button></div>
+</dialog>
 </section>
 </div>
 <div id="view-journal" class="view" aria-labelledby="page-title" hidden>
@@ -950,7 +956,7 @@
 <script src="watchlist-pattern-study.js?v=20261207-contrast-bands-1" defer></script>
 <script src="reversion-study.js?v=20261208-22" defer></script>
 <script src="price-study.js?v=20261209-caption-3" defer></script>
-<script src="watchlist.js?v=20261208-reversion-5" defer></script>
+<script src="watchlist.js?v=20261215-clear-1" defer></script>
 <script src="journal.js?v=20261214-reevaluation-7" defer></script>
 <script src="hotkeys.js?v=20261207-daily-stop-10" defer></script>
 <script src="spike-review-calendar.js?v=20261204-chart-pan-1" defer></script>

@@ -331,6 +331,16 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-table textarea{resize:none;overflow:hidden;white-space:nowrap}
 .watchlist-table .watchlist-market-cap-high{background:#453b16;border-color:#d5b245;color:#ffe49a}
 .watchlist-toolbar{display:flex;justify-content:flex-start;align-items:center;gap:8px;height:36px;margin-top:4px}
+.watchlist-toolbar #watchlist-clear{order:1;margin-left:auto}
+.watchlist-clear{padding:5px 10px;border:1px solid #97414f;border-radius:5px;background:#602532;color:#ffced6;font-size:11px}
+.watchlist-clear:hover:not(:disabled){background:#793142}
+.watchlist-clear:disabled{opacity:.45;cursor:not-allowed}
+.watchlist-clear-dialog{width:min(420px,calc(100vw - 40px));box-sizing:border-box;padding:22px;border:1px solid #3a5272;border-radius:10px;background:#192333;color:#e8edf8;box-shadow:0 18px 60px #0009}
+.watchlist-clear-dialog::backdrop{background:#050b14bb}
+.watchlist-clear-dialog h2{margin:0 0 10px;font-size:17px}
+.watchlist-clear-dialog p{margin:0;color:#a8bbd2;font-size:13px;line-height:1.5}
+.watchlist-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.watchlist-dialog-actions button{padding:7px 12px}
 .watchlist-add{display:grid;place-items:center;font-size:20px;line-height:1;width:28px;height:28px;padding:0;flex-shrink:0}
 .watchlist-remove{display:block;width:100%;height:calc(var(--watchlist-row-height) - 4px);min-height:0;padding:0;border:1px solid #97414f;border-radius:3px;background:#602532;color:#ffb6c1;font-size:16px;line-height:1}
 .watchlist-add-form{display:flex;align-items:center;gap:6px;min-width:0}
