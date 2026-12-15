@@ -238,6 +238,13 @@ function journalEntryCalculation(entry, settings) {
   return { overall, sizeAfter: increase === null ? null : entry.sizeBefore * (1 + increase), sizeAdded: increase === null ? null : entry.sizeBefore * increase, sizeAddedPercent: increase === null ? null : increase * 100 };
 }
 
+function journalEntryStartingSize(data, date) {
+  const previous = data.sessions.filter(row => row.date < date && row.status === 'evaluated' && Number.isFinite(row.sizeAfter)).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const reevaluation = (data.reevaluations || []).filter(item => item.effectiveDate <= date && (!previous || item.date >= previous.date) && Number.isFinite(item.resultRisk)).sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate)).at(-1);
+  const multiplier = reevaluation && (data.riskMultipliers || []).filter(item => item.effectiveDate <= reevaluation.effectiveDate && item.value > 0).sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate)).at(-1);
+  return { value: multiplier ? reevaluation.resultRisk / multiplier.value : previous?.sizeAfter ?? data.settings.baseSize, previous: previous?.sizeAfter, reevaluated: Boolean(multiplier) };
+}
+
 function initializeJournalEntry() {
   const extra = [['errorScore', 'Puntuación del error'], ['sizeBefore', 'Size antes · USD']];
   const fields = [...JOURNAL_GROUPS.flatMap(group => group.fields), ...extra];
@@ -272,7 +279,9 @@ function initializeJournalEntry() {
     try { const draft = JSON.parse(localStorage.getItem(`track-journal-entry-${dateFieldToIso(dateInput.value)}`)); if (draft && draft.date === dateFieldToIso(dateInput.value)) entry = draft; } catch {}
     for (const [key] of fields) document.getElementById(`journal-entry-${key}`).value = Number.isFinite(entry[key]) ? String(entry[key]) : '';
     document.getElementById('journal-entry-comment').value = typeof entry.comment === 'string' ? entry.comment : '';
-    if (!Number.isFinite(entry.sizeBefore)) document.getElementById('journal-entry-sizeBefore').value = String(journalData.sessions.filter(row => row.date < dateFieldToIso(dateInput.value) && Number.isFinite(row.sizeAfter)).at(-1)?.sizeAfter ?? journalData.settings.baseSize);
+    const startingSize = journalEntryStartingSize(journalData, dateFieldToIso(dateInput.value));
+    const savedSession = journalData.sessions.find(row => row.date === dateFieldToIso(dateInput.value));
+    if (!Number.isFinite(entry.sizeBefore) || (startingSize.reevaluated && entry.sizeBefore === startingSize.previous && (!savedSession || savedSession.sizeBefore === startingSize.value))) document.getElementById('journal-entry-sizeBefore').value = String(startingSize.value);
     render(false);
   };
   dateInput.addEventListener('change', load);

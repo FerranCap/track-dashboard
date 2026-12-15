@@ -77,6 +77,11 @@ async function run() {
   let previousSize = data.settings.baseSize;
   for (const row of data.sessions) {
     if (row.status !== 'evaluated') continue;
+    if (row.date === '2026-12-15') {
+      const adjustment = data.reevaluations.find(item => item.date === '2026-12-14');
+      assert.ok(Math.abs(adjustment.baseRisk / 10 - previousSize) < 1e-10);
+      previousSize = adjustment.resultRisk / 10;
+    }
     const blockMeans = [[row.fundamentalAnalysis, row.fundamentalTracking], [row.volume, row.managementLevels, row.riskReward, row.technicalTracking], [row.exitDiscipline, row.entryDiscipline, row.sizing]].map(values => values.reduce((sum, value) => sum + value, 0) / values.length);
     const allScores = [row.fundamentalAnalysis, row.fundamentalTracking, row.volume, row.managementLevels, row.riskReward, row.technicalTracking, row.exitDiscipline, row.entryDiscipline, row.sizing];
     assert.ok(Math.abs(row.overall - allScores.reduce((sum, value) => sum + value, 0) / 9) < 1e-10);

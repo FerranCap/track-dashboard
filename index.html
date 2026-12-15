@@ -469,6 +469,7 @@
 <section class="panel hotkeys-deck-panel" aria-label="Distribución del Stream Deck">
 <div class="panel-head"><div class="hotkeys-deck-heading"><h2>Stream Deck</h2><button id="hotkeys-generate" type="button" disabled>Generar hotkeys</button></div><span class="mini-caption">3 filas · 5 columnas</span></div>
 <div class="hotkeys-deck-scroll"><div id="hotkeys-deck" class="hotkeys-deck"></div></div>
+<p class="mini-caption">Stop sintético: experimental, probar en simulación. Comprueba el trigger, la cantidad y la ruta antes de utilizarlo.</p>
 </section>
 <section class="panel hotkeys-keyboard-panel" aria-labelledby="hotkeys-keyboard-title"><div class="panel-head"><h2 id="hotkeys-keyboard-title">Keyboard</h2></div><div id="hotkeys-extras"></div></section>
 </div>
@@ -477,7 +478,7 @@
 <div class="panel-head"><div><div class="eyebrow">CONFIGURACIÓN GENERAL</div><h2>Variables</h2></div></div>
 <div class="hotkeys-journal-size"><label for="hotkeys-risk-scale">$RiskScale · Size del diario · USD</label><input id="hotkeys-risk-scale" type="text" readonly aria-describedby="hotkeys-risk-scale-note"><p id="hotkeys-risk-scale-note" class="mini-caption"></p></div>
 <div class="hotkeys-daily-stop"><label for="hotkeys-daily-stop-multiplier">Multiplicador del stop diario<input id="hotkeys-daily-stop-multiplier" type="text" readonly aria-describedby="hotkeys-daily-stop-note"></label><p id="hotkeys-daily-stop-note" class="mini-caption"></p></div>
-<form id="hotkeys-variables-form"><div id="hotkeys-variable-fields"></div><p class="mini-caption">B y Entry B comparten multiplicador. C y Entry C comparten otro independiente. Entradas, test y cierres: EDGAL si Last &lt; 1 USD; SAGEREB desde 1 USD. List mantiene ruta fija EDGAL. Cada ruta y TIF se aplican a las hotkeys que los usan.</p><p id="hotkeys-variables-status" class="mini-caption" role="status" aria-live="polite"></p><button type="submit">Guardar variables</button></form>
+<form id="hotkeys-variables-form"><div id="hotkeys-variable-fields"></div><p class="mini-caption">B y Entry B comparten multiplicador. C y Entry C comparten otro independiente. Entradas y cierres: EDGAL si Last &lt; 1 USD; SAGEREB desde 1 USD. List mantiene ruta fija EDGAL. Cada ruta y TIF se aplican a las hotkeys que los usan.</p><p id="hotkeys-variables-status" class="mini-caption" role="status" aria-live="polite"></p><button type="submit">Guardar variables</button></form>
 <p class="mini-caption hotkeys-runtime-note">$StopPrice, $EntryPrice, $Distance y $TradeSize se calculan en DAS al ejecutar la hotkey.</p>
 </div>
 <div id="hotkeys-editor-content" hidden>
@@ -957,8 +958,8 @@
 <script src="reversion-study.js?v=20261208-22" defer></script>
 <script src="price-study.js?v=20261209-caption-3" defer></script>
 <script src="watchlist.js?v=20261215-clear-1" defer></script>
-<script src="journal.js?v=20261214-reevaluation-7" defer></script>
-<script src="hotkeys.js?v=20261207-daily-stop-10" defer></script>
+<script src="journal.js?v=20261215-reevaluation-8" defer></script>
+<script src="hotkeys.js?v=20261215-synthetic-stop-1" defer></script>
 <script src="spike-review-calendar.js?v=20261204-chart-pan-1" defer></script>
 <script src="spikes.js?v=20261204-chart-selection-1" defer></script>
 <script src="market-statistics.js?v=7" defer></script>

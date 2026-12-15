@@ -5,11 +5,12 @@ const HOTKEYS_DAILY_STOP_MULTIPLIER = 10;
 const HOTKEYS_STORAGE = 'track-das-hotkeys-v12';
 const HOTKEYS_UPDATED_ON = '2026-11-23';
 const HOTKEYS_ROUTE_RULE = 'if(Last<1){Route=EDGAL;}else{Route=SAGEREB;}';
+const HOTKEYS_SYNTHETIC_STOP = '$StopPrice=Price;if(Pos<0){if($StopPrice<=Ask){return;}Route=LIMIT;Price=$StopPrice;Share=1;TIF=DAY+;SELL=Send;TriggerOrder=RT:LIMIT PX:Ask+0.01 ACT:BUY QTY:POS TIF:DAY+;}else{if(Pos>0){if($StopPrice>=Bid){return;}Route=LIMIT;Price=$StopPrice;Share=1;TIF=DAY+;BUY=Send;TriggerOrder=RT:LIMIT PX:Bid-0.01 ACT:SELL QTY:POS TIF:DAY+;}}';
 const HOTKEYS_RISK_PAIRS = [[2, 9], [1, 14]];
 const HOTKEYS_LAYOUT = [
   ['Alt+1', 'Panic', 'danger'], ['Alt+2', 'C', 'neutral'], ['Alt+3', 'B', 'neutral'], ['Alt+4', 'Market', 'neutral'], ['Alt+Q', 'Clear', 'neutral'],
   ['Alt+5', 'Config', 'neutral'], ['Alt+6', 'Buy 20%', 'buy'], ['Alt+7', 'Buy 50%', 'buy'], ['Alt+8', 'Buy 100%', 'buy'], ['Alt+E', 'Entry B', 'entry'],
-  ['Alt+9', 'Test T', 'neutral'], ['Alt+0', 'Sell 20%', 'sell'], ['Alt+[', 'Sell 50%', 'sell'], ['Alt+]', 'Sell 100%', 'sell'], ['Alt+R', 'Entry C', 'entry']
+  ['Alt+9', 'Stop sintético', 'neutral'], ['Alt+0', 'Sell 20%', 'sell'], ['Alt+[', 'Sell 50%', 'sell'], ['Alt+]', 'Sell 100%', 'sell'], ['Alt+R', 'Entry C', 'entry']
 ];
 let hotkeysDefaults = [];
 let hotkeysEntries = [];
@@ -170,7 +171,7 @@ function hotkeysMessage(id, message, error = false) {
 
 function hotkeysPersist(entries) {
   try {
-    localStorage.setItem(HOTKEYS_STORAGE, JSON.stringify({ schemaVersion: 1, routingVersion: 1, riskDefaultsVersion: 1, entries }));
+    localStorage.setItem(HOTKEYS_STORAGE, JSON.stringify({ schemaVersion: 1, routingVersion: 1, riskDefaultsVersion: 1, syntheticStopVersion: 1, entries }));
     return true;
   } catch { return false; }
 }
@@ -238,7 +239,7 @@ function hotkeysVariableDefinitions(entries) {
     for (const parameter of hotkeysParameterDefinitions(entry.script).filter(item => !['risk', 'route', 'route-below', 'route-above', 'tif'].includes(item.id))) {
       let group = parameter.id.startsWith('entry-') ? 'Entradas' : ['close', 'slippage'].includes(parameter.id) ? 'Cierres' : 'Otros parámetros';
       if (parameter.id === 'shares' && entry.slot === null) group = 'Listing';
-      if (parameter.id === 'shares' && entry.slot === 10) group = 'Test';
+      if (parameter.id === 'shares' && entry.slot === 10) continue;
       fields.push({ ...parameter, id: `${entry.id}-${parameter.id}`, parameterId: parameter.id, targets: [entry.id],
         label: `${entry.slot === null ? entry.name : entry.label} · ${parameter.label}`, group });
     }
@@ -355,7 +356,8 @@ async function initializeHotkeys() {
     const [response] = await Promise.all([fetch(HOTKEYS_SOURCE, { cache: 'no-store' }), hotkeysLoadJournalSize()]);
     if (!response.ok) throw new Error('No se pudo cargar el archivo original de hotkeys.');
     const source = new TextDecoder('windows-1252').decode(await response.arrayBuffer());
-    hotkeysDefaults = hotkeysParse(source);
+    hotkeysDefaults = hotkeysParse(source).map(entry => entry.slot === 10
+      ? { ...entry, name: 'Synthetic Stop', label: 'Stop sintético', script: HOTKEYS_SYNTHETIC_STOP, advanced: true } : entry);
     hotkeysEntries = hotkeysDefaults.map(entry => ({ ...entry }));
     let storageWarning = '';
     try {
@@ -365,6 +367,11 @@ async function initializeHotkeys() {
         hotkeysValidate(saved.entries);
         if (saved.schemaVersion !== 1 || saved.entries.length !== hotkeysDefaults.length || !saved.entries.every((entry, index) => entry.id === hotkeysDefaults[index].id && entry.slot === hotkeysDefaults[index].slot)) throw new Error('Invalid saved layout');
         hotkeysEntries = saved.entries;
+        if (saved.syntheticStopVersion !== 1) {
+          hotkeysEntries = hotkeysEntries.map(entry => entry.slot === 10
+            ? { ...entry, name: 'Synthetic Stop', label: 'Stop sintético', script: HOTKEYS_SYNTHETIC_STOP, advanced: true } : entry);
+          if (!hotkeysPersist(hotkeysEntries)) storageWarning = ' Stop sintético actualizado en esta sesión; no se pudo guardar en el navegador.';
+        }
         if (saved.riskDefaultsVersion !== 1) {
           hotkeysEntries = hotkeysEntries.map(entry => [1, 2, 9, 14].includes(entry.slot)
             ? { ...entry, script: hotkeysApplyParameter(entry.script, 'risk', [1, 14].includes(entry.slot) ? '8' : '12') } : entry);

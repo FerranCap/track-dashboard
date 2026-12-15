@@ -1629,6 +1629,38 @@
       "sizeBefore": 7.539350321005132,
       "sizeAfter": 7.947731796726243,
       "sizeAdded": 0.40838147572111133
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewDate": "2026-12-15"
+      },
+      "status": "evaluated",
+      "date": "2026-12-15",
+      "rest": 3,
+      "energy": 3,
+      "stress": 6,
+      "wellbeing": 3,
+      "expectations": 4,
+      "confidence": 6,
+      "fundamentalAnalysis": 7,
+      "fundamentalTracking": 7,
+      "volume": 7,
+      "managementLevels": 5,
+      "riskReward": 5,
+      "technicalTracking": 5,
+      "exitDiscipline": 5,
+      "entryDiscipline": 3,
+      "sizing": 4,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 5.333333333333333,
+      "comment": "Bien estudiado y llevado sobre el plan de ejecuci?n. Pero a la hora de ejecutar en s? me ha faltado algo de size y quiz? no plantear del todo bien en un stock en buenos precios pero con movimientos muy r?pidos que no he podido exprimir del todo.",
+      "errorScore": 3,
+      "sizeBefore": 12.947731796726245,
+      "sizeAfter": 13.659857045546188,
+      "sizeAdded": 0.7121252488199434
     }
   ],
   "reevaluations": [

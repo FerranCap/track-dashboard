@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceGeneratedAt": "2026-12-14T18:34:19+00:00",
-  "tradeCount": 1656,
+  "sourceGeneratedAt": "2026-12-15T18:13:04+00:00",
+  "tradeCount": 1660,
   "symbols": [
     "ABTS",
     "ABVE",
@@ -313,6 +313,7 @@
     "NUKK",
     "NUWE",
     "NVDA",
+    "NVDL",
     "NVVE",
     "NWGL",
     "NXL",
