@@ -10,7 +10,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261215-watchlist-clear-3">
+  <link rel="stylesheet" href="styles.css?v=20261216-watchlist-spacing-1">
   <link rel="stylesheet" href="journal.css?v=20261214-reevaluation-3">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
 </head>
@@ -96,6 +96,10 @@
 </div>
 <div class="nav-group" role="group" aria-labelledby="nav-operations">
 <div id="nav-operations" class="nav-caption">OPERATIVA</div>
+<a href="#economic-calendar" data-view="economic-calendar">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/></svg>
+<span>Macros</span>
+</a>
 <a href="#watchlist" data-view="watchlist">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
 <span>Watchlist</span>
@@ -499,6 +503,15 @@
 </section>
 </div>
 </div>
+<div id="view-economic-calendar" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel economic-calendar">
+  <div class="economic-calendar-head"><div><span class="economic-eyebrow">AGENDA MACRO &#183; NUEVA YORK</span><h2 id="economic-week-label">Calendario econ&#243;mico</h2><p>Eventos seleccionados y horarios de Nueva York (ET).</p></div><div class="economic-week-controls"><button id="economic-prev" type="button" aria-label="Semana anterior">&#8592;</button><button id="economic-current" type="button">Esta semana</button><button id="economic-next" type="button" aria-label="Semana siguiente">&#8594;</button></div></div>
+  <div class="economic-legend"><span><i class="economic-dot economic-high"></i>8-10</span><span><i class="economic-dot economic-medium"></i>5-7</span><span><i class="economic-dot economic-low"></i>1-4</span><small>Importancia orientativa para la operativa estadounidense; no predice el impacto real.</small></div>
+  <p id="economic-status" class="economic-notice" role="status">Cargando calendario&#8230;</p>
+  <div id="economic-days" class="economic-days"></div>
+  <p class="economic-footer">Los horarios pueden cambiar. La agenda se actualiza manualmente; las semanas sin revisi&#243;n no indican ausencia de eventos.</p>
+</section>
+</div>
 <div id="view-watchlist" class="view" aria-labelledby="page-title" hidden>
 <section class="section panel watchlist-panel">
 <div id="watchlist-table-wrap" class="watchlist-table-wrap" data-editable>
@@ -607,6 +620,7 @@
 <div class="storage-map-row storage-map-nested" data-storage-row="files.spikeEvents" data-storage-kind="source" title="Fuente de datos"><code class="storage-tree-path"><span class="storage-category-label">Fuente de datos: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">events.csv</span></code><span>Eventos por fecha y ticker</span><div class="storage-map-weight"><strong data-storage-value="files.spikeEvents">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-folder" data-storage-row="directories.reference" data-storage-kind="mixed" title="Contenido mixto"><code class="storage-tree-path"><span class="storage-category-label">Contenido mixto: </span><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">reference/</span></code><span>Perfiles de emisores e inventario de datos</span><div class="storage-map-weight"><strong data-storage-value="directories.reference">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.tickerProfiles" data-storage-kind="source" title="Fuente de datos"><code class="storage-tree-path"><span class="storage-category-label">Fuente de datos: </span><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">ticker-profiles.csv</span></code><span>Ficha can&#243;nica por ticker</span><div class="storage-map-weight"><strong data-storage-value="files.tickerProfiles">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-nested" data-storage-row="files.economicCalendar" data-storage-kind="source"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">economic-calendar.json</span></code><span>Eventos macro revisados por fecha</span><div class="storage-map-weight"><strong data-storage-value="files.economicCalendar">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.tickerIdentities" data-storage-kind="source"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">ticker-identities.json</span></code><span>Identidades revisadas de emisores</span><div class="storage-map-weight"><strong data-storage-value="files.tickerIdentities">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.tickerReviewOverrides" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">ticker-review-overrides.json</span></code><span>Decisiones de revisi&#243;n persistentes</span><div class="storage-map-weight"><strong data-storage-value="files.tickerReviewOverrides">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-row="files.researchSummary" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">research-summary.json</span></code><span>Resumen de revisiones de emisores</span><div class="storage-map-weight"><strong data-storage-value="files.researchSummary">Calculando&#8230;</strong></div></div>
@@ -656,9 +670,8 @@
 <div class="storage-map-row storage-map-folder storage-map-last-root" data-storage-row="directories.research" data-storage-kind="archive" title="Archivo"><code class="storage-tree-path"><span class="storage-category-label">Archivo: </span><span class="storage-tree-branch">&#9492;&#9472;&#9472;</span><span class="storage-tree-name">research/</span></code><span>Archivo historico; no carga en la web activa</span><div class="storage-map-weight"><strong data-storage-value="directories.research">Calculando&#8230;</strong></div></div>
 <div class="storage-map-head"><span>CACHÉ LOCAL</span><span>CONTENIDO</span><span>PESO EN DISCO</span></div>
 <div class="storage-map-row storage-map-total" data-storage-kind="support"><code class="storage-tree-root">.cache/</code><span>Instantánea local; fuera del total de data/</span><div class="storage-map-weight"><strong data-storage-value="cache.totalBytes">Calculando&#8230;</strong></div></div>
-<div class="storage-map-row storage-map-folder" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">watchlist/</span></code><span>Lista, capturas y estudios guardados</span><div class="storage-map-weight"><strong data-storage-value="cache.directories.watchlist">Calculando&#8230;</strong></div></div>
+<div class="storage-map-row storage-map-folder" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">watchlist/</span></code><span>Lista y capturas locales</span><div class="storage-map-weight"><strong data-storage-value="cache.directories.watchlist">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">captures/</span></code><span>Capturas y velas interpretadas por ticker</span><div class="storage-map-weight"><strong data-storage-value="cache.watchlistCaptures">Calculando&#8230;</strong></div></div>
-<div class="storage-map-row storage-map-nested" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9500;&#9472;&#9472;</span><span class="storage-tree-name">studies/</span></code><span>Resultados y avances de rango estadístico y seguimientos</span><div class="storage-map-weight"><strong data-storage-value="cache.watchlistStudies">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-nested" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&#9472;</span><span class="storage-tree-name">entries.json</span></code><span>Lista local de tickers</span><div class="storage-map-weight"><strong data-storage-value="cache.watchlistEntries">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-folder" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">alpaca/</span></code><span>Credenciales cifradas de conexión local</span><div class="storage-map-weight"><strong data-storage-value="cache.directories.alpaca">Calculando&#8230;</strong></div></div>
 <div class="storage-map-row storage-map-folder" data-storage-kind="support"><code class="storage-tree-path"><span class="storage-tree-branch">&#9500;&#9472;&#9472;</span><span class="storage-tree-name">desktop-profile/</span></code><span>Perfil de la ventana de escritorio</span><div class="storage-map-weight"><strong data-storage-value="cache.directories.desktop-profile">Calculando&#8230;</strong></div></div>
@@ -954,16 +967,15 @@
 <script src="projection.js?v=20261117-average-size-2" defer></script>
 <script src="optimal.js?v=20261204-axis-hover-1" defer></script>
 <script src="watchlist-similar.js?v=20261128-query-1" defer></script>
-<script src="watchlist-pattern-study.js?v=20261207-contrast-bands-1" defer></script>
 <script src="reversion-study.js?v=20261208-22" defer></script>
 <script src="price-study.js?v=20261209-caption-3" defer></script>
-<script src="watchlist.js?v=20261215-clear-1" defer></script>
+<script src="watchlist.js?v=20261216-retired-studies-1" defer></script>
 <script src="journal.js?v=20261215-reevaluation-8" defer></script>
-<script src="hotkeys.js?v=20261215-synthetic-stop-1" defer></script>
+<script src="hotkeys.js?v=20261217-b7-c4-1" defer></script>
 <script src="spike-review-calendar.js?v=20261204-chart-pan-1" defer></script>
 <script src="spikes.js?v=20261204-chart-selection-1" defer></script>
 <script src="market-statistics.js?v=7" defer></script>
-<script src="workspace.js?v=20261207-watchlist-scroll-6" defer>
+<script src="workspace.js?v=20261217-economic-scores-1" defer>
 </script>
 <script src="dashboard.js?v=20261204-axis-hover-1" defer>
 </script>

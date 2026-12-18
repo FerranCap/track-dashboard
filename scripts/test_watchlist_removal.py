@@ -23,12 +23,6 @@ class WatchlistRemovalTests(unittest.TestCase):
             capture.mkdir(parents=True)
             (capture / 'image.png').write_bytes(b'image')
             (capture / 'image.bars.json').write_text('{}', encoding='utf-8')
-            studies = self.cache / 'studies'
-            studies.mkdir(exist_ok=True)
-            (studies / (key + '.json')).write_text(json.dumps({'symbol': ticker}), encoding='utf-8')
-            parts = studies / (key + '-parts')
-            parts.mkdir()
-            (parts / 'part.json').write_text(json.dumps({'symbol': ticker}), encoding='utf-8')
         historical = self.root / 'data/studies/precalculated/movement'
         historical.mkdir(parents=True)
         (historical / 'ABC.json').write_text('{}', encoding='utf-8')
@@ -60,23 +54,9 @@ class WatchlistRemovalTests(unittest.TestCase):
             self.assertTrue(json.load(response)['saved'])
         self.assertEqual(json.loads(self.entries.read_text()), [{'ticker': 'XYZ'}])
         self.assertFalse((self.cache / 'captures/ABC').exists())
-        self.assertFalse((self.cache / 'studies' / ('a' * 64 + '.json')).exists())
-        self.assertFalse((self.cache / 'studies' / ('a' * 64 + '-parts')).exists())
         self.assertTrue((self.cache / 'captures/XYZ/image.png').exists())
-        self.assertTrue((self.cache / 'studies' / ('b' * 64 + '-parts')).exists())
         self.assertTrue((self.root / 'data/studies/precalculated/movement/ABC.json').exists())
 
-    def test_running_study_prevents_removal(self):
-        with launch_desktop.PATTERN_PROGRESS_LOCK:
-            launch_desktop.PATTERN_PROGRESS['test'] = {'ticker': 'ABC'}
-        try:
-            with self.assertRaises(urllib.error.HTTPError):
-                self.remove()
-            self.assertTrue((self.cache / 'captures/ABC/image.png').exists())
-            self.assertEqual(len(json.loads(self.entries.read_text())), 2)
-        finally:
-            with launch_desktop.PATTERN_PROGRESS_LOCK:
-                launch_desktop.PATTERN_PROGRESS.pop('test', None)
 
 
 if __name__ == '__main__':

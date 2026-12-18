@@ -705,83 +705,7 @@ async function initializeWatchlist() {
       const linksBar = document.createElement('div');
       linksBar.className = 'watchlist-links-bar';
       linksBar.append(dilutionLink, finvizLink, yahooLink, quantLink);
-      const captureButton = document.createElement('button');
-      captureButton.type = 'button';
-      captureButton.className = 'watchlist-capture-action';
-      captureButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-      captureButton.setAttribute('aria-label', `Capturar pantalla para ${entry.ticker}`);
-      captureButton.disabled = !localService || !storageReadable;
-      captureButton.title = localService ? 'Capturar la pantalla principal' : 'Disponible en la aplicación local';
-      const showCapture = document.createElement('button');
-      showCapture.type = 'button';
-      showCapture.className = 'watchlist-capture-action';
-      showCapture.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-      showCapture.setAttribute('aria-label', `Ver última captura de ${entry.ticker}`);
-      showCapture.title = 'Ver última captura';
-      showCapture.disabled = true;
-      const deleteCapture = document.createElement('button');
-      deleteCapture.type = 'button';
-      deleteCapture.className = 'watchlist-capture-action watchlist-capture-delete';
-      deleteCapture.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>';
-      deleteCapture.setAttribute('aria-label', `Borrar última captura de ${entry.ticker}`);
-      deleteCapture.title = 'Borrar última captura';
-      deleteCapture.disabled = true;
-      const captureProgress = document.createElement('span');
-      captureProgress.className = 'watchlist-capture-progress';
-      captureProgress.hidden = true;
-      captureProgress.setAttribute('role', 'progressbar');
-      captureProgress.setAttribute('aria-label', `Procesando captura de ${entry.ticker}`);
-      captureProgress.setAttribute('aria-valuemin', '0');
-      captureProgress.setAttribute('aria-valuemax', '100');
-      const progressFill = document.createElement('span');
-      progressFill.className = 'watchlist-capture-progress-fill';
-      captureProgress.append(progressFill);
-      let progressHideTimer = null;
-      let tickerCaptureProgress = null;
-      const progressPhases = { capture: 'Capturando pantalla', ticker: 'Leyendo ticker', chart: 'Interpretando gráfico', done: 'Captura procesada', pending: 'Gráfico pendiente', error: 'Error al capturar' };
-      const updateCaptureProgress = (value, phase) => {
-        progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, value / 100))})`;
-        captureProgress.setAttribute('aria-valuenow', String(value));
-        captureProgress.setAttribute('aria-valuetext', progressPhases[phase] || 'Preparando captura');
-        captureProgress.title = progressPhases[phase] || 'Preparando captura';
-        const completedPhases = { start: 0, capture: 0, ticker: 1 / 3, chart: 2 / 3, done: 1, pending: 1 };
-        tickerCaptureProgress?.(Object.hasOwn(completedPhases, phase) ? completedPhases[phase] : null);
-      };
-      const setCaptureAvailable = (available, tickerStatus, detectedTicker) => {
-        showCapture.disabled = !available;
-        deleteCapture.disabled = !available;
-        captureButton.classList.toggle('has-capture', available);
-        const mismatch = available && tickerStatus === 'mismatch';
-        const unverified = available && tickerStatus !== 'match' && !mismatch;
-        for (const button of [captureButton, showCapture]) {
-          button.classList.toggle('ticker-mismatch', mismatch);
-          button.classList.toggle('ticker-unverified', unverified);
-        }
-        const detail = mismatch ? `Ticker detectado: ${detectedTicker}; esperado: ${entry.ticker}`
-          : unverified ? 'Ticker de la captura sin verificar' : available ? 'Ticker leído coincide con la entrada' : 'Sin captura guardada';
-        captureButton.title = `Capturar pantalla · ${detail}`;
-        showCapture.title = `Ver última captura · ${detail}`;
-      };
-      if (localService) fetch(`/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&status=1`)
-        .then(response => { if (!response.ok) throw new Error('Status unavailable'); return response.json(); })
-        .then(result => setCaptureAvailable(result.available === true, result.tickerStatus, result.detectedTicker))
-        .catch(() => { status.textContent = `No se pudo comprobar la captura de ${entry.ticker}.`; });
-      const capturePanel = document.createElement('div');
-      capturePanel.hidden = true;
-      const captureImage = document.createElement('img');
-      captureImage.alt = `Última captura guardada para ${entry.ticker}`;
-      captureImage.style.maxWidth = '100%';
-      captureImage.style.height = 'auto';
-      const captureInfo = document.createElement('p');
-      captureImage.addEventListener('error', () => { captureInfo.textContent = 'No hay ninguna captura disponible para este ticker.'; });
-      const generatedChart = document.createElement('canvas');
-      generatedChart.width = 1200;
-      generatedChart.height = 360;
-      generatedChart.style.maxWidth = '100%';
-      generatedChart.setAttribute('aria-label', `Gráfico estimado de un minuto para ${entry.ticker}`);
-      const generatedInfo = document.createElement('p');
-      capturePanel.append(captureInfo, captureImage, generatedInfo, generatedChart);
-      const drawEstimatedBars = (bars, calibration, chart = generatedChart) => {
+      const drawEstimatedBars = (bars, calibration, chart) => {
         const calibratedLayout = Number.isFinite(calibration?.width) && Number.isFinite(calibration?.height)
           && calibration.width >= 200 && calibration.width <= 10000 && calibration.height >= 200 && calibration.height <= 10000
           && Number.isFinite(calibration?.priceTopY) && Number.isFinite(calibration?.priceBottomY)
@@ -789,7 +713,7 @@ async function initializeWatchlist() {
           && calibration.priceTopY < calibration.priceBottomY && calibration.priceBottomY < calibration.volumeTopY
           && calibration.volumeTopY < calibration.volumeBottomY && calibration.volumeBottomY < calibration.height;
         chart.width = calibratedLayout ? calibration.width : 1200;
-        chart.height = calibratedLayout ? calibration.height : chart === generatedChart ? 360 : 620;
+        chart.height = calibratedLayout ? calibration.height : 620;
         const ctx = chart.getContext('2d');
         const width = chart.width, height = chart.height;
         ctx.clearRect(0, 0, width, height);
@@ -797,15 +721,15 @@ async function initializeWatchlist() {
         const values = bars.flatMap(bar => [Number(bar.high), Number(bar.low)]).filter(Number.isFinite);
         const calibratedPrices = Number.isFinite(calibration?.priceTop) && Number.isFinite(calibration?.priceBottom) && calibration.priceTop > calibration.priceBottom;
         const observedHigh = Math.max(...values), observedLow = Math.min(...values);
-        const padding = chart === generatedChart ? 0 : Math.max((observedHigh - observedLow) * 0.07, observedHigh * 0.005);
+        const padding = Math.max((observedHigh - observedLow) * 0.07, observedHigh * 0.005);
         const high = calibratedPrices ? calibration.priceTop : observedHigh + padding;
         const low = calibratedPrices ? calibration.priceBottom : Math.max(observedLow * 0.01, observedLow - padding);
         const span = high - low || 1;
         const volume = Number.isFinite(calibration?.volumeTop) && calibration.volumeTop > 0
           ? calibration.volumeTop : Math.max(1, ...bars.map(bar => Number(bar.volume) || 0));
         const left = calibratedLayout ? 0 : 58, right = calibratedLayout ? width - 53 : width - 12;
-        const top = calibratedLayout ? calibration.priceTopY : 18, bottom = calibratedLayout ? calibration.priceBottomY : chart === generatedChart ? 250 : 590;
-        const volTop = calibratedLayout ? calibration.volumeTopY : chart === generatedChart ? 267 : 500, volBottom = calibratedLayout ? calibration.volumeBottomY : chart === generatedChart ? 332 : 592;
+        const top = calibratedLayout ? calibration.priceTopY : 18, bottom = calibratedLayout ? calibration.priceBottomY : 590;
+        const volTop = calibratedLayout ? calibration.volumeTopY : 500, volBottom = calibratedLayout ? calibration.volumeBottomY : 592;
         const minute = value => { const [hour, part] = value.split(':').map(Number); return hour * 60 + part; };
         const calibratedTime = Number.isFinite(calibration?.firstX) && Number.isFinite(calibration?.firstMinute)
           && Number.isFinite(calibration?.pixelsPerMinute) && calibration.pixelsPerMinute > 0
@@ -815,8 +739,8 @@ async function initializeWatchlist() {
           : Math.max(1, minute(bars[bars.length - 1].time) - firstMinute + 1);
         const x = index => left + (minute(bars[index].time) - firstMinute + (calibratedTime ? 0 : .5)) * (right - left) / minuteCount;
         const y = price => bottom - (price - low) / span * (bottom - top);
-        if (chart !== generatedChart) chart.priceScale = { low, high, top, bottom, height };
-        if (chart !== generatedChart) {
+        chart.priceScale = { low, high, top, bottom, height };
+        {
           ctx.fillStyle = '#b9c6d6'; ctx.font = '12px sans-serif';
           ctx.fillText(high.toFixed(2), 4, top + 5);
           ctx.fillText(low.toFixed(2), 4, bottom);
@@ -830,9 +754,8 @@ async function initializeWatchlist() {
           ctx.beginPath(); ctx.moveTo(x(index), y(Number(bar.high))); ctx.lineTo(x(index), y(Number(bar.low))); ctx.stroke();
           const candleWidth = Math.max(1, Math.min(7, (right - left) / minuteCount * .65));
           ctx.fillRect(x(index) - candleWidth / 2, Math.min(y(open), y(close)), candleWidth, Math.max(1, Math.abs(y(open) - y(close))));
-          if (chart === generatedChart && bar.volume !== null) ctx.fillRect(x(index) - candleWidth / 2, volBottom - Number(bar.volume) / volume * (volBottom - volTop), candleWidth, Number(bar.volume) / volume * (volBottom - volTop));
         });
-        if (chart !== generatedChart) {
+        {
           for (const level of (Array.isArray(liveLevels[entry.ticker]) ? liveLevels[entry.ticker] : [])) {
             if (!Number.isFinite(level) || level < low || level > high) continue;
             const currentPrice = Number(lastBars[lastBars.length - 1]?.close);
@@ -856,96 +779,6 @@ async function initializeWatchlist() {
           }
         }
       };
-      const displayCapture = () => {
-        const finishLoading = beginWatchlistLoading(showCapture, expand);
-        capturePanel.hidden = false;
-        captureInfo.textContent = '';
-        captureImage.src = `/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&v=${Date.now()}`;
-        generatedChart.hidden = true;
-        generatedInfo.textContent = 'Preparando gráfico estimado…';
-        fetch(`/api/watchlist-capture?ticker=${encodeURIComponent(entry.ticker)}&bars=1`).then(response => {
-          if (!response.ok) throw new Error('Chart unavailable');
-          return response.json();
-        }).then(result => {
-          if (!Array.isArray(result.bars) || !result.bars.length) throw new Error('Chart pending');
-          drawEstimatedBars(result.bars, result.calibration);
-          generatedChart.hidden = false;
-          generatedInfo.textContent = '';
-        }).catch(() => { generatedInfo.textContent = 'Gráfico pendiente: no se pudo verificar el ticker o interpretar los ejes.'; })
-          .finally(finishLoading);
-      };
-      showCapture.addEventListener('click', () => {
-        if (!capturePanel.hidden) capturePanel.hidden = true;
-        else displayCapture();
-      });
-      captureButton.addEventListener('click', async () => {
-        const finishLoading = beginWatchlistLoading(expand);
-        tickerCaptureProgress = finishLoading.progress;
-        captureButton.disabled = true;
-        clearTimeout(progressHideTimer);
-        captureProgress.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          if (!captureProgress.hidden) captureProgress.classList.add('is-visible');
-        }));
-        updateCaptureProgress(0, 'start');
-        let polling = true;
-        const pollProgress = async () => {
-          if (!polling) return;
-          try {
-            const response = await fetch(`/api/watchlist-capture-progress?ticker=${encodeURIComponent(entry.ticker)}`);
-            if (response.ok && polling) {
-              const state = await response.json();
-              if (polling && state.phase !== 'idle') updateCaptureProgress(state.value, state.phase);
-            }
-          } catch {}
-          if (polling) setTimeout(pollProgress, 300);
-        };
-        setTimeout(pollProgress, 300);
-        try {
-          const response = await fetch('/api/watchlist-capture', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ticker: entry.ticker })
-          });
-          if (!response.ok) throw new Error('Capture failed');
-          const result = await response.json();
-          updateCaptureProgress(100, result.barsStatus === 'ready' ? 'done' : 'pending');
-          setCaptureAvailable(true, result.tickerStatus, result.detectedTicker);
-          capturePanel.hidden = true;
-          captureImage.removeAttribute('src');
-        } catch {
-          updateCaptureProgress(100, 'error');
-          status.textContent = `No se pudo capturar la pantalla para ${entry.ticker}.`;
-        } finally {
-          polling = false;
-          tickerCaptureProgress = null;
-          captureButton.disabled = false;
-          progressHideTimer = setTimeout(() => {
-            captureProgress.classList.remove('is-visible');
-            progressHideTimer = setTimeout(() => { captureProgress.hidden = true; }, 220);
-          }, 800);
-          finishLoading();
-        }
-      });
-      deleteCapture.addEventListener('click', async () => {
-        const finishLoading = beginWatchlistLoading(expand, deleteCapture);
-        deleteCapture.disabled = true;
-        try {
-          const response = await fetch('/api/watchlist-capture', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ticker: entry.ticker, action: 'delete' })
-          });
-          if (!response.ok) throw new Error('Delete failed');
-          const result = await response.json();
-          setCaptureAvailable(result.available, result.tickerStatus, result.detectedTicker);
-          capturePanel.hidden = true;
-          captureImage.removeAttribute('src');
-        } catch {
-          deleteCapture.disabled = false;
-          status.textContent = `No se pudo borrar la captura de ${entry.ticker}.`;
-        } finally {
-          finishLoading();
-        }
-      });
       const alpacaButton = document.createElement('button');
       alpacaButton.type = 'button';
       alpacaButton.className = 'watchlist-capture-action';
@@ -1129,8 +962,7 @@ async function initializeWatchlist() {
         if (!alpacaPanel.hidden) { alpacaStatus.textContent = 'Consultando Alpaca IEX...'; refreshAlpaca(); }
       });
       linksBar.append(alpacaButton, minimizeLive);
-      linksBar.append(captureButton, showCapture, deleteCapture, captureProgress);
-      linksCell.append(linksBar, alpacaPanel, capturePanel);
+      linksCell.append(linksBar, alpacaPanel);
       linksRow.append(tickerSpacer, linksCell);
       body.append(linksRow);
       const similar = previousSimilarityPanels.get(entry.ticker) || createWatchlistSimilarPanel(entry, {
@@ -1309,7 +1141,7 @@ async function initializeWatchlist() {
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="context" aria-pressed="false">Contexto</button>${sessions.length ? '<button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="similar" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Rango Estadístico</button><button type="button" class="secondary watchlist-study-button" data-study="followups" aria-pressed="false" disabled title="Pendiente de disponer de suficientes datos">Seguimientos</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del movimiento">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="context" aria-pressed="false">Contexto</button>${sessions.length ? '<button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
       const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
@@ -1445,14 +1277,13 @@ async function initializeWatchlist() {
                 renderAlpacaContext(studyPanel, ticker, data, requestToken);
               })
               .catch(error => { if (studyPanel.studyRequest === requestToken && !studyPanel.hidden) { studyPanel.classList.add('is-error'); studyPanel.textContent = `No se pudo cargar el contexto de Alpaca: ${error.message}`; } });
-          } else if (opening && ['similar', 'followups'].includes(button.dataset.study)) { studyPanel.studyRequest = null; showWatchlistPatternStudy(studyPanel, ticker); }
-          else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
+          } else if (opening) showPriceStudy(studyPanel, ticker, button.dataset.study);
           else studyPanel.studyRequest = null;
         }));
         studyPanel.addEventListener('price-study-updated', () => {
           studyPanel.studyDataStatus = 'stale';
           checkPriceStudyStatus(studyPanel, ticker);
-          if (!studyPanel.hidden && studyPanel.dataset.kind && !['similar', 'followups', 'reversion'].includes(studyPanel.dataset.kind)) showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
+          if (!studyPanel.hidden && studyPanel.dataset.kind && studyPanel.dataset.kind !== 'reversion') showPriceStudy(studyPanel, ticker, studyPanel.dataset.kind);
         });
       }
       if (!item.row.hidden) item.cell.querySelectorAll('.watchlist-session-chart').forEach(container => {

@@ -1,6 +1,7 @@
 'use strict';
 
 const VIEW_DETAILS = {
+  'economic-calendar': ['Macros', ''],
   watchlist: ['Watchlist', ''],
   statistics: ['Estadística', ''],
   hotkeys: ['Hotkeys', 'Configura tus botones y genera el archivo para DAS Trader.'],
@@ -116,7 +117,7 @@ function activateView() {
   $('page-description').textContent = VIEW_DETAILS[active][1];
   document.title = `${VIEW_DETAILS[active][0]} | Track`;
   document.body.classList.toggle('watchlist-active', active === 'watchlist');
-  $('data-selection').hidden = ['data-home', 'data', 'compare', 'watchlist', 'hotkeys', 'spikes', 'statistics'].includes(active);
+  $('data-selection').hidden = ['data-home', 'data', 'compare', 'economic-calendar', 'watchlist', 'hotkeys', 'spikes', 'statistics'].includes(active);
   if (dataset && typeof renderActiveView === 'function') renderActiveView();
   refreshCharts();
 }
@@ -531,7 +532,86 @@ function initializeWatchlistScroll() {
   });
 }
 
+function initializeEconomicCalendar() {
+  const days = document.getElementById('economic-days');
+  const status = document.getElementById('economic-status');
+  const label = document.getElementById('economic-week-label');
+  let data = null;
+  const todayKey = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  let today = todayKey();
+  let week = monday(today);
+  function monday(value) {
+    const date = new Date(`${value}T12:00:00Z`);
+    date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+    return date;
+  }
+  function key(date) { return date.toISOString().slice(0, 10); }
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value != null) node.textContent = value;
+    return node;
+  }
+  function render() {
+    const end = new Date(week); end.setUTCDate(end.getUTCDate() + 4);
+    const format = new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+    label.textContent = `${format.format(week)} - ${format.format(end)}`;
+    days.replaceChildren();
+    if (!data) return;
+    const reviewed = data.reviewedWeeks.find(item => item.start === key(week));
+    status.textContent = reviewed
+      ? `Selecci\u00f3n revisada el ${reviewed.reviewedOn}. No es una lista completa de publicaciones.`
+      : 'Semana pendiente de revisi\u00f3n. No hay datos suficientes para afirmar que no hubo eventos.';
+    for (let offset = 0; offset < 5; offset++) {
+      const date = new Date(week); date.setUTCDate(date.getUTCDate() + offset);
+      const dateKey = key(date);
+      const day = element('article', 'economic-day');
+      const header = element('header');
+      header.append(element('span', '', new Intl.DateTimeFormat('es-ES', {weekday: 'short', timeZone: 'UTC'}).format(date).replace('.', '').toUpperCase()), element('strong', '', String(date.getUTCDate())), element('small', '', new Intl.DateTimeFormat('es-ES', {month: 'short', timeZone: 'UTC'}).format(date).replace('.', '').toUpperCase()));
+      if (dateKey === today) {
+        day.classList.add('economic-day-today');
+        day.setAttribute('aria-current', 'date');
+        header.append(element('span', 'economic-today-label', 'HOY'));
+      }
+      const content = element('div', 'economic-events');
+      const entries = data.events.filter(item => item.date === dateKey).sort ( (a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      if (!entries.length) content.append(element('p', 'economic-empty', reviewed ? 'Sin eventos seleccionados.' : 'Pendiente de revisi\u00f3n.'));
+      for (const item of entries) {
+        const row = element('div', `economic-event economic-event-${['high', 'medium', 'low'].includes(item.importance) ? item.importance : 'unknown'}`);
+        const time = element('time', '', item.time || 'Sesi\u00f3n');
+        const details = element('div');
+        const score = Number.isInteger(item.importanceScore) && item.importanceScore >= 1 && item.importanceScore <= 10 ? item.importanceScore : null;
+        const badge = element('span', `economic-impact economic-${item.importance}`, score === null ? 'Sin valorar' : `${score}/10`);
+        badge.setAttribute('aria-label', score === null ? 'Importancia sin valorar' : `Importancia ${score} de 10`);
+        const category = element('span', 'economic-tag', `${item.region} \u00b7 ${item.category}`);
+        details.append(badge, category, element('h3', '', item.title), element('p', '', item.description));
+        if (/^https:\/\//.test(item.source)) {
+          const link = element('a', '', 'Fuente \u2197'); link.href = item.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; details.append(link);
+        }
+        row.append(time, details); content.append(row);
+      }
+      day.append(header, content); days.append(day);
+    }
+  }
+  document.getElementById('economic-prev').addEventListener('click', () => { week.setUTCDate(week.getUTCDate() - 7); render(); });
+  document.getElementById('economic-next').addEventListener('click', () => { week.setUTCDate(week.getUTCDate() + 7); render(); });
+  document.getElementById('economic-current').addEventListener('click', () => { today = todayKey(); week = monday(today); render(); });
+  window.setInterval(() => {
+    const current = todayKey();
+    if (current !== today) { today = current; render(); }
+  }, 60000);
+  render();
+  fetch('data/reference/economic-calendar.json', {cache: 'no-store'}).then(response => {
+    if (!response.ok) throw new Error('Calendar unavailable');
+    return response.json();
+  }).then(value => {
+    if (!Array.isArray(value.events) || !Array.isArray(value.reviewedWeeks)) throw new Error('Invalid calendar');
+    data = value; render();
+  }).catch(() => { status.textContent = 'No se ha podido cargar el calendario. Revisa la conexi\u00f3n o el archivo de datos.'; });
+}
+
 function initializeWorkspace() {
+  initializeEconomicCalendar();
   initializeHotkeys();
   initializeJournal();
   initializeWatchlist();

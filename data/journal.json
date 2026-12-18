@@ -1661,6 +1661,70 @@
       "sizeBefore": 12.947731796726245,
       "sizeAfter": 13.659857045546188,
       "sizeAdded": 0.7121252488199434
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_statement",
+        "reviewDate": "2026-12-17"
+      },
+      "status": "paused",
+      "date": "2026-12-16",
+      "rest": null,
+      "energy": null,
+      "stress": null,
+      "wellbeing": null,
+      "expectations": null,
+      "confidence": null,
+      "fundamentalAnalysis": null,
+      "fundamentalTracking": null,
+      "volume": null,
+      "managementLevels": null,
+      "riskReward": null,
+      "technicalTracking": null,
+      "exitDiscipline": null,
+      "entryDiscipline": null,
+      "sizing": null,
+      "discretionary": null,
+      "systematic": null,
+      "overall": null,
+      "errorScore": null,
+      "sizeBefore": null,
+      "sizeAfter": null,
+      "sizeAdded": null,
+      "comment": "D?a sin operar por un problema t?cnico."
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewDate": "2026-12-18"
+      },
+      "status": "evaluated",
+      "date": "2026-12-17",
+      "rest": 5,
+      "energy": 5,
+      "stress": 8,
+      "wellbeing": 3,
+      "expectations": 4,
+      "confidence": 5,
+      "fundamentalAnalysis": 5,
+      "fundamentalTracking": 5,
+      "volume": 5,
+      "managementLevels": 5,
+      "riskReward": 5,
+      "technicalTracking": 5,
+      "exitDiscipline": 5,
+      "entryDiscipline": 5,
+      "sizing": 2,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 4.666666666666667,
+      "comment": "Ha faltado mucho size b?sicamente. Un 70% m?s de size creo yo. Me pasa que al tener hotkeys un poco inventadas, cuando quiero ajustar el size no lo hago bien. Voy a cambiar las hotkeys y poner los puntos de stop donde toca, pero con el size que toca.",
+      "errorScore": 5,
+      "sizeBefore": 14.2,
+      "sizeAfter": 14.862666666666666,
+      "sizeAdded": 0.6626666666666665
     }
   ],
   "reevaluations": [
@@ -1680,6 +1744,15 @@
       "resultRisk": 129.47731796726245,
       "type": "reevaluation",
       "amountR": 5
+    },
+    {
+      "date": "2026-12-16",
+      "effectiveDate": "2026-12-17",
+      "amount": 5.401429544538132,
+      "baseRisk": 136.59857045546187,
+      "resultRisk": 142,
+      "type": "reevaluation",
+      "amountR": 0.5401429544538132
     }
   ],
   "riskMultiplierChanges": [

@@ -3,7 +3,7 @@
 const HOTKEYS_SOURCE = 'data/hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk';
 const HOTKEYS_DAILY_STOP_MULTIPLIER = 10;
 const HOTKEYS_STORAGE = 'track-das-hotkeys-v12';
-const HOTKEYS_UPDATED_ON = '2026-11-23';
+const HOTKEYS_UPDATED_ON = '2026-12-17';
 const HOTKEYS_ROUTE_RULE = 'if(Last<1){Route=EDGAL;}else{Route=SAGEREB;}';
 const HOTKEYS_SYNTHETIC_STOP = '$StopPrice=Price;if(Pos<0){if($StopPrice<=Ask){return;}Route=LIMIT;Price=$StopPrice;Share=1;TIF=DAY+;SELL=Send;TriggerOrder=RT:LIMIT PX:Ask+0.01 ACT:BUY QTY:POS TIF:DAY+;}else{if(Pos>0){if($StopPrice>=Bid){return;}Route=LIMIT;Price=$StopPrice;Share=1;TIF=DAY+;BUY=Send;TriggerOrder=RT:LIMIT PX:Bid-0.01 ACT:SELL QTY:POS TIF:DAY+;}}';
 const HOTKEYS_RISK_PAIRS = [[2, 9], [1, 14]];
@@ -64,8 +64,9 @@ function hotkeysParse(source) {
     if (lengthHeader) {
       const length = Number(lengthHeader[1]);
       if (length > 100000) throw new Error('Longitud de script no válida.');
-      while (script.length < length && index + 1 < lines.length) script += lines[++index];
-      if (script.length !== length) throw new Error(`La longitud del script ${name} no coincide con su cabecera.`);
+      const scriptLength = value => value.replace(/~0A/gi, '\n').length;
+      while (scriptLength(script) < length && index + 1 < lines.length) script += lines[++index];
+      if (scriptLength(script) !== length) throw new Error(`La longitud del script ${name} no coincide con su cabecera.`);
     }
     const slot = HOTKEYS_LAYOUT.findIndex(([shortcut]) => shortcut.toUpperCase() === key.toUpperCase());
     entries.push({ id: `hotkey-${entries.length}`, key, name, script, advanced: Boolean(lengthHeader), slot: slot < 0 ? null : slot,
@@ -171,7 +172,7 @@ function hotkeysMessage(id, message, error = false) {
 
 function hotkeysPersist(entries) {
   try {
-    localStorage.setItem(HOTKEYS_STORAGE, JSON.stringify({ schemaVersion: 1, routingVersion: 1, riskDefaultsVersion: 1, syntheticStopVersion: 1, entries }));
+    localStorage.setItem(HOTKEYS_STORAGE, JSON.stringify({ schemaVersion: 1, routingVersion: 1, riskDefaultsVersion: 2, syntheticStopVersion: 1, entries }));
     return true;
   } catch { return false; }
 }
@@ -203,8 +204,9 @@ function hotkeysLatestJournalSize(data) {
   const latest = data.sessions.filter(row => row.status === 'evaluated' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.sizeAfter) && row.sizeAfter >= 0)
     .sort((left, right) => left.date.localeCompare(right.date)).at(-1);
   if (!latest) return null;
-  const reevaluation = (data.reevaluations || []).find(item => item.date === latest.date && Number.isFinite(item.resultRisk));
-  return reevaluation ? { ...latest, sizeAfter: reevaluation.resultRisk / HOTKEYS_DAILY_STOP_MULTIPLIER, reevaluated: true } : latest;
+  const reevaluation = (data.reevaluations || []).filter(item => item.date >= latest.date && Number.isFinite(item.resultRisk) && item.resultRisk > 0)
+    .sort((left, right) => left.date.localeCompare(right.date)).at(-1);
+  return reevaluation ? { ...latest, date: reevaluation.date, sizeAfter: reevaluation.resultRisk / HOTKEYS_DAILY_STOP_MULTIPLIER, reevaluated: true } : latest;
 }
 
 async function hotkeysLoadJournalSize() {
@@ -372,9 +374,9 @@ async function initializeHotkeys() {
             ? { ...entry, name: 'Synthetic Stop', label: 'Stop sintético', script: HOTKEYS_SYNTHETIC_STOP, advanced: true } : entry);
           if (!hotkeysPersist(hotkeysEntries)) storageWarning = ' Stop sintético actualizado en esta sesión; no se pudo guardar en el navegador.';
         }
-        if (saved.riskDefaultsVersion !== 1) {
+        if (saved.riskDefaultsVersion !== 2) {
           hotkeysEntries = hotkeysEntries.map(entry => [1, 2, 9, 14].includes(entry.slot)
-            ? { ...entry, script: hotkeysApplyParameter(entry.script, 'risk', [1, 14].includes(entry.slot) ? '8' : '12') } : entry);
+            ? { ...entry, script: hotkeysApplyParameter(entry.script, 'risk', [1, 14].includes(entry.slot) ? '4' : '7') } : entry);
           if (!hotkeysPersist(hotkeysEntries)) storageWarning = ' Riesgo actualizado en esta sesión; no se pudo guardar en el navegador.';
         }
         if (saved.routingVersion !== 1) {

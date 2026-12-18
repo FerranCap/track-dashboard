@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "timezone": "America/New_York",
+  "reviewedWeeks": [
+    {
+      "start": "2026-11-30",
+      "reviewedOn": "2026-12-17",
+      "coverage": "selected"
+    },
+    {
+      "start": "2026-12-07",
+      "reviewedOn": "2026-12-17",
+      "coverage": "selected"
+    },
+    {
+      "start": "2026-12-14",
+      "reviewedOn": "2026-12-17",
+      "coverage": "selected"
+    },
+    {
+      "start": "2026-12-21",
+      "reviewedOn": "2026-12-17",
+      "coverage": "selected"
+    },
+    {
+      "start": "2026-12-28",
+      "reviewedOn": "2026-12-17",
+      "coverage": "selected"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-01",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "ISM manufacturero",
+      "description": "Encuesta nacional del sector manufacturero de noviembre.",
+      "importance": "high",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-01",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Ofertas de empleo JOLTS",
+      "description": "Informe de vacantes y rotaci\u00f3n laboral de octubre.",
+      "importance": "medium",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-02",
+      "time": "08:15",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Informe ADP de empleo privado",
+      "description": "Estimaci\u00f3n mensual de empleo privado.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-03",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Solicitudes iniciales de desempleo",
+      "description": "Informe semanal de nuevas solicitudes.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-03",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "ISM de servicios",
+      "description": "Encuesta nacional de actividad del sector servicios de noviembre.",
+      "importance": "high",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-04",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Informe de empleo: n\u00f3minas no agr\u00edcolas",
+      "description": "Datos de noviembre de empleo, paro y salarios.",
+      "importance": "high",
+      "source": "https://www.bls.gov/schedule/news_release/empSit.htm",
+      "importanceScore": 10
+    },
+    {
+      "date": "2026-12-04",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Consumo",
+      "title": "Sentimiento del consumidor de Michigan",
+      "description": "Lectura preliminar de diciembre.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-08",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Comercio",
+      "title": "Balanza comercial de EE. UU.",
+      "description": "Datos del comercio internacional de bienes y servicios de octubre.",
+      "importance": "medium",
+      "source": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-09",
+      "time": "14:00",
+      "region": "EE. UU.",
+      "category": "Tipos",
+      "title": "Decisi\u00f3n de la Reserva Federal",
+      "description": "Comunicado del FOMC y proyecciones; rueda de prensa a las 14:30 ET.",
+      "importance": "high",
+      "source": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+      "importanceScore": 10
+    },
+    {
+      "date": "2026-12-10",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Inflaci\u00f3n",
+      "title": "IPC de EE. UU. (CPI)",
+      "description": "\u00cdndice de precios al consumidor de noviembre.",
+      "importance": "high",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "importanceScore": 10
+    },
+    {
+      "date": "2026-12-10",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Solicitudes iniciales de desempleo",
+      "description": "Informe semanal de nuevas solicitudes.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-11",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Rebalanceo",
+      "title": "Reconstituci\u00f3n de los \u00edndices Russell",
+      "description": "Reconstituci\u00f3n al cierre de los mercados de EE. UU.",
+      "importance": "high",
+      "source": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-15",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Encuesta manufacturera Empire State",
+      "description": "Encuesta regional de la Fed de Nueva York.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-15",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Inflaci\u00f3n",
+      "title": "Precios de producci\u00f3n (PPI)",
+      "description": "Dato de noviembre; se\u00f1al sobre presiones de precios.",
+      "importance": "medium",
+      "source": "https://www.bls.gov/schedule/news_release/ppi.htm?year=2026",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-16",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Consumo",
+      "title": "Ventas minoristas",
+      "description": "Estimaci\u00f3n anticipada de noviembre.",
+      "importance": "high",
+      "source": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-16",
+      "time": "09:15",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Producci\u00f3n industrial",
+      "description": "Producci\u00f3n industrial y utilizaci\u00f3n de la capacidad de noviembre.",
+      "importance": "medium",
+      "source": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-17",
+      "time": "07:00",
+      "region": "Reino Unido",
+      "category": "Tipos",
+      "title": "Decisi\u00f3n del Banco de Inglaterra",
+      "description": "Decisi\u00f3n de pol\u00edtica monetaria y actas.",
+      "importance": "medium",
+      "source": "https://www.bankofengland.co.uk/events/upcoming-events",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:15",
+      "region": "Eurozona",
+      "category": "Tipos",
+      "title": "Decisi\u00f3n del BCE",
+      "description": "Rueda de prensa a las 08:45 ET.",
+      "importance": "high",
+      "source": "https://www.ecb.europa.eu/press/calendars/weekly/html/index.SG.html",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Encuesta manufacturera de Filadelfia",
+      "description": "Encuesta regional sobre la actividad manufacturera.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Vivienda",
+      "title": "Inicios y permisos de construcci\u00f3n",
+      "description": "Publicaci\u00f3n correspondiente a noviembre.",
+      "importance": "medium",
+      "source": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Inflaci\u00f3n",
+      "title": "Precios de importaci\u00f3n y exportaci\u00f3n",
+      "description": "\u00cdndices de precios de noviembre.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-17",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Solicitudes iniciales de desempleo",
+      "description": "Informe semanal de nuevas solicitudes.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-18",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Consumo",
+      "title": "Sentimiento del consumidor de Michigan",
+      "description": "Lectura final de diciembre.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-18",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Vencimientos",
+      "title": "Hora bruja: vencimiento trimestral",
+      "description": "NYSE lo denomina triple hora bruja; tambi\u00e9n se conoce como cu\u00e1druple. Vencen futuros y opciones sobre \u00edndices y opciones sobre acciones; los horarios dependen del contrato.",
+      "importance": "high",
+      "source": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-18",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Rebalanceo",
+      "title": "Rebalanceo trimestral de S&P 400, 500 y 600",
+      "description": "Ajustes de composici\u00f3n de los \u00edndices; pueden afectar la negociaci\u00f3n de sus componentes.",
+      "importance": "medium",
+      "source": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-18",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Rebalanceo",
+      "title": "Reconstituci\u00f3n anual del Nasdaq-100",
+      "description": "Los cambios entran en vigor antes de la apertura del lunes 21 de diciembre.",
+      "importance": "high",
+      "source": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12",
+      "importanceScore": 8
+    },
+    {
+      "date": "2026-12-22",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Consumo",
+      "title": "Confianza del consumidor: Conference Board",
+      "description": "Encuesta mensual de confianza del consumidor; fecha y hora sujetas a cambios.",
+      "importance": "medium",
+      "source": "https://www.newyorkfed.org/research/calendars/i-dec26",
+      "importanceScore": 6
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Inflaci\u00f3n",
+      "title": "Ingresos, consumo e inflaci\u00f3n PCE",
+      "description": "Publicaci\u00f3n de ingresos y gastos personales de noviembre, incluido el \u00edndice de precios PCE.",
+      "importance": "high",
+      "source": "https://www.bea.gov/news/schedule",
+      "importanceScore": 9
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "PIB de EE. UU.",
+      "description": "Tercera estimaci\u00f3n del tercer trimestre de 2026.",
+      "importance": "medium",
+      "source": "https://www.bea.gov/news/schedule",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Pedidos de bienes duraderos",
+      "description": "Estimaci\u00f3n anticipada de pedidos manufactureros de noviembre.",
+      "importance": "medium",
+      "source": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Vivienda",
+      "title": "Ventas de viviendas nuevas",
+      "description": "Ventas de viviendas nuevas de noviembre; programado.",
+      "importance": "medium",
+      "source": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+      "importanceScore": 5
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:00",
+      "region": "EE. UU.",
+      "category": "Mercado",
+      "title": "Cierre anticipado por Nochebuena",
+      "description": "La sesi\u00f3n regular de NYSE termina a las 13:00 ET; otras sesiones y productos pueden tener horarios distintos.",
+      "importance": "high",
+      "source": "https://www.nyse.com/trade/hours-calendars",
+      "importanceScore": 9
+    },
+    {
+      "date": "2026-12-25",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Mercado",
+      "title": "Navidad: mercado cerrado",
+      "description": "Festivo de las bolsas estadounidenses; consultar horarios de cada mercado.",
+      "importance": "high",
+      "source": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+      "importanceScore": 10
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:00",
+      "region": "EE. UU.",
+      "category": "Tipos",
+      "title": "Actas del FOMC",
+      "description": "Publicaci\u00f3n prevista de las actas de la reuni\u00f3n del 8 y 9 de diciembre.",
+      "importance": "medium",
+      "source": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+      "importanceScore": 7
+    },
+    {
+      "date": "2026-12-31",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Vencimientos",
+      "title": "Vencimiento trimestral de opciones",
+      "description": "Fecha trimestral de vencimiento de opciones seg\u00fan el calendario de NYSE; consultar las especificaciones del contrato.",
+      "importance": "medium",
+      "source": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+      "importanceScore": 6
+    },
+    {
+      "date": "2027-01-01",
+      "time": null,
+      "region": "EE. UU.",
+      "category": "Mercado",
+      "title": "A\u00f1o Nuevo: mercado cerrado",
+      "description": "Festivo burs\u00e1til en EE. UU.; consultar horarios de otros mercados y productos.",
+      "importance": "high",
+      "source": "https://www.nyse.com/trade/hours-calendars",
+      "importanceScore": 10
+    }
+  ]
+}
