@@ -3,6 +3,7 @@
 const VIEW_DETAILS = {
   'economic-calendar': ['Macros', ''],
   watchlist: ['Watchlist', ''],
+  alarms: ['Alarmas', 'Configura avisos de voz para dentro del tiempo que elijas.'],
   statistics: ['Estadística', ''],
   hotkeys: ['Hotkeys', 'Configura tus botones y genera el archivo para DAS Trader.'],
   journal: ['Diario', ''],
@@ -117,7 +118,7 @@ function activateView() {
   $('page-description').textContent = VIEW_DETAILS[active][1];
   document.title = `${VIEW_DETAILS[active][0]} | Track`;
   document.body.classList.toggle('watchlist-active', active === 'watchlist');
-  $('data-selection').hidden = ['data-home', 'data', 'compare', 'economic-calendar', 'watchlist', 'hotkeys', 'spikes', 'statistics'].includes(active);
+  $('data-selection').hidden = ['data-home', 'data', 'compare', 'economic-calendar', 'watchlist', 'alarms', 'hotkeys', 'spikes', 'statistics'].includes(active);
   if (dataset && typeof renderActiveView === 'function') renderActiveView();
   refreshCharts();
 }
@@ -612,6 +613,7 @@ function initializeEconomicCalendar() {
 
 function initializeWorkspace() {
   initializeEconomicCalendar();
+  initializeAlarms();
   initializeHotkeys();
   initializeJournal();
   initializeWatchlist();

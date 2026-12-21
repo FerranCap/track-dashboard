@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css?v=20261216-watchlist-spacing-1">
   <link rel="stylesheet" href="journal.css?v=20261214-reevaluation-3">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
+  <link rel="stylesheet" href="alarms.css?v=1">
 </head>
 <body>
 <aside id="sidebar" class="sidebar">
@@ -103,6 +104,10 @@
 <a href="#watchlist" data-view="watchlist">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
 <span>Watchlist</span>
+</a>
+<a href="#alarms" data-view="alarms">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M8 3 5 5m11-2 3 2"/></svg>
+<span>Alarmas</span>
 </a>
 <a href="#hotkeys" data-view="hotkeys">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m4 0h1m4 0h1M6 13h1m4 0h1m4 0h1M8 16h8"/></svg>
@@ -533,6 +538,24 @@
 <p id="watchlist-clear-description">Se eliminarán todos los tickers apuntados y sus datos guardados en la watchlist. Esta acción no se puede deshacer.</p>
 <div class="watchlist-dialog-actions"><button id="watchlist-clear-cancel" class="secondary" type="button">Cancelar</button><button id="watchlist-clear-confirm" class="watchlist-clear" type="button">Borrar todos</button></div>
 </dialog>
+</section>
+</div>
+<div id="view-alarms" class="view" aria-labelledby="page-title" hidden>
+<section class="section panel alarms-volume-panel">
+<div class="alarms-volume"><label for="alarm-volume">Volumen de las alarmas</label><input id="alarm-volume" type="range" min="0" max="100" step="1" value="80"><output id="alarm-volume-label" for="alarm-volume">80%</output></div>
+</section>
+<section class="section panel alarms-panel">
+<div class="panel-head"><h2>Nueva alarma</h2></div>
+<form id="alarm-form" class="alarm-form">
+<label for="alarm-delay">Minutos<input id="alarm-delay" name="delay" type="number" min="1" max="525600" step="1" value="5" required></label>
+<label class="alarm-text-label" for="alarm-text">Texto de la alarma<input id="alarm-text" name="text" type="text" maxlength="500" required placeholder="Escribe lo que quieres que diga la voz"></label>
+<button type="submit">Crear alarma</button>
+</form>
+<p id="alarm-status" class="mini-caption" role="status" aria-live="polite"></p>
+</section>
+<section class="section panel">
+<div class="panel-head"><h2>Alarmas</h2></div>
+<div id="alarm-list" class="alarm-list" aria-live="polite"></div>
 </section>
 </div>
 <div id="view-journal" class="view" aria-labelledby="page-title" hidden>
@@ -972,6 +995,7 @@
 <script src="watchlist.js?v=20261216-retired-studies-1" defer></script>
 <script src="journal.js?v=20261215-reevaluation-8" defer></script>
 <script src="hotkeys.js?v=20261217-b7-c4-1" defer></script>
+<script src="alarms.js?v=1" defer></script>
 <script src="spike-review-calendar.js?v=20261204-chart-pan-1" defer></script>
 <script src="spikes.js?v=20261204-chart-selection-1" defer></script>
 <script src="market-statistics.js?v=7" defer></script>

@@ -241,7 +241,7 @@ internal sealed class DashboardWindow : Form
         browser.Enabled = false;
         string previousTitle = Text;
         Text = "Track Dashboard · Guardando y terminando procesos...";
-        SetCloseStage("Guardando cambios de la Watchlist...");
+        SetCloseStage("Guardando cambios de la Watchlist y las alarmas...");
         var showPopup = new Timer { Interval = 350 };
         showPopup.Tick += delegate { showPopup.Stop(); ShowClosePopup(); };
         showPopup.Start();
@@ -250,10 +250,10 @@ internal sealed class DashboardWindow : Form
             if (browser.CoreWebView2 != null)
             {
                 closeFlush = new TaskCompletionSource<bool>();
-                await browser.CoreWebView2.ExecuteScriptAsync("Promise.resolve().then(() => window.trackFlushWatchlist ? window.trackFlushWatchlist() : true).then(ok => chrome.webview.postMessage(ok ? 'dashboard-close-save-ok' : 'dashboard-close-save-failed')).catch(() => chrome.webview.postMessage('dashboard-close-save-failed')); void 0;");
+                await browser.CoreWebView2.ExecuteScriptAsync("Promise.all([window.trackFlushWatchlist ? window.trackFlushWatchlist() : true, window.trackFlushAlarms ? window.trackFlushAlarms() : true]).then(results => chrome.webview.postMessage(results.every(Boolean) ? 'dashboard-close-save-ok' : 'dashboard-close-save-failed')).catch(() => chrome.webview.postMessage('dashboard-close-save-failed')); void 0;");
                 Task finished = await Task.WhenAny(closeFlush.Task, Task.Delay(TimeSpan.FromSeconds(15)));
                 if (finished != closeFlush.Task || !await closeFlush.Task)
-                    throw new Exception("No se ha podido confirmar que la Watchlist esté guardada. La aplicación permanecerá abierta.");
+                    throw new Exception("No se ha podido confirmar que la Watchlist y las alarmas estén guardadas. La aplicación permanecerá abierta.");
             }
             SetCloseStage("Guardando el avance de los estudios y terminando las operaciones activas...");
             using (var client = new WebClient { Proxy = null })

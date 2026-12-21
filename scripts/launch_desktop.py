@@ -4,6 +4,7 @@ import ctypes
 from ctypes import wintypes
 import http.server
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -28,8 +29,10 @@ PORT = 8765
 PROFILE = ROOT / '.cache' / 'desktop-profile'
 NATIVE_PROFILE = ROOT / '.cache' / 'native-profile'
 WATCHLIST_FILE = ROOT / '.cache' / 'watchlist' / 'entries.json'
+ALARMS_FILE = ROOT / '.cache' / 'alarms' / 'entries.json'
 ALPACA_CREDENTIALS = ROOT / '.cache' / 'alpaca' / 'credentials.bin'
 WATCHLIST_LOCK = threading.Lock()
+ALARMS_LOCK = threading.Lock()
 CAPTURE_PROGRESS = {}
 CAPTURE_PROGRESS_LOCK = threading.Lock()
 ACTIVE_CAPTURES = set()
@@ -37,6 +40,33 @@ REQUEST_CONDITION = threading.Condition()
 ACTIVE_REQUESTS = 0
 DRAINING = False
 TICKER_PATTERN = r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?'
+
+
+def validate_alarm_entries(entries):
+    if not isinstance(entries, list) or len(entries) > 1000:
+        raise ValueError('Invalid alarm list')
+    result = []
+    seen = set()
+    for item in entries:
+        if not isinstance(item, dict):
+            raise ValueError('Invalid alarm entry')
+        alarm_id, text, status = item.get('id'), item.get('text'), item.get('status')
+        created_at, trigger_at, triggered_at = item.get('createdAt'), item.get('triggerAt'), item.get('triggeredAt')
+        delay_minutes = item.get('delayMinutes')
+        if not isinstance(delay_minutes, int) or isinstance(delay_minutes, bool) or not 1 <= delay_minutes <= 525600:
+            delay_minutes = max(1, min(525600, round((trigger_at - created_at) / 60000))) if all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in (created_at, trigger_at)) else 1
+        if (not isinstance(alarm_id, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,100}', alarm_id)
+                or alarm_id in seen or not isinstance(text, str) or not text.strip() or len(text) > 500
+                or status not in ('active', 'triggered', 'disabled')):
+            raise ValueError('Invalid alarm entry')
+        timestamps = (created_at, trigger_at) + (() if triggered_at is None else (triggered_at,))
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+               or value < 0 or value > 8640000000000000 for value in timestamps):
+            raise ValueError('Invalid alarm timestamp')
+        seen.add(alarm_id)
+        result.append({'id': alarm_id, 'text': text, 'createdAt': created_at,
+                       'triggerAt': trigger_at, 'triggeredAt': triggered_at, 'delayMinutes': delay_minutes, 'status': status})
+    return result
 
 
 class DataBlob(ctypes.Structure):
@@ -317,6 +347,24 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             except (OSError, ValueError) as exc:
                 self.send_json(500, {'error': str(exc)})
             return
+        if request.path == '/api/alarms':
+            try:
+                with ALARMS_LOCK:
+                    entries = json.loads(ALARMS_FILE.read_text(encoding='utf-8')) if ALARMS_FILE.exists() else None
+                volume = 80
+                if isinstance(entries, dict):
+                    volume = entries.get('volume', 80)
+                    entries = entries.get('alarms')
+                elif entries is not None and not isinstance(entries, list):
+                    raise ValueError('Invalid alarm file')
+                if isinstance(volume, bool) or not isinstance(volume, int) or not 0 <= volume <= 100:
+                    volume = 80
+                if entries is not None:
+                    entries = validate_alarm_entries(entries)
+                self.send_json(200, {'alarms': entries, 'volume': volume})
+            except (OSError, ValueError) as exc:
+                self.send_json(500, {'error': str(exc)})
+            return
         if request.path == '/api/watchlist-capture':
             try:
                 ticker = parse_qs(request.query).get('ticker', [''])[0]
@@ -398,7 +446,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/watchlist-capture', '/api/desktop-drain'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/alarms', '/api/watchlist-capture', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -521,6 +569,24 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                             temporary = file.name
                             json.dump(entries, file, ensure_ascii=False, indent=2)
                         os.replace(temporary, WATCHLIST_FILE)
+                    finally:
+                        if temporary and os.path.exists(temporary):
+                            os.unlink(temporary)
+                self.send_json(200, {'saved': True})
+                return
+            if self.path == '/api/alarms':
+                entries = validate_alarm_entries(payload.get('alarms'))
+                volume = payload.get('volume', 80)
+                if isinstance(volume, bool) or not isinstance(volume, int) or not 0 <= volume <= 100:
+                    raise ValueError('Invalid alarm volume')
+                with ALARMS_LOCK:
+                    ALARMS_FILE.parent.mkdir(parents=True, exist_ok=True)
+                    temporary = None
+                    try:
+                        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=ALARMS_FILE.parent, delete=False) as file:
+                            temporary = file.name
+                            json.dump({'alarms': entries, 'volume': volume}, file, ensure_ascii=False, indent=2)
+                        os.replace(temporary, ALARMS_FILE)
                     finally:
                         if temporary and os.path.exists(temporary):
                             os.unlink(temporary)
