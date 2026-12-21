@@ -226,9 +226,9 @@ cost, including cached source costs, is at most USD 0.70. Broker imports run
 verified session and all its traded symbols. Failed or unavailable preflights
 and excess cost remain pending. A journal entry alone never downloads prices.
 
-Price jobs cover the four-feed DIRECT.BASIC3 series for each traded New York calendar
-day only, from local midnight to the following local midnight. Spike-only sessions use
-XNAS.BASIC one-minute bars. No additional days
+Price jobs use XNAS.BASIC one-minute bars for traded and spike New York calendar
+days, from local midnight to the following local midnight. Four-feed DIRECT.BASIC3
+downloads require an explicit high-resolution request. No additional days
 are downloaded unless explicitly requested.
 Dataset and window settings are configurable. Existing research chart snippets
 are not assumed to cover whole sessions. Already validated overlapping download

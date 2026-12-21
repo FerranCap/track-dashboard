@@ -1725,6 +1725,38 @@
       "sizeBefore": 14.2,
       "sizeAfter": 14.862666666666666,
       "sizeAdded": 0.6626666666666665
+    },
+    {
+      "sourceRow": null,
+      "sourceEvidence": {
+        "type": "user_screenshot",
+        "reviewedOn": "2026-12-20"
+      },
+      "status": "evaluated",
+      "date": "2026-12-18",
+      "rest": 5,
+      "energy": 5,
+      "stress": 5,
+      "wellbeing": 5,
+      "expectations": 5,
+      "confidence": 5,
+      "fundamentalAnalysis": 2,
+      "fundamentalTracking": 2,
+      "volume": 2,
+      "managementLevels": 2,
+      "riskReward": 2,
+      "technicalTracking": 2,
+      "exitDiscipline": 2,
+      "entryDiscipline": 2,
+      "sizing": 2,
+      "discretionary": null,
+      "systematic": null,
+      "overall": 2.0,
+      "comment": "Falta de profesionalidad sin m?s. Poca concentraci?n, lo que me hace aplicar mal los conocimientos por no tener el contexto presente. Adem?s de falta de size.",
+      "errorScore": 5,
+      "sizeBefore": 14.862666666666666,
+      "sizeAfter": 15.15992,
+      "sizeAdded": 0.29725333333333337
     }
   ],
   "reevaluations": [

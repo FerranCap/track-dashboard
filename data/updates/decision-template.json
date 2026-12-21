@@ -1,58 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewer": "",
-  "reviewedOn": "2026-12-14",
-  "items": [
-    {
-      "candidateId": "news-fd5d0b09c17804c8ef161d85",
-      "evidenceHash": "6335ac53291f532a185ee81a40ee859e568d52cea8bdbf1966f8009eb5962396",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-cd14132ce9b74b125b573287",
-      "evidenceHash": "364794b068c8cd1628600253b8af2edc1b2e1e921219382798fe002c5e2b2841",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-c8b196efe6739bfa2eee239c",
-      "evidenceHash": "8d8f29f1db0630707a80397510ee2b7ca8024663ecfdb3b4d29430662984721b",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-58a8990a157802c47c58096d",
-      "evidenceHash": "8a3aea782cca1eec4a6f9f7846452c285f4ef3d8d4c988a9d719f47c7edca048",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-e803cbbbc6afdf3e97897592",
-      "evidenceHash": "52dbe114f5ba811a4d5d605d14f418205fb6472518e0317e6fdf6b5f69c2b25a",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-e64cd22eba021a73e426b4d7",
-      "evidenceHash": "1c9ebf6aad96a574171c5e0e13ef45a51850a7e5e606a709855d6bc4c9e5e03a",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-a961aad8f4f74644f7a0502f",
-      "evidenceHash": "0467e76638bee03fd216e8a2eedb2f14908e87da07742af9e4a28c2bd67ada89",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-91c440f48ad049883e06ddb0",
-      "evidenceHash": "29ccde3390d20e1d6f09b8a66fd9446b225969b0c7d32f004d401d996583c6f2",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-8e4f2b22727c038405e55cc5",
-      "evidenceHash": "9eb2ba624bfe8dc517954a61258892491a2c97bdd40e5ac92fd93826011f0771",
-      "action": "pending"
-    },
-    {
-      "candidateId": "news-8b6561a72c478668999fe2b6",
-      "evidenceHash": "361d7da3ecc77e1c55d178b5a26e7df949ce161507f9e91b1df60ecf63b5b2c4",
-      "action": "pending"
-    }
-  ],
+  "reviewedOn": "2026-12-20",
+  "items": [],
   "jobReviews": []
 }

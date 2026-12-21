@@ -156,7 +156,7 @@ def plan_updates(inputs):
                        for symbol in symbols if profiles.get(symbol, {}).get('source_filing_url')]
             add_job('sec', cik, trades, missingFields=sorted(needed), filingEvidence=filings)
         for schema in config['prices']['schemas']:
-            if config['prices']['datasets'] == ['DIRECT.BASIC3']:
+            if config['prices']['datasets'] in (['DIRECT.BASIC3'], ['XNAS.BASIC']):
                 per_session = defaultdict(list)
                 for trade in trades:
                     day = stamp(trade['opened']).astimezone(NY).date()
@@ -165,7 +165,7 @@ def plan_updates(inputs):
                     local = datetime.combine(day, datetime.min.time(), tzinfo=NY)
                     end = datetime.combine(day + timedelta(days=1), datetime.min.time(), tzinfo=NY)
                     add_job('prices', cik, entries, start=local.isoformat(), end=end.isoformat(),
-                            dataset='DIRECT.BASIC3', schema=schema, windowBasis='calendar_days')
+                            dataset=config['prices']['datasets'][0], schema=schema, windowBasis='calendar_days')
                 continue
             price_windows = []
             for trade in trades:

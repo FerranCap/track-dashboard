@@ -1973,6 +1973,315 @@
         "news-d2c0922e2ed101c3b2bce11a"
       ],
       "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-ca4fea127507057d2166": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T19:58:54.702970+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=OPTT",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T19:58:54.182913+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OPTT&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T19:58:54.236914+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-9b590d57471362128629": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T19:58:54.719970+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-7566550113c1c0014b01": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:00:53.556028+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=WIMI",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:00:53.009029+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WIMI&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:00:53.079027+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-244cb11137c0cc617965": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:00:53.573028+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-ac2befe637676b26661f": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:01:54.027587+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=PPCB",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:01:52.936587+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=PPCB&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:01:52.978588+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://data.sec.gov/submissions/CIK0001517681.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:01:53.470587+00:00",
+          "access": "failed",
+          "provider": "sec"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-2d0247bd682670f5982e": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:01:54.996588+00:00",
+      "receipts": [
+        {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517681.json",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:01:54.057590+00:00",
+          "access": "failed"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1517681/000149315226044373/form10-k.htm",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:01:54.494589+00:00",
+          "access": "failed"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-edfb30cbc1f2f1969b7d": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:03:28.532708+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=NVDL",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:03:28.006707+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDL&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:03:28.036708+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-a32183c1856801895b76": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:03:28.563708+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-6a602ddf2acd174a2192": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:05:12.002742+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=YAAS",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:05:11.433746+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=YAAS&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:05:11.463742+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-f299aea6211065c20c51": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:05:12.033744+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-77110841eed69609144f": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:06:16.228794+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=ESYN",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:06:15.678797+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ESYN&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:06:15.717794+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-c88be0bd2fc8a8c7c9f4": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:06:16.245796+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "news-0ebf00a87a4976b81b74": {
+      "status": "partial_collection",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:07:55.723387+00:00",
+      "receipts": [
+        {
+          "url": "https://finviz.com/stock?t=BYSI",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:07:55.176389+00:00",
+          "access": "failed",
+          "provider": "finviz",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        },
+        {
+          "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BYSI&region=US&lang=en-US",
+          "attempts": 1,
+          "status": null,
+          "failureType": "URLError",
+          "retryAfter": "2026-12-21T20:07:55.208392+00:00",
+          "access": "failed",
+          "provider": "yahoo",
+          "coverage": "recent_listing_not_exhaustive_historical_search"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
+    },
+    "sec-4418e085378fdc5ee2b3": {
+      "status": "deferred",
+      "attempts": 1,
+      "collectedAt": "2026-12-20T20:07:55.754386+00:00",
+      "receipts": [
+        {
+          "access": "issuer_identity_required"
+        }
+      ],
+      "candidateIds": [],
+      "limitation": "Discovery does not establish exhaustive historical news coverage or a no-news review."
     }
   }
 }

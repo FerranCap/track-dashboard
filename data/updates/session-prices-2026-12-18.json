@@ -1,0 +1,11 @@
+{
+  "status": "pending_preflight",
+  "date": "2026-12-18",
+  "symbols": [
+    "BGLC",
+    "OMSW"
+  ],
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "note": "The import workflow reached the provider preflight but it did not return; the process was interrupted. No price download is recorded. Retry only after a quote/preflight completes within the USD 0.70 cumulative session ceiling."
+}

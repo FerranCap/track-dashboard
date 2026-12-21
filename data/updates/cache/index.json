@@ -875,5 +875,124 @@
     "fetchedAt": "2026-12-14T14:34:48.532069+00:00",
     "status": 200,
     "attempts": 0
+  },
+  "3cc733089328b30e47907113c8a3a8ae56a170685e5ea1ef672e814216a46afa": {
+    "url": "https://finviz.com/stock?t=OPTT",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T19:58:54.182913+00:00"
+  },
+  "26d1a91ef6693d3665f4e603e1ce6ed230a3217d61a09e7cbfdcf71b68b0565f": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OPTT&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T19:58:54.236914+00:00"
+  },
+  "7757b3ff7f087d570e01a5af8a6b604c5658d33ebe060f4b92fc25a7db333d62": {
+    "url": "https://finviz.com/stock?t=WIMI",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:00:53.009029+00:00"
+  },
+  "1441ce4b9a8b21b74acafc390c09caa5732454808d899bf42a6816f75ee8dfeb": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=WIMI&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:00:53.079027+00:00"
+  },
+  "a6671c3174b8a302e003b4573eb9bf7de7f2863b1c9066265169dc4280cb3c75": {
+    "url": "https://finviz.com/stock?t=PPCB",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:01:52.936587+00:00"
+  },
+  "58ec3a050892e3eef99de27c4aba8399afb7479bf56462ea9d4ba93149674f1f": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=PPCB&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:01:52.978588+00:00"
+  },
+  "5f7e580621d2ffb028e1072966ddf4593324f8ae953d9e0de73c22fb4ebf3086": {
+    "url": "https://data.sec.gov/submissions/CIK0001517681.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:01:53.470587+00:00"
+  },
+  "57f288b60f15926b70e1a11fc10af00ea0cd681d2ba42dd961da542d48b5e851": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517681.json",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:01:54.057590+00:00"
+  },
+  "273a3109886c9c222e8c384c4369464ddfc400be94a76c53e8daa86519a57626": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1517681/000149315226044373/form10-k.htm",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:01:54.494589+00:00"
+  },
+  "9664634aa80977a43c4a7baee1bc5458f78693ce47a2b6069869e519124e4deb": {
+    "url": "https://finviz.com/stock?t=NVDL",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:03:28.006707+00:00"
+  },
+  "5a81788e8dafb5f5512ab697b0949f14436376a84b0560ef2d49ede9c8598d01": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDL&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:03:28.036708+00:00"
+  },
+  "7d80771ec1e6f0b1918ba1a22e67e70c5b185545c090293217d2d2dd1d5715de": {
+    "url": "https://finviz.com/stock?t=YAAS",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:05:11.433746+00:00"
+  },
+  "56c7e63bd4548b5e0214fcecdec2c1022686551dacd2f2b81a71677a9c63ae31": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=YAAS&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:05:11.463742+00:00"
+  },
+  "2a01769e285ded717820efd625f0ee315820bc034ed857010e0cdd09bc6c4ade": {
+    "url": "https://finviz.com/stock?t=ESYN",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:06:15.678797+00:00"
+  },
+  "12ef1fa8a6ceaad320806a208e34aa8891bdd6c985dbf68f889c656604342b7c": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ESYN&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:06:15.717794+00:00"
+  },
+  "d4c45427d5f312e4e4dcac60f13ba828858ad088cdea0792b6e719a72a7f67ca": {
+    "url": "https://finviz.com/stock?t=BYSI",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:07:55.176389+00:00"
+  },
+  "9a443f43d14881b4ed3b03d700e460b0bec498a211d5e5f029cb06cd8e53a5c3": {
+    "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BYSI&region=US&lang=en-US",
+    "attempts": 1,
+    "status": null,
+    "failureType": "URLError",
+    "retryAfter": "2026-12-21T20:07:55.208392+00:00"
   }
 }

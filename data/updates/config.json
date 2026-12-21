@@ -21,7 +21,7 @@
     "maxFactCandidatesPerIssuer": 20
   },
   "prices": {
-    "datasets": ["DIRECT.BASIC3"],
+    "datasets": ["XNAS.BASIC"],
     "schemas": ["ohlcv-1m"],
     "beforeCalendarDays": 0,
     "afterCalendarDays": 0,

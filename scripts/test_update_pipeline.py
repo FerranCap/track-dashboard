@@ -39,7 +39,7 @@ class UpdatePipelineTests(unittest.TestCase):
 
     def test_price_job_covers_only_the_traded_new_york_day(self):
         jobs = [job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'prices']
-        self.assertEqual({job['dataset'] for job in jobs}, {'DIRECT.BASIC3'})
+        self.assertEqual({job['dataset'] for job in jobs}, {'XNAS.BASIC'})
         self.assertEqual(len(jobs), 1)
         for job in jobs:
             self.assertEqual(job['start'], '2026-11-24T00:00:00-05:00')
@@ -259,22 +259,11 @@ class UpdatePipelineTests(unittest.TestCase):
         self.assertEqual(price_download(self.root, job, 10, True, client)['status'], 'window_not_fully_available')
         self.assertEqual(calls, [])
 
-    def test_combined_price_budget_covers_all_four_feeds_before_download(self):
-        from high_quality_prices import VENUES
+    def test_queued_four_feed_job_requires_explicit_request(self):
         job = next(job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'prices')
-        publishers = [{'dataset': dataset, 'venue': venue, 'publisher_id': i}
-                      for i, (dataset, venue) in enumerate((d, v) for d, venues in VENUES.items() for v in venues)]
-        calls = []
-        client = SimpleNamespace(metadata=SimpleNamespace(
-            list_publishers=lambda: publishers,
-            get_dataset_range=lambda **kwargs: {'start': '2020-01-01T00:00:00Z', 'end': '2030-01-01T00:00:00Z'},
-            get_cost=lambda **kwargs: 0.01,
-            get_record_count=lambda **kwargs: 10),
-            timeseries=SimpleNamespace(get_range=lambda **kwargs: calls.append(kwargs)))
-        result = price_download(self.root, job, 0.02, True, client)
-        self.assertEqual(result['status'], 'cost_budget_exceeded')
-        self.assertAlmostEqual(result['estimatedCostUsd'], 0.04)
-        self.assertEqual(calls, [])
+        job = {**job, 'dataset': 'DIRECT.BASIC3'}
+        result = price_download(self.root, job, 0.70, True, client=object())
+        self.assertEqual(result['status'], 'requires_explicit_high_resolution_request')
 
     def test_price_overlaps_are_reused_without_requiring_provider_credentials(self):
         job = next(job for job in plan_updates(self.inputs)['jobs'] if job['domain'] == 'prices')
