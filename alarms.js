@@ -5,6 +5,7 @@ const ALARMS_LOCAL_SERVICE = location.hostname === '127.0.0.1' && location.port 
 let alarms = [];
 let alarmsVolume = 80;
 let alarmEditingId = null;
+let alarmAudioContext = null;
 let alarmsStorageAvailable = true;
 let alarmsSaveQueue = Promise.resolve();
 let alarmsSaveFailed = false;
@@ -214,6 +215,32 @@ function alarmRender() {
   }
 }
 
+async function alarmChime() {
+  if (alarmsVolume <= 0) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  try {
+    alarmAudioContext ||= new AudioContextClass();
+    if (alarmAudioContext.state === 'suspended') await alarmAudioContext.resume();
+    const start = alarmAudioContext.currentTime;
+    [660, 880].forEach((frequency, index) => {
+      const oscillator = alarmAudioContext.createOscillator();
+      const gain = alarmAudioContext.createGain();
+      const onset = start + index * 0.16;
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, onset);
+      gain.gain.linearRampToValueAtTime(0.65 * alarmsVolume / 100, onset + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.001, onset + 0.13);
+      oscillator.connect(gain);
+      gain.connect(alarmAudioContext.destination);
+      oscillator.start(onset);
+      oscillator.stop(onset + 0.14);
+    });
+    await new Promise(resolve => window.setTimeout(resolve, 650));
+  } catch {}
+}
+
 function alarmSpeak(items) {
   const status = document.getElementById('alarm-status');
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
@@ -242,6 +269,7 @@ async function alarmCheckDue() {
   }
   const saved = await alarmPersist();
   alarmRender();
+  await alarmChime();
   alarmSpeak(due);
   if (!saved) document.getElementById('alarm-status').textContent = 'La alarma sonó, pero no se pudo guardar el cambio.';
 }
@@ -275,9 +303,11 @@ async function initializeAlarms() {
   const volumeControl = document.getElementById('alarm-volume');
   const volumeLabel = document.getElementById('alarm-volume-label');
   volumeControl.value = String(alarmsVolume);
+  volumeControl.style.setProperty('--volume-level', `${alarmsVolume}%`);
   volumeLabel.value = `${alarmsVolume}%`;
   volumeControl.addEventListener('input', () => {
     alarmsVolume = Number(volumeControl.value);
+    volumeControl.style.setProperty('--volume-level', `${alarmsVolume}%`);
     volumeLabel.value = `${alarmsVolume}%`;
   });
   volumeControl.addEventListener('change', async () => {

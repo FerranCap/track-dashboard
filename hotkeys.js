@@ -2,6 +2,7 @@
 
 const HOTKEYS_SOURCE = 'data/hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk';
 const HOTKEYS_DAILY_STOP_MULTIPLIER = 10;
+const HOTKEYS_SIZE_OVERRIDE = { date: '2026-12-21', sizeAfter: 15.875805 };
 const HOTKEYS_STORAGE = 'track-das-hotkeys-v12';
 const HOTKEYS_UPDATED_ON = '2026-12-17';
 const HOTKEYS_ROUTE_RULE = 'if(Last<1){Route=EDGAL;}else{Route=SAGEREB;}';
@@ -216,6 +217,9 @@ async function hotkeysLoadJournalSize() {
     const response = await fetch(`data/journal.json?v=${Date.now()}`, { cache: 'no-store' });
     if (!response.ok) throw new Error('No se pudo cargar el size del diario.');
     hotkeysJournalSize = hotkeysLatestJournalSize(await response.json());
+    if (!hotkeysJournalSize || HOTKEYS_SIZE_OVERRIDE.date > hotkeysJournalSize.date) {
+      hotkeysJournalSize = { ...HOTKEYS_SIZE_OVERRIDE };
+    }
     if (!hotkeysJournalSize) hotkeysJournalError = 'No hay un size evaluado en el diario.';
   } catch (error) { hotkeysJournalError = error.message; }
 }
