@@ -1,0 +1,42 @@
+{
+  "jobId": "prices-6142f2513a243cc87e57",
+  "estimatedCostUsd": 0.012931287289,
+  "recordCount": 20662,
+  "maximumCostUsd": 1.947102636098,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AASE",
+      "AKAN",
+      "BIYA",
+      "CNEY",
+      "CODX",
+      "COOT",
+      "CURR",
+      "DAIC",
+      "EPSM",
+      "FAMI",
+      "FFAI",
+      "GNLN",
+      "ICU",
+      "KAPA",
+      "NXL",
+      "ONFO",
+      "PMAX",
+      "SOC",
+      "SPRC",
+      "SPWH",
+      "XLAB",
+      "XPON",
+      "XXII",
+      "YCBD",
+      "YMAT",
+      "YSXT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-14T00:00:00-05:00",
+    "end": "2026-12-15T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

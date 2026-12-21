@@ -1,0 +1,30 @@
+{
+  "jobId": "prices-ff156a9abd0b8149e075",
+  "estimatedCostUsd": 0.004663199186,
+  "recordCount": 7451,
+  "maximumCostUsd": 1.593923032282,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AEON",
+      "AEVA",
+      "AGMH",
+      "BKKT",
+      "ELAB",
+      "EONR",
+      "IONQ",
+      "NFE",
+      "OPTT",
+      "PNBK",
+      "RDDT",
+      "RGC",
+      "TDTH",
+      "TOMZ"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-20T00:00:00-04:00",
+    "end": "2025-03-21T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

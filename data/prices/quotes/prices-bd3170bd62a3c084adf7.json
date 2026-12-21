@@ -1,0 +1,41 @@
+{
+  "jobId": "prices-bd3170bd62a3c084adf7",
+  "estimatedCostUsd": 0.009458452463,
+  "recordCount": 15113,
+  "maximumCostUsd": 1.5804735422119998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ACON",
+      "ARQQ",
+      "BAOS",
+      "CAPS",
+      "CISO",
+      "CMCT",
+      "CRVO",
+      "CURR",
+      "CVM",
+      "GNPX",
+      "GORO",
+      "HYPR",
+      "NAAS",
+      "NFE",
+      "OPTT",
+      "QMCO",
+      "QNTM",
+      "REVB",
+      "RGC",
+      "SCNX",
+      "SES",
+      "SOAR",
+      "STRO",
+      "SUPN",
+      "TSLA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-17T00:00:00-04:00",
+    "end": "2025-03-18T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-f47370d27aea5b5a058e",
+  "estimatedCostUsd": 0.005644530058,
+  "recordCount": 9019,
+  "maximumCostUsd": 1.5995675623399999,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "AMPX",
+      "AREC",
+      "CLIK",
+      "CRVO",
+      "ELAB",
+      "ELBM",
+      "GORO",
+      "HOLO",
+      "NFE",
+      "OPTT",
+      "PNBK",
+      "RGC",
+      "RNAZ",
+      "SGLY",
+      "XHLD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-21T00:00:00-04:00",
+    "end": "2025-03-22T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

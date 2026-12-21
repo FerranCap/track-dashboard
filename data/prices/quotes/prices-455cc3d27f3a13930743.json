@@ -1,0 +1,28 @@
+{
+  "jobId": "prices-455cc3d27f3a13930743",
+  "estimatedCostUsd": 0.004289567471,
+  "recordCount": 6854,
+  "maximumCostUsd": 1.6302873492219998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CDT",
+      "DBVT",
+      "LXRX",
+      "MU",
+      "MYSZ",
+      "NFE",
+      "OPTT",
+      "QNTM",
+      "SGLY",
+      "TWG",
+      "WFF",
+      "XOS"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-28T00:00:00-04:00",
+    "end": "2025-03-29T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

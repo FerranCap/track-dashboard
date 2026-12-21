@@ -1,0 +1,27 @@
+{
+  "jobId": "prices-bfee46f68adbff509f88",
+  "estimatedCostUsd": 0.004366546869,
+  "recordCount": 6977,
+  "maximumCostUsd": 1.589259833096,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ATER",
+      "BDRX",
+      "BDTX",
+      "CSAI",
+      "LSE",
+      "NFE",
+      "OPTT",
+      "PMAX",
+      "SUNE",
+      "SUPN",
+      "XHLD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-19T00:00:00-04:00",
+    "end": "2025-03-20T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

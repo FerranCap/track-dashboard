@@ -1,0 +1,28 @@
+{
+  "jobId": "prices-676d90ed936f8c539b6d",
+  "estimatedCostUsd": 0.004419744015,
+  "recordCount": 7062,
+  "maximumCostUsd": 1.584893286227,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "BON",
+      "GNPX",
+      "HMR",
+      "INDP",
+      "KBSX",
+      "NFE",
+      "OPTT",
+      "PIII",
+      "RGC",
+      "SKIN",
+      "SUPN",
+      "XHLD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-18T00:00:00-04:00",
+    "end": "2025-03-19T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "jobId": "prices-9bd3ef7b92dbbadf62e3",
+  "estimatedCostUsd": 0.005227088928,
+  "recordCount": 8352,
+  "maximumCostUsd": 1.618579596279,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ALMS",
+      "AQB",
+      "ATNM",
+      "BGLC",
+      "BLNE",
+      "CISO",
+      "GORO",
+      "GTEC",
+      "HOUR",
+      "IMTE",
+      "NFE",
+      "NWTG",
+      "ONCO",
+      "OPTT",
+      "SURG"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-26T00:00:00-04:00",
+    "end": "2025-03-27T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}

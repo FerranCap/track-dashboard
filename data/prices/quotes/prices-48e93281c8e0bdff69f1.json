@@ -1,0 +1,38 @@
+{
+  "jobId": "prices-48e93281c8e0bdff69f1",
+  "estimatedCostUsd": 0.007418185472,
+  "recordCount": 11853,
+  "maximumCostUsd": 1.6259977817509998,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ASST",
+      "ASTI",
+      "BGLC",
+      "BIYA",
+      "CISO",
+      "CNXC",
+      "DLPN",
+      "DRMA",
+      "GTEC",
+      "GVH",
+      "LGPS",
+      "MLGO",
+      "NFE",
+      "NKTX",
+      "NVO",
+      "OCG",
+      "ONCO",
+      "OPTT",
+      "SUPN",
+      "TDTH",
+      "TWG",
+      "WOOF"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-03-27T00:00:00-04:00",
+    "end": "2025-03-28T00:00:00-04:00",
+    "stype_in": "raw_symbol"
+  }
+}
