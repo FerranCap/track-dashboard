@@ -2,7 +2,7 @@
 
 const HOTKEYS_SOURCE = 'data/hotkeys/RRS_Setup_RiskScale_TradeSize_v14.htk';
 const HOTKEYS_DAILY_STOP_MULTIPLIER = 10;
-const HOTKEYS_SIZE_OVERRIDE = { date: '2026-12-21', sizeAfter: 15.875805 };
+const HOTKEYS_SIZE_OVERRIDE = { date: '2026-12-22', sizeAfter: 15.951605 };
 const HOTKEYS_STORAGE = 'track-das-hotkeys-v12';
 const HOTKEYS_UPDATED_ON = '2026-12-17';
 const HOTKEYS_ROUTE_RULE = 'if(Last<1){Route=EDGAL;}else{Route=SAGEREB;}';

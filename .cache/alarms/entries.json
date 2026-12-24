@@ -1,14 +1,4 @@
 {
-  "alarms": [
-    {
-      "id": "1e035944-82d4-4116-8e1f-3268ae994e42",
-      "text": "DOGZ Volume",
-      "createdAt": 1797874997280,
-      "triggerAt": 1797875057280,
-      "triggeredAt": 1797875057616,
-      "delayMinutes": 1,
-      "status": "triggered"
-    }
-  ],
+  "alarms": [],
   "volume": 100
 }

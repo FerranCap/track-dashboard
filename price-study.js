@@ -628,9 +628,8 @@ if (kind === 'movements') {
   const volumeCheckbox = container.querySelector('.watchlist-movement-volume-checkbox');
   volumeCheckbox?.addEventListener('change', async () => {
     const groups = [...container.querySelectorAll('[data-movement-series]')];
-    const legend = [...container.querySelectorAll('.watchlist-movement-toggle')];
     if (!volumeCheckbox.checked) {
-      [...groups, ...legend].forEach(element => { element.style.opacity = ''; });
+      groups.forEach(element => { element.style.opacity = ''; });
       volumeCheckbox.disabled = false;
       volumeCheckbox.parentElement.title = '';
       return;
@@ -659,13 +658,12 @@ if (kind === 'movements') {
         start = end;
       }
       groups.forEach((element, index) => { element.style.opacity = String(opacityByIndex.get(index) ?? 1); });
-      legend.forEach((element, index) => { element.style.opacity = String(opacityByIndex.get(index) ?? 1); });
       const pending = sessions.length - ranked.length;
       volumeCheckbox.parentElement.title = pending ? `${pending} sesiones sin volumen estimado; se muestran con opacidad completa.` : 'Opacidad distribuida por posición en el rango de volumen; los empates comparten nivel.';
     } catch (error) {
       volumeCheckbox.checked = false;
       volumeCheckbox.parentElement.title = error.message || 'No se pudo aplicar el filtro de volumen.';
-      [...groups, ...legend].forEach(element => { element.style.opacity = ''; });
+      groups.forEach(element => { element.style.opacity = ''; });
     } finally {
       volumeCheckbox.disabled = false;
     }

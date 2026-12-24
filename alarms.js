@@ -250,7 +250,7 @@ function alarmSpeak(items) {
   try {
     const utterance = new SpeechSynthesisUtterance(items.map(item => item.text).join('. '));
     utterance.lang = 'es-ES';
-    utterance.rate = 1;
+    utterance.rate = 0.8;
     utterance.volume = alarmsVolume / 100;
     window.speechSynthesis.speak(utterance);
     status.textContent = items.length === 1 ? 'Alarma anunciada por voz.' : `${items.length} alarmas anunciadas por voz.`;
