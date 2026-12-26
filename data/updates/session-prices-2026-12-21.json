@@ -1,0 +1,14 @@
+{
+  "status": "downloaded",
+  "date": "2026-12-21",
+  "symbols": [
+    "ANT",
+    "SDOT"
+  ],
+  "estimatedCostUsd": "0.001246690751",
+  "maximumCostUsd": "0.70",
+  "quotes": {
+    "ANT": "0.000826120377",
+    "SDOT": "0.000420570374"
+  }
+}

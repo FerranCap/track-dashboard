@@ -1,0 +1,1 @@
+{"schemaVersion":1,"symbol":"ANT","date":"2026-12-21","trades":{"broker-69385628e8cd1cf8668f325d":{"opened":"2026-12-21T10:07:20-05:00","closed":"2026-12-21T10:10:48-05:00","symbol":"ANT","complete":true,"fills":[{"time":1797865640,"side":"BUY","price":"139.09","quantity":"1","role":"entry"},{"time":1797865848,"side":"SELL","price":"140","quantity":"1","role":"exit"}]}}}

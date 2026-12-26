@@ -1,8 +1,713 @@
 {
   "schemaVersion": 1,
   "policyVersion": 1,
-  "tradeFingerprint": "d2a6bb5fbc9cceeea5199fb1904c2cf3ef844a4d4aa69827c94a8d3afcc4980c",
+  "tradeFingerprint": "a52db91a00d1ac264a308579af2152a064406b3166bf5645dd026673293717c8",
   "jobs": [
+    {
+      "id": "sec-fe23fe8bc48b1c511e5c",
+      "fingerprint": "fe23fe8bc48b1c511e5c49c4906cd8b92993cf220660a0eb6226fd881ca488ab",
+      "domain": "sec",
+      "cik": "1879754",
+      "issuerNames": [
+        "EShallGo Inc."
+      ],
+      "symbols": [
+        "EHGO"
+      ],
+      "entries": [
+        {
+          "id": "cmrxqfze60ms3okc295t7qn1w",
+          "symbol": "EHGO",
+          "opened": "2026-07-23T09:35:29-04:00"
+        },
+        {
+          "id": "cmrxqfze60ms4okc2nqzpuwz1",
+          "symbol": "EHGO",
+          "opened": "2026-07-23T09:37:07-04:00"
+        },
+        {
+          "id": "cmrxqfze60ms5okc229fejqa8",
+          "symbol": "EHGO",
+          "opened": "2026-07-23T09:38:37-04:00"
+        },
+        {
+          "id": "broker-a636dfdc0830151812110a96",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T10:58:15-05:00"
+        },
+        {
+          "id": "broker-6374d355d661d470f16509ba",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T11:08:02-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "EHGO",
+          "url": "https://www.sec.gov/Archives/edgar/data/1879754/000118518526003210/ehgo20f033126.htm",
+          "filedOn": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-f1a0dd39a74a692335c3",
+      "fingerprint": "f1a0dd39a74a692335c3b1c4a50833b7bdb45922b9352d7854eb96c5b07a8188",
+      "domain": "prices",
+      "cik": "1879754",
+      "issuerNames": [
+        "EShallGo Inc."
+      ],
+      "symbols": [
+        "EHGO"
+      ],
+      "entries": [
+        {
+          "id": "broker-a636dfdc0830151812110a96",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T10:58:15-05:00"
+        },
+        {
+          "id": "broker-6374d355d661d470f16509ba",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T11:08:02-05:00"
+        }
+      ],
+      "start": "2026-12-23T00:00:00-05:00",
+      "end": "2026-12-24T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-de207b915d7821c27a6d",
+      "fingerprint": "de207b915d7821c27a6d57ee1e439e91b5a23bc354dbf80513778d63b302e3d1",
+      "domain": "news",
+      "cik": "1879754",
+      "issuerNames": [
+        "EShallGo Inc."
+      ],
+      "symbols": [
+        "EHGO"
+      ],
+      "entries": [
+        {
+          "id": "broker-a636dfdc0830151812110a96",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T10:58:15-05:00"
+        },
+        {
+          "id": "broker-6374d355d661d470f16509ba",
+          "symbol": "EHGO",
+          "opened": "2026-12-23T11:08:02-05:00"
+        }
+      ],
+      "start": "2026-12-21T10:58:15-05:00",
+      "end": "2026-12-23T11:08:02-05:00"
+    },
+    {
+      "id": "sec-89a3fc2ceae862c01250",
+      "fingerprint": "89a3fc2ceae862c012506a14aaa2880ac7f9ee932346ec4e2211bcffe711e539",
+      "domain": "sec",
+      "cik": "840715",
+      "issuerNames": [
+        "CLEARONE INC"
+      ],
+      "symbols": [
+        "CLRO"
+      ],
+      "entries": [
+        {
+          "id": "cmumuk7d30clwot2zf2kmymzb",
+          "symbol": "CLRO",
+          "opened": "2026-09-28T09:30:00-04:00"
+        },
+        {
+          "id": "broker-5c86f32a792168c1f3b9a499",
+          "symbol": "CLRO",
+          "opened": "2026-12-23T10:44:44-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "CLRO",
+          "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392626000600/clro-20251231.htm",
+          "filedOn": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "prices-149b4afcd509da53f889",
+      "fingerprint": "149b4afcd509da53f88919fe983441a9de4d046f03484af3207c893cad2cf49d",
+      "domain": "prices",
+      "cik": "840715",
+      "issuerNames": [
+        "CLEARONE INC"
+      ],
+      "symbols": [
+        "CLRO"
+      ],
+      "entries": [
+        {
+          "id": "broker-5c86f32a792168c1f3b9a499",
+          "symbol": "CLRO",
+          "opened": "2026-12-23T10:44:44-05:00"
+        }
+      ],
+      "start": "2026-12-23T00:00:00-05:00",
+      "end": "2026-12-24T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-49be394e4bde9b637667",
+      "fingerprint": "49be394e4bde9b63766711c452181121e3e23a240f9d2ef8888615ad6a8a5dfe",
+      "domain": "news",
+      "cik": "840715",
+      "issuerNames": [
+        "CLEARONE INC"
+      ],
+      "symbols": [
+        "CLRO"
+      ],
+      "entries": [
+        {
+          "id": "broker-5c86f32a792168c1f3b9a499",
+          "symbol": "CLRO",
+          "opened": "2026-12-23T10:44:44-05:00"
+        }
+      ],
+      "start": "2026-12-21T10:44:44-05:00",
+      "end": "2026-12-23T10:44:44-05:00"
+    },
+    {
+      "id": "sec-b04c51466fae488d2282",
+      "fingerprint": "b04c51466fae488d22826ca162d28072f3b1323c1a32bff7126a02cfda0bba90",
+      "domain": "sec",
+      "cik": "1892322",
+      "issuerNames": [
+        "HeartCore Enterprises, Inc."
+      ],
+      "symbols": [
+        "HTCR"
+      ],
+      "entries": [
+        {
+          "id": "broker-97876efd665c273111ca93ec",
+          "symbol": "HTCR",
+          "opened": "2026-12-23T08:13:42-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "operating_country",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "HTCR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1892322/000149315226052056/form10-q.htm",
+          "filedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "prices-30036008158d8d471158",
+      "fingerprint": "30036008158d8d471158a05bc9112f3b74ca57f8f3e2a6a5711d12db1a9c9807",
+      "domain": "prices",
+      "cik": "1892322",
+      "issuerNames": [
+        "HeartCore Enterprises, Inc."
+      ],
+      "symbols": [
+        "HTCR"
+      ],
+      "entries": [
+        {
+          "id": "broker-97876efd665c273111ca93ec",
+          "symbol": "HTCR",
+          "opened": "2026-12-23T08:13:42-05:00"
+        }
+      ],
+      "start": "2026-12-23T00:00:00-05:00",
+      "end": "2026-12-24T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-9766d03e0a10d885838a",
+      "fingerprint": "9766d03e0a10d885838a3b12028df8167c3fdd59f6353a10facf3a9ea88ee9d4",
+      "domain": "news",
+      "cik": "1892322",
+      "issuerNames": [
+        "HeartCore Enterprises, Inc."
+      ],
+      "symbols": [
+        "HTCR"
+      ],
+      "entries": [
+        {
+          "id": "broker-97876efd665c273111ca93ec",
+          "symbol": "HTCR",
+          "opened": "2026-12-23T08:13:42-05:00"
+        }
+      ],
+      "start": "2026-12-21T08:13:42-05:00",
+      "end": "2026-12-23T08:13:42-05:00"
+    },
+    {
+      "id": "sec-83d6e4e82ba6b016ca38",
+      "fingerprint": "83d6e4e82ba6b016ca38c9089b93701ef569fb0e88dcf8de526909b3f30118f0",
+      "domain": "sec",
+      "cik": "1106644",
+      "issuerNames": [
+        "China Pharma Holdings, Inc."
+      ],
+      "symbols": [
+        "CPHI"
+      ],
+      "entries": [
+        {
+          "id": "broker-3874e9571a69877352681724",
+          "symbol": "CPHI",
+          "opened": "2026-12-22T10:41:34-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "CPHI",
+          "url": "https://www.sec.gov/Archives/edgar/data/1106644/000121390026121812/ea0312432-10q_china.htm",
+          "filedOn": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "prices-a272a80fcb0d8d8667cc",
+      "fingerprint": "a272a80fcb0d8d8667cc677f34b759efd20fba2c58a03937ad782a0eaf6d475c",
+      "domain": "prices",
+      "cik": "1106644",
+      "issuerNames": [
+        "China Pharma Holdings, Inc."
+      ],
+      "symbols": [
+        "CPHI"
+      ],
+      "entries": [
+        {
+          "id": "broker-3874e9571a69877352681724",
+          "symbol": "CPHI",
+          "opened": "2026-12-22T10:41:34-05:00"
+        }
+      ],
+      "start": "2026-12-22T00:00:00-05:00",
+      "end": "2026-12-23T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-e85fc4d7fe79de01e01d",
+      "fingerprint": "e85fc4d7fe79de01e01d34b89367211f6114ce183acbb5a31cbda8e8998009fb",
+      "domain": "news",
+      "cik": "1106644",
+      "issuerNames": [
+        "China Pharma Holdings, Inc."
+      ],
+      "symbols": [
+        "CPHI"
+      ],
+      "entries": [
+        {
+          "id": "broker-3874e9571a69877352681724",
+          "symbol": "CPHI",
+          "opened": "2026-12-22T10:41:34-05:00"
+        }
+      ],
+      "start": "2026-12-20T10:41:34-05:00",
+      "end": "2026-12-22T10:41:34-05:00"
+    },
+    {
+      "id": "sec-e71756abeef66f66441c",
+      "fingerprint": "e71756abeef66f66441cc97fa42e9b5b6248663c1939680bff38b45dbe224e3f",
+      "domain": "sec",
+      "cik": "2012096",
+      "issuerNames": [
+        "Powell Max Limited"
+      ],
+      "symbols": [
+        "PMAX"
+      ],
+      "entries": [
+        {
+          "id": "broker-c6ba3e51f3c1477b287875c9",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T09:42:47-05:00"
+        },
+        {
+          "id": "broker-7111c87983e73accc3a38104",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T10:37:00-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "PMAX",
+          "url": "https://www.sec.gov/Archives/edgar/data/2012096/000121390026132621/ea0316047-6k_powell.htm",
+          "filedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "prices-02cb52fc535b8faad3b0",
+      "fingerprint": "02cb52fc535b8faad3b041e9a0b56066ce6ec278c080780d4fd8bffed9ea3226",
+      "domain": "prices",
+      "cik": "2012096",
+      "issuerNames": [
+        "Powell Max Limited"
+      ],
+      "symbols": [
+        "PMAX"
+      ],
+      "entries": [
+        {
+          "id": "broker-c6ba3e51f3c1477b287875c9",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T09:42:47-05:00"
+        },
+        {
+          "id": "broker-7111c87983e73accc3a38104",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T10:37:00-05:00"
+        }
+      ],
+      "start": "2026-12-22T00:00:00-05:00",
+      "end": "2026-12-23T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-59b3c17c0e5021b133a4",
+      "fingerprint": "59b3c17c0e5021b133a4be214f31368a6e6c4b46d17d78944c4aa5686a243a67",
+      "domain": "news",
+      "cik": "2012096",
+      "issuerNames": [
+        "Powell Max Limited"
+      ],
+      "symbols": [
+        "PMAX"
+      ],
+      "entries": [
+        {
+          "id": "broker-c6ba3e51f3c1477b287875c9",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T09:42:47-05:00"
+        },
+        {
+          "id": "broker-7111c87983e73accc3a38104",
+          "symbol": "PMAX",
+          "opened": "2026-12-22T10:37:00-05:00"
+        }
+      ],
+      "start": "2026-12-20T09:42:47-05:00",
+      "end": "2026-12-22T10:37:00-05:00"
+    },
+    {
+      "id": "sec-281ae1f6477cc1ef67a8",
+      "fingerprint": "281ae1f6477cc1ef67a8f2a8b894f7c154d873c581a71c0e7e37fedb8f76a951",
+      "domain": "sec",
+      "cik": "1679628",
+      "issuerNames": [
+        "JUPITER NEUROSCIENCES, INC."
+      ],
+      "symbols": [
+        "JUNS"
+      ],
+      "entries": [
+        {
+          "id": "cmpifrc4101wwdip79davfcis",
+          "symbol": "JUNS",
+          "opened": "2026-05-20T07:49:07-04:00"
+        },
+        {
+          "id": "cmpifrc4101wxdip76jifp8hi",
+          "symbol": "JUNS",
+          "opened": "2026-05-20T09:59:57-04:00"
+        },
+        {
+          "id": "cmt2ypas908td3vjfc2dmq8x7",
+          "symbol": "JUNS",
+          "opened": "2026-08-21T08:09:27-04:00"
+        },
+        {
+          "id": "cmt2ypas908te3vjfel9gx6q1",
+          "symbol": "JUNS",
+          "opened": "2026-08-21T08:36:21-04:00"
+        },
+        {
+          "id": "broker-c5cb2cc97b3e92042a8cb13f",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T09:52:32-05:00"
+        },
+        {
+          "id": "broker-606a90a06c2d4d9090fbf4dd",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T10:06:09-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "JUNS",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226014687/form10-k.htm",
+          "filedOn": "2026-04-01"
+        }
+      ]
+    },
+    {
+      "id": "prices-f8ead09c9d0b5f647a02",
+      "fingerprint": "f8ead09c9d0b5f647a026ea6cbae54d0532ee7f614a1296d025880280ef4b556",
+      "domain": "prices",
+      "cik": "1679628",
+      "issuerNames": [
+        "JUPITER NEUROSCIENCES, INC."
+      ],
+      "symbols": [
+        "JUNS"
+      ],
+      "entries": [
+        {
+          "id": "broker-c5cb2cc97b3e92042a8cb13f",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T09:52:32-05:00"
+        },
+        {
+          "id": "broker-606a90a06c2d4d9090fbf4dd",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T10:06:09-05:00"
+        }
+      ],
+      "start": "2026-12-22T00:00:00-05:00",
+      "end": "2026-12-23T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-57b8ee30c262799fc3db",
+      "fingerprint": "57b8ee30c262799fc3db6f86c584073945ef35ddfb155cc401fe143cec8154d4",
+      "domain": "news",
+      "cik": "1679628",
+      "issuerNames": [
+        "JUPITER NEUROSCIENCES, INC."
+      ],
+      "symbols": [
+        "JUNS"
+      ],
+      "entries": [
+        {
+          "id": "broker-c5cb2cc97b3e92042a8cb13f",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T09:52:32-05:00"
+        },
+        {
+          "id": "broker-606a90a06c2d4d9090fbf4dd",
+          "symbol": "JUNS",
+          "opened": "2026-12-22T10:06:09-05:00"
+        }
+      ],
+      "start": "2026-12-20T09:52:32-05:00",
+      "end": "2026-12-22T10:06:09-05:00"
+    },
+    {
+      "id": "sec-329058d5f99285bf43fb",
+      "fingerprint": "329058d5f99285bf43fb1c8937cf4d3580e76462a66b2eb1d6b42f9effc1e325",
+      "domain": "sec",
+      "cik": "1701756",
+      "issuerNames": [
+        "Sadot Group Inc."
+      ],
+      "symbols": [
+        "SDOT"
+      ],
+      "entries": [
+        {
+          "id": "cmt356rju0es83vjfbmt5ftj2",
+          "symbol": "SDOT",
+          "opened": "2026-08-21T10:26:18-04:00"
+        },
+        {
+          "id": "broker-2c7cb4fbc2177a3bf50af441",
+          "symbol": "SDOT",
+          "opened": "2026-12-21T11:31:45-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "SDOT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1701756/000173112226000630/e7550_10-k.htm",
+          "filedOn": "2026-04-29"
+        }
+      ]
+    },
+    {
+      "id": "prices-fa80fd0eabc67aa2f95c",
+      "fingerprint": "fa80fd0eabc67aa2f95cdf933c59df30ee03a76c46a4fce9183d211e03c5273b",
+      "domain": "prices",
+      "cik": "1701756",
+      "issuerNames": [
+        "Sadot Group Inc."
+      ],
+      "symbols": [
+        "SDOT"
+      ],
+      "entries": [
+        {
+          "id": "broker-2c7cb4fbc2177a3bf50af441",
+          "symbol": "SDOT",
+          "opened": "2026-12-21T11:31:45-05:00"
+        }
+      ],
+      "start": "2026-12-21T00:00:00-05:00",
+      "end": "2026-12-22T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-316e1a369493ae5631c0",
+      "fingerprint": "316e1a369493ae5631c0e4b90f9d168f1ea0db833cdd1d6c560b188072dfe75d",
+      "domain": "news",
+      "cik": "1701756",
+      "issuerNames": [
+        "Sadot Group Inc."
+      ],
+      "symbols": [
+        "SDOT"
+      ],
+      "entries": [
+        {
+          "id": "broker-2c7cb4fbc2177a3bf50af441",
+          "symbol": "SDOT",
+          "opened": "2026-12-21T11:31:45-05:00"
+        }
+      ],
+      "start": "2026-12-19T11:31:45-05:00",
+      "end": "2026-12-21T11:31:45-05:00"
+    },
+    {
+      "id": "sec-257ccb2086610d5460be",
+      "fingerprint": "257ccb2086610d5460bed477b3825e0eb6fb06789385c96e2ae25933b3cb5baf",
+      "domain": "sec",
+      "cik": "2130357",
+      "issuerNames": [
+        "Anthropic, PBC"
+      ],
+      "symbols": [
+        "ANT"
+      ],
+      "entries": [
+        {
+          "id": "broker-fc6755f5b6147881254deb46",
+          "symbol": "ANT",
+          "opened": "2026-11-19T11:56:21-05:00"
+        },
+        {
+          "id": "broker-69385628e8cd1cf8668f325d",
+          "symbol": "ANT",
+          "opened": "2026-12-21T10:07:20-05:00"
+        }
+      ],
+      "missingFields": [
+        "floatShares",
+        "publicFloatValue",
+        "sharesOutstanding"
+      ],
+      "filingEvidence": [
+        {
+          "symbol": "ANT",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+          "filedOn": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "id": "prices-9b6c874b2cc09427ac53",
+      "fingerprint": "9b6c874b2cc09427ac53bf4e0ad32148318aab29e3353f0c5176bd4b4440368a",
+      "domain": "prices",
+      "cik": "2130357",
+      "issuerNames": [
+        "Anthropic, PBC"
+      ],
+      "symbols": [
+        "ANT"
+      ],
+      "entries": [
+        {
+          "id": "broker-69385628e8cd1cf8668f325d",
+          "symbol": "ANT",
+          "opened": "2026-12-21T10:07:20-05:00"
+        }
+      ],
+      "start": "2026-12-21T00:00:00-05:00",
+      "end": "2026-12-22T00:00:00-05:00",
+      "dataset": "XNAS.BASIC",
+      "schema": "ohlcv-1m",
+      "windowBasis": "calendar_days"
+    },
+    {
+      "id": "news-0df863f159024d7d3e7a",
+      "fingerprint": "0df863f159024d7d3e7a1403643e9b90964637d411c50c5bd3f3860bc36ff64d",
+      "domain": "news",
+      "cik": "2130357",
+      "issuerNames": [
+        "Anthropic, PBC"
+      ],
+      "symbols": [
+        "ANT"
+      ],
+      "entries": [
+        {
+          "id": "broker-69385628e8cd1cf8668f325d",
+          "symbol": "ANT",
+          "opened": "2026-12-21T10:07:20-05:00"
+        }
+      ],
+      "start": "2026-12-19T10:07:20-05:00",
+      "end": "2026-12-21T10:07:20-05:00"
+    },
     {
       "id": "sec-0f807fe328a84d3ffc28",
       "fingerprint": "0f807fe328a84d3ffc28b833646ca02abdd63032ecf550dba76cf85e098d4504",
@@ -3396,37 +4101,6 @@
       "dataset": "XNAS.BASIC",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-9e42f03ac188d439838a",
-      "fingerprint": "9e42f03ac188d439838ac2aa5e0137863f98117986a5f5566b620b720d05be43",
-      "domain": "sec",
-      "cik": "2130357",
-      "issuerNames": [
-        "Anthropic, PBC"
-      ],
-      "symbols": [
-        "ANT"
-      ],
-      "entries": [
-        {
-          "id": "broker-fc6755f5b6147881254deb46",
-          "symbol": "ANT",
-          "opened": "2026-11-19T11:56:21-05:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "ANT",
-          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
-          "filedOn": "2026-10-26"
-        }
-      ]
     },
     {
       "id": "prices-63ade04b1184e595f46f",
@@ -7953,38 +8627,6 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-7d51be4d0f771bfe58cd",
-      "fingerprint": "7d51be4d0f771bfe58cdaed4dda186bf81ed9f822bf772c19251f4729358bf55",
-      "domain": "sec",
-      "cik": "840715",
-      "issuerNames": [
-        "CLEARONE INC"
-      ],
-      "symbols": [
-        "CLRO"
-      ],
-      "entries": [
-        {
-          "id": "cmumuk7d30clwot2zf2kmymzb",
-          "symbol": "CLRO",
-          "opened": "2026-09-28T09:30:00-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "operating_country",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "CLRO",
-          "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392626000600/clro-20251231.htm",
-          "filedOn": "2026-03-31"
-        }
-      ]
-    },
-    {
       "id": "prices-6fbe6b5aeeeb757f98dc",
       "fingerprint": "6fbe6b5aeeeb757f98dcbb99efdb5a803b4dc1d91b2403797554b0f4faf0149e",
       "domain": "prices",
@@ -10709,37 +11351,6 @@
       "windowBasis": "calendar_days"
     },
     {
-      "id": "sec-df209f2ea7bd2f8e0269",
-      "fingerprint": "df209f2ea7bd2f8e0269a38c25fe51247610e96d7b7b1099052c99ccea721a33",
-      "domain": "sec",
-      "cik": "1701756",
-      "issuerNames": [
-        "Sadot Group Inc."
-      ],
-      "symbols": [
-        "SDOT"
-      ],
-      "entries": [
-        {
-          "id": "cmt356rju0es83vjfbmt5ftj2",
-          "symbol": "SDOT",
-          "opened": "2026-08-21T10:26:18-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "SDOT",
-          "url": "https://www.sec.gov/Archives/edgar/data/1701756/000173112226000630/e7550_10-k.htm",
-          "filedOn": "2026-04-29"
-        }
-      ]
-    },
-    {
       "id": "prices-fe22ac4d140c5df04ca1",
       "fingerprint": "fe22ac4d140c5df04ca16b538a9d6bbbfe9cf484bd44c90d7333dfa574f15a4d",
       "domain": "prices",
@@ -10762,52 +11373,6 @@
       "dataset": "XNAS.BASIC",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-86fe43dacee22f4adfcc",
-      "fingerprint": "86fe43dacee22f4adfcc1207180a6cca9d3ecad795d866ad056c9eff5a6d3c38",
-      "domain": "sec",
-      "cik": "1679628",
-      "issuerNames": [
-        "JUPITER NEUROSCIENCES, INC."
-      ],
-      "symbols": [
-        "JUNS"
-      ],
-      "entries": [
-        {
-          "id": "cmpifrc4101wwdip79davfcis",
-          "symbol": "JUNS",
-          "opened": "2026-05-20T07:49:07-04:00"
-        },
-        {
-          "id": "cmpifrc4101wxdip76jifp8hi",
-          "symbol": "JUNS",
-          "opened": "2026-05-20T09:59:57-04:00"
-        },
-        {
-          "id": "cmt2ypas908td3vjfc2dmq8x7",
-          "symbol": "JUNS",
-          "opened": "2026-08-21T08:09:27-04:00"
-        },
-        {
-          "id": "cmt2ypas908te3vjfel9gx6q1",
-          "symbol": "JUNS",
-          "opened": "2026-08-21T08:36:21-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "JUNS",
-          "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226014687/form10-k.htm",
-          "filedOn": "2026-04-01"
-        }
-      ]
     },
     {
       "id": "prices-2cb0e831b992ac5cebd8",
@@ -13450,47 +14015,6 @@
       "dataset": "XNAS.BASIC",
       "schema": "ohlcv-1m",
       "windowBasis": "calendar_days"
-    },
-    {
-      "id": "sec-db7ff041195c04aa81cf",
-      "fingerprint": "db7ff041195c04aa81cff068fdbe4cf4cf120ea630160282d9c6ac4f49c76c4a",
-      "domain": "sec",
-      "cik": "1879754",
-      "issuerNames": [
-        "EShallGo Inc."
-      ],
-      "symbols": [
-        "EHGO"
-      ],
-      "entries": [
-        {
-          "id": "cmrxqfze60ms3okc295t7qn1w",
-          "symbol": "EHGO",
-          "opened": "2026-07-23T09:35:29-04:00"
-        },
-        {
-          "id": "cmrxqfze60ms4okc2nqzpuwz1",
-          "symbol": "EHGO",
-          "opened": "2026-07-23T09:37:07-04:00"
-        },
-        {
-          "id": "cmrxqfze60ms5okc229fejqa8",
-          "symbol": "EHGO",
-          "opened": "2026-07-23T09:38:37-04:00"
-        }
-      ],
-      "missingFields": [
-        "floatShares",
-        "publicFloatValue",
-        "sharesOutstanding"
-      ],
-      "filingEvidence": [
-        {
-          "symbol": "EHGO",
-          "url": "https://www.sec.gov/Archives/edgar/data/1879754/000118518526003210/ehgo20f033126.htm",
-          "filedOn": "2026-07-31"
-        }
-      ]
     },
     {
       "id": "prices-7f688ffa160e4404f147",
@@ -57535,8 +58059,8 @@
     }
   ],
   "counts": {
-    "news": 453,
-    "sec": 511,
-    "prices": 808
+    "news": 461,
+    "sec": 514,
+    "prices": 816
   }
 }

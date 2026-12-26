@@ -27,7 +27,17 @@ class SessionRiskTests(unittest.TestCase):
             {'effectiveDate': '2026-12-10', 'risk': 68.18685740117964},
             {'effectiveDate': '2026-12-11', 'risk': 72.01289773313471},
             {'effectiveDate': '2026-12-14', 'risk': 75.39350321005132},
-            {'effectiveDate': '2026-12-15', 'risk': 79.47731796726243},
+            {'effectiveDate': '2026-12-15', 'risk': 129.47731796726245,
+             'reevaluationDate': '2026-12-14', 'reevaluationAmount': 50, 'reevaluationAmountR': 5},
+            {'effectiveDate': '2026-12-16', 'risk': 136.59857045546187},
+            {'effectiveDate': '2026-12-17', 'risk': 142,
+             'reevaluationDate': '2026-12-16', 'reevaluationAmount': 5.401429544538132,
+             'reevaluationAmountR': 0.5401429544538132},
+            {'effectiveDate': '2026-12-18', 'risk': 148.62666666666667},
+            {'effectiveDate': '2026-12-21', 'risk': 151.5992},
+            {'effectiveDate': '2026-12-22', 'risk': 158.75805111111112},
+            {'effectiveDate': '2026-12-23', 'risk': 167.04874933580246},
+            {'effectiveDate': '2026-12-24', 'risk': 167.04874933580246},
         ])
         dates = [date.fromisoformat(entry['effectiveDate']) for entry in history]
         self.assertEqual(dates, sorted(set(dates)))
@@ -40,12 +50,20 @@ class SessionRiskTests(unittest.TestCase):
         self.assertAlmostEqual(by_date['2026-12-03'], 12 * prior['sizeAfter'])
         self.assertAlmostEqual(by_date['2026-12-07'], 10 * latest['sizeAfter'])
         self.assertAlmostEqual(by_date['2026-12-08'], 10 * current['sizeAfter'])
+        imported_sessions = {session['date']: session for session in journal['sessions']
+                             if session['date'] in {'2026-12-21', '2026-12-22', '2026-12-23'}}
+        for day, effective in [('2026-12-21', '2026-12-22'),
+                               ('2026-12-22', '2026-12-23'),
+                               ('2026-12-23', '2026-12-24')]:
+            self.assertAlmostEqual(by_date[effective], 10 * imported_sessions[day]['sizeAfter'])
         next_sessions = {'2026-12-08': '2026-12-09', '2026-12-09': '2026-12-10',
                          '2026-12-10': '2026-12-11', '2026-12-11': '2026-12-14',
-                         '2026-12-14': '2026-12-15'}
+                         '2026-12-14': '2026-12-15', '2026-12-16': '2026-12-17'}
         for day, effective in next_sessions.items():
-            self.assertAlmostEqual(by_date[effective],
-                                   10 * next(session for session in journal['sessions'] if session['date'] == day)['sizeAfter'])
+            adjustment = next((item for item in journal['reevaluations'] if item['date'] == day), None)
+            expected = (adjustment['resultRisk'] if adjustment else
+                        10 * next(session for session in journal['sessions'] if session['date'] == day)['sizeAfter'])
+            self.assertAlmostEqual(by_date[effective], expected)
 
 
 if __name__ == '__main__':

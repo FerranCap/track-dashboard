@@ -1,0 +1,16 @@
+{
+  "status": "downloaded",
+  "date": "2026-12-23",
+  "symbols": [
+    "CLRO",
+    "EHGO",
+    "HTCR"
+  ],
+  "estimatedCostUsd": "0.001606553793",
+  "maximumCostUsd": "0.70",
+  "quotes": {
+    "CLRO": "0.000373631716",
+    "EHGO": "0.000443100929",
+    "HTCR": "0.000789821148"
+  }
+}

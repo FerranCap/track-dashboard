@@ -273,7 +273,7 @@
     "ZTG",
     "ZYBT"
   ],
-  "tradeAccountingSha256": "868ab739d17d0424306a7d9dddbaa710f4ed919fc4de20683b21374f7741ca0b",
+  "tradeAccountingSha256": "321f433c275924c51b4781a20fcd5627a9a099fbfc5dfdd86b7bf6a8ce463dcb",
   "articles": [
     {
       "id": "news-a85f5b8016cb2564b2caf707",
@@ -34029,6 +34029,104 @@
       "eventCount": 1,
       "uncertainArticleIds": [],
       "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-69385628e8cd1cf8668f325d",
+      "symbol": "ANT",
+      "entryAt": "2026-12-21T10:07:20-05:00",
+      "windowStartAt": "2026-12-19T15:07:20+00:00",
+      "windowEndAt": "2026-12-21T15:07:20+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-2c7cb4fbc2177a3bf50af441",
+      "symbol": "SDOT",
+      "entryAt": "2026-12-21T11:31:45-05:00",
+      "windowStartAt": "2026-12-19T16:31:45+00:00",
+      "windowEndAt": "2026-12-21T16:31:45+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-c5cb2cc97b3e92042a8cb13f",
+      "symbol": "JUNS",
+      "entryAt": "2026-12-22T09:52:32-05:00",
+      "windowStartAt": "2026-12-20T14:52:32+00:00",
+      "windowEndAt": "2026-12-22T14:52:32+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-606a90a06c2d4d9090fbf4dd",
+      "symbol": "JUNS",
+      "entryAt": "2026-12-22T10:06:09-05:00",
+      "windowStartAt": "2026-12-20T15:06:09+00:00",
+      "windowEndAt": "2026-12-22T15:06:09+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-5c86f32a792168c1f3b9a499",
+      "symbol": "CLRO",
+      "entryAt": "2026-12-23T10:44:44-05:00",
+      "windowStartAt": "2026-12-21T15:44:44+00:00",
+      "windowEndAt": "2026-12-23T15:44:44+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-a636dfdc0830151812110a96",
+      "symbol": "EHGO",
+      "entryAt": "2026-12-23T10:58:15-05:00",
+      "windowStartAt": "2026-12-21T15:58:15+00:00",
+      "windowEndAt": "2026-12-23T15:58:15+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
+    },
+    {
+      "tradeId": "broker-6374d355d661d470f16509ba",
+      "symbol": "EHGO",
+      "entryAt": "2026-12-23T11:08:02-05:00",
+      "windowStartAt": "2026-12-21T16:08:02+00:00",
+      "windowEndAt": "2026-12-23T16:08:02+00:00",
+      "status": "pending_verification",
+      "reviewStatus": "not_reviewed",
+      "reviewedOn": null,
+      "articles": [],
+      "eventCount": 0,
+      "uncertainArticleIds": [],
+      "unresolvedCandidateIds": []
     }
   ],
   "reviews": [
@@ -47942,7 +48040,7 @@
     }
   ],
   "counts": {
-    "trades": 956,
+    "trades": 963,
     "articles": 464,
     "events": 394,
     "tradeArticleLinks": 982,

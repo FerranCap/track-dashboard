@@ -1,0 +1,16 @@
+{
+  "status": "downloaded",
+  "date": "2026-12-22",
+  "symbols": [
+    "CPHI",
+    "JUNS",
+    "PMAX"
+  ],
+  "estimatedCostUsd": "0.001739859581",
+  "maximumCostUsd": "0.70",
+  "quotes": {
+    "CPHI": "0.000740379095",
+    "JUNS": "0.000522583723",
+    "PMAX": "0.000476896763"
+  }
+}
