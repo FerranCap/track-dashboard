@@ -111,7 +111,7 @@ Watchlist column dividers can be dragged to resize adjacent columns while keepin
 
 The Watchlist DilutionTracker link opens a full-width embedded website panel below the selected ticker, with nearly viewport-height content and vertical page scrolling. Finviz and Quant open directly in a new tab. Closing the panel unloads the embedded page. An external-open link is available for websites that block framing or require a separate login.
 
-Watchlist Country options are ranked by the full history closed-trade count, using only issuer incorporation country. Selection remains manual. Dilution history offers Dilutive hist, Holding and Growth. Yellow highlights indicate Growth, IO at least 50 percent, extension below 45 percent, and market cap above 90 million USD; blank values are not highlighted. Existing saved free-text values remain available when converting to dropdowns.
+Watchlist Country options are ranked by the full history closed-trade count, using only issuer incorporation country. Selection remains manual. Yellow highlights indicate IO at least 50 percent and market cap above 90 million USD; blank values are not highlighted.
 
 
 ## Research calendar

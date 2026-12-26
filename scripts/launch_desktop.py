@@ -1,6 +1,7 @@
 """Launch Track Dashboard in a dedicated local desktop window."""
 
 import ctypes
+import base64
 from ctypes import wintypes
 import http.server
 import json
@@ -20,6 +21,7 @@ from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from screen_ocr import read_table
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
 from build_price_studies import build_ticker, cached_study, status as price_study_status
 from build_query_data import refresh_ticker_metrics
@@ -36,6 +38,7 @@ ALARMS_LOCK = threading.Lock()
 CAPTURE_PROGRESS = {}
 CAPTURE_PROGRESS_LOCK = threading.Lock()
 ACTIVE_CAPTURES = set()
+REGION_CAPTURE_LOCK = threading.Lock()
 REQUEST_CONDITION = threading.Condition()
 ACTIVE_REQUESTS = 0
 DRAINING = False
@@ -211,6 +214,46 @@ def remove_watchlist_cache(ticker):
 def set_capture_progress(ticker, phase, value):
     with CAPTURE_PROGRESS_LOCK:
         CAPTURE_PROGRESS[ticker] = {'phase': phase, 'value': value}
+
+
+def screen_region_tickers(lines):
+    return read_table([{'lines': lines}])['tickers']
+
+
+def screen_region_change_readings(lines):
+    result = read_table([{'lines': lines}])
+    return result['changes'], result['changeEstimates']
+
+
+def screen_region_changes(lines):
+    return screen_region_change_readings(lines)[0]
+
+
+def screen_region_prices(lines):
+    return read_table([{'lines': lines}])['prices']
+
+
+def read_screen_region(image):
+    try:
+        with tempfile.TemporaryDirectory(prefix='track-region-') as directory:
+            path = Path(directory) / 'capture.png'
+            path.write_bytes(base64.b64decode(image, validate=True))
+            result = subprocess.run(
+                ['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+                 '-File', str(ROOT / 'scripts' / 'read_screen_region.ps1'), str(path)],
+                capture_output=True, timeout=30, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+            )
+            if result.returncode:
+                raise ValueError('Windows OCR failed')
+            data = json.loads(result.stdout.decode('utf-8-sig'))
+            if not data.get('passes'):
+                raise ValueError('Invalid OCR result')
+            table = read_table(data['passes'])
+            if data.get('failed'):
+                table['warnings'].append('Lectura OCR parcial')
+            return {**table, 'width': data['width'], 'height': data['height'], 'ocrError': None}
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.TimeoutExpired):
+        return {'text': None, 'ocrError': 'No se pudo leer el texto con OCR de Windows.'}
 
 
 def capture_ticker_status(image, expected):
@@ -446,7 +489,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/alarms', '/api/watchlist-capture', '/api/desktop-drain'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/alarms', '/api/watchlist-capture', '/api/screen-region', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -460,6 +503,31 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
+
+            if self.path == '/api/screen-region':
+                if not REGION_CAPTURE_LOCK.acquire(blocking=False):
+                    raise ValueError('Screen selection already in progress')
+                try:
+                    command = ['powershell', '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', str(ROOT / 'scripts/select_screen_region.ps1')]
+                    region = payload.get('region')
+                    if region is not None:
+                        if not isinstance(region, dict) or any(type(region.get(key)) is not int or abs(region[key]) > 50000 for key in ('x', 'y', 'width', 'height')) or not (2 <= region['width'] <= 20000 and 2 <= region['height'] <= 20000):
+                            raise ValueError('Invalid screen region')
+                        command.extend(['-Capture', '-X', str(region['x']), '-Y', str(region['y']), '-Width', str(region['width']), '-Height', str(region['height'])])
+                    result = subprocess.run(
+                        command,
+                        capture_output=True, timeout=180, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                    )
+                    if result.returncode:
+                        raise ValueError('Screen selection failed')
+                    output = result.stdout.decode('ascii').strip()
+                    response = {'image': output, 'region': region} if region is not None else (json.loads(output) if output else {'image': None})
+                    if response.get('image'):
+                        response.update(read_screen_region(response['image']))
+                    self.send_json(200, response)
+                finally:
+                    REGION_CAPTURE_LOCK.release()
+                return
 
             if self.path == '/api/alpaca-credentials':
                 key, secret = payload.get('key'), payload.get('secret')

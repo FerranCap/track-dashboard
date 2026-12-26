@@ -44,6 +44,30 @@ function watchlistTickerButton(element) {
   return row ? document.querySelector(`.watchlist-trades-toggle[aria-controls="${row.id}"]`) : null;
 }
 
+function watchlistRegionScheduleTimes(count, now, immediate) {
+  if (!count) return [];
+  const step = 10000 / count;
+  return Array.from({ length: count }, (_, index) => now + (index + (immediate ? 0 : 1)) * step);
+}
+
+function watchlistNextRegionTime(due, now) {
+  return due + (Math.floor(Math.max(0, now - due) / 10000) + 1) * 10000;
+}
+
+function watchlistCapturePassesFilters(ticker, prices, changes, filters) {
+  if (!filters.valid) return false;
+  for (const [minimum, maximum, values] of [
+    [filters.priceMin, filters.priceMax, prices],
+    [filters.changeMin, filters.changeMax, changes]
+  ]) {
+    if (minimum === null && maximum === null) continue;
+    const value = values?.[ticker];
+    if (typeof value !== 'number' || !Number.isFinite(value)
+        || (minimum !== null && value < minimum) || (maximum !== null && value > maximum)) return false;
+  }
+  return true;
+}
+
 function renderAlpacaContext(studyPanel, ticker, data, requestToken) {
   if (studyPanel.studyRequest !== requestToken || studyPanel.hidden) return;
   const bars = Array.isArray(data.bars) ? data.bars.map(bar => ({ ...bar, timestamp: Number(bar.timestamp) || new Date(bar.time).getTime() / 1000 }))
@@ -141,6 +165,7 @@ function renderAlpacaContext(studyPanel, ticker, data, requestToken) {
 
 async function initializeWatchlist() {
   const storageKey = 'track-watchlist-v1';
+  const studySelectionKey = 'track-watchlist-study-selection-v1';
   const maxTickers = 20;
   const fields = [
     ['country', 'Country', 'select'],
@@ -148,12 +173,9 @@ async function initializeWatchlist() {
     ['marketCap', 'Mk (M)', 'number'],
     ['news', 'News', 'textarea'],
     ['institutionalOwnership', 'IO (%)', 'number'],
-    ['dilutionHistory', 'Dilution Hist', 'select'],
-    ['dilutiveShares', 'Dilutive Shares', 'text'],
     ['overheadVolume', 'OH Volume', 'textarea'],
-    ['underheadVolume', 'UH Volume', 'textarea'],
-    ['zeroZone', 'Zero Zone', 'select'],
-    ['extension', 'Ext (%)', 'number']
+    ['currentPrice', 'Precio', 'calculated'],
+    ['captureChange', 'Change %', 'capture']
   ];
   const body = document.getElementById('watchlist-rows');
   const form = document.getElementById('watchlist-add-form');
@@ -162,7 +184,8 @@ async function initializeWatchlist() {
   const table = body.closest('table');
   const columns = [...table.querySelectorAll('col')];
   const headers = [...table.tHead.rows[0].cells];
-  const layoutKey = 'track-watchlist-columns-v6';
+  const layoutKey = 'track-watchlist-columns-v10';
+  let watchlistSort = null;
   const tradeDetails = new Map();
   const liveLevelsKey = 'track-watchlist-live-levels-v1';
   let liveLevels = {};
@@ -222,22 +245,45 @@ async function initializeWatchlist() {
     if (typeof saved?.country === 'boolean') similaritySettings.country = saved.country;
   } catch {}
   const settingsPanel = document.querySelector('.watchlist-settings');
-  const countrySetting = settingsPanel.querySelector('[data-similar-country]');
-  countrySetting.checked = similaritySettings.country;
-  for (const key of ['float', 'marketCap']) {
-    settingsPanel.querySelector(`[data-similar-enabled="${key}"]`).checked = similaritySettings[key].enabled;
-    for (const direction of ['below', 'above']) settingsPanel.querySelector(`[data-similar-${direction}="${key}"]`).value = similaritySettings[key][direction];
+  const captureFilterKey = 'track-watchlist-capture-filters-v1';
+  const captureFilterNames = ['priceMin', 'priceMax', 'changeMin', 'changeMax'];
+  const captureFilterStatus = document.getElementById('watchlist-filters-status');
+  let captureFilters = { priceMin: null, priceMax: null, changeMin: null, changeMax: null, valid: true };
+  try {
+    const saved = JSON.parse(localStorage.getItem(captureFilterKey) || 'null');
+    if (saved) {
+      for (const key of captureFilterNames) {
+        if (saved[key] !== null && (typeof saved[key] !== 'number' || !Number.isFinite(saved[key]) || (key.startsWith('price') && saved[key] < 0))) throw new Error('Invalid capture filter');
+        captureFilters[key] = saved[key];
+        settingsPanel.querySelector(`[data-capture-filter="${key}"]`).value = saved[key] ?? '';
+      }
+      if ((captureFilters.priceMin !== null && captureFilters.priceMax !== null && captureFilters.priceMin > captureFilters.priceMax)
+          || (captureFilters.changeMin !== null && captureFilters.changeMax !== null && captureFilters.changeMin > captureFilters.changeMax)) throw new Error('Invalid capture range');
+    }
+  } catch {
+    captureFilters.valid = false;
+    captureFilterStatus.textContent = 'No se pudieron leer los filtros. Revísalos antes de añadir tickers automáticamente.';
   }
   settingsPanel.addEventListener('input', event => {
-    const control = event.target;
-    if (!control.validity.valid || (control.type === 'number' && control.value === '')) return;
-    if (control === countrySetting) similaritySettings.country = control.checked;
-    for (const key of ['float', 'marketCap']) {
-      if (control.dataset.similarEnabled === key) similaritySettings[key].enabled = control.checked;
-      for (const direction of ['below', 'above']) if (control.dataset[`similar${direction[0].toUpperCase()}${direction.slice(1)}`] === key) similaritySettings[key][direction] = Number(control.value);
+    if (!event.target.matches('[data-capture-filter]')) return;
+    const next = { valid: true };
+    for (const key of captureFilterNames) {
+      const control = settingsPanel.querySelector(`[data-capture-filter="${key}"]`);
+      if (!control.validity.valid) next.valid = false;
+      next[key] = control.value === '' ? null : Number(control.value);
+      if (next[key] !== null && !Number.isFinite(next[key])) next.valid = false;
     }
-    try { localStorage.setItem(similaritySettingsKey, JSON.stringify(similaritySettings)); } catch {}
-    for (const panel of similarityPanels.values()) panel.refresh();
+    if ((next.priceMin !== null && next.priceMax !== null && next.priceMin > next.priceMax)
+        || (next.changeMin !== null && next.changeMax !== null && next.changeMin > next.changeMax)) next.valid = false;
+    captureFilters = next;
+    if (!next.valid) {
+      captureFilterStatus.textContent = 'Revisa los valores: el mínimo no puede superar el máximo. La incorporación automática está pausada.';
+      return;
+    }
+    try {
+      localStorage.setItem(captureFilterKey, JSON.stringify(next));
+      captureFilterStatus.textContent = 'Filtros guardados.';
+    } catch { captureFilterStatus.textContent = 'Los filtros están activos, pero no se pudieron guardar.'; }
   });
 
   let similaritySource;
@@ -245,8 +291,341 @@ async function initializeWatchlist() {
   let webPanel = null;
   let activeWebLink = null;
   let entries = [];
+  let studySelections = {};
+  try { studySelections = JSON.parse(localStorage.getItem(studySelectionKey) || '{}'); } catch {}
+  if (!studySelections || typeof studySelections !== 'object' || Array.isArray(studySelections)) studySelections = {};
+  const saveStudySelection = (ticker, study) => {
+    if (study) studySelections[ticker] = study;
+    else delete studySelections[ticker];
+    try { localStorage.setItem(studySelectionKey, JSON.stringify(studySelections)); } catch {}
+  };
   let storageReadable = true;
   const localService = location.hostname === '127.0.0.1' && location.port === '8765';
+  const regionButton = document.getElementById('watchlist-select-region');
+  const regionsContainer = document.getElementById('watchlist-regions');
+  const regionsStatus = document.getElementById('watchlist-regions-status');
+  const regionStorageKey = 'track-watchlist-screen-regions-v2';
+  const legacyRegionKey = 'track-watchlist-screen-region-v1';
+  let regions = [];
+  let regionTimer = null;
+  let regionsReadable = true;
+  let watchlistReadyForRegions = false;
+  const recentDetectedTickers = new Map();
+  const detectedTickerSound = new Audio('watchlist-notification.wav');
+  detectedTickerSound.preload = 'auto';
+  const validRegion = region => region && ['x', 'y', 'width', 'height'].every(key => Number.isInteger(region[key]) && Math.abs(region[key]) <= 50000)
+    && region.width >= 2 && region.width <= 20000 && region.height >= 2 && region.height <= 20000;
+  regionButton.disabled = !localService;
+  if (!localService) regionButton.title = 'Disponible en la aplicación local';
+
+  function saveRegions() {
+    try {
+      localStorage.setItem(regionStorageKey, JSON.stringify(regions.map(item => item.region)));
+      return true;
+    } catch {
+      regionsStatus.textContent = 'No se pudieron guardar las zonas para la próxima apertura.';
+      return false;
+    }
+  }
+  function showRegionResult(item, result) {
+    item.image.src = `data:image/png;base64,${result.image}`;
+    item.lastCapture = new Date();
+    item.captureError = Boolean(result.ocrError);
+    updateRegionCountdown(item);
+    renderRegionText(item.text, result);
+    item.tickers.textContent = result.ocrError ? 'No disponible.' : result.tickers?.length
+      ? `(${result.tickers.length}) ${result.tickers.join(', ')}` : 'No se ha identificado una columna Ticker con símbolos.';
+    item.detectedTickers = result.ocrError || !Array.isArray(result.tickers) ? [] : result.tickers;
+    item.changes = !result.ocrError && result.changes && typeof result.changes === 'object' ? result.changes : {};
+    item.changeEstimates = !result.ocrError && result.changeEstimates && typeof result.changeEstimates === 'object' ? result.changeEstimates : {};
+    item.prices = !result.ocrError && result.prices && typeof result.prices === 'object' ? result.prices : {};
+    if (watchlistReadyForRegions) {
+      addDetectedTickers(item);
+      updateCaptureChangeCells();
+    }
+  }
+  function renderRegionText(container, result) {
+    container.replaceChildren();
+    const width = Number(result.width), height = Number(result.height);
+    if (result.ocrError || !result.text || !Array.isArray(result.lines) || !(width > 0) || !(height > 0)) {
+      container.textContent = result.ocrError || result.text || 'No se ha detectado texto.';
+      return;
+    }
+    const namespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(namespace, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.style.width = `${width}px`;
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Texto detectado: ${result.text}`);
+    svg.classList.add('watchlist-region-ocr-layout');
+    const estimates = Object.keys(result.changeEstimates || {});
+    const notes = [];
+    if (result.lines.some(line => line.words?.some(word => word.alternative))) {
+      notes.push('Texto dudoso en naranja. Pasa el cursor para ver la otra lectura.');
+    }
+    if (estimates.length) notes.push(`Cambio estimado en amarillo (no se usa para filtrar): ${estimates.join(', ')}.`);
+    if (result.warnings?.length) notes.push(`Revisar: ${result.warnings.join(' · ')}.`);
+    if (notes.length) {
+      const notice = document.createElement('div');
+      notice.className = 'watchlist-ocr-notice';
+      notice.textContent = notes.join(' ');
+      container.append(notice);
+    }
+    for (const line of result.lines) {
+      for (const word of line.words || []) {
+        const x = Number(word.x), y = Number(word.y), wordWidth = Number(word.width), wordHeight = Number(word.height);
+        if (typeof word.text !== 'string' || ![x, y, wordWidth, wordHeight].every(Number.isFinite) || !(wordWidth > 0 && wordHeight > 0)) continue;
+        const text = document.createElementNS(namespace, 'text');
+        text.setAttribute('x', String(x));
+        text.setAttribute('y', String(y + wordHeight));
+        text.setAttribute('font-size', String(wordHeight));
+        text.setAttribute('textLength', String(wordWidth));
+        text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        if (word.estimated || word.uncertain) text.setAttribute('fill', word.estimated ? '#ffd369' : '#ff9191');
+        text.textContent = word.estimated ? `≈${word.text}` : word.text;
+        if (word.alternative) {
+          text.setAttribute('fill', '#ffad66');
+          const title = document.createElementNS(namespace, 'title');
+          title.textContent = `Otra lectura posible: ${word.alternative}`;
+          text.append(title);
+        }
+        svg.append(text);
+      }
+    }
+    container.append(svg);
+  }
+  function setCaptureChangeCell(cell, ticker) {
+    const sources = regions.filter(item => !item.captureError && item.lastCapture
+      && [item.changes?.[ticker], item.changeEstimates?.[ticker]].some(value => typeof value === 'number' && Number.isFinite(value)));
+    sources.sort((a, b) => b.lastCapture - a.lastCapture);
+    const source = sources[0];
+    if (!source) {
+      delete cell.dataset.sortValue;
+      cell.textContent = 'Sin datos';
+      cell.title = 'No hay un Change % identificado para este ticker en las capturas actuales.';
+      return;
+    }
+    const estimated = !(typeof source.changes?.[ticker] === 'number' && Number.isFinite(source.changes[ticker]));
+    const value = estimated ? source.changeEstimates[ticker] : source.changes[ticker];
+    cell.dataset.sortValue = String(value);
+    cell.textContent = `${estimated ? '≈' : ''}${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+    cell.title = estimated
+      ? `Estimación OCR de la zona ${regions.indexOf(source) + 1}: el símbolo de porcentaje no se leyó con claridad. Comprueba la captura. No se usa para filtrar nuevos tickers.`
+      : `Leído mediante OCR de la zona ${regions.indexOf(source) + 1} a las ${source.lastCapture.toLocaleTimeString('es-ES')}. Comprueba posibles errores de lectura.`;
+  }
+  function updateCaptureChangeCells() {
+    if (!watchlistReadyForRegions) return;
+    for (const row of body.querySelectorAll('.watchlist-entry')) {
+      const cell = row.querySelector('[data-capture-change]');
+      if (cell) setCaptureChangeCell(cell, row.dataset.ticker);
+    }
+    if (watchlistSort?.index === fields.findIndex(field => field[0] === 'captureChange') + 1) sortWatchlistRows();
+  }
+  function addDetectedTickers(item) {
+    if (!storageReadable) return;
+    const added = [];
+    let filtered = 0;
+    let full = 0;
+    for (const ticker of item.detectedTickers || []) {
+      if (typeof ticker !== 'string' || !/^[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?$/.test(ticker)
+          || entries.some(entry => entry.ticker.toUpperCase() === ticker)) continue;
+      if (!watchlistCapturePassesFilters(ticker, item.prices, item.changes, captureFilters)) { filtered++; continue; }
+      if (entries.length >= maxTickers) { full++; continue; }
+      entries.push({ ticker });
+      added.push(ticker);
+    }
+    if (added.length) {
+      const expiresAt = Date.now() + 30000;
+      for (const ticker of added) recentDetectedTickers.set(ticker, expiresAt);
+      save();
+      render();
+      regionsStatus.textContent = `Añadidos por captura: ${added.join(', ')}. Comprueba los símbolos detectados.`;
+      detectedTickerSound.currentTime = 0;
+      detectedTickerSound.play().catch(() => {
+        regionsStatus.textContent = `Añadidos por captura: ${added.join(', ')}. El sonido está bloqueado; interactúa con la aplicación.`;
+      });
+      setTimeout(() => {
+        for (const ticker of added) {
+          if (recentDetectedTickers.get(ticker) === expiresAt) recentDetectedTickers.delete(ticker);
+        }
+        body.querySelectorAll('.watchlist-entry.watchlist-new-detected').forEach(row => {
+          if (!recentDetectedTickers.has(row.dataset.ticker)) row.classList.remove('watchlist-new-detected');
+        });
+      }, 30000);
+    }
+    if (full) {
+      regionsStatus.textContent = `La watchlist está llena (máximo ${maxTickers}); quedan tickers detectados sin añadir.`;
+    } else if (filtered && captureFilters.valid) {
+      captureFilterStatus.textContent = `${filtered} ticker(s) omitidos por los filtros o por falta de datos legibles.`;
+    } else if (captureFilters.valid) {
+      captureFilterStatus.textContent = '';
+    }
+  }
+  function addRegion(region, result = null) {
+    const panel = document.createElement('div');
+    panel.className = 'watchlist-region-preview';
+    const heading = document.createElement('div');
+    heading.className = 'watchlist-region-item-heading';
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = 'watchlist-region-toggle';
+    label.setAttribute('aria-expanded', 'true');
+    const actions = document.createElement('div');
+    actions.className = 'watchlist-region-actions';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.textContent = 'Editar zona';
+    edit.className = 'secondary watchlist-region-action';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Eliminar zona';
+    remove.className = 'secondary watchlist-region-action';
+    const itemStatus = document.createElement('p');
+    itemStatus.setAttribute('role', 'status');
+    itemStatus.textContent = 'Restaurando zona guardada…';
+    const image = document.createElement('img');
+    image.alt = 'Vista previa de la zona seleccionada';
+    const title = document.createElement('h3');
+    title.textContent = 'Texto detectado';
+    const text = document.createElement('div');
+    text.className = 'watchlist-region-ocr';
+    const tickerTitle = document.createElement('h3');
+    tickerTitle.textContent = 'Tickers detectados (pendientes de revisión)';
+    const tickers = document.createElement('p');
+    const content = document.createElement('div');
+    content.append(itemStatus, image, tickerTitle, tickers, title, text);
+    label.addEventListener('click', () => {
+      content.hidden = !content.hidden;
+      label.setAttribute('aria-expanded', String(!content.hidden));
+    });
+    actions.append(edit, remove);
+    heading.append(label, actions);
+    panel.append(heading, content);
+    regionsContainer.append(panel);
+    const item = { region, panel, label, status: itemStatus, image, text, tickers, lastCapture: null, captureError: false, refreshing: false, nextRefresh: result ? Date.now() + 10000 : 0 };
+    regions.push(item);
+    edit.addEventListener('click', () => selectRegion(item));
+    remove.addEventListener('click', () => {
+      const previous = regions;
+      regions = regions.filter(entry => entry !== item);
+      if (!saveRegions()) { regions = previous; return; }
+      panel.remove();
+      updateRegionLabels();
+      updateCaptureChangeCells();
+      rebalanceRegions();
+    });
+    updateRegionLabels();
+    if (result) showRegionResult(item, result);
+  }
+  function updateRegionLabels() {
+    regions.forEach((item, index) => { item.label.textContent = `Zona ${index + 1}`; });
+  }
+  function updateRegionCountdown(item) {
+    const last = item.lastCapture ? `Última captura: ${item.lastCapture.toLocaleTimeString('es-ES')} · ` : '';
+    if (item.refreshing) {
+      item.status.textContent = `${last}Capturando y leyendo…`;
+      return;
+    }
+    const seconds = Math.max(0, Math.ceil((item.nextRefresh - Date.now()) / 1000));
+    const next = seconds ? `${seconds} s` : 'en espera';
+    item.status.textContent = item.captureError
+      ? `${last}No se pudo actualizar · Próximo intento: ${next}`
+      : `${last}Próxima captura: ${next}`;
+  }
+  setInterval(() => { for (const item of regions) updateRegionCountdown(item); }, 1000);
+  function rebalanceRegions(immediate = false) {
+    const times = watchlistRegionScheduleTimes(regions.length, Date.now(), immediate);
+    regions.forEach((item, index) => {
+      item.nextRefresh = times[index];
+      updateRegionCountdown(item);
+    });
+    scheduleRegions();
+  }
+  function scheduleRegions() {
+    clearTimeout(regionTimer);
+    if (!regions.length || regionButton.disabled) return;
+    const next = Math.min(...regions.map(item => item.nextRefresh));
+    regionTimer = setTimeout(refreshRegions, Math.max(0, next - Date.now()));
+  }
+  function setRegionsBusy(busy) {
+    regionButton.disabled = busy || !regionsReadable || !localService;
+    regionsContainer.querySelectorAll('.watchlist-region-action').forEach(button => { button.disabled = busy || !regionsReadable; });
+  }
+  async function refreshRegions() {
+    const item = regions.reduce((first, entry) => !first || entry.nextRefresh < first.nextRefresh ? entry : first, null);
+    if (!item) return;
+    const due = item.nextRefresh;
+    setRegionsBusy(true);
+    item.refreshing = true;
+    updateRegionCountdown(item);
+    try {
+      const response = await fetch('/api/screen-region', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ region: item.region })
+      });
+      if (!response.ok) throw new Error('No se pudo actualizar la zona.');
+      const result = await response.json();
+      if (regions.includes(item)) showRegionResult(item, result);
+    } catch {
+      if (regions.includes(item)) {
+        item.captureError = true;
+        updateCaptureChangeCells();
+      }
+    } finally {
+      item.nextRefresh = watchlistNextRegionTime(due, Date.now());
+      item.refreshing = false;
+      if (regions.includes(item)) updateRegionCountdown(item);
+      setRegionsBusy(false);
+      scheduleRegions();
+    }
+  }
+  async function selectRegion(item = null) {
+    if (regionButton.disabled) return;
+    clearTimeout(regionTimer);
+    setRegionsBusy(true);
+    regionsStatus.textContent = 'Selecciona una zona arrastrando el ratón; pulsa Esc para cancelar.';
+    try {
+      const response = await fetch('/api/screen-region', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+      });
+      if (!response.ok) throw new Error('No se pudo seleccionar la zona.');
+      const result = await response.json();
+      if (result.image && validRegion(result.region)) {
+        if (item) {
+          const previousRegion = item.region;
+          item.region = result.region;
+          if (saveRegions()) {
+            item.nextRefresh = Date.now() + 10000;
+            showRegionResult(item, result);
+            regionsStatus.textContent = 'Zona actualizada.';
+          } else item.region = previousRegion;
+        } else {
+          addRegion(result.region, result);
+          if (saveRegions()) regionsStatus.textContent = 'Zona capturada.';
+        }
+      } else regionsStatus.textContent = 'Selección cancelada.';
+    } catch (error) {
+      regionsStatus.textContent = error.message || 'No se pudo seleccionar la zona.';
+    } finally {
+      setRegionsBusy(false);
+      rebalanceRegions();
+    }
+  }
+  regionButton.addEventListener('click', () => selectRegion());
+  if (localService) {
+    try {
+      const saved = localStorage.getItem(regionStorageKey);
+      const legacy = saved === null ? JSON.parse(localStorage.getItem(legacyRegionKey) || 'null') : null;
+      const stored = saved === null ? (legacy ? [legacy] : []) : JSON.parse(saved);
+      if (!Array.isArray(stored) || !stored.every(validRegion)) throw new Error('Invalid saved regions');
+      stored.forEach(region => addRegion(region));
+      if (saved === null && legacy && saveRegions()) localStorage.removeItem(legacyRegionKey);
+      rebalanceRegions(true);
+    } catch {
+      regionsReadable = false;
+      regionButton.disabled = true;
+      regionsStatus.textContent = 'No se pudieron leer las zonas guardadas. Recarga antes de editarlas.';
+    }
+  }
   const alpacaContextCache = new Map();
 
   async function localWatchlistRequest(method, payload) {
@@ -297,9 +676,9 @@ async function initializeWatchlist() {
   try {
     let widths = JSON.parse(localStorage.getItem(layoutKey) || 'null');
     if (!widths) {
-      const previousWidths = JSON.parse(localStorage.getItem('track-watchlist-columns-v5') || 'null');
-      if (Array.isArray(previousWidths) && previousWidths.length === columns.length + 1) {
-        widths = previousWidths.filter((_, index) => index !== 12);
+      const previousWidths = JSON.parse(localStorage.getItem('track-watchlist-columns-v9') || 'null');
+      if (Array.isArray(previousWidths) && previousWidths.length === 11) {
+        widths = [...previousWidths.slice(0, 8), previousWidths[8], previousWidths[10]];
       }
     }
     if (Array.isArray(widths) && widths.length === columns.length && widths.every(width => Number.isFinite(width) && width > 0)) {
@@ -307,7 +686,65 @@ async function initializeWatchlist() {
     }
   } catch {}
 
+  function sortWatchlistRows() {
+    const groups = [];
+    for (const row of body.children) {
+      if (row.classList.contains('watchlist-entry')) groups.push([row]);
+      else if (groups.length) groups[groups.length - 1].push(row);
+    }
+    const originalPosition = ticker => entries.findIndex(entry => entry.ticker.toUpperCase() === ticker);
+    const valueFor = row => {
+      if (!watchlistSort) return originalPosition(row.dataset.ticker);
+      if (watchlistSort.index === 0) return row.dataset.ticker;
+      const cell = row.children[watchlistSort.index];
+      const field = fields[watchlistSort.index - 1];
+      const raw = ['calculated', 'capture'].includes(field[2]) ? cell.dataset.sortValue : cell.querySelector('input, select, textarea')?.value;
+      if (raw === undefined || raw === null || String(raw).trim() === '') return null;
+      if (['number', 'calculated', 'capture'].includes(field[2])) {
+        const number = Number(raw);
+        return Number.isFinite(number) ? number : null;
+      }
+      return String(raw).trim();
+    };
+    const sorted = groups.slice().sort((a, b) => {
+      const left = valueFor(a[0]), right = valueFor(b[0]);
+      if (left === null || right === null) return left === right ? originalPosition(a[0].dataset.ticker) - originalPosition(b[0].dataset.ticker) : left === null ? 1 : -1;
+      const comparison = typeof left === 'number' && typeof right === 'number' ? left - right : String(left).localeCompare(String(right), 'es', { sensitivity: 'base', numeric: true });
+      return comparison ? comparison * (watchlistSort?.direction || 1) : originalPosition(a[0].dataset.ticker) - originalPosition(b[0].dataset.ticker);
+    });
+    if (sorted.some((group, index) => group !== groups[index])) {
+      for (const group of sorted) for (const row of group) body.append(row);
+    }
+    body.querySelectorAll('.watchlist-order-controls').forEach((controls, position) => {
+      controls.querySelector('[data-direction="-1"]').disabled = !storageReadable || !!watchlistSort || position === 0;
+      controls.querySelector('[data-direction="1"]').disabled = !storageReadable || !!watchlistSort || position === entries.length - 1;
+      controls.title = watchlistSort ? 'Restablece el orden manual pulsando de nuevo el encabezado.' : '';
+    });
+  }
+
   headers.slice(0, -1).forEach((header, index) => {
+    const label = header.textContent.trim();
+    const sortButton = document.createElement('button');
+    sortButton.type = 'button';
+    sortButton.className = 'watchlist-sort-button';
+    sortButton.textContent = label;
+    sortButton.title = 'Ordenar ascendente, descendente o restablecer';
+    header.textContent = '';
+    header.append(sortButton);
+    sortButton.addEventListener('click', () => {
+      watchlistSort = watchlistSort?.index !== index ? { index, direction: 1 }
+        : watchlistSort.direction === 1 ? { index, direction: -1 } : null;
+      headers.slice(0, -1).forEach((item, itemIndex) => {
+        item.removeAttribute('aria-sort');
+        const button = item.querySelector('.watchlist-sort-button');
+        button.classList.remove('ascending', 'descending');
+        if (watchlistSort?.index === itemIndex) {
+          item.setAttribute('aria-sort', watchlistSort.direction === 1 ? 'ascending' : 'descending');
+          button.classList.add(watchlistSort.direction === 1 ? 'ascending' : 'descending');
+        }
+      });
+      sortWatchlistRows();
+    });
     const handle = document.createElement('span');
     handle.className = 'watchlist-column-resizer';
     handle.tabIndex = 0;
@@ -413,9 +850,7 @@ async function initializeWatchlist() {
     const number = Number(value);
     const numeric = value !== '' && Number.isFinite(number);
     const highlighted = (key === 'marketCap' && numeric && number > 90)
-      || (key === 'institutionalOwnership' && numeric && number >= 50)
-      || (key === 'extension' && numeric && number < 45)
-      || (key === 'dilutionHistory' && value === 'Growth');
+      || (key === 'institutionalOwnership' && numeric && number >= 50);
     control.classList.toggle('watchlist-field-warning', highlighted);
   }
 
@@ -528,6 +963,8 @@ async function initializeWatchlist() {
     entries.forEach((entry, index) => {
       const row = document.createElement('tr');
       row.className = 'watchlist-entry';
+      row.dataset.ticker = entry.ticker.toUpperCase();
+      row.classList.toggle('watchlist-new-detected', (recentDetectedTickers.get(row.dataset.ticker) || 0) > Date.now());
       row.classList.toggle('watchlist-invalid', entry.invalid === true);
       const tickerCell = document.createElement('th');
       tickerCell.scope = 'row';
@@ -543,24 +980,44 @@ async function initializeWatchlist() {
       row.append(tickerCell);
       fields.forEach(([key, label, type]) => {
         const cell = document.createElement('td');
+        if (type === 'capture') {
+          cell.dataset.captureChange = '';
+          setCaptureChangeCell(cell, row.dataset.ticker);
+          row.append(cell);
+          return;
+        }
+        if (type === 'calculated') {
+          cell.className = 'watchlist-extension';
+          cell.textContent = localService ? 'Cargando…' : 'No disponible';
+          cell.title = 'Último precio disponible del contexto de Alpaca IEX; no es una cotización continua.';
+          if (localService) {
+            getAlpacaContext(entry.ticker).then(data => {
+              const latest = data.latest;
+              if (!(Number(latest?.price) > 0)) throw new Error('No price available');
+              cell.dataset.sortValue = String(Number(latest.price));
+              cell.textContent = `$${Number(latest.price).toFixed(4)}`;
+              cell.title += ` Fecha: ${latest.time || 'desconocida'} (${latest.source || 'fuente no especificada'}).`;
+              if (watchlistSort?.index === fields.findIndex(field => field[0] === key) + 1 && cell.isConnected) sortWatchlistRows();
+            }).catch(() => { cell.textContent = 'No disponible'; });
+          }
+          row.append(cell);
+          return;
+        }
         const control = document.createElement(type === 'textarea' ? 'textarea' : type === 'select' ? 'select' : 'input');
         control.setAttribute('aria-label', `${entry.ticker}: ${label}`);
-        if (key === 'zeroZone') control.classList.add('watchlist-zero-zone');
         if (type === 'select') {
-          const options = key === 'country' ? countryOptions()
-            : key === 'dilutionHistory' ? ['Dilutive hist', 'Holding', 'Growth'].map(value => [value, value])
-              : [['near', 'Cerca'], ['far', 'Lejos']];
+          const options = countryOptions();
           populateOptions(control, options, entry[key]);
           if (key === 'country') countryControls.push({ control, entry });
         } else if (type === 'textarea') {
-          const multiline = ['news', 'overheadVolume', 'underheadVolume'].includes(key);
+          const multiline = ['news', 'overheadVolume'].includes(key);
           control.rows = multiline ? 2 : 1;
           if (multiline) control.classList.add('watchlist-two-lines');
         } else {
           control.type = type;
           if (type === 'number') {
             control.step = 'any';
-            if (key !== 'extension') control.min = '0';
+            control.min = '0';
             if (key === 'institutionalOwnership') control.max = '100';
           }
         }
@@ -573,6 +1030,7 @@ async function initializeWatchlist() {
           save();
           similarityPanels.get(entry.ticker)?.refresh();
         });
+        control.addEventListener('change', () => { if (watchlistSort) sortWatchlistRows(); });
         cell.append(control);
         row.append(cell);
       });
@@ -1006,6 +1464,25 @@ async function initializeWatchlist() {
         detailRow.hidden = !opening;
         expand.setAttribute('aria-expanded', String(opening));
         if (opening) {
+          const item = tradeDetails.get(entry.ticker);
+          if (item) {
+            const restoreToken = {};
+            item.studyRestoreRequest = restoreToken;
+            const restoreStudy = async () => {
+              const panel = item.cell.querySelector('.watchlist-study-panel');
+              if (!panel || !detailRow.isConnected || detailRow.hidden || item.studyRestoreRequest !== restoreToken) return;
+              let selected = studySelections[entry.ticker];
+              if (!selected) {
+                await checkPriceStudyStatus(panel, entry.ticker);
+                if (item.studyRestoreRequest !== restoreToken || detailRow.hidden) return;
+                if (panel.studyDataStatus === 'current') selected = 'movements';
+              }
+              if (!selected) return;
+              const control = [...item.cell.querySelectorAll('.watchlist-study-button')].find(button => button.dataset.study === selected);
+              if (control && (panel.hidden || panel.dataset.kind !== selected)) control.click();
+            };
+            restoreStudy().catch(() => {});
+          }
           const finishLoading = beginWatchlistLoading(expand);
           requestAnimationFrame(() => setTimeout(() => {
             if (!expand.isConnected || detailRow.hidden) { finishLoading(); return; }
@@ -1031,6 +1508,7 @@ async function initializeWatchlist() {
       tradeDetails.set(entry.ticker, { row: detailRow, cell: detailCell, button: expand, index, signature: '' });
     });
     updateWatchlistTradeStats();
+    sortWatchlistRows();
     requestAnimationFrame(fitRows);
   }
 
@@ -1219,6 +1697,7 @@ async function initializeWatchlist() {
         studyPanel.addEventListener('pointercancel', stopContextDrag);
         item.cell.querySelectorAll('.watchlist-study-button').forEach(button => button.addEventListener('click', () => {
           const opening = !!studyPanel.reversionSessionRequested || (studyPanel.hidden && !studyPanel.reversionLoading) || studyPanel.dataset.kind !== button.dataset.study;
+          saveStudySelection(ticker, button.dataset.study);
           studyPanel.reversionSessionRequested = false;
           studyPanel.studyRequest = null;
           studyPanel.reversionLoading = false;
@@ -1383,7 +1862,7 @@ async function initializeWatchlist() {
     getAlpacaContext(ticker).catch(() => {});
     form.reset();
     form.hidden = true;
-    const addedRow = body.querySelectorAll('.watchlist-entry')[entries.length - 1];
+    const addedRow = [...body.querySelectorAll('.watchlist-entry')].find(row => row.dataset.ticker === ticker);
     const historyButton = addedRow.querySelector('.watchlist-trades-toggle');
     if (!historyButton.hidden) historyButton.click();
     addedRow.querySelector('input').focus();
@@ -1391,4 +1870,6 @@ async function initializeWatchlist() {
   window.addEventListener('resize', fitRows);
   window.addEventListener('hashchange', () => requestAnimationFrame(fitRows));
   render();
+  watchlistReadyForRegions = true;
+  for (const item of regions) addDetectedTickers(item);
 }
