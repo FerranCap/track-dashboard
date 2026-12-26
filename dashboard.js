@@ -282,10 +282,31 @@ function renderTable(){
   const maxPage=Math.max(0,Math.ceil(matches.length/pageSize)-1);page=Math.max(0,Math.min(page,maxPage));
   const current=sortedTradeRows(matches).slice(page*pageSize,(page+1)*pageSize);
   const columns=['Fecha','Símbolo','Dirección','Apertura NY','Cierre NY','Entrada','Shares','Duración','PnL'];
-  $('trade-rows').innerHTML=current.length?current.map(t=>{
+  $('trade-rows').innerHTML=current.length?current.map((t, rowIndex)=>{
     const cells=[esc(t.date),`<strong>${esc(t.symbol)}</strong>`,`<span class="pill ${t.side==='SELL'?'short':''}">${t.side==='BUY'?'Long':'Short'}</span>`,esc(t.opened.slice(11,19)),esc(t.closed.slice(11,19)),esc(t.entryPrice===null?'—':usdMoney(t.entryPrice)),esc(t.entryQty===null?'—':num(t.entryQty,0)),`${esc(num(t.holdMinutes,1))} min`,esc(signed(t.pnl))];
-    return `<tr>${cells.map((content,index)=>`<td ${helpAttributes(helpText(columns[index]))} class="${index===8?`number ${cssSign(t.pnl)}`:''}">${content}</td>`).join('')}</tr>`;
+    return `<tr class="trade-entry-row" tabindex="0" role="button" aria-expanded="false" aria-label="Mostrar gráfico de ${esc(t.symbol)} ${esc(t.date)}" data-trade-row="${rowIndex}">${cells.map((content,index)=>`<td ${helpAttributes(helpText(columns[index]))} class="${index===8?`number ${cssSign(t.pnl)}`:''}">${content}</td>`).join('')}</tr>`;
   }).join(''):'<tr><td colspan="9">Sin operaciones</td></tr>';
+  const rows = $('trade-rows');
+  const toggleChart = row => {
+    const wasOpen = row.getAttribute('aria-expanded') === 'true';
+    rows.querySelector('.trade-detail-row')?.remove();
+    rows.querySelectorAll('.trade-entry-row[aria-expanded="true"]').forEach(item => item.setAttribute('aria-expanded', 'false'));
+    if (wasOpen) return;
+    const trade = current[Number(row.dataset.tradeRow)];
+    if (!trade) return;
+    const detail = document.createElement('tr');
+    detail.className = 'trade-detail-row spike-inline-chart';
+    detail.innerHTML = `<td colspan="9">${calendarPriceMarkup('watchlist-trade-detail')}</td>`;
+    row.after(detail);
+    row.setAttribute('aria-expanded', 'true');
+    renderWatchlistPriceChart(detail.querySelector('.calendar-ticker-price'), [trade]);
+  };
+  rows.querySelectorAll('.trade-entry-row').forEach(row => {
+    row.addEventListener('click', () => toggleChart(row));
+    row.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleChart(row); }
+    });
+  });
   $('table-count').textContent=`${integerFormat.format(matches.length)} operaciones`;
   $('pagination-info').textContent=matches.length?`${page*pageSize+1}–${Math.min((page+1)*pageSize,matches.length)} de ${matches.length}`:'0 operaciones';
   $('prev').disabled=page===0;$('next').disabled=page>=maxPage;
