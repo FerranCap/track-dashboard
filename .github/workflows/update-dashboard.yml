@@ -50,7 +50,7 @@ jobs:
           mkdir -p site/data/studies/statistics
           cp data/studies/statistics/summaries.json site/data/studies/statistics/
           python scripts/build_price_charts.py --package site
-          cp projection.js swing.js optimal.js watchlist.js watchlist-similar.js sec-capital.js data-completeness.js data-architecture.js site/
+          cp projection.js swing.js optimal.js dilution.js watchlist.js watchlist-similar.js sec-capital.js data-completeness.js data-architecture.js site/
           cp journal.js journal.css site/
           cp hotkeys.js hotkeys.css site/
           cp data/hotkeys/*.htk site/data/hotkeys/

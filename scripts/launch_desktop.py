@@ -24,6 +24,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from screen_ocr import read_table
 from chart_corrections import get_state, review_chart, save_correction, save_correction_batch, reset_chart
 from build_price_studies import build_ticker, cached_study, status as price_study_status
+from dilution_report import read_report, save_report
 from build_query_data import refresh_ticker_metrics
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -380,6 +381,13 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             except (OSError, ValueError):
                 self.send_json(500, {'error': 'Could not read credentials'})
             return
+        if request.path == '/api/dilution':
+            ticker = parse_qs(request.query).get('ticker', [''])[0]
+            try:
+                self.send_json(200, {'report': read_report(ROOT, ticker)})
+            except (OSError, ValueError):
+                self.send_json(400, {'error': 'No se pudo leer el informe de dilución'})
+            return
         if request.path == '/api/watchlist':
             try:
                 with WATCHLIST_LOCK:
@@ -489,7 +497,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         if DRAINING:
             self.send_json(503, {'error': 'Application is closing'})
             return
-        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/alarms', '/api/watchlist-capture', '/api/screen-region', '/api/desktop-drain'):
+        if self.path not in ('/api/alpaca-credentials', '/api/chart-corrections', '/api/price-study', '/api/reversion-study', '/api/watchlist', '/api/dilution', '/api/alarms', '/api/watchlist-capture', '/api/screen-region', '/api/desktop-drain'):
             self.send_error(404)
             return
         if self.headers.get('Origin') != f'http://127.0.0.1:{PORT}' or self.headers.get('Content-Type') != 'application/json':
@@ -503,6 +511,12 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError('Invalid request')
+
+            if self.path == '/api/dilution':
+                with WATCHLIST_LOCK:
+                    save_report(ROOT, payload.get('ticker'), payload.get('report'))
+                self.send_json(200, {'saved': True})
+                return
 
             if self.path == '/api/screen-region':
                 if not REGION_CAPTURE_LOCK.acquire(blocking=False):

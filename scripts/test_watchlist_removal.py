@@ -49,6 +49,28 @@ class WatchlistRemovalTests(unittest.TestCase):
         request = urllib.request.Request(origin + '/api/watchlist', data=json.dumps({'action': 'remove', 'ticker': 'ABC'}).encode(), headers={'Origin': origin, 'Content-Type': 'application/json'}, method='POST')
         return urllib.request.urlopen(request)
 
+    def test_dilution_report_round_trip_and_rejected_updates(self):
+        origin = f'http://127.0.0.1:{self.server.server_port}'
+        endpoint = origin + '/api/dilution'
+        report = dict(ticker='ABC', issuer='Example', asOf='2026-01-02', summary='Dilución',
+                      sections=[dict(title='ATM', body='Example [1]')],
+                      sources=[dict(label='Example', url='https://example.org/report')])
+
+        def save(value):
+            request = urllib.request.Request(endpoint, data=json.dumps(dict(ticker='ABC', report=value)).encode(),
+                                             headers={'Origin': origin, 'Content-Type': 'application/json'})
+            with urllib.request.urlopen(request) as response:
+                return json.load(response)['saved']
+
+        self.assertTrue(save(report))
+        for change in [dict(ticker='XYZ'), dict(asOf='2026-01-01'), dict(sources=[])]:
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                save({**report, **change})
+            self.assertEqual(error.exception.code, 400)
+        for ticker, expected in [('ABC', report), ('XYZ', None)]:
+            with urllib.request.urlopen(endpoint + '?ticker=' + ticker) as response:
+                self.assertEqual(json.load(response)['report'], expected)
+
     def test_removes_only_ticker_owned_cache(self):
         with self.remove() as response:
             self.assertTrue(json.load(response)['saved'])

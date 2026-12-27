@@ -1,0 +1,110 @@
+"""Store a verified ticker report from UTF-8 JSON on stdin."""
+from datetime import date
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+from urllib.parse import urlsplit
+
+
+def report_path(root, ticker):
+    if not isinstance(ticker, str) or not re.fullmatch(r'[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?', ticker):
+        raise ValueError('Ticker no válido')
+    return root / '.cache' / 'watchlist' / 'dilution' / f'report-{ticker}.json'
+
+
+def validate(report, ticker):
+    def require_fields(item, fields):
+        if not isinstance(item, dict) or any(not isinstance(item.get(k), str) or not item[k].strip() for k in fields):
+            raise ValueError('Faltan campos de texto en el informe')
+
+    require_fields(report, ['ticker', 'issuer', 'summary', 'asOf'])
+    if report['ticker'] != ticker:
+        raise ValueError('El ticker del informe no coincide')
+    if date.fromisoformat(report['asOf']).isoformat() != report['asOf']:
+        raise ValueError('Fecha no válida')
+    if not isinstance(report.get('sources'), list) or not report['sources']:
+        raise ValueError('Se requieren fuentes')
+    if 'session' in report:
+        session = report['session']
+        require_fields(session, ['time', 'probability', 'signal'])
+        for field in ('time', 'closeTime'):
+            if field in session and not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', str(session[field])):
+                raise ValueError('Hora de corte o cierre no válida')
+        if session['probability'] not in ('low', 'medium', 'high', 'unknown', 'closed'):
+            raise ValueError('Probabilidad no válida')
+        if not isinstance(session.get('instruments'), list):
+            raise ValueError('Revisa los instrumentos')
+        for item in session['instruments']:
+            require_fields(item, ['name', 'capacity', 'condition', 'state'])
+            if item['state'] not in ('available', 'conditional', 'blocked', 'unknown'):
+                raise ValueError('Estado de emisión no válido')
+        for price in [session.get('price'), *(item.get('level') for item in session['instruments'])]:
+            if price is not None and (type(price) not in (int, float) or not math.isfinite(price) or price <= 0):
+                raise ValueError('Precio no válido')
+    for source in report['sources']:
+        require_fields(source, ['url', 'label'])
+        url = urlsplit(source['url'])
+        if url.scheme != 'https' or not url.hostname:
+            raise ValueError('Las fuentes deben tener una URL HTTPS')
+    if 'overview' in report:
+        overview = report['overview']
+        require_fields(overview, ['headline', 'trigger'])
+        metrics = overview.get('metrics')
+        if not isinstance(metrics, list) or not 1 <= len(metrics) <= 4:
+            raise ValueError('Se requieren de uno a cuatro indicadores')
+        for metric in metrics:
+            require_fields(metric, ['label', 'value', 'note'])
+        scenarios = overview.get('scenarios', [])
+        if not isinstance(scenarios, list) or len(scenarios) > 4:
+            raise ValueError('Revisa los escenarios')
+        if scenarios:
+            require_fields(overview, ['assumption'])
+        for scenario in scenarios:
+            require_fields(scenario, ['label'])
+            loss = scenario.get('lossPct')
+            if type(loss) not in (int, float) or not 0 <= loss <= 100:
+                raise ValueError('Porcentaje de dilución no válido')
+    return report
+
+
+def read_report(root, ticker):
+    path = report_path(root, ticker)
+    if not path.exists():
+        return None
+    return validate(json.loads(path.read_text(encoding='utf-8')), ticker)
+
+
+def save_report(root, ticker, report):
+    path = report_path(root, ticker)
+    validate(report, ticker)
+    fields = [report['issuer'], report['summary'], report.get('session'), report.get('overview'),
+              [source['label'] for source in report['sources']]]
+    if re.search(r'\w\?+\w|\ufffd|Ã[\x80-\xbf]', json.dumps(fields, ensure_ascii=False)):
+        raise ValueError('Texto dañado. Guarda el archivo en UTF-8 y pásalo por ruta.')
+    current = read_report(root, ticker)
+    if current and current['asOf'] > report['asOf']:
+        raise ValueError('Ya existe un informe más reciente')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
+        temp = Path(file.name)
+    try:
+        temp.write_text(data, encoding='utf-8')
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+    if read_report(root, ticker) != report:
+        raise ValueError('No se pudo verificar el informe')
+    return path
+
+
+if __name__ == '__main__':
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit('Usage: python scripts/dilution_report.py TICKER [report.json]')
+    raw = Path(sys.argv[2]).read_bytes() if len(sys.argv) == 3 else sys.stdin.buffer.read()
+    print(save_report(Path(__file__).resolve().parents[1], sys.argv[1].upper(),
+                      json.loads(raw.decode('utf-8-sig'))))

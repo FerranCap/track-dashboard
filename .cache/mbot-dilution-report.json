@@ -1,0 +1,70 @@
+﻿{
+    "ticker":  "MBOT",
+    "asOf":  "2026-12-27",
+    "issuer":  "Microbot Medical Inc. (CIK 0000883975)",
+    "summary":  "Liquidez: riesgo bajo por ahora según la escala indicada; al 30/09/2026 había USD 61,828,000 en efectivo y valores negociables, con consumo operativo más CAPEX de USD 15,814,000 en nueve meses (aprox. 35 meses a ese ritmo, estimación simple). Capacidad: media, condicionada; existe un ATM de USD 30M, pero al corte el registro S-3 no aparece efectivo en los documentos revisados y el ATM no puede vender antes de su efectividad. Oferta latente: alta en términos del techo nominal frente a 67.16M acciones, aunque su ejecución queda limitada por efectividad, reglas de shelf, volumen y acciones autorizadas disponibles. Historial: alto; en 2025 hubo emisiones y ejercicios de opciones/warrants de gran tamaño. La incertidumbre clave es cuánto del ATM podrá venderse bajo las restricciones de Form S-3 y el margen real de acciones no comprometidas.",
+    "sections":  [
+                     {
+                         "title":  "Identidad, base y liquidez",
+                         "body":  "MBOT es la acción ordinaria de Microbot Medical Inc., Delaware, CIK 0000883975, cotizada en Nasdaq Capital Market; no es ADR ni fondo [1]. El 10-Q más reciente localizado al corte mide al 30/09/2026: efectivo USD 2.292M, valores negociables USD 59.536M, efectivo restringido corriente USD 0.200M y depósito restringido USD 0.821M. Para caja utilizable tomo USD 61.828M y excluyo partidas restringidas [2]. Activos corrientes USD 66.869M menos pasivos corrientes USD 4.260M = capital circulante USD 62.609M; ratio corriente 15.7x [2]. El flujo operativo fue -USD 15.449M y CAPEX USD 0.365M en nueve meses: consumo combinado simple USD 15.814M, o USD 1.757M/mes; caja utilizable / consumo = 35.2 meses. Es una extrapolación, no previsión, y no incluye cambios posteriores a septiembre salvo capturados en registros públicos. La dirección afirmó que los fondos disponibles al emitir esos estados cubrían más de doce meses [3]. Ingresos nueve meses USD 0.418M y pérdida neta USD 15.140M; no hay deuda financiera material reportada, aunque sí USD 0.838M de pasivos de arrendamiento [2]."
+                     },
+                     {
+                         "title":  "Instrumentos y cláusulas de financiación",
+                         "body":  "ATM nuevo con B. Riley Securities: hasta USD 30M brutos de acciones ordinarias; comisión 3%, más gastos legales reembolsables hasta USD 75,000 y gastos periódicos de due diligence según acuerdo. La compañía decide si emite y puede fijar precio mínimo o suspender. No hay colocación automática ni fondos comprometidos [4]. El 8-K del 07/12 dijo expresamente que no podían vender hasta que el S-3 se declarase efectivo [4]. La oferta base S-3 permite hasta USD 100M en combinaciones de valores, pero es capacidad de registro general, no capital levantado ni una segunda suma añadible automáticamente al ATM. El suplemento ATM de USD 30M forma parte de esa estructura [5]. No encontré evidencia primaria de efectividad posterior hasta el corte; por tanto la capacidad vendible hoy se mantiene pendiente, no se considera USD 30M disponibles. No hay nota convertible ni fórmula de conversión variable identificada en estos documentos actuales. Warrants vigentes al 30/09: 16.285M, con strikes entre USD 1.875 y USD 6.1125 excepto Series J a USD 4.50; cotizan muy por debajo de esos precios, de modo que no son fuente de efectivo base al cierre de USD 0.7277 del 24/12 [2][6]. Si se ejercieran, el efectivo iría a la empresa y las acciones a los titulares; la operación sería condicional a precio y vencimientos. No los sumo a las acciones emitidas del escenario base."
+                     },
+                     {
+                         "title":  "Registros, autorizaciones y acciones potenciales",
+                         "body":  "A 30/09/2026 había 67,164,801 acciones ordinarias emitidas y en circulación y 120M autorizadas [2]. La diferencia aritmética es 52.835M, antes de considerar reservas/compromisos. Los warrants por 16.285M consumen capacidad potencial de emisión si se preservan sus reservas. El plan de incentivos tenía 1,416,923 acciones aún disponibles al 15/10; los accionistas aprobaron sumar 1M el 14/12, elevando la reserva autorizada del plan a 6,211,671. Esta última cifra es reserva total del plan, no acciones todas pendientes de emitir; no se debe restar otra vez sin reconciliar awards concedidos y shares issued [7]. La capacidad legal efectiva para el ATM depende de las reservas vigentes y de la limitación de Form S-3 para emisores con public float inferior a USD 75M; por ello no trato el techo contractual de USD 30M como ejecutable íntegramente. El suplemento contiene un cálculo ilustrativo de 44.118M nuevas acciones a USD 0.68, que llevaría a 111.282M antes de otros valores excluidos, pero es un supuesto del prospecto, no una autorización ni venta realizada [5]."
+                     },
+                     {
+                         "title":  "Escenarios por instrumento",
+                         "body":  "Supuesto de referencia: 67.165M acciones base (último recuento primario disponible al 30/09) y precio de cierre USD 0.7277 el 24/12/2026; no se localizó recuento posterior oficial, así que las comparaciones de capitalización son aproximadas [2][8]. ATM, escenario de techo contractual (condicional, no disponible hasta efectividad): a USD 0.7277, USD 30M / precio = 41.225M acciones; total 108.390M, crecimiento frente a base 61.4%, pérdida de participación de quien no compra 38.0%. Neto antes de otros gastos sería USD 29.10M por comisión. Esta cantidad de acciones excede la diferencia simple entre autorizadas y emitidas, y también excedería esa diferencia tras reservar warrants; es una sensibilidad matemática, no capacidad autorizada demostrada. A USD 1.00: 30M acciones, total 97.165M, +44.7% y pérdida relativa 30.9%. Adverso a USD 0.50: 60M acciones, total 127.165M, +89.3% y pérdida 47.2%; supera incluso las 120M autorizadas antes de reservas, por lo que requeriría modificar autorizaciones o reducir la venta. No sumo warrants fuera del dinero al ATM: no son simultáneamente financiados en base y su ejercicio dependería de que el precio superase strikes concretos. Los USD 100M del shelf no se agregan a los USD 30M porque hay solapamiento documental. No doy ratio de presión sobre float/volumen: no pude verificar en fuente primaria una cifra fechada de public float y volumen medio compatible con el corte."
+                     },
+                     {
+                         "title":  "Historial, próximos hitos y limitaciones",
+                         "body":  "Historial: durante 2025 la empresa recaudó USD 33.855M brutos por ejercicio de 18.614M opciones de inversión y recibió otros USD 0.895M por opciones de colocadores; también emitió múltiples Series J con strike USD 4.50 [2]. El 10-Q indica que en los nueve meses de 2026 las actividades de financiación netas aportaron USD 16,000 [2]. En 2025 la empresa había recaudado USD 33.855M por el ejercicio de opciones de inversión y emitido acciones con el efectivo correspondiente [2]. El ATM anterior con H.C. Wainwright fue terminado tras aviso del 30/11, efectivo un día hábil después; la compañía reportó USD 4.836M de ventas brutas acumuladas bajo ese acuerdo, no atribuibles íntegramente al periodo posterior al 10-Q [9]. Evento reciente: el 23/12 anunció primer pedido internacional de varios sistemas LIBERTY para Medtechnica, sin divulgar número exacto ni importe; no lo convierto en caja cuantificada [10]. Próximos puntos que cambiarían el análisis: efectividad del S-3 y prospectos posteriores, 8-K/424B5 que informen ventas del ATM, acciones outstanding actualizado, desglose de reservas y el 10-K 2026. No encontré contrasplit reciente en el conjunto revisado ni un aviso de incumplimiento Nasdaq verificado; eso no demuestra ausencia de avisos fuera de lo consultado. Riesgos por escala docente: caja baja urgencia; capacidad media y condicionada; oferta latente alta nominal pero no plenamente ejecutable; historial alto. Limitaciones: precio de mercado secundario, corte de caja al 30/09 y sin fuente primaria verificada de float/volumen medio al 27/12."
+                     }
+                 ],
+    "sources":  [
+                    {
+                        "label":  "Microbot Medical, Form 10-Q del trimestre cerrado 30/09/2026, presentado 13/11/2026; portada e identidad, estados financieros, notas y MD\u0026A",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226051756/form10-q.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 10-Q del 13/11/2026; balance, flujos de caja, capital social, warrants y opciones, notas 3-4 y MD\u0026A",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226051756/form10-q.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 10-Q del 13/11/2026; Nota 1 y MD\u0026A Liquidity and Capital Resources",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226051756/form10-q.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 8-K del 01/12/2026, presentado 07/12/2026; Item 1.01 y Exhibit 1.1, Sales Agreement con B. Riley",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226055704/form8-k.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form S-3 y suplemento ATM presentados 01/12/2026, File No. 333-300359; prospecto base y suplemento, secciones The Offering, Dilution y Plan of Distribution",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226054869/forms-3.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 10-Q del 13/11/2026; Schedule of Warrants Outstanding, 30/09/2026",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226051756/form10-q.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 8-K del 14/12/2026; Items 5.02 y 5.07, aprobación del aumento de 1M acciones reservadas al plan",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226057430/form8-k.htm"
+                    },
+                    {
+                        "label":  "StockAnalysis, cotización de MBOT; cierre listado del 24/12/2026, fuente de mercado secundaria",
+                        "url":  "https://stockanalysis.com/stocks/mbot/"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 8-K del 30/11/2026, presentado 04/12/2026; Item 1.02, terminación del ATM con Wainwright",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226055439/form8-k.htm"
+                    },
+                    {
+                        "label":  "Microbot Medical, Form 8-K y Exhibit 99.1 del 23/12/2026; primer pedido internacional de LIBERTY",
+                        "url":  "https://www.sec.gov/Archives/edgar/data/883975/000149315226058010/form8-k.htm"
+                    }
+                ]
+}
