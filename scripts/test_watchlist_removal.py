@@ -71,6 +71,22 @@ class WatchlistRemovalTests(unittest.TestCase):
             with urllib.request.urlopen(endpoint + '?ticker=' + ticker) as response:
                 self.assertEqual(json.load(response)['report'], expected)
 
+        level = dict(name='Series A', price='Strike $2', sharesM=2.5, estimated=False,
+                     state='conditional', issue='2026-02-01', resale='Pending', condition='Approval')
+        compact = dict(report, time='12:30', cash=dict(months=0, note='Example'), outstandingM=10,
+                       levels=[level], newsReviewed=True,
+                       news=[dict(date='2026-01-02', text='Today'), dict(date='2025-12-04', text='Day 30')])
+        self.assertTrue(save(compact))
+        for change in [dict(news=[dict(date=day, text='Outside')]) for day in ('2025-12-03', '2026-01-03')] + [
+                dict(news=compact['news'] * 2),
+                dict(levels=[dict(level, sharesM=-1)]), dict(cash=dict(months=False, note='Invalid')),
+                dict(levels=[dict(level, resale='')]), dict(newsReviewed=None)]:
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                save({**compact, **change})
+            self.assertEqual(error.exception.code, 400)
+        with urllib.request.urlopen(endpoint + '?ticker=ABC') as response:
+            self.assertEqual(json.load(response)['report'], compact)
+
     def test_removes_only_ticker_owned_cache(self):
         with self.remove() as response:
             self.assertTrue(json.load(response)['saved'])

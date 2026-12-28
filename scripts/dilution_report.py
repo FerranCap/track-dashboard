@@ -1,5 +1,5 @@
 """Store a verified ticker report from UTF-8 JSON on stdin."""
-from datetime import date
+from datetime import date, datetime, timedelta
 import json
 import math
 import os
@@ -8,6 +8,23 @@ import re
 import sys
 import tempfile
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+
+def quick_template(ticker):
+    """Start from an empty report and a New York publication window."""
+    now = datetime.now(ZoneInfo('America/New_York'))
+    return {
+        'newsFrom': (now.date() - timedelta(days=29)).isoformat(),
+        'report': {
+            'ticker': ticker, 'issuer': '', 'asOf': now.date().isoformat(), 'time': now.strftime('%H:%M'),
+            'summary': '', 'cash': {'months': None, 'note': ''}, 'outstandingM': None,
+            'levels': [{'name': '', 'price': '', 'sharesM': None, 'estimated': False,
+                        'state': 'unknown', 'issue': '', 'resale': '', 'condition': ''}],
+            'newsReviewed': False, 'news': [{'date': '', 'text': ''}],
+            'sources': [{'label': '', 'url': ''}],
+        },
+    }
 
 
 def report_path(root, ticker):
@@ -28,6 +45,34 @@ def validate(report, ticker):
         raise ValueError('Fecha no válida')
     if not isinstance(report.get('sources'), list) or not report['sources']:
         raise ValueError('Se requieren fuentes')
+    if any(key in report for key in ('levels', 'cash', 'newsReviewed')):
+        def check_amount(item, key, positive=False):
+            value = item[key] if key in item else False
+            if value is not None and (type(value) not in (int, float) or not math.isfinite(value)
+                                      or value < 0 or (positive and value == 0)):
+                raise ValueError(f'Cantidad no válida en {key}')
+
+        require_fields(report, ['time'])
+        if not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', report['time']):
+            raise ValueError('Hora de corte no válida')
+        require_fields(report.get('cash'), ['note'])
+        check_amount(report['cash'], 'months')
+        check_amount(report, 'outstandingM', positive=True)
+        if not isinstance(report.get('levels'), list):
+            raise ValueError('Faltan niveles')
+        for item in report['levels']:
+            require_fields(item, ['name', 'price', 'issue', 'resale', 'condition', 'state'])
+            check_amount(item, 'sharesM')
+            if item['state'] not in ('available', 'conditional', 'blocked', 'unknown') or type(item.get('estimated')) is not bool:
+                raise ValueError('Revisa el estado y la estimación del nivel')
+        if type(report.get('newsReviewed')) is not bool or not isinstance(report.get('news'), list) or len(report['news']) > 5:
+            raise ValueError('Revisa las noticias')
+        cutoff = date.fromisoformat(report['asOf'])
+        for item in report['news']:
+            require_fields(item, ['date', 'text'])
+            published = date.fromisoformat(item['date'])
+            if published.isoformat() != item['date'] or not 0 <= (cutoff - published).days < 30:
+                raise ValueError('Noticia fuera de los últimos 30 días')
     if 'session' in report:
         session = report['session']
         require_fields(session, ['time', 'probability', 'signal'])
@@ -81,7 +126,10 @@ def read_report(root, ticker):
 def save_report(root, ticker, report):
     path = report_path(root, ticker)
     validate(report, ticker)
+    if 'levels' in report and len(report['news']) > 3:
+        raise ValueError('Selecciona las tres noticias más relevantes')
     fields = [report['issuer'], report['summary'], report.get('session'), report.get('overview'),
+              report.get('levels'), report.get('cash'), report.get('news'),
               [source['label'] for source in report['sources']]]
     if re.search(r'\w\?+\w|\ufffd|Ã[\x80-\xbf]', json.dumps(fields, ensure_ascii=False)):
         raise ValueError('Texto dañado. Guarda el archivo en UTF-8 y pásalo por ruta.')
@@ -103,8 +151,13 @@ def save_report(root, ticker, report):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[2] == '--template':
+        ticker = sys.argv[1].upper()
+        report_path(Path('.'), ticker)
+        print(json.dumps(quick_template(ticker)))
+        raise SystemExit(0)
     if len(sys.argv) not in (2, 3):
-        raise SystemExit('Usage: python scripts/dilution_report.py TICKER [report.json]')
+        raise SystemExit('Usage: python scripts/dilution_report.py TICKER [report.json | --template]')
     raw = Path(sys.argv[2]).read_bytes() if len(sys.argv) == 3 else sys.stdin.buffer.read()
     print(save_report(Path(__file__).resolve().parents[1], sys.argv[1].upper(),
                       json.loads(raw.decode('utf-8-sig'))))

@@ -81,6 +81,29 @@ function studyVerticalTransform(originalLow, originalHigh, low, high, top, botto
   return { scale, offset };
 }
 
+function enableMovementSelection(svg, buttons) {
+  let press = null;
+  const moved = event => Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4;
+  svg.addEventListener('pointerdown', event => {
+    press = null;
+    if (event.button !== 0 || !event.isPrimary) return;
+    const series = event.target.closest('[data-movement-series]');
+    if (!series) return;
+    press = {id: event.pointerId, x: event.clientX, y: event.clientY, index: series.dataset.movementSeries};
+  });
+  svg.addEventListener('pointermove', event => {
+    if (press?.id === event.pointerId && moved(event)) press = null;
+  });
+  svg.addEventListener('pointercancel', () => { press = null; });
+  svg.addEventListener('pointerup', event => {
+    if (press?.id !== event.pointerId) return;
+    const button = buttons.get(press.index);
+    const select = !moved(event);
+    press = null;
+    if (select) button?.click();
+  });
+}
+
 function enableStudyNavigation(container, first, last, left, right, top, bottom, points) {
   const svg = container.querySelector('.watchlist-study-svg');
   if (!svg || last <= first || typeof SpikeReviewCalendar === 'undefined') return;
@@ -628,8 +651,12 @@ if (kind === 'movements') {
   const volumeCheckbox = container.querySelector('.watchlist-movement-volume-checkbox');
   volumeCheckbox?.addEventListener('change', async () => {
     const groups = [...container.querySelectorAll('[data-movement-series]')];
+    const setOpacity = (element, opacity) => {
+      element.style.opacity = opacity;
+      element.style.pointerEvents = opacity === '0' ? 'none' : '';
+    };
     if (!volumeCheckbox.checked) {
-      groups.forEach(element => { element.style.opacity = ''; });
+      groups.forEach(element => setOpacity(element, ''));
       volumeCheckbox.disabled = false;
       volumeCheckbox.parentElement.title = '';
       return;
@@ -657,36 +684,47 @@ if (kind === 'movements') {
         for (let i = start; i < end; i++) opacityByIndex.set(ranked[i].index, opacity);
         start = end;
       }
-      groups.forEach((element, index) => { element.style.opacity = String(opacityByIndex.get(index) ?? 1); });
+      groups.forEach((element, index) => setOpacity(element, String(opacityByIndex.get(index) ?? 1)));
       const pending = sessions.length - ranked.length;
       volumeCheckbox.parentElement.title = pending ? `${pending} sesiones sin volumen estimado; se muestran con opacidad completa.` : 'Opacidad distribuida por posición en el rango de volumen; los empates comparten nivel.';
     } catch (error) {
       volumeCheckbox.checked = false;
       volumeCheckbox.parentElement.title = error.message || 'No se pudo aplicar el filtro de volumen.';
-      groups.forEach(element => { element.style.opacity = ''; });
+      groups.forEach(element => setOpacity(element, ''));
     } finally {
       volumeCheckbox.disabled = false;
     }
   });
   volumeCheckbox?.dispatchEvent(new Event('change'));
+  const movementButtons = new Map();
   container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
+    const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
+    if (!series) return;
+    movementButtons.set(button.dataset.movementIndex, button);
+    const shape = series.querySelector('polyline, circle');
+    const hit = shape.cloneNode(false);
+    hit.setAttribute('stroke', 'transparent');
+    hit.setAttribute('stroke-width', '9');
+    hit.setAttribute('fill', 'none');
+    hit.setAttribute('vector-effect', 'non-scaling-stroke');
+    hit.setAttribute('class', 'movement-hit');
+    series.insertBefore(hit, shape);
     const highlight = active => {
-      const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
-      if (series) series.classList.toggle('is-highlighted', active);
+      series.classList.toggle('is-highlighted', active);
     };
     button.addEventListener('mouseenter', () => highlight(true));
     button.addEventListener('mouseleave', () => highlight(false));
     button.addEventListener('focus', () => highlight(true));
     button.addEventListener('blur', () => highlight(false));
     button.addEventListener('click', () => {
-      const series = container.querySelector(`[data-movement-series="${button.dataset.movementIndex}"]`);
-      if (!series) return;
       const active = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(active));
       series.style.display = active ? '' : 'none';
       container.querySelector('.watchlist-study-svg')?.dispatchEvent(new Event('movementvisibilitychange'));
     });
   });
+  const movementSvg = container.querySelector('.watchlist-study-svg');
+  if (movementSvg) enableMovementSelection(movementSvg, movementButtons);
   container.querySelector('.watchlist-movement-reset')?.addEventListener('click', () => {
     container.querySelectorAll('.watchlist-movement-toggle').forEach(button => {
       button.setAttribute('aria-pressed', 'true');

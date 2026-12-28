@@ -58,12 +58,19 @@ async function check() {
   assert.equal(copied, ticker);
   await view.querySelector('[data-copy]').onclick();
   assert.ok(copied.endsWith('Ticker solicitado: ' + ticker));
+  const tickerPrompt = copied;
+  await context.copyDilutionPrompt(element('span'));
+  assert.equal(tickerPrompt, copied + '\n\nTicker solicitado: ' + ticker);
   assert.equal(typeof view.querySelector('[data-refresh]').onclick, 'function');
   await new Promise(resolve => setImmediate(resolve));
   assert.match(article.textContent, /Sin informe/);
   saved = report;
   await next();
-  assert.ok(article.children[0]?.textContent.startsWith(report.issuer + ' · Corte ' + report.asOf), article.textContent);
+  const cutoff = report.asOf.split('-').reverse().join('/');
+  assert.ok(article.children[0]?.ariaDescription.startsWith(report.issuer + ' · Corte ' + cutoff), article.textContent);
+  assert.ok(!article.children.some(node => /Emisión potencial al corte|Selección de publicaciones/.test(node.textContent)));
+  assert.ok(article.children.some(node => node.textContent === 'Noticias · 30 días hasta ' + cutoff));
+  assert.ok(copied.includes('DD/MM/AAAA'));
   const find = name => article.children.find(node => node.className === name);
   assert.equal(find('dilution-session'), undefined);
   assert.ok(!article.children.some(node => node.textContent.includes('Alcanzar un nivel de ejercicio')));
@@ -79,55 +86,81 @@ async function check() {
     assert.equal(tip.open, false);
   }
   checkHelp(article.children[0]);
-  assert.equal(context.dilutionSessionLabel(report, '2026-12-27'), 'Sin sesión regular');
-  const sample = {asOf: '2026-12-28', session: {probability: 'medium'}};
-  assert.equal(context.dilutionSessionLabel(sample, sample.asOf, '15:59'), 'Media');
-  assert.equal(context.dilutionSessionLabel(sample, sample.asOf, '16:00'), 'Sesión cerrada');
-  sample.session.closeTime = '13:00';
-  assert.equal(context.dilutionSessionLabel(sample, sample.asOf, '13:00'), 'Sesión cerrada');
-  assert.equal(context.dilutionSessionLabel({...report, asOf: '2026-12-27'}, '2026-12-28'), 'Sin evaluación de hoy');
-  if (symbol) assert.ok(report.session, 'Missing session');
-  if (report.session?.instruments.length) {
-    const rows = find('dilution-instruments').children.slice(1);
-    assert.deepEqual(rows.map(row => row.children[0].textContent), report.session.instruments.map(item => item.name));
-    assert.equal(find('dilution-price'), undefined);
-    rows.forEach((row, index) => {
-      row.children.forEach(checkHelp);
-      const cell = row.children[1];
-      assert.equal(cell.children.length, 1);
-      const level = report.session.instruments[index].level;
-      assert.equal(cell.children[0].textContent, level?.toLocaleString('es-ES', {maximumSignificantDigits: 17}) ?? '—');
-    });
-  }
+  assert.match(copied, /30 días/);
+  assert.match(copied, /120 segundos/);
+  assert.match(copied, /No consultes ni reutilices informes anteriores/);
+  assert.match(copied, /--template/);
+  assert.match(copied, /exclusivamente filings de la SEC/);
+  assert.match(copied, /Máximo 3 noticias/);
+  assert.match(copied, /Solo para noticias puedes usar otras fuentes/);
+  assert.match(copied, /Sin «por confirmar»/);
+  assert.match(copied, /100 × sharesM \/ outstandingM/);
+  assert.match(copied, /emisión \(issue\) y reventa \(resale\)/);
+  assert.match(copied, /EFFECT y número de registro/);
+  assert.match(copied, /tope compartido/);
+  assert.doesNotMatch(copied, /90 días|probability/);
+  const cash = find('dilution-cash');
+  assert.equal(cash.children.length, 1);
+  const levels = report.levels ?? report.session?.instruments ?? [];
+  const rows = find('dilution-instruments')?.children.slice(1) || [];
+  assert.equal(rows.length, levels.length);
+  rows.forEach(({children}, index) => {
+    const item = levels[index];
+    assert.equal(children[0].children[1].textContent, item.name);
+    assert.equal(children[5].className, 'dilution-condition state-' + item.state);
+    assert.equal(children[5].children[0].textContent, 'Condiciones de activación');
+    assert.equal(children[5].children[1].textContent, item.condition);
+    if (report.levels) {
+      assert.equal(children[1].children[1].textContent, item.price);
+      assert.equal(children[3].children[1].textContent, context.formatDilutionDates(item.issue));
+      assert.equal(children[4].children[1].textContent, context.formatDilutionDates(item.resale));
+      assert.match(children[2].children[1].textContent, item.sharesM == null ? /^—$/ : / M$/);
+    } else assert.equal(children[2].children[1].textContent, item.capacity);
+  });
   const sections = article.children.filter(node => node.tag === 'details');
-  assert.equal(sections.length, 1);
-  assert.equal(sections[0].children[0].textContent, 'Resumen general');
-  assert.equal(sections[0].children.at(-1).textContent, report.summary);
-  const sources = find('dilution-sources');
-  if (symbol) assert.ok(report.overview, 'Missing visual overview');
-  if (report.overview) {
-    const overview = report.overview;
-    assert.equal(sections[0].children[1].textContent, overview.headline);
-    const cards = find('dilution-grid').children;
-    cards.forEach(checkHelp);
-    checkHelp(find('dilution-trigger'));
-    assert.equal(cards.length, overview.metrics.length);
-    assert.deepEqual(cards.map(card => card.children[1].textContent), overview.metrics.map(m => m.value));
-    assert.equal(find('dilution-cash'), undefined);
-    assert.doesNotMatch(copied, /cashPlan|En balances incluye/);
-    const bars = article.children.filter(node => node.className === 'dilution-scenario');
-    bars.forEach(checkHelp);
-    assert.deepEqual(bars.map(row => row.children[1].children[0].style.width),
-      (overview.scenarios || []).map(s => s.lossPct + '%'));
+  assert.equal(sections.length, 0);
+  if (report.levels) {
+    assert.ok(cash.ariaDescription.includes(context.formatDilutionDates(report.summary)));
+    assert.deepEqual(article.children.filter(node => node.className === 'dilution-news')
+      .map(node => node.children[1].textContent), report.news.slice(0, 3).map(item => item.text));
   }
+  assert.match(panel.innerHTML, /<\/article>\s*<div class="dilution-footer">\s*<nav class="dilution-sources"><\/nav>\s*<div class="dilution-actions"/);
+  const sources = view.querySelector('.dilution-sources');
   assert.deepEqual(sources.children.filter(node => node.tag === 'a').map(link => link.href),
     report.sources.map(source => source.url));
   await next();
-  assert.ok(article.children.includes(sections[0]));
+  assert.ok(article.children.includes(cash));
+  if (!symbol) {
+    const level = {name: 'Warrant', price: '$2', sharesM: 2.5, estimated: true, issue: '2026-01-03',
+      resale: 'Pending', state: 'conditional', condition: 'Approval'};
+    saved = {...report, time: '10:00', cash: {months: 0, note: 'Example'}, outstandingM: 10,
+      levels: [level, {...level, sharesM: null, state: 'unknown'}, {...level, state: 'available'},
+        {...level, state: 'blocked'}], newsReviewed: false, news: []};
+    await next();
+    assert.match(find('dilution-cash').children[0].textContent, /0 meses/);
+    const entries = find('dilution-instruments').children;
+    assert.deepEqual(entries.slice(1).map(row => row.children[5].className),
+      ['conditional', 'unknown', 'available', 'blocked'].map(state => 'dilution-condition state-' + state));
+    assert.equal(entries[1].children[3].children[1].textContent, '03/01/2026');
+    assert.equal(entries[1].children[2].children[1].textContent, '≈ 2,5 M');
+    assert.match(entries[1].children[2].children[2].textContent, /25 % sobre acciones en circulación/);
+    assert.equal(entries[1].children[5].children[1].textContent, level.condition);
+    assert.equal(entries[2].children[2].children.length, 2);
+    assert.equal(entries[2].children[2].children[1].textContent, '—');
+    assert.ok(!article.children.some(node => node.textContent.includes('Sin noticias relevantes')));
+    saved = {...saved, newsReviewed: true};
+    await next();
+    assert.ok(article.children.some(node => node.textContent.includes('Sin noticias relevantes')));
+    saved = {...saved, news: [{date: report.asOf, text: 'Example news'}]};
+    await next();
+    assert.equal(find('dilution-news').children[1].textContent, 'Example news');
+    assert.equal(find('dilution-news').children[0].textContent, '02/01/2026');
+  }
   saved = {...report, sources: [{label: 'Invalid', url: 'http://example.org'}]};
   await next();
   assert.match(article.textContent, /HTTPS/);
   assert.equal(article.children.length, 0);
+  assert.equal(sources.children.length, 0);
   console.log(ticker, report.asOf, sections.length, 'sections,', report.sources.length, 'sources OK');
 }
 
