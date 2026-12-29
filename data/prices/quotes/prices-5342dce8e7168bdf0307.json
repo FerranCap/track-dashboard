@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-5342dce8e7168bdf0307",
+  "estimatedCostUsd": 0.000279128551,
+  "recordCount": 446,
+  "maximumCostUsd": 0.000279128551,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "KLAC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-10T00:00:00-05:00",
+    "end": "2025-01-11T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-23c0523da7f173d98102",
+  "estimatedCostUsd": 0.000527590513,
+  "recordCount": 843,
+  "maximumCostUsd": 0.000527590513,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VMAR"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-15T00:00:00-05:00",
+    "end": "2025-01-16T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-b3c6a89b0c5b9faa2e12",
+  "estimatedCostUsd": 0.000374257565,
+  "recordCount": 598,
+  "maximumCostUsd": 0.000374257565,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VSAT"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-21T00:00:00-05:00",
+    "end": "2025-01-22T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

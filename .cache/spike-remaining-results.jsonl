@@ -1,0 +1,10 @@
+{"date": "2026-12-14", "ticker": "YAAS", "status": "downloaded", "reservedCostUsd": 0.000390529633, "reservedBatchCostUsd": 0.2750861942790001}
+{"date": "2026-12-18", "ticker": "BGLC", "status": "downloaded", "reservedCostUsd": 0.000431835651, "reservedBatchCostUsd": 0.2750861942790001}
+{"date": "2026-12-18", "ticker": "OMSW", "status": "downloaded", "reservedCostUsd": 0.000610202551, "reservedBatchCostUsd": 0.2750861942790001}
+{"date": "2026-12-17", "ticker": "WIMI", "status": "downloaded", "reservedCostUsd": 0.000526338816, "reservedBatchCostUsd": 0.2750861942790001}
+{"date": "2026-12-15", "ticker": "PPCB", "status": "downloaded", "reservedCostUsd": 0.000690937042, "reservedBatchCostUsd": 0.2750861942790001}
+{"date": "2025-03-05", "ticker": "USBC", "status": "error", "error": "422 symbology_invalid_request\nNone of the symbols could be resolved\ndocumentation: https://databento.com/docs/api-reference-historical/basics/symbology", "reservedBatchCostUsd": 0.2755317986030001}
+{"date": "2025-03-03", "ticker": "TGEN", "status": "error", "error": "422 symbology_invalid_request\nNone of the symbols could be resolved\ndocumentation: https://databento.com/docs/api-reference-historical/basics/symbology", "reservedBatchCostUsd": 0.2759166955970001}
+{"date": "2026-12-14", "ticker": "MSAI", "status": "downloaded", "reservedCostUsd": 0.000445604324, "reservedBatchCostUsd": 0.2763247489950001}
+{"date": "2026-12-14", "ticker": "BYSI", "status": "downloaded", "reservedCostUsd": 0.000384896994, "reservedBatchCostUsd": 0.2763247489950001}
+{"date": "2026-12-14", "ticker": "ESYN", "status": "downloaded", "reservedCostUsd": 0.000408053398, "reservedBatchCostUsd": 0.2763247489950001}

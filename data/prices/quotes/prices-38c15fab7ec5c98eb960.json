@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-38c15fab7ec5c98eb960",
+  "estimatedCostUsd": 0.000286012888,
+  "recordCount": 457,
+  "maximumCostUsd": 2.962765127418,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ORLY"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-02-05T00:00:00-05:00",
+    "end": "2025-02-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

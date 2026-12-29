@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-3f69e5697634770c4e8a",
+  "estimatedCostUsd": 0.000378638506,
+  "recordCount": 605,
+  "maximumCostUsd": 2.991547286511,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "EUDA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-21T00:00:00-05:00",
+    "end": "2026-12-22T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

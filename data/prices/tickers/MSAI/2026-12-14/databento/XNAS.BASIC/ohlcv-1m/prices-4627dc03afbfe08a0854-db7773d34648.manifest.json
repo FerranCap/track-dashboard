@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-4627dc03afbfe08a0854",
+  "jobFingerprint": "4627dc03afbfe08a08546b54e8c370e80dea5c3a5b9f2da9f92ce170dad49894",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "MSAI"
+  ],
+  "requestedSymbols": [
+    "MSAI"
+  ],
+  "start": "2026-12-14T00:00:00-05:00",
+  "end": "2026-12-15T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T21:52:43.037912+00:00",
+  "rowCount": 712,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/MSAI/2026-12-14/databento/XNAS.BASIC/ohlcv-1m/prices-4627dc03afbfe08a0854-db7773d34648.dbn.zst",
+  "normalizedFile": "data/prices/tickers/MSAI/2026-12-14/databento/XNAS.BASIC/ohlcv-1m/prices-4627dc03afbfe08a0854-db7773d34648.parquet",
+  "checksums": {
+    "raw": "42f049ed3ca4e9d3ba179dba2211747029b7f13a3f3a6314d4d7a3df3bb089c1",
+    "normalized": "56421c443589bb0148498e91aecd1b3ab2f39f225d589f72e55b84c30106add6"
+  },
+  "normalizedBytes": 27847,
+  "estimatedCostUsd": 0.000445604324,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

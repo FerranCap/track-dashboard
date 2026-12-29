@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-e743557ee99bdcf7705c",
+  "estimatedCostUsd": 0.000448733568,
+  "recordCount": 717,
+  "maximumCostUsd": 2.927747011184,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "CRWD"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-29T00:00:00-05:00",
+    "end": "2025-01-30T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

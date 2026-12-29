@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-109b25fe02a1a506ad3d",
+  "estimatedCostUsd": 0.000245332718,
+  "recordCount": 392,
+  "maximumCostUsd": 2.960627228019,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "LILAK"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-02-05T00:00:00-05:00",
+    "end": "2025-02-06T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

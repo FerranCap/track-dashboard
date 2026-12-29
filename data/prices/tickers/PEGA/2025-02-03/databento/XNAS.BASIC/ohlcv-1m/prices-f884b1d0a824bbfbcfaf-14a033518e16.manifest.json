@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-f884b1d0a824bbfbcfaf",
+  "jobFingerprint": "f884b1d0a824bbfbcfaf053dc162f0be767377a9ca7b00c111bec7a2760f672d",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "PEGA"
+  ],
+  "requestedSymbols": [
+    "PEGA"
+  ],
+  "start": "2025-02-03T00:00:00-05:00",
+  "end": "2025-02-04T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T18:46:21.741134+00:00",
+  "rowCount": 427,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/PEGA/2025-02-03/databento/XNAS.BASIC/ohlcv-1m/prices-f884b1d0a824bbfbcfaf-14a033518e16.dbn.zst",
+  "normalizedFile": "data/prices/tickers/PEGA/2025-02-03/databento/XNAS.BASIC/ohlcv-1m/prices-f884b1d0a824bbfbcfaf-14a033518e16.parquet",
+  "checksums": {
+    "raw": "f0486d29c632e34a23ea196283eff3ce40b1ff7759c39570231b928c9a19fc8f",
+    "normalized": "c4108a142a83c050a02763efc528b8f586aec573cee81e746e7c7b10467c45ca"
+  },
+  "normalizedBytes": 21942,
+  "estimatedCostUsd": 0.000267237425,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

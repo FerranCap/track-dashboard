@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-d0f8225fef39c94d5ffd",
+  "estimatedCostUsd": 0.000562012196,
+  "recordCount": 898,
+  "maximumCostUsd": 2.977520138025,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TSLA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-02-07T00:00:00-05:00",
+    "end": "2025-02-08T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

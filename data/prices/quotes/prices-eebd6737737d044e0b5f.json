@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-eebd6737737d044e0b5f",
+  "estimatedCostUsd": 0.000286638737,
+  "recordCount": 458,
+  "maximumCostUsd": 0.000286638737,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TPET"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-07T00:00:00-05:00",
+    "end": "2025-01-08T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

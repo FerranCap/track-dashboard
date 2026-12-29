@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-550e94a1daf11f2eadb2",
+  "estimatedCostUsd": 0.000196516514,
+  "recordCount": 314,
+  "maximumCostUsd": 0.000196516514,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "VEEE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-03T00:00:00-05:00",
+    "end": "2025-01-04T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

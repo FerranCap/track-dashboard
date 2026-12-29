@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-d92b0d9aee3d8dc58f39",
+  "jobFingerprint": "d92b0d9aee3d8dc58f3995c1b6b17bfa0a39a7df1286b0e5ab5a951be61ee714",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "DELL"
+  ],
+  "requestedSymbols": [
+    "DELL"
+  ],
+  "start": "2025-01-30T00:00:00-05:00",
+  "end": "2025-01-31T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T19:02:58.226702+00:00",
+  "rowCount": 596,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/DELL/2025-01-30/databento/XNAS.BASIC/ohlcv-1m/prices-d92b0d9aee3d8dc58f39-7319fd780d27.dbn.zst",
+  "normalizedFile": "data/prices/tickers/DELL/2025-01-30/databento/XNAS.BASIC/ohlcv-1m/prices-d92b0d9aee3d8dc58f39-7319fd780d27.parquet",
+  "checksums": {
+    "raw": "ac272b0a9c33ec8c0289d00e257ee873035271881991d7eded7f5c462506b1fc",
+    "normalized": "4bb9cd69811992e895f841a15ece3d1f1c42fc889780384e773ac0d3ce6ecb73"
+  },
+  "normalizedBytes": 26656,
+  "estimatedCostUsd": 0.000373005867,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-d8e069dbfe23b364552c",
+  "estimatedCostUsd": 0.000379890203,
+  "recordCount": 607,
+  "maximumCostUsd": 0.000379890203,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "DWTX"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-27T00:00:00-05:00",
+    "end": "2025-01-28T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-33ebaf4e99dc6561ff1e",
+  "estimatedCostUsd": 0.000536352396,
+  "recordCount": 857,
+  "maximumCostUsd": 0.000536352396,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ATPC"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-13T00:00:00-05:00",
+    "end": "2025-01-14T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

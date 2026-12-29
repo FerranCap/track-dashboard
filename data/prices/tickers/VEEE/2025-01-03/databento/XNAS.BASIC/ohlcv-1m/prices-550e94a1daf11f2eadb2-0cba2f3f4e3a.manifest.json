@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-550e94a1daf11f2eadb2",
+  "jobFingerprint": "550e94a1daf11f2eadb259756231e53cbe96bca8f127c3eafdd1f3bb1f31a18e",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "VEEE"
+  ],
+  "requestedSymbols": [
+    "VEEE"
+  ],
+  "start": "2025-01-03T00:00:00-05:00",
+  "end": "2025-01-04T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T21:11:48.635501+00:00",
+  "rowCount": 314,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/VEEE/2025-01-03/databento/XNAS.BASIC/ohlcv-1m/prices-550e94a1daf11f2eadb2-0cba2f3f4e3a.dbn.zst",
+  "normalizedFile": "data/prices/tickers/VEEE/2025-01-03/databento/XNAS.BASIC/ohlcv-1m/prices-550e94a1daf11f2eadb2-0cba2f3f4e3a.parquet",
+  "checksums": {
+    "raw": "02161554eb46c4b348b409d2f7184eea2d0c5553d5ccfdff363dde0cafa87277",
+    "normalized": "359803af106d51c134d85dad9b6be4a44b439ddbe0775bfd94f4a18de6a92b1c"
+  },
+  "normalizedBytes": 15995,
+  "estimatedCostUsd": 0.000196516514,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

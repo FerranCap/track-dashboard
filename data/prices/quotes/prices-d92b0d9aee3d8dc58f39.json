@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-d92b0d9aee3d8dc58f39",
+  "estimatedCostUsd": 0.000373005867,
+  "recordCount": 596,
+  "maximumCostUsd": 2.936715424058,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "DELL"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-30T00:00:00-05:00",
+    "end": "2025-01-31T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

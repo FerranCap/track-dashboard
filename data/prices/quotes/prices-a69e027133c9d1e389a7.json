@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-a69e027133c9d1e389a7",
+  "estimatedCostUsd": 0.000276625156,
+  "recordCount": 442,
+  "maximumCostUsd": 0.000276625156,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "YIBO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-27T00:00:00-05:00",
+    "end": "2025-01-28T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

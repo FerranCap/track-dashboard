@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-ea0b247eb5def17dbaae",
+  "estimatedCostUsd": 0.000260978937,
+  "recordCount": 417,
+  "maximumCostUsd": 2.975168198346,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PEGA"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-02-07T00:00:00-05:00",
+    "end": "2025-02-08T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

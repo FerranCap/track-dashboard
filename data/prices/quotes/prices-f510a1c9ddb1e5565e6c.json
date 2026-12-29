@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-f510a1c9ddb1e5565e6c",
+  "estimatedCostUsd": 0.000526338816,
+  "recordCount": 841,
+  "maximumCostUsd": 0.000526338816,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "WIMI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2026-12-17T00:00:00-05:00",
+    "end": "2026-12-18T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

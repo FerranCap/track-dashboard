@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-0ab9041be6cb212915e8",
+  "estimatedCostUsd": 0.000267237425,
+  "recordCount": 427,
+  "maximumCostUsd": 0.000267237425,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "NFE"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-23T00:00:00-05:00",
+    "end": "2025-01-24T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

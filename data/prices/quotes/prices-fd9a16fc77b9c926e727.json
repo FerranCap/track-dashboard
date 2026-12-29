@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-fd9a16fc77b9c926e727",
+  "estimatedCostUsd": 0.00029540062,
+  "recordCount": 472,
+  "maximumCostUsd": 0.00029540062,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ARTW"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-10T00:00:00-05:00",
+    "end": "2025-01-11T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

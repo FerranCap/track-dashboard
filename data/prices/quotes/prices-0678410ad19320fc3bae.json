@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-0678410ad19320fc3bae",
+  "estimatedCostUsd": 0.000237822533,
+  "recordCount": 380,
+  "maximumCostUsd": 0.000237822533,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "PRSO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-03T00:00:00-05:00",
+    "end": "2025-01-04T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

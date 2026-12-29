@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-b3c6a89b0c5b9faa2e12",
+  "jobFingerprint": "b3c6a89b0c5b9faa2e1284ba381af98b6b2c4971355ed43218bc3df485cab712",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "VSAT"
+  ],
+  "requestedSymbols": [
+    "VSAT"
+  ],
+  "start": "2025-01-21T00:00:00-05:00",
+  "end": "2025-01-22T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T19:50:36.369549+00:00",
+  "rowCount": 598,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/VSAT/2025-01-21/databento/XNAS.BASIC/ohlcv-1m/prices-b3c6a89b0c5b9faa2e12-dd1cc86b26fd.dbn.zst",
+  "normalizedFile": "data/prices/tickers/VSAT/2025-01-21/databento/XNAS.BASIC/ohlcv-1m/prices-b3c6a89b0c5b9faa2e12-dd1cc86b26fd.parquet",
+  "checksums": {
+    "raw": "14cddf1bfaaa8504fc3e9c954ec570a7373292e5b2678caca72a3aa9eef47df7",
+    "normalized": "6f100b8f17dd38813ba8ccef3aa026f8ee243b7c3a413fe35f040a843d7c6942"
+  },
+  "normalizedBytes": 27180,
+  "estimatedCostUsd": 0.000374257565,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

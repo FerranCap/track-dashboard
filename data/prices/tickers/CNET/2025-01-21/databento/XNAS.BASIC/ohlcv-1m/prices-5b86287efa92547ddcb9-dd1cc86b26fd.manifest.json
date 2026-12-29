@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-5b86287efa92547ddcb9",
+  "jobFingerprint": "5b86287efa92547ddcb9a3385660b588f42411645c8c00e5cd1638834529e72d",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "CNET"
+  ],
+  "requestedSymbols": [
+    "CNET"
+  ],
+  "start": "2025-01-21T00:00:00-05:00",
+  "end": "2025-01-22T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T19:54:30.278656+00:00",
+  "rowCount": 174,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/CNET/2025-01-21/databento/XNAS.BASIC/ohlcv-1m/prices-5b86287efa92547ddcb9-dd1cc86b26fd.dbn.zst",
+  "normalizedFile": "data/prices/tickers/CNET/2025-01-21/databento/XNAS.BASIC/ohlcv-1m/prices-5b86287efa92547ddcb9-dd1cc86b26fd.parquet",
+  "checksums": {
+    "raw": "485b3615b4e7ccdeed6392c4108417f3a806fdf379cce72371f81dcc50b9ae9f",
+    "normalized": "a455e36f1af7d7e438742de48ce9a6d2a4af0d1c47885b150432f3ee1b2a878e"
+  },
+  "normalizedBytes": 11208,
+  "estimatedCostUsd": 0.000108897686,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

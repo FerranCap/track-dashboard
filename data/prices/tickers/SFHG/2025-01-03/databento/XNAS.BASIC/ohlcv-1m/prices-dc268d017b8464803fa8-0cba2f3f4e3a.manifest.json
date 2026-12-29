@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "validated_price_download",
+  "jobId": "prices-dc268d017b8464803fa8",
+  "jobFingerprint": "dc268d017b8464803fa8cd42ae14b61136932df16ff9402ae8a842a016e90817",
+  "provider": "databento",
+  "dataset": "XNAS.BASIC",
+  "schema": "ohlcv-1m",
+  "interval": "1m",
+  "symbols": [
+    "SFHG"
+  ],
+  "requestedSymbols": [
+    "SFHG"
+  ],
+  "start": "2025-01-03T00:00:00-05:00",
+  "end": "2025-01-04T00:00:00-05:00",
+  "downloadedAt": "2026-12-28T21:12:41.490045+00:00",
+  "rowCount": 455,
+  "validatedOHLCV": true,
+  "priceBasis": "provider_fixed_point_unadjusted",
+  "timezone": "UTC",
+  "sessionTimezone": "America/New_York",
+  "rawFile": "data/prices/tickers/SFHG/2025-01-03/databento/XNAS.BASIC/ohlcv-1m/prices-dc268d017b8464803fa8-0cba2f3f4e3a.dbn.zst",
+  "normalizedFile": "data/prices/tickers/SFHG/2025-01-03/databento/XNAS.BASIC/ohlcv-1m/prices-dc268d017b8464803fa8-0cba2f3f4e3a.parquet",
+  "checksums": {
+    "raw": "c67ad322e4e9acc0f77ddd9b68b593f62e827c0eefc160ad2091f75cedf5c98a",
+    "normalized": "82b6743313f970b62f841f9131c6d8f710bc928d9032dfd420a6596d7c03a291"
+  },
+  "normalizedBytes": 17751,
+  "estimatedCostUsd": 0.00028476119,
+  "limitations": [
+    "Coverage limited to dataset component venues; not assumed full US market coverage.",
+    "No bars invented for missing intervals; holidays, halts and missing coverage are not inferred from absence."
+  ]
+}

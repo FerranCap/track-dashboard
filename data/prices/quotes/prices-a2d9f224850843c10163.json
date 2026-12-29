@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-a2d9f224850843c10163",
+  "estimatedCostUsd": 0.000536352396,
+  "recordCount": 857,
+  "maximumCostUsd": 2.971040725706,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "RANI"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-02-06T00:00:00-05:00",
+    "end": "2025-02-07T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

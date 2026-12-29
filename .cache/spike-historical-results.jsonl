@@ -1,0 +1,11 @@
+{"date": "2026-02-10", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-07-31", "ticker": "BURU", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-03-16", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-08-05", "ticker": "BURU", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-02-09", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-01-13", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2026-01-05", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2025-12-29", "ticker": "VIVK", "status": "quote_only", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2025-06-20", "ticker": "NLST", "status": "error", "error": "422 symbology_invalid_request\nNone of the symbols could be resolved\ndocumentation: https://databento.com/docs/api-reference-historical/basics/symbology", "reservedBatchCostUsd": 0.272255480291}
+{"date": "2025-07-11", "ticker": "SPRB", "status": "quote_only", "reservedBatchCostUsd": 0.272436350586}
+{"date": "2025-01-16", "ticker": "MKDW", "status": "downloaded", "reservedCostUsd": 0.000180870295, "reservedBatchCostUsd": 0.272436350586}

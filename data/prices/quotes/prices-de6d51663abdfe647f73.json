@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-de6d51663abdfe647f73",
+  "estimatedCostUsd": 0.000251591206,
+  "recordCount": 402,
+  "maximumCostUsd": 0.000251591206,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "NEUP"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-24T00:00:00-05:00",
+    "end": "2025-01-25T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-ff1b1d79c5b57d5379c5",
+  "estimatedCostUsd": 0.000151455402,
+  "recordCount": 242,
+  "maximumCostUsd": 0.000151455402,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "TYGO"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-07T00:00:00-05:00",
+    "end": "2025-01-08T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}

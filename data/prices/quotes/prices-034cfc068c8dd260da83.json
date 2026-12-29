@@ -1,0 +1,17 @@
+{
+  "jobId": "prices-034cfc068c8dd260da83",
+  "estimatedCostUsd": 0.000503182411,
+  "recordCount": 804,
+  "maximumCostUsd": 2.925845056772,
+  "status": "quote_only",
+  "query": {
+    "dataset": "XNAS.BASIC",
+    "symbols": [
+      "ZKIN"
+    ],
+    "schema": "ohlcv-1m",
+    "start": "2025-01-28T00:00:00-05:00",
+    "end": "2025-01-29T00:00:00-05:00",
+    "stype_in": "raw_symbol"
+  }
+}
