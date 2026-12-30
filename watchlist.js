@@ -804,6 +804,15 @@ async function initializeWatchlist() {
     status.textContent = 'No se pudo leer la lista guardada. Recarga antes de editarla.';
   }
 
+  const pendingFundamentalsButton = document.getElementById('watchlist-copy-pending-fundamentals');
+  pendingFundamentalsButton.onclick = async () => {
+    const message = document.getElementById('watchlist-fundamentals-status');
+    if (!storageReadable) { message.textContent = 'No se pudo leer la watchlist.'; return; }
+    pendingFundamentalsButton.disabled = true;
+    try { await copyPendingFundamentals(message, entries.map(entry => entry.ticker.trim().toUpperCase()), localService); }
+    finally { pendingFundamentalsButton.disabled = false; }
+  };
+
   let saveQueue = Promise.resolve();
   let saveFailed = false;
   let pendingSaves = 0;
@@ -1619,9 +1628,9 @@ async function initializeWatchlist() {
         .sort((a, b) => b.date.localeCompare(a.date));
       const sessionButtons = sessions.map((session, index) => `<button type="button" class="watchlist-session-button secondary" data-session-index="${index}" aria-pressed="false" disabled>${esc(session.date.split('-').reverse().join('/') + (session.spike ? ' S' : ''))}</button>`).join('');
       const sessionCharts = sessions.map((session, index) => `<div class="watchlist-session-chart" data-session-index="${index}" hidden>${calendarPriceMarkup(`watchlist-${item.index}-${index}`)}</div>`).join('');
-      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del ticker">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="context" aria-pressed="false">Contexto</button>${sessions.length ? '<button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="dilution" aria-pressed="false">Diluci\u00f3n</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
+      const sessionsMarkup = `<div class="watchlist-session-buttons" role="group" aria-label="Gráficos por sesión">${sessionButtons}</div><div class="watchlist-study-buttons" role="group" aria-label="Estudios del ticker">${sessions.length ? '<span class="watchlist-study-state" role="status">Comprobando...</span><button type="button" class="secondary watchlist-study-button" data-study="movements" aria-pressed="false">Movimientos</button><button type="button" class="secondary watchlist-study-button" data-study="mean" aria-pressed="false">Media</button><button type="button" class="secondary watchlist-study-button" data-study="median" aria-pressed="false">Mediana</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="context" aria-pressed="false">Contexto</button>${sessions.length ? '<button type="button" class="secondary watchlist-study-button" data-study="volume" aria-pressed="false">Perfil de volumen</button>' : ''}<button type="button" class="secondary watchlist-study-button" data-study="reversion" aria-pressed="false" ${''}>Reversi\u00f3n a la media</button><button type="button" class="secondary watchlist-study-button" data-study="dilution" aria-pressed="false">Fundamentales</button></div><div class="watchlist-session-charts">${sessionCharts}</div><div class="watchlist-study-panel" hidden></div>`;
       const referenceNote = `Referencias hist\u00f3ricas de la sesi\u00f3n ${latestDate}.${historicalFloat ? ` Float: ${historicalFloat.asOf}.` : ''}${marketCap ? ' Capitalizaci\u00f3n calculada para la entrada.' : ''}`;
-      const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '<p class="watchlist-history-label">Sin trades realizados en este ticker.</p>';
+      const historyMarkup = history.length ? `<dl class="watchlist-history-stats" title="${esc(referenceNote)}">${markupValues(referenceValues)}</dl><dl class="watchlist-history-stats watchlist-trade-stats">${markupValues(values)}</dl>${missing ? `<p class="watchlist-history-label">${missing} trades sin R excluidos de los resultados.</p>` : ''}` : '';
       const html = `${historyMarkup}${spikeMarkup}<div class="watchlist-similar-host"></div>${sessionsMarkup}`;
       if (item.signature !== html) {
         item.cell.innerHTML = html;

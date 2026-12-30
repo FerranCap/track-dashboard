@@ -1,20 +1,56 @@
-const dilutionPrompt = `Dilución rápida · Track Dashboard · Español. Si falta el símbolo responde «Listo. Pásame un ticker». Máximo 120 segundos desde que lo recibas. Empieza de cero. No consultes ni reutilices informes anteriores.
+const dilutionPrompt = `Fundamentales rápidos · Track Dashboard · Español. Si falta el símbolo responde «Listo. Pásame un ticker». Máximo 120 segundos desde que lo recibas. Empieza de cero. No consultes ni reutilices informes anteriores.
 
 0–80 s · Ejecuta python scripts/dilution_report.py TICKER --template con el símbolo real. Usa exclusivamente filings de la SEC para emisor, caja, capital, contratos, precios y fechas. Verifica ticker, CIK y clase en EDGAR. Consulta en paralelo últimos estados financieros, contratos vigentes, enmiendas y hechos posteriores hasta el corte. Solo para noticias puedes usar otras fuentes fiables. Detén la búsqueda a los 80 s.
 
 80–105 s · Completa solo report con corte de Nueva York. Cita [n] con fecha, documento y enlace HTTPS directo. Sin «por confirmar», «sin verificar» ni avisos genéricos. Si falta evidencia usa null en cifras, «—» en texto y [] en listas. Conserva los ceros reales.
 • Fechas visibles en DD/MM/AAAA (día/mes/año), también en textos, fuentes y chat. El 4 de marzo de 2027 se escribe 04/03/2027. Conserva AAAA-MM-DD en los campos internos asOf y news[].date.
+• En incorporation indica jurisdiction, date (AAAA-MM-DD) y note con cita [n] del filing de la sociedad cotizada. Identifica el país y la jurisdicción concreta; no confundas constitución con sede física o residencia fiscal. Sin evidencia, usa null en jurisdiction y date y explica la limitación en note.
+• En ownership.insiders y ownership.institutional indica percent, date (AAAA-MM-DD) y note con clase, alcance, limitaciones y cita [n]. Para insiders usa propiedad efectiva de directivos y consejeros; para institucionales, posiciones 13F reportadas sin duplicados. Usa la misma clase y base de acciones; no sumes 13D/13G y 13F. Sin evidencia suficiente usa null en percent y date y explica la limitación en note.
 • Caja en meses ≈ efectivo no restringido / consumo mensual. Si flujo operativo menos CAPEX pagado es negativo, divide su valor absoluto entre los meses del periodo. En note indica fecha base, consumo y si la cifra es previa a una fusión o financiación relevante. Sin consumo positivo usa null.
-• Una fila por instrumento y nivel activo o futuro, de menor a mayor precio USD. Indica ejercicio, conversión, suelo o fórmula. En sharesM pon millones de acciones nuevas remanentes. Si dependen del precio, marca estimated y explica el supuesto. En outstandingM usa millones en circulación antes de emitir, misma clase y base de split, con fecha y fuente. La app calcula 100 × sharesM / outstandingM.
-• Separa emisión (issue) y reventa (resale) con fecha o hito. Comprueba EFFECT y número de registro. Distingue cupo registrado, capacidad ejecutable y acciones ya emitidas. En condition resume el disparador, bloqueo, reajuste o tope compartido. Evita sumar vías solapadas. Usa available solo si es ejecutable al corte, conditional si falta un hito, blocked ante impedimento documentado y unknown si faltan datos.
-• Máximo 3 noticias materiales de los últimos 30 días naturales desde newsFrom hasta el corte. Ordena por publicación descendente y resume el impacto en una línea. newsReviewed solo true con revisión completa.
+• Una fila por instrumento y nivel activo o futuro, de menor a mayor precio USD. En name usa un nombre breve, como Warrants o Convertible notes. Omite instrumentos totalmente ejercidos o agotados. En name usa un nombre breve, como Warrants o Convertible notes. Omite instrumentos totalmente ejercidos o agotados. Indica ejercicio, conversión, suelo o fórmula. En sharesM pon millones de acciones nuevas remanentes. Si dependen del precio, marca estimated y explica el supuesto. En outstandingM usa millones en circulación antes de emitir, misma clase y base de split, con fecha y fuente. La app calcula 100 × sharesM / outstandingM.
+• En issue indica desde cuándo está vigente la emisión y hasta cuándo es válida; si se ejerció parcialmente, indica cantidad y fecha de cada ejercicio conocido. Comprueba EFFECT y número de registro. Distingue cupo registrado, capacidad ejecutable y acciones ya emitidas. En condition resume el disparador, bloqueo, reajuste o tope compartido. Evita sumar vías solapadas. Usa available solo si es ejecutable al corte, conditional si falta un hito, blocked ante impedimento documentado y unknown si faltan datos.
+• En cada nivel añade tooltips con textos breves y sencillos para name, price, shares, issue y condition. Explica los términos y qué significan las fechas y condiciones concretas para un lector sin formación financiera; usa solo hechos respaldados y no inventes datos.
+• Máximo 3 noticias materiales de los últimos 30 días naturales desde newsFrom hasta el corte. Ordena por publicación descendente y resume el impacto en una línea. En cada noticia añade help con una explicación sencilla de sus términos y su impacto concreto, sin inventar hechos. newsReviewed solo true con revisión completa.
 • summary = una frase sobre el riesgo inmediato. Sin análisis largo ni probabilidades.
 
-105–120 s · Guarda report en JSON UTF-8. Ejecuta python scripts/dilution_report.py TICKER report.json y node scripts/test_dilution.js TICKER. Confirma ticker, corte y Watchlist → Dilución. Sin evidencia primaria suficiente o sin tiempo para validar, deja pendiente sin sobrescribir. No publiques ni cambies otros datos. Sin acceso al proyecto entrega la misma ficha breve en el chat e indica que no se guardó.`;
+105–120 s · Guarda report en JSON UTF-8. Ejecuta python scripts/dilution_report.py TICKER report.json y node scripts/test_dilution.js TICKER. Confirma ticker, corte y Watchlist → Fundamentales. Sin evidencia primaria suficiente o sin tiempo para validar, deja pendiente sin sobrescribir. No publiques ni cambies otros datos. Sin acceso al proyecto entrega la misma ficha breve en el chat e indica que no se guardó.`;
 
 function copyDilutionPrompt(status, ticker = '') {
   const prompt = dilutionPrompt + (ticker ? '\n\nTicker solicitado: ' + ticker : '');
-  return copyDilutionText(status, prompt, 'Prompt de dilución', 'Prompt rápido copiado. Pégalo en Luna con Track Dashboard abierto.');
+  return copyDilutionText(status, prompt, 'Prompt de fundamentales', 'Prompt rápido copiado. Pégalo en Luna con Track Dashboard abierto.');
+}
+
+async function pendingFundamentalTickers(tickers, local) {
+  return (await Promise.all(tickers.map(async ticker => {
+    let report;
+    if (local) {
+      const response = await fetch('/api/dilution?ticker=' + encodeURIComponent(ticker), {cache: 'no-store'});
+      if (!response.ok) throw new Error('No se pudo leer el informe de ' + ticker + '.');
+      const data = await response.json();
+      if (!data || !Object.hasOwn(data, 'report')) throw new Error('Respuesta no v\u00e1lida para ' + ticker + '.');
+      report = data.report;
+    } else {
+      const raw = localStorage.getItem('track-dilution-v1-' + ticker);
+      report = raw === null ? null : JSON.parse(raw);
+    }
+    if (report !== null && (!report || report.ticker !== ticker)) throw new Error('Informe no v\u00e1lido para ' + ticker + '.');
+    return report === null ? ticker : null;
+  }))).filter(Boolean);
+}
+
+async function copyPendingFundamentals(status, tickers, local) {
+  if (!tickers.length) { status.textContent = 'La watchlist est\u00e1 vac\u00eda.'; return; }
+  status.textContent = 'Comprobando informes...';
+  try {
+    const pending = await pendingFundamentalTickers([...new Set(tickers)], local);
+    if (!pending.length) { status.textContent = 'Todos los tickers tienen informe de fundamentales.'; return; }
+    const instructions = '\n\nTickers pendientes: ' + pending.join(', ')
+      + '. Procesa cada ticker por separado y guarda su informe antes de continuar con el siguiente. El l\u00edmite de 120 segundos se aplica a cada ticker.';
+    await copyDilutionText(status, dilutionPrompt + instructions, 'Prompt de fundamentales pendientes',
+      'Prompt copiado: ' + pending.length + ' ticker' + (pending.length === 1 ? '' : 's') + ' sin informe.');
+  } catch (error) {
+    status.textContent = 'No se pudo comprobar la lista de informes: ' + error.message;
+  }
 }
 
 async function copyDilutionText(status, text, label, confirmation) {
@@ -79,20 +115,22 @@ function showDilution(panel, ticker, local) {
     node.classList.add('dilution-help');
     function show(event) {
       const rect = node.getBoundingClientRect();
-      const x = event.type === 'mouseenter' ? event.clientX : rect.left + rect.width / 2;
+      const pointer = event.type === 'mouseenter' || event.type === 'mousemove';
+      const x = pointer ? event.clientX : rect.left + rect.width / 2;
+      const anchorY = pointer && Number.isFinite(event.clientY) ? event.clientY : rect.bottom;
       tip.textContent = message;
       if (!tip.matches(':popover-open')) tip.showPopover();
       tip.style.left = Math.max(8, Math.min(x - tip.offsetWidth / 2, innerWidth - tip.offsetWidth - 8)) + 'px';
-      tip.style.top = Math.max(8, rect.bottom + tip.offsetHeight + 16 <= innerHeight
-        ? rect.bottom + 8 : rect.top - tip.offsetHeight - 8) + 'px';
+      tip.style.top = Math.max(8, anchorY + tip.offsetHeight + 16 <= innerHeight
+        ? anchorY + 8 : (pointer ? anchorY : rect.top) - tip.offsetHeight - 8) + 'px';
     }
-    node.onmouseenter = node.onfocus = show;
+    node.onmouseenter = node.onmousemove = node.onfocus = show;
     node.onmouseleave = node.onblur = () => tip.hidePopover();
   }
   root.onkeydown = event => { if (event.key === 'Escape') tip.hidePopover?.(); };
   const status = root.querySelector('[role=status]');
   const key = 'track-dilution-v1-' + ticker;
-  root.querySelector('.dilution-actions').ariaLabel = 'Dilución · ' + ticker;
+  root.querySelector('.dilution-actions').ariaLabel = 'Fundamentales · ' + ticker;
   root.querySelector('[data-copy-ticker]').onclick = () => copyDilutionText(status, ticker, 'Ticker', ticker + ' copiado.');
   root.querySelector('[data-copy]').onclick = () => copyDilutionPrompt(status, ticker);
   root.querySelector('[data-refresh]').onclick = () => showDilution(panel, ticker, local);
@@ -136,10 +174,31 @@ function showDilution(panel, ticker, local) {
     const issuer = report.issuer + ' · Corte ' + report.asOf + (time ? ' ' + time : '') + ' NY'
       + (today !== report.asOf ? ' · Informe histórico' : '');
     const number = value => value.toLocaleString('es-ES', {maximumSignificantDigits: 6});
+    const compactNumber = value => value > 0 && value < 0.01 ? '< 0,01' : value.toLocaleString('es-ES', {maximumFractionDigits: 2});
+    const summary = add('div', '', article, 'dilution-summary');
+    const incorporation = report.incorporation;
+    const jurisdiction = typeof incorporation?.jurisdiction === 'string'
+      && incorporation.jurisdiction.trim() && incorporation.date && incorporation.note;
+    const location = add('div', '', summary, 'dilution-metric dilution-incorporation');
+    add('small', 'Constitución', location);
+    add('strong', jurisdiction ? incorporation.jurisdiction : 'Pendiente', location);
+    explain(location, jurisdiction ? 'Fecha de referencia: ' + incorporation.date + ' · ' + incorporation.note
+      : incorporation?.note || 'Sin jurisdicción de constitución verificada en este informe.');
+    const ownership = add('div', '', summary, 'dilution-ownership');
+    for (const [key, label] of [['insiders', 'Insiders'], ['institutional', 'Institucional']]) {
+      const item = report.ownership?.[key];
+      const valid = typeof item?.percent === 'number' && Number.isFinite(item.percent)
+        && item.percent >= 0 && item.percent <= 100 && item.date && item.note;
+      const row = add('div', '', ownership, 'dilution-metric' + (valid ? '' : ' is-pending'));
+      add('small', label, row);
+      add('strong', valid ? number(item.percent) + ' %' : 'Pendiente', row);
+      explain(row, valid ? 'Fecha de referencia: ' + item.date + ' · ' + item.note
+        : item?.note || 'Sin porcentaje verificado en este informe.');
+    }
     const oldCash = !compact && report.overview?.metrics?.find(metric => /autonomía|meses/i.test(metric.label + metric.value));
     const cash = add('div', '', article, 'dilution-cash');
     const months = report.cash?.months;
-    const value = months == null ? oldCash?.value || 'Sin estimación' : '≈ ' + number(months) + ' meses';
+    const value = months == null ? oldCash?.value || 'Sin estimación' : (months > 0 && months < 0.01 ? '' : '≈ ') + compactNumber(months) + ' meses';
     add('strong', 'Caja · ' + value, cash);
     explain(cash, [issuer, report.cash?.note || oldCash?.note, compact && report.summary].filter(Boolean).join(' · '));
 
@@ -148,7 +207,7 @@ function showDilution(panel, ticker, local) {
     if (levels.length) {
       const list = add('div', '', article, 'dilution-instruments');
       const headings = add('div', '', list, 'dilution-columns');
-      const labels = ['Instrumento', 'Precio USD', compact ? 'Acciones nuevas' : 'Capacidad', 'Emisión desde', 'Reventa desde'];
+      const labels = ['Instrumento', 'Precio USD', compact ? 'Acciones nuevas' : 'Capacidad', 'Emisión'];
       labels.forEach(label => add('small', label, headings));
       for (const item of levels) {
         const row = add('div', '', list, 'dilution-columns');
@@ -160,21 +219,25 @@ function showDilution(panel, ticker, local) {
         }
         const name = cell(0, item.name);
         add('span', states[item.state] || states.unknown, name, 'dilution-state state-' + item.state);
-        if (item.help) explain(name, item.help);
-        cell(1, compact ? item.price : item.level == null ? 'Sin nivel fijo verificado' : '$' + number(item.level));
+        const help = item.tooltips || {};
+        explain(name, help.name || item.help || 'Tipo de acuerdo que puede dar lugar a nuevas acciones.');
+        const price = cell(1, compact ? item.price : item.level == null ? 'Sin nivel fijo verificado' : '$' + number(item.level));
+        explain(price, help.price || 'Precio o fórmula aplicable al instrumento; consulta sus condiciones para saber cómo se utiliza.');
         const count = item.sharesM;
         const shares = cell(2, !compact ? item.capacity : count == null ? '—'
           : (item.estimated ? '≈ ' : '') + number(count) + ' M');
         if (count != null && report.outstandingM > 0) {
-          const ratio = number(100 * count / report.outstandingM);
-          add('small', '≈ ' + ratio + ' % sobre acciones en circulación', shares, 'dilution-ratio');
-          explain(shares, 'Base de ' + number(report.outstandingM) + ' M de acciones en circulación antes de la emisión.');
+          const ratio = compactNumber(100 * count / report.outstandingM);
+          add('small', (ratio.startsWith('<') ? '' : '≈ ') + ratio + ' % sobre acciones en circulación', shares, 'dilution-ratio');
+          explain(shares, (help.shares || 'Cantidad de acciones nuevas que podrían emitirse, no acciones ya emitidas.') + ' Base de ' + number(report.outstandingM) + ' M de acciones en circulación antes de la emisión.');
         }
-        cell(3, item.issue || '—');
-        cell(4, item.resale || '—');
+        if (!(count != null && report.outstandingM > 0)) explain(shares, help.shares || 'Cantidad de acciones nuevas que podrían emitirse. Un guión indica que falta el dato.');
+        const issue = cell(3, item.issue || '—');
+        explain(issue, help.issue || 'La vigencia indica cuándo se puede usar el acuerdo. Un ejercicio convierte el derecho en acciones; las fechas se refieren a la información disponible en el informe.');
         const condition = add('div', '', row, 'dilution-condition state-' + item.state);
         add('strong', 'Condiciones de activación', condition);
         add('span', item.condition, condition);
+        explain(condition, help.condition || 'Estas condiciones describen los requisitos o límites que pueden afectar a la emisión de acciones.');
       }
     } else add('small', 'Sin instrumentos verificados al corte.');
     add('h4', 'Noticias · 30 días hasta ' + report.asOf);
@@ -183,6 +246,7 @@ function showDilution(panel, ticker, local) {
       const line = add('div', '', article, 'dilution-news');
       add('small', news.date, line);
       add('span', news.text, line);
+      explain(line, news.help || 'Esta noticia resume un hecho publicado en la fecha indicada. Consulta la fuente citada para conocer los detalles y su posible efecto.');
     }
     explain(add('small', 'Fuentes', sources), 'Cada número corresponde a una referencia entre corchetes del informe. Selecciónalo para abrir el documento original.');
     report.sources.forEach((source, i) => {

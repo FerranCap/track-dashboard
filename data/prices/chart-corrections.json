@@ -1332,6 +1332,62 @@
       },
       "high": "0.2735641",
       "low": "0.2"
+    },
+    {
+      "symbol": "YDDL",
+      "date": "2025-10-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1760098140,
+      "original": {
+        "open": "7.88",
+        "high": "21.8",
+        "low": "7.82",
+        "close": "8.0989"
+      },
+      "high": "10.18262",
+      "low": "7.82"
+    },
+    {
+      "symbol": "YDDL",
+      "date": "2025-10-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1760098260,
+      "original": {
+        "open": "8.12",
+        "high": "21.79",
+        "low": "5.77",
+        "close": "7.95"
+      },
+      "high": "10.54396",
+      "low": "5.77"
+    },
+    {
+      "symbol": "YDDL",
+      "date": "2025-10-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1760126820,
+      "original": {
+        "open": "6.84",
+        "high": "15.9",
+        "low": "6.84",
+        "close": "15.9"
+      },
+      "high": "7.2477",
+      "low": "6.84"
+    },
+    {
+      "symbol": "YDDL",
+      "date": "2025-10-10",
+      "source": "databento:XNAS.BASIC",
+      "time": 1760127120,
+      "original": {
+        "open": "6.61",
+        "high": "10.56",
+        "low": "6.5",
+        "close": "10.2608"
+      },
+      "high": "6.88164",
+      "low": "6.5"
     }
   ],
   "reviews": [
@@ -1598,6 +1654,14 @@
       "version": "V0.1",
       "sourceSha256": "45ba8cacc937573f7d3456ed1abbaca6e995aca53ac1d4e2420d5168d859effd",
       "reviewedAt": "2026-12-07T18:37:36.330641+00:00"
+    },
+    {
+      "symbol": "YDDL",
+      "date": "2025-10-10",
+      "source": "databento:XNAS.BASIC",
+      "version": "V0.1",
+      "sourceSha256": "f8f2f8bab44735ce386e69c9989830a8b6d7d7948be733a1abb463a08b42e4ed",
+      "reviewedAt": "2026-12-30T10:26:44.932291+00:00"
     }
   ]
 }

@@ -19,9 +19,13 @@ def quick_template(ticker):
         'report': {
             'ticker': ticker, 'issuer': '', 'asOf': now.date().isoformat(), 'time': now.strftime('%H:%M'),
             'summary': '', 'cash': {'months': None, 'note': ''}, 'outstandingM': None,
+            'incorporation': {'jurisdiction': None, 'date': None, 'note': ''},
+            'ownership': {key: {'percent': None, 'date': None, 'note': ''}
+                          for key in ('insiders', 'institutional')},
             'levels': [{'name': '', 'price': '', 'sharesM': None, 'estimated': False,
-                        'state': 'unknown', 'issue': '', 'resale': '', 'condition': ''}],
-            'newsReviewed': False, 'news': [{'date': '', 'text': ''}],
+                        'state': 'unknown', 'issue': '', 'condition': '',
+                        'tooltips': {'name': '', 'price': '', 'shares': '', 'issue': '', 'condition': ''}}],
+            'newsReviewed': False, 'news': [{'date': '', 'text': '', 'help': ''}],
             'sources': [{'label': '', 'url': ''}],
         },
     }
@@ -61,7 +65,11 @@ def validate(report, ticker):
         if not isinstance(report.get('levels'), list):
             raise ValueError('Faltan niveles')
         for item in report['levels']:
-            require_fields(item, ['name', 'price', 'issue', 'resale', 'condition', 'state'])
+            require_fields(item, ['name', 'price', 'issue', 'condition', 'state'])
+            if 'tooltips' in item and (not isinstance(item['tooltips'], dict) or
+                    any(key not in ('name', 'price', 'shares', 'issue', 'condition') or not isinstance(value, str)
+                        for key, value in item['tooltips'].items())):
+                raise ValueError('Revisa las explicaciones de los niveles')
             check_amount(item, 'sharesM')
             if item['state'] not in ('available', 'conditional', 'blocked', 'unknown') or type(item.get('estimated')) is not bool:
                 raise ValueError('Revisa el estado y la estimación del nivel')
@@ -70,9 +78,46 @@ def validate(report, ticker):
         cutoff = date.fromisoformat(report['asOf'])
         for item in report['news']:
             require_fields(item, ['date', 'text'])
+            if 'help' in item and not isinstance(item['help'], str):
+                raise ValueError('Revisa la explicación de la noticia')
             published = date.fromisoformat(item['date'])
             if published.isoformat() != item['date'] or not 0 <= (cutoff - published).days < 30:
                 raise ValueError('Noticia fuera de los últimos 30 días')
+    if 'incorporation' in report:
+        item = report['incorporation']
+        if not isinstance(item, dict) or not isinstance(item.get('note'), str):
+            raise ValueError('Revisa la jurisdicción de constitución')
+        jurisdiction, observed = item.get('jurisdiction'), item.get('date')
+        if jurisdiction is None:
+            if observed is not None:
+                raise ValueError('Fecha de constitución sin jurisdicción')
+        else:
+            if not isinstance(jurisdiction, str) or not jurisdiction.strip():
+                raise ValueError('Jurisdicción de constitución no válida')
+            if not isinstance(observed, str) or date.fromisoformat(observed).isoformat() != observed or observed > report['asOf']:
+                raise ValueError('Fecha de constitución no válida')
+            references = [int(n) for n in re.findall(r'\[(\d+)\]', item['note'])]
+            if not references or any(n < 1 or n > len(report['sources']) for n in references):
+                raise ValueError('Se requiere una fuente de constitución válida')
+    if 'ownership' in report:
+        ownership = report['ownership']
+        if not isinstance(ownership, dict) or set(ownership) != {'insiders', 'institutional'}:
+            raise ValueError('Revisa los datos de propiedad')
+        for item in ownership.values():
+            if not isinstance(item, dict) or not isinstance(item.get('note'), str):
+                raise ValueError('Revisa la evidencia de propiedad')
+            value, observed = item.get('percent'), item.get('date')
+            if value is None:
+                if observed is not None:
+                    raise ValueError('Fecha de propiedad sin porcentaje')
+                continue
+            if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 100:
+                raise ValueError('Porcentaje de propiedad no válido')
+            if not isinstance(observed, str) or date.fromisoformat(observed).isoformat() != observed or observed > report['asOf']:
+                raise ValueError('Fecha de propiedad no válida')
+            references = [int(n) for n in re.findall(r'\[(\d+)\]', item['note'])]
+            if not references or any(n < 1 or n > len(report['sources']) for n in references):
+                raise ValueError('Se requiere una fuente de propiedad válida')
     if 'session' in report:
         session = report['session']
         require_fields(session, ['time', 'probability', 'signal'])
@@ -129,7 +174,7 @@ def save_report(root, ticker, report):
     if 'levels' in report and len(report['news']) > 3:
         raise ValueError('Selecciona las tres noticias más relevantes')
     fields = [report['issuer'], report['summary'], report.get('session'), report.get('overview'),
-              report.get('levels'), report.get('cash'), report.get('news'),
+              report.get('levels'), report.get('cash'), report.get('incorporation'), report.get('ownership'), report.get('news'),
               [source['label'] for source in report['sources']]]
     if re.search(r'\w\?+\w|\ufffd|Ã[\x80-\xbf]', json.dumps(fields, ensure_ascii=False)):
         raise ValueError('Texto dañado. Guarda el archivo en UTF-8 y pásalo por ruta.')
