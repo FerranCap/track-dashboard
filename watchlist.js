@@ -421,45 +421,132 @@ async function initializeWatchlist() {
     }
     if (watchlistSort?.index === fields.findIndex(field => field[0] === 'captureChange') + 1) sortWatchlistRows();
   }
+  const detectionKey = 'track-watchlist-detections-v1';
+  const detectionStatus = document.getElementById('watchlist-detected-status');
+  const detectionPanel = document.getElementById('watchlist-detected-panel');
+  const pendingList = document.getElementById('watchlist-detected-pending');
+  const discardedList = document.getElementById('watchlist-discarded-list');
+  let detections = {pending: [], discarded: [], savedEntries: {}};
+  let detectionsReadable = true;
+  try {
+    const stored = JSON.parse(localStorage.getItem(detectionKey) || 'null');
+    if (stored !== null) {
+      if (!stored || !Array.isArray(stored.pending) || !Array.isArray(stored.discarded)
+          || [...stored.pending, ...stored.discarded].some(ticker => typeof ticker !== 'string' || !/^[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?$/.test(ticker))) throw Error('Invalid detections');
+      detections = {pending: [...new Set(stored.pending)], discarded: [...new Set(stored.discarded)], savedEntries: stored.savedEntries && typeof stored.savedEntries === 'object' && !Array.isArray(stored.savedEntries) ? stored.savedEntries : {}};
+      detections.pending = detections.pending.filter(ticker => !detections.discarded.includes(ticker));
+    }
+  } catch {
+    detectionsReadable = false;
+    detectionStatus.textContent = 'No se pudo leer la lista de tickers detectados. Recarga antes de continuar.';
+  }
+  function saveDetections(next) {
+    try {
+      next = {...next, savedEntries: next.savedEntries || detections.savedEntries};
+      localStorage.setItem(detectionKey, JSON.stringify(next));
+      detections = next;
+      return true;
+    } catch {
+      detectionStatus.textContent = 'No se pudieron guardar los tickers detectados.';
+      return false;
+    }
+  }
+  function renderDetections() {
+    detectionPanel.hidden = !detections.pending.length;
+    pendingList.replaceChildren();
+    discardedList.replaceChildren();
+    document.getElementById('watchlist-discarded-count').textContent = String(detections.discarded.length)
+      + (detections.discarded.length ? ' (' + detections.discarded.join(', ') + ')' : '');
+    function draw(ticker, container, pending) {
+      const row = document.createElement('div');
+      row.className = 'watchlist-detected-item';
+      const name = document.createElement('strong');
+      name.textContent = ticker;
+      const accept = document.createElement('button');
+      accept.type = 'button';
+      accept.className = 'secondary';
+      accept.textContent = pending ? 'Añadir' : 'Reactivar';
+      accept.setAttribute('aria-label', (pending ? 'Añadir ' : 'Reactivar ') + ticker + ' en la watchlist');
+      accept.onclick = async () => {
+        if (!storageReadable) { detectionStatus.textContent = 'No se pudo leer la watchlist.'; return; }
+        if (!entries.some(entry => entry.ticker.toUpperCase() === ticker)) {
+          if (entries.length >= maxTickers) { detectionStatus.textContent = 'La watchlist está llena (máximo ' + maxTickers + ').'; return; }
+          accept.disabled = true;
+          const savedEntry = detections.savedEntries[ticker];
+          entries.push(savedEntry && savedEntry.ticker === ticker ? {...savedEntry, invalid: false} : {ticker});
+          save();
+          render();
+          if (!await window.trackFlushWatchlist()) {
+            detectionStatus.textContent = 'No se pudo guardar la watchlist; el ticker sigue pendiente.';
+            accept.disabled = false;
+            return;
+          }
+        }
+        const savedEntries = {...detections.savedEntries};
+        delete savedEntries[ticker];
+        const next = {pending: detections.pending.filter(value => value !== ticker), discarded: detections.discarded.filter(value => value !== ticker), savedEntries};
+        if (saveDetections(next)) { detectionStatus.textContent = ''; renderDetections(); }
+      };
+      row.append(name, accept);
+      if (pending) {
+        const reject = document.createElement('button');
+        reject.type = 'button';
+        reject.className = 'secondary';
+        reject.textContent = 'Descartar';
+        reject.setAttribute('aria-label', 'Descartar ' + ticker);
+        reject.onclick = () => {
+          const next = {pending: detections.pending.filter(value => value !== ticker), discarded: [...detections.discarded, ticker]};
+          if (saveDetections(next)) { detectionStatus.textContent = ''; renderDetections(); }
+        };
+        row.append(reject);
+      }
+      container.append(row);
+    }
+    detections.pending.forEach(ticker => draw(ticker, pendingList, true));
+    detections.discarded.forEach(ticker => draw(ticker, discardedList, false));
+    if (!detections.discarded.length) {
+      const empty = document.createElement('small');
+      empty.textContent = 'No hay tickers descartados.';
+      discardedList.append(empty);
+    }
+  }
+  async function discardWatchlistEntry(entry) {
+    if (!detectionsReadable) { detectionStatus.textContent = 'No se pudo leer la lista de descartados.'; return false; }
+    const ticker = entry.ticker.toUpperCase();
+    const next = {pending: detections.pending.filter(value => value !== ticker),
+      discarded: [...new Set([...detections.discarded, ticker])],
+      savedEntries: {...detections.savedEntries, [ticker]: {...entry, ticker}}};
+    if (!saveDetections(next)) return false;
+    entries = entries.filter(item => item !== entry);
+    save();
+    render();
+    renderDetections();
+    if (!await window.trackFlushWatchlist()) {
+      detectionStatus.textContent = 'No se pudo guardar la watchlist; ' + ticker + ' se conserva en descartados.';
+      return false;
+    }
+    detectionStatus.textContent = '';
+    return true;
+  }
   function addDetectedTickers(item) {
-    if (!storageReadable) return;
-    const added = [];
+    if (!storageReadable || !detectionsReadable) return;
+    const proposed = [];
     let filtered = 0;
-    let full = 0;
     for (const ticker of item.detectedTickers || []) {
       if (typeof ticker !== 'string' || !/^[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?$/.test(ticker)
-          || entries.some(entry => entry.ticker.toUpperCase() === ticker)) continue;
+          || entries.some(entry => entry.ticker.toUpperCase() === ticker)
+          || detections.pending.includes(ticker) || detections.discarded.includes(ticker) || proposed.includes(ticker)) continue;
       if (!watchlistCapturePassesFilters(ticker, item.prices, item.changes, captureFilters)) { filtered++; continue; }
-      if (entries.length >= maxTickers) { full++; continue; }
-      entries.push({ ticker });
-      added.push(ticker);
+      proposed.push(ticker);
     }
-    if (added.length) {
-      const expiresAt = Date.now() + 30000;
-      for (const ticker of added) recentDetectedTickers.set(ticker, expiresAt);
-      save();
-      render();
-      regionsStatus.textContent = `Añadidos por captura: ${added.join(', ')}. Comprueba los símbolos detectados.`;
+    if (proposed.length && saveDetections({pending: [...detections.pending, ...proposed], discarded: detections.discarded})) {
+      renderDetections();
+      detectionStatus.textContent = 'Nuevos tickers detectados: ' + proposed.join(', ') + '. Revisa la lectura y decide si añadirlos.';
       detectedTickerSound.currentTime = 0;
-      detectedTickerSound.play().catch(() => {
-        regionsStatus.textContent = `Añadidos por captura: ${added.join(', ')}. El sonido está bloqueado; interactúa con la aplicación.`;
-      });
-      setTimeout(() => {
-        for (const ticker of added) {
-          if (recentDetectedTickers.get(ticker) === expiresAt) recentDetectedTickers.delete(ticker);
-        }
-        body.querySelectorAll('.watchlist-entry.watchlist-new-detected').forEach(row => {
-          if (!recentDetectedTickers.has(row.dataset.ticker)) row.classList.remove('watchlist-new-detected');
-        });
-      }, 30000);
+      detectedTickerSound.play().catch(() => {});
     }
-    if (full) {
-      regionsStatus.textContent = `La watchlist está llena (máximo ${maxTickers}); quedan tickers detectados sin añadir.`;
-    } else if (filtered && captureFilters.valid) {
-      captureFilterStatus.textContent = `${filtered} ticker(s) omitidos por los filtros o por falta de datos legibles.`;
-    } else if (captureFilters.valid) {
-      captureFilterStatus.textContent = '';
-    }
+    if (filtered && captureFilters.valid) captureFilterStatus.textContent = `${filtered} ticker(s) omitidos por los filtros o por falta de datos legibles.`;
+    else if (captureFilters.valid) captureFilterStatus.textContent = '';
   }
   function addRegion(region, result = null) {
     const panel = document.createElement('div');
@@ -1078,17 +1165,17 @@ async function initializeWatchlist() {
       invalid.disabled = !storageReadable;
       const updateInvalidButton = () => {
         const marked = entry.invalid === true;
-        const label = marked ? `Marcar ${entry.ticker} como válido` : `Marcar ${entry.ticker} como inválido`;
+        const label = `Mover ${entry.ticker} a descartados`;
         invalid.setAttribute('aria-pressed', String(marked));
         invalid.setAttribute('aria-label', label);
         invalid.title = label;
         row.classList.toggle('watchlist-invalid', marked);
       };
       updateInvalidButton();
-      invalid.addEventListener('click', () => {
-        entry.invalid = entry.invalid !== true;
-        updateInvalidButton();
-        save();
+      invalid.addEventListener('click', async () => {
+        invalid.disabled = true;
+        await discardWatchlistEntry(entry);
+        if (row.isConnected) invalid.disabled = !storageReadable;
       });
       actionCell.append(remove, invalid);
       row.append(actionCell);
@@ -1867,7 +1954,14 @@ async function initializeWatchlist() {
       symbolInput.reportValidity();
       return;
     }
-    entries.push({ ticker });
+    const savedEntry = detections.savedEntries[ticker];
+    entries.push(savedEntry && savedEntry.ticker === ticker ? {...savedEntry, invalid: false} : { ticker });
+    if (detections.pending.includes(ticker) || detections.discarded.includes(ticker)) {
+      const savedEntries = {...detections.savedEntries};
+      delete savedEntries[ticker];
+      saveDetections({pending: detections.pending.filter(value => value !== ticker), discarded: detections.discarded.filter(value => value !== ticker), savedEntries});
+      renderDetections();
+    }
     save();
     render();
     getAlpacaContext(ticker).catch(() => {});
@@ -1881,6 +1975,7 @@ async function initializeWatchlist() {
   window.addEventListener('resize', fitRows);
   window.addEventListener('hashchange', () => requestAnimationFrame(fitRows));
   render();
+  renderDetections();
   watchlistReadyForRegions = true;
   for (const item of regions) addDetectedTickers(item);
 }

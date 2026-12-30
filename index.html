@@ -10,7 +10,7 @@
   <script>if (location.hash === '#nvidia') location.replace('research.html');</script>
   -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <link rel="stylesheet" href="styles.css?v=20261230-fundamentals-2">
+  <link rel="stylesheet" href="styles.css?v=20261230-detected-2">
   <link rel="stylesheet" href="journal.css?v=20261214-reevaluation-3">
   <link rel="stylesheet" href="hotkeys.css?v=20261123-2">
   <link rel="stylesheet" href="alarms.css?v=1">
@@ -529,6 +529,12 @@
 </details>
 </section>
 <section class="section panel watchlist-panel">
+<div id="watchlist-detected-panel" class="watchlist-detected-panel" hidden>
+  <div class="watchlist-detected-heading"><strong>Tickers detectados</strong><span>Elige cuáles añadir a la watchlist.</span></div>
+  <div id="watchlist-detected-pending" class="watchlist-detected-list" aria-live="polite"></div>
+</div>
+<details class="watchlist-discarded"><summary>Descartados <span id="watchlist-discarded-count">0</span></summary><div id="watchlist-discarded-list" class="watchlist-detected-list"></div></details>
+<p id="watchlist-detected-status" class="watchlist-detected-status" role="status" aria-live="polite"></p>
 <div id="watchlist-table-wrap" class="watchlist-table-wrap" data-editable>
 <table class="watchlist-table" data-editable>
 <colgroup><col style="width:8%"><col style="width:12%"><col style="width:7%"><col style="width:7%"><col style="width:20%"><col style="width:7%"><col style="width:17%"><col style="width:7%"><col style="width:10%"><col style="width:5%"></colgroup>
@@ -1004,7 +1010,7 @@
 <script src="reversion-study.js?v=20261208-22" defer></script>
 <script src="price-study.js?v=20261228-movements" defer></script>
 <script src="dilution.js?v=20261230-4" defer></script>
-<script src="watchlist.js?v=20261230-3" defer></script>
+<script src="watchlist.js?v=20261230-8" defer></script>
 <script src="journal.js?v=20261215-reevaluation-8" defer></script>
 <script src="hotkeys.js?v=20261217-b7-c4-1" defer></script>
 <script src="alarms.js?v=1" defer></script>
