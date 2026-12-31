@@ -284,6 +284,16 @@ Treat a request to upload today's session, or an explicitly named "Session In-Da
 - Rebuild only local derivatives needed for the supplied session: trade data, local execution/chart indexes, completeness and query data; run query `--check` and applicable local tests. Do not collect external sources or publish. Leave new ticker research and news context explicitly pending for a later full database review.
 - Report the session date, trade/fill counts and PnL, journal percentage and resulting size/R when supplied, any new unresolved ticker placeholders, and that no online research or price download was performed.
 
+## Weekly session updates
+
+When the user requests a weekly batch of sessions, also review the following
+Monday-to-Sunday economic calendar in New York time. Verify selected relevant
+events, dates and times against current publisher calendars where available,
+record sources and the review date in `data/reference/economic-calendar.json`,
+and report any unresolved dates or coverage limitations. Preserve existing
+weeks and events. This additional review applies to weekly batches, not to
+the session-only Session In-Day workflow.
+
 ## Daily trade imports
 
 Country identification and every country-based dashboard study use only `incorporation_country`. An issuer with that country is identified even if its detailed jurisdiction, operations, headquarters, security structure or VIE remains unknown. Keep those additional facts in Tickers for reference; do not use them to reassign statistical groups or unidentified counts. Do not substitute operating country, headquarters or Soft data for a missing incorporation country.

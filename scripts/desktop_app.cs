@@ -23,11 +23,13 @@ internal sealed class DashboardWindow : Form
     private readonly Button webullTab = new Button();
     private readonly Button dilutionTab = new Button();
     private readonly Button yahooTab = new Button();
+    private readonly Button siteBack = new Button();
+    private readonly Button siteForward = new Button();
     private readonly Button siteMinimize = new Button();
     private Task webullInitialization;
     private Task dilutionInitialization;
     private Task yahooInitialization;
-    private string selectedSite;
+    private string selectedSite = "dilution";
     private bool siteHeightSet;
     private bool siteMinimized;
     private int expandedSiteHeight;
@@ -58,8 +60,6 @@ internal sealed class DashboardWindow : Form
         webullPanel.Visible = false;
         webullPanel.BackColor = Color.FromArgb(22, 33, 51);
         var webullHeader = new Panel { Dock = DockStyle.Top, Height = 42 };
-        var webullClose = new Button { Dock = DockStyle.Right, Width = 42, Text = "×", ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
-        webullClose.Click += delegate { webullPanel.Visible = false; };
         siteMinimize.Dock = DockStyle.Right;
         siteMinimize.Width = 42;
         siteMinimize.Text = "−";
@@ -68,6 +68,30 @@ internal sealed class DashboardWindow : Form
         siteMinimize.Cursor = Cursors.Default;
         siteMinimize.AccessibleName = "Minimizar panel web";
         siteMinimize.Click += delegate { SetSiteMinimized(!siteMinimized); };
+        siteBack.Dock = DockStyle.Right;
+        siteBack.Width = 42;
+        siteBack.Text = "←";
+        siteBack.ForeColor = Color.White;
+        siteBack.FlatStyle = FlatStyle.Flat;
+        siteBack.Cursor = Cursors.Default;
+        siteBack.AccessibleName = "Volver a la página anterior";
+        siteBack.Click += delegate
+        {
+            WebView2 activeBrowser = selectedSite == "dilution" ? dilutionBrowser : selectedSite == "yahoo" ? yahooBrowser : webullBrowser;
+            if (activeBrowser.CoreWebView2 != null && activeBrowser.CoreWebView2.CanGoBack) activeBrowser.CoreWebView2.GoBack();
+        };
+        siteForward.Dock = DockStyle.Right;
+        siteForward.Width = 42;
+        siteForward.Text = "→";
+        siteForward.ForeColor = Color.White;
+        siteForward.FlatStyle = FlatStyle.Flat;
+        siteForward.Cursor = Cursors.Default;
+        siteForward.AccessibleName = "Avanzar a la página siguiente";
+        siteForward.Click += delegate
+        {
+            WebView2 activeBrowser = selectedSite == "dilution" ? dilutionBrowser : selectedSite == "yahoo" ? yahooBrowser : webullBrowser;
+            if (activeBrowser.CoreWebView2 != null && activeBrowser.CoreWebView2.CanGoForward) activeBrowser.CoreWebView2.GoForward();
+        };
         webullStatus.Dock = DockStyle.Fill;
         webullStatus.ForeColor = Color.White;
         webullStatus.TextAlign = ContentAlignment.MiddleLeft;
@@ -87,10 +111,12 @@ internal sealed class DashboardWindow : Form
         webullTab.Click += delegate { OpenSite("webull"); };
         dilutionTab.Click += delegate { OpenSite("dilution"); };
         yahooTab.Click += delegate { OpenSite("yahoo"); };
-        webullClose.Cursor = Cursors.Default;
+        dilutionTab.BackColor = Color.FromArgb(38, 60, 89);
+        webullTab.BackColor = yahooTab.BackColor = Color.FromArgb(22, 33, 51);
         webullHeader.Controls.Add(webullStatus);
+        webullHeader.Controls.Add(siteBack);
+        webullHeader.Controls.Add(siteForward);
         webullHeader.Controls.Add(siteMinimize);
-        webullHeader.Controls.Add(webullClose);
         webullHeader.Controls.Add(yahooTab);
         webullHeader.Controls.Add(webullTab);
         webullHeader.Controls.Add(dilutionTab);
@@ -229,7 +255,19 @@ internal sealed class DashboardWindow : Form
                 string value = message.TryGetWebMessageAsString();
                 if (value == "site-preload")
                 {
+                    if (!siteHeightSet)
+                    {
+                        webullPanel.Height = Math.Max(200, ClientSize.Height / 2);
+                        siteHeightSet = true;
+                        SetSiteMinimized(true);
+                    }
+                    webullPanel.Visible = true;
                     PreloadSites();
+                    return;
+                }
+                if (value == "site-hide")
+                {
+                    webullPanel.Visible = false;
                     return;
                 }
                 if (value == "site-open:panel")

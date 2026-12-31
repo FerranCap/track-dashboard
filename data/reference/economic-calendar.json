@@ -26,6 +26,11 @@
       "start": "2026-12-28",
       "reviewedOn": "2026-12-17",
       "coverage": "selected"
+    },
+    {
+      "start": "2027-01-04",
+      "reviewedOn": "2026-12-31",
+      "coverage": "selected"
     }
   ],
   "events": [
@@ -424,6 +429,149 @@
       "importance": "high",
       "source": "https://www.nyse.com/trade/hours-calendars",
       "importanceScore": 10
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:45",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "PMI manufacturero de S&P Global",
+      "description": "Lectura final de diciembre.",
+      "importance": "medium",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 5
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Gasto en construcci?n",
+      "description": "Gasto de construcci?n de noviembre.",
+      "importance": "medium",
+      "source": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--january-2027-.html",
+      "importanceScore": 5
+    },
+    {
+      "date": "2027-01-05",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "ISM manufacturero",
+      "description": "Encuesta nacional del sector manufacturero de diciembre.",
+      "importance": "high",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 8
+    },
+    {
+      "date": "2027-01-05",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Ofertas de empleo JOLTS",
+      "description": "Informe de vacantes y rotaci?n laboral de noviembre.",
+      "importance": "medium",
+      "source": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+      "importanceScore": 7
+    },
+    {
+      "date": "2027-01-06",
+      "time": "05:00",
+      "region": "Eurozona",
+      "category": "Inflaci?n",
+      "title": "IPC de la eurozona",
+      "description": "Estimaci?n preliminar de inflaci?n de diciembre.",
+      "importance": "medium",
+      "source": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--january-2027-.html",
+      "importanceScore": 6
+    },
+    {
+      "date": "2027-01-06",
+      "time": "08:15",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Informe ADP de empleo privado",
+      "description": "Estimaci?n de empleo privado de diciembre.",
+      "importance": "medium",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 6
+    },
+    {
+      "date": "2027-01-06",
+      "time": "09:45",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "PMI de servicios y compuesto de S&P Global",
+      "description": "Lecturas finales de diciembre.",
+      "importance": "medium",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 5
+    },
+    {
+      "date": "2027-01-07",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Solicitudes iniciales de desempleo",
+      "description": "Informe semanal de nuevas solicitudes.",
+      "importance": "medium",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 6
+    },
+    {
+      "date": "2027-01-07",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Comercio",
+      "title": "Balanza comercial de EE. UU.",
+      "description": "Comercio internacional de bienes y servicios de noviembre.",
+      "importance": "medium",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 5
+    },
+    {
+      "date": "2027-01-07",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "ISM de servicios",
+      "description": "Encuesta nacional del sector servicios de diciembre.",
+      "importance": "high",
+      "source": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261224.pdf",
+      "importanceScore": 8
+    },
+    {
+      "date": "2027-01-07",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Actividad",
+      "title": "Pedidos de f?brica y bienes duraderos",
+      "description": "Pedidos manufactureros y cifra final de bienes duraderos de noviembre.",
+      "importance": "medium",
+      "source": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--january-2027-.html",
+      "importanceScore": 6
+    },
+    {
+      "date": "2027-01-08",
+      "time": "08:30",
+      "region": "EE. UU.",
+      "category": "Empleo",
+      "title": "Informe de empleo: n?minas no agr?colas",
+      "description": "Datos de diciembre de empleo, paro y salarios.",
+      "importance": "high",
+      "source": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+      "importanceScore": 10
+    },
+    {
+      "date": "2027-01-08",
+      "time": "10:00",
+      "region": "EE. UU.",
+      "category": "Consumo",
+      "title": "Sentimiento del consumidor de Michigan",
+      "description": "Lectura preliminar de enero; fecha y hora sujetas a cambios.",
+      "importance": "medium",
+      "source": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--january-2027-.html",
+      "importanceScore": 6
     }
   ]
 }

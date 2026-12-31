@@ -426,6 +426,10 @@ async function initializeWatchlist() {
   const detectionKey = 'track-watchlist-detections-v1';
   const detectionStatus = document.getElementById('watchlist-detected-status');
   document.querySelectorAll('[data-embedded-site]').forEach(link => {
+    if (window.chrome?.webview && link.dataset.embeddedSite === 'panel') {
+      link.remove();
+      return;
+    }
     link.addEventListener('click', event => {
       if (!window.chrome?.webview) return;
       event.preventDefault();
@@ -433,9 +437,7 @@ async function initializeWatchlist() {
     });
   });
   function preloadSitesForWatchlist() {
-    if (location.hash === '#watchlist' && window.chrome?.webview) {
-      window.chrome.webview.postMessage('site-preload');
-    }
+    if (window.chrome?.webview) window.chrome.webview.postMessage(location.hash === '#watchlist' ? 'site-preload' : 'site-hide');
   }
   window.addEventListener('hashchange', preloadSitesForWatchlist);
   preloadSitesForWatchlist();
