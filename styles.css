@@ -323,15 +323,20 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-active .intro .updated,.watchlist-active footer{display:none}
 .watchlist-panel{padding:8px;margin:0;min-width:0}
 
-.watchlist-detected-panel { background:#182a3e; border:1px solid #3e6083; border-radius:7px; padding:9px 10px; margin-bottom:8px; }
-.watchlist-detected-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-bottom:7px; font-size:12px; color:#dcecff; }
-.watchlist-detected-heading span { color:#aabed5; font-size:11px; }
+.watchlist-detected-panel { background:#3a2b13; border:1px solid #e6a93b; border-radius:7px; padding:9px 10px; margin-bottom:8px; }
+.watchlist-detected-heading { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:7px; font-size:12px; color:#ffe3a3; }
+.watchlist-detected-heading button { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; padding:0; line-height:1; font-weight:400; }
+.watchlist-capture-load svg { display:block; }
+.watchlist-detected-heading span { color:#e7ce9e; font-size:11px; }
 .watchlist-detected-list { display:flex; flex-wrap:wrap; gap:6px; }
 .watchlist-detected-item { display:flex; align-items:center; gap:5px; background:#101e30; border:1px solid #354c65; border-radius:6px; padding:4px 5px 4px 8px; }
 .watchlist-detected-item strong { min-width:36px; font-size:11px; color:#e4f0ff; }
+#watchlist-detected-pending .watchlist-detected-item { background:#594016; border-color:#dba43c; }
+#watchlist-detected-pending .watchlist-detected-item strong { color:#fff0bd; }
 .watchlist-detected-item button { min-height:23px; padding:2px 6px; font-size:10px; }
 .watchlist-discarded { margin:0 6px 8px; font-size:11px; color:#aabed5; }
 .watchlist-discarded summary { cursor:pointer; padding:4px 0; }
+.watchlist-discarded summary .watchlist-clear { margin-left:12px; padding:0 5px; line-height:1; vertical-align:middle; }
 .watchlist-discarded[open] .watchlist-detected-list { padding:5px 0; }
 .watchlist-detected-status { margin:0 0 6px; color:#aac6e3; font-size:11px; }
 .watchlist-detected-status:empty { display:none; }

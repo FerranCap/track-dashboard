@@ -109,6 +109,7 @@ function renderSessionRisk() {
 function activateView() {
   const key = location.hash.slice(1);
   const active = Object.hasOwn(VIEW_DETAILS, key) ? key : 'general';
+  try { localStorage.setItem('track-active-view', active); } catch {}
   document.querySelectorAll('.view').forEach(view => { view.hidden = view.id !== `view-${active}`; });
   document.querySelectorAll('[data-view]').forEach(link => {
     if (link.dataset.view === active) link.setAttribute('aria-current', 'page');
@@ -612,6 +613,12 @@ function initializeEconomicCalendar() {
 }
 
 function initializeWorkspace() {
+  if (!location.hash) {
+    try {
+      const savedView = localStorage.getItem('track-active-view');
+      if (Object.hasOwn(VIEW_DETAILS, savedView)) location.hash = savedView;
+    } catch {}
+  }
   initializeEconomicCalendar();
   initializeAlarms();
   initializeHotkeys();

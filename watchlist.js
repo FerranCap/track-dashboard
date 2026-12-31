@@ -452,7 +452,8 @@ async function initializeWatchlist() {
     }
   }
   function renderDetections() {
-    detectionPanel.hidden = !detections.pending.length;
+    document.getElementById('watchlist-clear-pending').disabled = !detectionsReadable || !detections.pending.length;
+    document.getElementById('watchlist-clear-discarded').disabled = !detectionsReadable || !detections.discarded.length;
     pendingList.replaceChildren();
     discardedList.replaceChildren();
     document.getElementById('watchlist-discarded-count').textContent = String(detections.discarded.length)
@@ -510,6 +511,30 @@ async function initializeWatchlist() {
       discardedList.append(empty);
     }
   }
+  const clearDetectionsDialog = document.getElementById('watchlist-clear-detections-dialog');
+  let clearDetectionGroup = null;
+  for (const [group, label] of [['pending', 'detectados'], ['discarded', 'descartados']]) {
+    document.getElementById('watchlist-clear-' + group).onclick = event => {
+      event?.stopPropagation();
+      if (!detectionsReadable || !detections[group].length) return;
+      clearDetectionGroup = group;
+      document.getElementById('watchlist-clear-detections-title').textContent = `\u00bfBorrar todos los tickers ${label}?`;
+      document.getElementById('watchlist-clear-detections-description').textContent = group === 'discarded'
+        ? 'Se eliminar\u00e1n los descartados y sus datos guardados. Podr\u00e1n volver a detectarse.'
+        : 'Se eliminar\u00e1n los tickers pendientes. Podr\u00e1n volver a detectarse.';
+      clearDetectionsDialog.showModal();
+    };
+  }
+  document.getElementById('watchlist-clear-detections-cancel').onclick = () => clearDetectionsDialog.close();
+  document.getElementById('watchlist-clear-detections-confirm').onclick = () => {
+    clearDetectionsDialog.close();
+    if (!detectionsReadable || !clearDetectionGroup) return;
+    const savedEntries = {...detections.savedEntries};
+    for (const ticker of detections[clearDetectionGroup]) delete savedEntries[ticker];
+    const next = {...detections, [clearDetectionGroup]: [], savedEntries};
+    if (saveDetections(next)) { detectionStatus.textContent = ''; renderDetections(); }
+    clearDetectionGroup = null;
+  };
   async function discardWatchlistEntry(entry) {
     if (!detectionsReadable) { detectionStatus.textContent = 'No se pudo leer la lista de descartados.'; return false; }
     const ticker = entry.ticker.toUpperCase();
@@ -548,6 +573,30 @@ async function initializeWatchlist() {
     if (filtered && captureFilters.valid) captureFilterStatus.textContent = `${filtered} ticker(s) omitidos por los filtros o por falta de datos legibles.`;
     else if (captureFilters.valid) captureFilterStatus.textContent = '';
   }
+  document.getElementById('watchlist-add-captured').addEventListener('click', () => {
+    if (!storageReadable || !detectionsReadable) {
+      detectionStatus.textContent = 'No se pudieron leer las listas. Recarga antes de continuar.';
+      return;
+    }
+    const proposed = new Set();
+    for (const item of regions) {
+      if (item.captureError || !item.lastCapture) continue;
+      for (const ticker of item.detectedTickers || []) {
+        if (typeof ticker !== 'string' || !/^[A-Z0-9](?:[A-Z0-9.\-]{0,22}[A-Z0-9])?$/.test(ticker)
+            || entries.some(entry => entry.ticker.toUpperCase() === ticker)
+            || detections.pending.includes(ticker) || detections.discarded.includes(ticker)) continue;
+        proposed.add(ticker);
+      }
+    }
+    if (!proposed.size) {
+      detectionStatus.textContent = 'No hay tickers nuevos en las capturas disponibles.';
+      return;
+    }
+    if (saveDetections({...detections, pending: [...detections.pending, ...proposed]})) {
+      renderDetections();
+      detectionStatus.textContent = `Tickers a\u00f1adidos a detectados: ${[...proposed].join(', ')}.`;
+    }
+  });
   function addRegion(region, result = null) {
     const panel = document.createElement('div');
     panel.className = 'watchlist-region-preview';
