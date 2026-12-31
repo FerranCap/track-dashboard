@@ -182,14 +182,22 @@ def save_report(root, ticker, report):
     if current and current['asOf'] > report['asOf']:
         raise ValueError('Ya existe un informe más reciente')
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
-        temp = Path(file.name)
-    try:
-        temp.write_text(data, encoding='utf-8')
-        os.replace(temp, path)
-    finally:
-        temp.unlink(missing_ok=True)
+    def write_report(destination, value):
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        data = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2)
+        with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as file:
+            temp = Path(file.name)
+        try:
+            temp.write_text(data, encoding='utf-8')
+            os.replace(temp, destination)
+        finally:
+            temp.unlink(missing_ok=True)
+
+    history = path.parent / 'history' / ticker
+    if current and current['asOf'] != report['asOf']:
+        write_report(history / (current['asOf'] + '.json'), current)
+    write_report(history / (report['asOf'] + '.json'), report)
+    write_report(path, report)
     if read_report(root, ticker) != report:
         raise ValueError('No se pudo verificar el informe')
     return path

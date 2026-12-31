@@ -187,12 +187,12 @@ async function check() {
   assert.equal(article.children.length, 0);
   assert.equal(sources.children.length, 0);
   if (!symbol) {
-    batchReports = {ABC: {ticker: 'ABC'}};
+    batchReports = {ABC: {ticker: 'ABC', asOf: context.dilutionDate()}, OLD: {ticker: 'OLD', asOf: '2000-01-01'}};
     const batchStatus = element('span');
-    await context.copyPendingFundamentals(batchStatus, ['ABC', 'XYZ', 'XYZ'], true);
-    assert.match(copied, /Tickers pendientes: XYZ\./);
+    await context.copyPendingFundamentals(batchStatus, ['ABC', 'OLD', 'XYZ', 'XYZ'], true);
+    assert.match(copied, /Tickers pendientes: OLD, XYZ\./);
     assert.match(copied, /cada ticker por separado/);
-    assert.match(batchStatus.textContent, /1 ticker sin informe/);
+    assert.match(batchStatus.textContent, /2 tickers sin informe de hoy/);
     const previous = copied;
     await context.copyPendingFundamentals(batchStatus, ['ABC'], true);
     assert.match(batchStatus.textContent, /Todos los tickers/);

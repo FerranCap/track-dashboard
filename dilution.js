@@ -21,6 +21,7 @@ function copyDilutionPrompt(status, ticker = '') {
 }
 
 async function pendingFundamentalTickers(tickers, local) {
+  const today = dilutionDate();
   return (await Promise.all(tickers.map(async ticker => {
     let report;
     if (local) {
@@ -34,7 +35,7 @@ async function pendingFundamentalTickers(tickers, local) {
       report = raw === null ? null : JSON.parse(raw);
     }
     if (report !== null && (!report || report.ticker !== ticker)) throw new Error('Informe no v\u00e1lido para ' + ticker + '.');
-    return report === null ? ticker : null;
+    return report === null || report.asOf !== today ? ticker : null;
   }))).filter(Boolean);
 }
 
@@ -43,11 +44,11 @@ async function copyPendingFundamentals(status, tickers, local) {
   status.textContent = 'Comprobando informes...';
   try {
     const pending = await pendingFundamentalTickers([...new Set(tickers)], local);
-    if (!pending.length) { status.textContent = 'Todos los tickers tienen informe de fundamentales.'; return; }
+    if (!pending.length) { status.textContent = 'Todos los tickers tienen informe de fundamentales de hoy (Nueva York).'; return; }
     const instructions = '\n\nTickers pendientes: ' + pending.join(', ')
       + '. Procesa cada ticker por separado y guarda su informe antes de continuar con el siguiente. El l\u00edmite de 120 segundos se aplica a cada ticker.';
     await copyDilutionText(status, dilutionPrompt + instructions, 'Prompt de fundamentales pendientes',
-      'Prompt copiado: ' + pending.length + ' ticker' + (pending.length === 1 ? '' : 's') + ' sin informe.');
+      'Prompt copiado: ' + pending.length + ' ticker' + (pending.length === 1 ? '' : 's') + ' sin informe de hoy (Nueva York).');
   } catch (error) {
     status.textContent = 'No se pudo comprobar la lista de informes: ' + error.message;
   }

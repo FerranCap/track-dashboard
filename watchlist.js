@@ -401,6 +401,7 @@ async function initializeWatchlist() {
     const source = sources[0];
     if (!source) {
       delete cell.dataset.sortValue;
+      delete cell.dataset.estimated;
       cell.textContent = 'Sin datos';
       cell.title = 'No hay un Change % identificado para este ticker en las capturas actuales.';
       return;
@@ -408,7 +409,8 @@ async function initializeWatchlist() {
     const estimated = !(typeof source.changes?.[ticker] === 'number' && Number.isFinite(source.changes[ticker]));
     const value = estimated ? source.changeEstimates[ticker] : source.changes[ticker];
     cell.dataset.sortValue = String(value);
-    cell.textContent = `${estimated ? '≈' : ''}${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+    cell.dataset.estimated = String(estimated);
+    cell.textContent = `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
     cell.title = estimated
       ? `Estimación OCR de la zona ${regions.indexOf(source) + 1}: el símbolo de porcentaje no se leyó con claridad. Comprueba la captura. No se usa para filtrar nuevos tickers.`
       : `Leído mediante OCR de la zona ${regions.indexOf(source) + 1} a las ${source.lastCapture.toLocaleTimeString('es-ES')}. Comprueba posibles errores de lectura.`;
@@ -423,6 +425,20 @@ async function initializeWatchlist() {
   }
   const detectionKey = 'track-watchlist-detections-v1';
   const detectionStatus = document.getElementById('watchlist-detected-status');
+  document.querySelectorAll('[data-embedded-site]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!window.chrome?.webview) return;
+      event.preventDefault();
+      window.chrome.webview.postMessage('site-open:' + link.dataset.embeddedSite);
+    });
+  });
+  function preloadSitesForWatchlist() {
+    if (location.hash === '#watchlist' && window.chrome?.webview) {
+      window.chrome.webview.postMessage('site-preload');
+    }
+  }
+  window.addEventListener('hashchange', preloadSitesForWatchlist);
+  preloadSitesForWatchlist();
   const detectionPanel = document.getElementById('watchlist-detected-panel');
   const pendingList = document.getElementById('watchlist-detected-pending');
   const discardedList = document.getElementById('watchlist-discarded-list');
@@ -943,9 +959,9 @@ async function initializeWatchlist() {
   const pendingFundamentalsButton = document.getElementById('watchlist-copy-pending-fundamentals');
   pendingFundamentalsButton.onclick = async () => {
     const message = document.getElementById('watchlist-fundamentals-status');
-    if (!storageReadable) { message.textContent = 'No se pudo leer la watchlist.'; return; }
+    if (!storageReadable || !detectionsReadable) { message.textContent = 'No se pudieron leer la watchlist o los tickers detectados.'; return; }
     pendingFundamentalsButton.disabled = true;
-    try { await copyPendingFundamentals(message, entries.map(entry => entry.ticker.trim().toUpperCase()), localService); }
+    try { await copyPendingFundamentals(message, [...entries.map(entry => entry.ticker.trim().toUpperCase()), ...detections.pending], localService); }
     finally { pendingFundamentalsButton.disabled = false; }
   };
 

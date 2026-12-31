@@ -6,6 +6,8 @@ data/updates/**/*.tmp
 .cache/desktop-profile/
 .cache/native-profile/
 .cache/native-profile-migrating/
+.cache/webull-profile/
+.cache/webull-build-check.exe
 .cache/watchlist/
 desktop-app/
 Track Dashboard.lnk

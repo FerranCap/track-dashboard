@@ -543,7 +543,8 @@
 <div class="watchlist-toolbar">
 <button id="watchlist-clear" class="watchlist-clear" type="button" aria-label="Borrar todos los tickers" title="Borrar todos los tickers">&times;</button>
 <button id="watchlist-add" class="watchlist-add" type="button" aria-label="A&#241;adir ticker" title="A&#241;adir ticker (m&#225;ximo 20)">Add</button>
-<div class="watchlist-fundamentals-toolbar"><button id="watchlist-copy-pending-fundamentals" type="button" class="secondary">Copiar prompt de fundamentales pendientes</button><span id="watchlist-fundamentals-status" role="status" aria-live="polite"></span></div>
+<a class="secondary watchlist-site-link" href="https://app.webull.com/stocks" target="_blank" rel="noopener noreferrer" data-embedded-site="panel" aria-label="Abrir panel web" title="Abrir panel web"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+<div class="watchlist-fundamentals-toolbar"><button id="watchlist-copy-pending-fundamentals" type="button" class="secondary">Prompt Fundamental</button><span id="watchlist-fundamentals-status" role="status" aria-live="polite"></span></div>
 <form id="watchlist-add-form" class="watchlist-add-form" hidden>
 <label for="watchlist-symbol" class="watchlist-sr-only">Ticker</label><input id="watchlist-symbol" name="ticker" type="text" required maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ticker" aria-label="Ticker">
 <button type="submit">A&#241;adir</button><button id="watchlist-cancel" type="button" class="secondary">Cancelar</button>
@@ -1015,7 +1016,7 @@
 <script src="reversion-study.js?v=20261208-22" defer></script>
 <script src="price-study.js?v=20261228-movements" defer></script>
 <script src="dilution.js?v=20261230-4" defer></script>
-<script src="watchlist.js?v=20261230-8" defer></script>
+<script src="watchlist.js?v=20261231-1" defer></script>
 <script src="journal.js?v=20261215-reevaluation-8" defer></script>
 <script src="hotkeys.js?v=20261217-b7-c4-1" defer></script>
 <script src="alarms.js?v=1" defer></script>

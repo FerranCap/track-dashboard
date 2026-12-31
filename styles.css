@@ -342,7 +342,7 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-detected-status:empty { display:none; }
 
 .watchlist-fundamentals-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
-.watchlist-fundamentals-toolbar button{font-size:11px;padding:4px 8px}
+.watchlist-fundamentals-toolbar button{height:28px;font-size:11px;padding:0 8px}
 .watchlist-fundamentals-toolbar span{font-size:11px;color:var(--muted)}
 .watchlist-table-wrap{width:100%;overflow:visible}
 .watchlist-table{table-layout:fixed;width:100%;font-size:10px}
@@ -358,6 +358,8 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-table textarea{resize:none;overflow:hidden;white-space:nowrap}
 .watchlist-table .watchlist-market-cap-high{background:#453b16;border-color:#d5b245;color:#ffe49a}
 .watchlist-toolbar{display:flex;justify-content:flex-start;align-items:center;gap:8px;height:36px;margin-top:4px}
+.watchlist-site-link{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #38577b;border-radius:6px;color:#dce8f5;text-decoration:none;background:#1a2a40;font-size:12px;font-weight:600}
+.watchlist-site-link:hover{background:#263c59}
 .watchlist-toolbar #watchlist-clear{order:1;margin-left:auto}
 .watchlist-clear{padding:5px 10px;border:1px solid #97414f;border-radius:5px;background:#602532;color:#ffced6;font-size:11px}
 .watchlist-clear:hover:not(:disabled){background:#793142}
@@ -975,4 +977,5 @@ th.sortable-column{cursor:pointer;user-select:none}th.sortable-column:hover{colo
 .watchlist-settings-panel fieldset>label{min-width:0}.watchlist-settings-panel input[data-capture-filter]{box-sizing:border-box;width:100%}
 .watchlist-table .watchlist-links-row{display:none}
 .watchlist-table .watchlist-extension,.watchlist-table [data-capture-change]{font-size:12px;font-weight:600}
+.watchlist-table [data-capture-change][data-estimated="true"]{color:#ffd369}
 .watchlist-ocr-notice{color:#ffd369;font-size:12px;line-height:1.5;margin:4px 0 8px}

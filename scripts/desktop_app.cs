@@ -15,6 +15,22 @@ internal sealed class DashboardWindow : Form
     private readonly string root = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".."));
     private Process server;
     private readonly WebView2 browser = new WebView2();
+    private readonly Panel webullPanel = new Panel();
+    private readonly WebView2 webullBrowser = new WebView2();
+    private readonly WebView2 dilutionBrowser = new WebView2();
+    private readonly WebView2 yahooBrowser = new WebView2();
+    private readonly Label webullStatus = new Label();
+    private readonly Button webullTab = new Button();
+    private readonly Button dilutionTab = new Button();
+    private readonly Button yahooTab = new Button();
+    private readonly Button siteMinimize = new Button();
+    private Task webullInitialization;
+    private Task dilutionInitialization;
+    private Task yahooInitialization;
+    private string selectedSite;
+    private bool siteHeightSet;
+    private bool siteMinimized;
+    private int expandedSiteHeight;
     private readonly LoadingPanel loading;
     private readonly Form loadingOverlay;
     private bool transitioning;
@@ -35,16 +51,130 @@ internal sealed class DashboardWindow : Form
         Icon = new Icon(Path.Combine(root, "output", "imagegen", "track-study-icon.ico"));
         BackColor = Color.FromArgb(11, 19, 32);
         loading = new LoadingPanel(Path.Combine(root, "output", "imagegen", "track-study-icon-256.png"));
-        browser.Dock = DockStyle.Fill;
+        browser.Dock = DockStyle.None;
         Controls.Add(browser);
+        webullPanel.Dock = DockStyle.Bottom;
+        webullPanel.Height = 500;
+        webullPanel.Visible = false;
+        webullPanel.BackColor = Color.FromArgb(22, 33, 51);
+        var webullHeader = new Panel { Dock = DockStyle.Top, Height = 42 };
+        var webullClose = new Button { Dock = DockStyle.Right, Width = 42, Text = "×", ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+        webullClose.Click += delegate { webullPanel.Visible = false; };
+        siteMinimize.Dock = DockStyle.Right;
+        siteMinimize.Width = 42;
+        siteMinimize.Text = "−";
+        siteMinimize.ForeColor = Color.White;
+        siteMinimize.FlatStyle = FlatStyle.Flat;
+        siteMinimize.Cursor = Cursors.Default;
+        siteMinimize.AccessibleName = "Minimizar panel web";
+        siteMinimize.Click += delegate { SetSiteMinimized(!siteMinimized); };
+        webullStatus.Dock = DockStyle.Fill;
+        webullStatus.ForeColor = Color.White;
+        webullStatus.TextAlign = ContentAlignment.MiddleLeft;
+        webullStatus.Padding = new Padding(10, 0, 0, 0);
+        webullTab.Text = "Webull";
+        dilutionTab.Text = "Dilution Tracker";
+        yahooTab.Text = "Yahoo Finance";
+        foreach (Button tab in new Button[] { dilutionTab, webullTab, yahooTab })
+        {
+            tab.Dock = DockStyle.Left;
+            tab.Width = tab == webullTab ? 100 : 150;
+            tab.FlatStyle = FlatStyle.Flat;
+            tab.ForeColor = Color.White;
+            tab.Cursor = Cursors.Default;
+            tab.FlatAppearance.BorderSize = 0;
+        }
+        webullTab.Click += delegate { OpenSite("webull"); };
+        dilutionTab.Click += delegate { OpenSite("dilution"); };
+        yahooTab.Click += delegate { OpenSite("yahoo"); };
+        webullClose.Cursor = Cursors.Default;
+        webullHeader.Controls.Add(webullStatus);
+        webullHeader.Controls.Add(siteMinimize);
+        webullHeader.Controls.Add(webullClose);
+        webullHeader.Controls.Add(yahooTab);
+        webullHeader.Controls.Add(webullTab);
+        webullHeader.Controls.Add(dilutionTab);
+        webullBrowser.Dock = DockStyle.Fill;
+        dilutionBrowser.Dock = DockStyle.Fill;
+        yahooBrowser.Dock = DockStyle.Fill;
+        var siteContent = new Panel { Dock = DockStyle.Fill };
+        siteContent.Controls.Add(webullBrowser);
+        siteContent.Controls.Add(dilutionBrowser);
+        siteContent.Controls.Add(yahooBrowser);
+        webullPanel.Controls.Add(siteContent);
+        webullPanel.Controls.Add(webullHeader);
+        int dragStartY = 0;
+        int dragStartHeight = 0;
+        bool resizingSite = false;
+        MouseEventHandler startResize = delegate(object gripSender, MouseEventArgs mouse)
+        {
+            if (mouse.Button != MouseButtons.Left) return;
+            dragStartY = Cursor.Position.Y;
+            dragStartHeight = webullPanel.Height;
+            resizingSite = false;
+            ((Control)gripSender).Capture = true;
+        };
+        MouseEventHandler resize = delegate(object gripSender, MouseEventArgs mouse)
+        {
+            if (!((Control)gripSender).Capture || mouse.Button != MouseButtons.Left) return;
+            if (siteMinimized) return;
+            if (!resizingSite && Math.Abs(Cursor.Position.Y - dragStartY) < SystemInformation.DragSize.Height) return;
+            resizingSite = true;
+            int height = dragStartHeight + dragStartY - Cursor.Position.Y;
+            webullPanel.Height = Math.Max(150, Math.Min(Math.Max(150, ClientSize.Height - 150), height));
+        };
+        MouseEventHandler stopResize = delegate(object gripSender, MouseEventArgs mouse)
+        {
+            var handle = (Control)gripSender;
+            if (mouse.Button != MouseButtons.Left || !handle.Capture) return;
+            handle.Capture = false;
+            if (!resizingSite && Math.Abs(Cursor.Position.Y - dragStartY) < SystemInformation.DragSize.Height)
+                SetSiteMinimized(!siteMinimized);
+        };
+        foreach (Control handle in new Control[] { webullHeader, webullStatus })
+        {
+            handle.Cursor = Cursors.SizeNS;
+            handle.MouseDown += startResize;
+            handle.MouseMove += resize;
+            handle.MouseUp += stopResize;
+        }
+        Controls.Add(webullPanel);
+        webullPanel.BringToFront();
+        webullPanel.SizeChanged += delegate { ResizeDashboardBrowser(); };
+        webullPanel.VisibleChanged += delegate { ResizeDashboardBrowser(); };
         loading.Dock = DockStyle.Fill;
         loadingOverlay = new LoadingOverlay();
         loadingOverlay.Controls.Add(loading);
         LocationChanged += delegate { PositionLoadingOverlay(); };
-        Resize += delegate { PositionLoadingOverlay(); };
+        Resize += delegate { PositionLoadingOverlay(); ResizeDashboardBrowser(); };
+        ResizeDashboardBrowser();
         Shown += Start;
         FormClosing += CloseSafely;
         FormClosed += delegate { StopServer(); };
+    }
+
+    private void ResizeDashboardBrowser()
+    {
+        int siteHeight = webullPanel.Visible ? webullPanel.Height : 0;
+        browser.SetBounds(0, 0, ClientSize.Width, Math.Max(0, ClientSize.Height - siteHeight));
+    }
+
+    private void SetSiteMinimized(bool minimized)
+    {
+        if (siteMinimized == minimized) return;
+        siteMinimized = minimized;
+        if (minimized)
+        {
+            expandedSiteHeight = webullPanel.Height;
+            webullPanel.Height = 42;
+        }
+        else
+        {
+            webullPanel.Height = Math.Max(150, Math.Min(Math.Max(150, ClientSize.Height - 150), expandedSiteHeight));
+        }
+        siteMinimize.Text = minimized ? "+" : "−";
+        siteMinimize.AccessibleName = minimized ? "Restaurar panel web" : "Minimizar panel web";
+        webullStatus.Cursor = minimized ? Cursors.Default : Cursors.SizeNS;
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -97,6 +227,21 @@ internal sealed class DashboardWindow : Form
             {
                 if (!message.Source.StartsWith("http://127.0.0.1:8765/", StringComparison.Ordinal)) return;
                 string value = message.TryGetWebMessageAsString();
+                if (value == "site-preload")
+                {
+                    PreloadSites();
+                    return;
+                }
+                if (value == "site-open:panel")
+                {
+                    OpenSite(selectedSite ?? "dilution");
+                    return;
+                }
+                if (value == "site-open:webull" || value == "site-open:dilution" || value == "site-open:yahoo")
+                {
+                    OpenSite(value.Substring("site-open:".Length));
+                    return;
+                }
                 if (value == "dashboard-close-save-ok") { if (closeFlush != null) closeFlush.TrySetResult(true); return; }
                 if (value == "dashboard-close-save-failed") { if (closeFlush != null) closeFlush.TrySetResult(false); return; }
                 if (loading.IsDisposed) return;
@@ -132,6 +277,68 @@ internal sealed class DashboardWindow : Form
             if (!loadingOverlay.IsDisposed) loadingOverlay.Hide();
             MessageBox.Show(this, ex.Message, "Track Dashboard", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Close();
+        }
+    }
+
+    private async Task InitializeSiteBrowser(WebView2 siteBrowser, string url)
+    {
+        var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(root, ".cache", "webull-profile"));
+        await siteBrowser.EnsureCoreWebView2Async(environment);
+        siteBrowser.CoreWebView2.Navigate(url);
+    }
+
+    private Task GetSiteInitialization(string site)
+    {
+        if (site == "webull")
+            return webullInitialization ?? (webullInitialization = InitializeSiteBrowser(webullBrowser, "https://app.webull.com/stocks"));
+        if (site == "dilution")
+            return dilutionInitialization ?? (dilutionInitialization = InitializeSiteBrowser(dilutionBrowser, "https://dilutiontracker.com/"));
+        return yahooInitialization ?? (yahooInitialization = InitializeSiteBrowser(yahooBrowser, "https://finance.yahoo.com/"));
+    }
+
+    private void ResetSiteInitialization(string site, Task task)
+    {
+        if (site == "webull" && webullInitialization == task) webullInitialization = null;
+        else if (site == "dilution" && dilutionInitialization == task) dilutionInitialization = null;
+        else if (site == "yahoo" && yahooInitialization == task) yahooInitialization = null;
+    }
+
+    private async void PreloadSites()
+    {
+        foreach (string site in new string[] { "dilution", "webull", "yahoo" })
+        {
+            Task task = GetSiteInitialization(site);
+            try { await task; }
+            catch { ResetSiteInitialization(site, task); }
+        }
+    }
+
+    private async void OpenSite(string site)
+    {
+        if (!siteHeightSet)
+        {
+            webullPanel.Height = Math.Max(200, ClientSize.Height / 2);
+            siteHeightSet = true;
+        }
+        webullPanel.Visible = true;
+        if (siteMinimized) SetSiteMinimized(false);
+        selectedSite = site;
+        webullStatus.Text = "";
+        webullTab.BackColor = site == "webull" ? Color.FromArgb(38, 60, 89) : Color.FromArgb(22, 33, 51);
+        dilutionTab.BackColor = site == "dilution" ? Color.FromArgb(38, 60, 89) : Color.FromArgb(22, 33, 51);
+        yahooTab.BackColor = site == "yahoo" ? Color.FromArgb(38, 60, 89) : Color.FromArgb(22, 33, 51);
+        webullBrowser.Visible = site == "webull";
+        dilutionBrowser.Visible = site == "dilution";
+        yahooBrowser.Visible = site == "yahoo";
+        Task initialization = GetSiteInitialization(site);
+        try
+        {
+            await initialization;
+        }
+        catch (Exception ex)
+        {
+            ResetSiteInitialization(site, initialization);
+            if (selectedSite == site) webullStatus.Text = "No se pudo abrir la página: " + ex.Message;
         }
     }
 
